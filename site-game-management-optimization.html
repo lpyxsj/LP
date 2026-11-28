@@ -1558,7 +1558,7 @@ var FICON={"tile:热门":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABg
         html+='<tr class="'+(r.pin?'row-pin ':'')+'"><td>'+chk('c',r.id,sub)+'</td><td>'+r.no+'</td>'+SUBTDX(r.id,sub)+fTag(sh)+'</td><td>'+esc(GI[r.id].venue)+'</td><td>'+(sub?'':pinCell('data-ca',r.id,r.pin,true,r.pin?hidNote(null,r.id):''))+'</td></tr>';
         if(!CM.name&&!CM.pin&&r.pin&&r.pin===np&&i<rows.length-1&&!rows[i+1].sub) html+='<tr class="bk-sep"><td colspan="5"></td></tr>'; });
       $('cBody').innerHTML=html||emptyRow(5,'没有符合条件的游戏');
-      $('cHint').textContent='共 '+(function(a){ return a.filter(function(id){ var q=pairOf(id); return !q||id===q.orig||a.indexOf(q.orig)<0; }).length; })(zkC(CM.fv))+' 个游戏，总控已置顶 '+np+' 个'; $('cOrderHint').textContent='顺序：总控场馆内置顶 → 热门值';
+      $('cHint').textContent='共 '+(function(a){ var ids=a.map(function(r){ return r.id; }); return ids.filter(function(id){ var q=pairOf(id); return !q||id===q.orig||ids.indexOf(q.orig)<0; }).length; })(zkC(CM.fv))+' 个游戏，总控已置顶 '+np+' 个'; $('cOrderHint').textContent='顺序：总控场馆内置顶 → 热门值';
       $('cNote').textContent='总控场馆内置顶全平台一份，各站点点「对齐平台排序」后本站点场馆内置顶换成这一份；对应游戏的置顶记在一对上，在主行操作，前台显示的那一款排在这个位置。';
     } else {
       $('cHead').innerHTML='<tr><th style="width:36px;">'+chkAll('c',rows.filter(function(r){ return !r.sub; }).map(function(r){ return r.id; }))+'</th><th>序号</th><th>游戏名称'+mk('hshow','本期新增')+'</th><th>所属平台</th><th>游戏状态</th><th>排序类型</th><th>置顶位置</th><th>是否置顶</th></tr>';
