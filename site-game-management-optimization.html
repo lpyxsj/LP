@@ -783,6 +783,7 @@ textarea.bk-input{height:72px;width:100%;resize:none;padding:6px 11px;}
         <tr><td><b>队列</b></td><td>场馆一个、场馆内每个场馆一个，互相独立；位置 1–N 连续；新增 = N+1，取消 = 其后 −1，修改 = 插入；筛选不影响位置计算</td></tr>
         <tr><td><b>改位置</b></td><td>点「第 N 位」原地输入 1–N，回车或 ✓ 保存，✕ 或 Esc 放弃；超出范围提示「请输入 1–N 的整数」</td></tr>
         <tr><td><b>提示</b></td><td>成功提示写结果并注明「各站点对齐平台排序后生效」</td></tr>
+        <tr><td><b>不能置顶</b></td><td>总控已停用的场馆、游戏（含所属场馆被总控停用）不能置顶：置顶一列显示「-」，不能勾选，批量置顶时跳过并提示数量；已停用的场馆没有「场馆游戏排序」；停用前已置顶的保留位置，可改位置或取消</td></tr>
       </tbody></table></div></div>
   </div>
 
@@ -1456,10 +1457,10 @@ var FICON={"tile:热门":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABg
   var SEL={v:{},h:{},g:{},c:{}},AM={v:false,h:false,g:false,c:false};
   function selKeys(p){ var k=Object.keys(SEL[p]).filter(function(x){ return SEL[p][x]; }),o=LST[p].rows(); return k.sort(function(a,b){ return o.indexOf(a)-o.indexOf(b); }); }
   var LST={
-    v:{rows:function(){ return vRows().filter(function(r){ return vCan(r.name); }).map(function(r){ return r.name; }); }, total:function(){ return this.rows().length; }},
+    v:{rows:function(){ return vRows().filter(function(r){ return vSel(r.name); }).map(function(r){ return r.name; }); }, total:function(){ return this.rows().length; }},
     h:{rows:function(){ return hRows().filter(function(r){ return !r.sub; }).map(function(r){ return r.id; }); }, total:function(){ return this.rows().length; }},
     g:{rows:function(){ var a=gRows(); return a.filter(function(id){ return !isSubIn(id,a); }); }, total:function(){ return this.rows().length; }},
-    c:{rows:function(){ return cRows().filter(function(r){ return !r.sub; }).map(function(r){ return r.id; }); }, total:function(){ return this.rows().length; }}
+    c:{rows:function(){ return cRows().filter(function(r){ return !r.sub&&(isM()||!stopped(r.id)); }).map(function(r){ return r.id; }); }, total:function(){ return this.rows().length; }}
   };
   function syncFoot(p){ var n=LST[p].total(),x=selKeys(p).length; ['MSel','ZSel'].forEach(function(k){ var e=$(p+k); if(e) e.textContent=fmt(AM[p]?n:x); });
     var a=$(p+'AllTop'); if(a){ a.checked=AM[p]&&n>0; $(p+'AllLabel').textContent='勾选全部（共 '+fmt(n)+' 条）'; }
@@ -1474,15 +1475,16 @@ var FICON={"tile:热门":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABg
   function chkAll(p,rows){ var on=rows.length>0&&rows.every(function(k){ return SEL[p][k]; }); return '<input type="checkbox" class="chk" data-selall="'+p+'"'+(on?' checked':'')+' aria-label="全选本页">'; }
   function clearSel(p){ SEL[p]={}; AM[p]=false; }
   var BATCH={
-    v:function(a){ var ks=selKeys('v').filter(vCan); (a==='pin'?batchPin:batchUnpin)(T.vPins,ks,'场馆',function(){ clearSel('v'); renderAll(); },'各站点对齐平台排序后生效'); },
+    v:function(a){ var all=selKeys('v').filter(vCan),ks=a==='pin'?all.filter(function(n){ return !vStop(n); }):all,sk=all.length-ks.length; if(a==='pin'&&!ks.length){ toast('所选场馆都已被总控停用，不能置顶'); return; } (a==='pin'?batchPin:batchUnpin)(T.vPins,ks,'场馆',function(){ clearSel('v'); renderAll(); },'各站点对齐平台排序后生效'+(sk?'；另有 '+sk+' 个已被总控停用，不置顶':'')); },
     h:function(a){ var ks=selKeys('h'); (a==='pin'?batchPin:batchUnpin)(T.hPins,ks,'游戏',function(){ clearSel('h'); renderAll(); },'各站点对齐平台排序后生效'); },
-    c:function(a){ var ks=selKeys('c'); if(!T.cPins[CM.fv]) T.cPins[CM.fv]=[]; (a==='pin'?batchPin:batchUnpin)(T.cPins[CM.fv],ks,'游戏',function(){ clearSel('c'); renderAll(); },'各站点对齐平台排序后生效'); },
+    c:function(a){ var all=selKeys('c'),ks=a==='pin'?all.filter(function(id){ return !stopped(id); }):all,sk=all.length-ks.length; if(a==='pin'&&!ks.length){ toast('所选游戏都已被总控停用，不能置顶'); return; } if(!T.cPins[CM.fv]) T.cPins[CM.fv]=[]; (a==='pin'?batchPin:batchUnpin)(T.cPins[CM.fv],ks,'游戏',function(){ clearSel('c'); renderAll(); },'各站点对齐平台排序后生效'+(sk?'；另有 '+sk+' 个已被总控停用，不置顶':'')); },
     g:function(a){ swBatch(isM()?MS():null,selKeys('g'),a,function(){ clearSel('g'); renderAll(); }); }
   };
 
   /* ---------- 场馆配置总控 / 厂商管理 ---------- */
   var VM={name:'',status:'',mst:'',type:'',pin:''};
   function vCan(n){ return !MERGE[n]; }
+  function vSel(n){ return vCan(n)&&(isM()||!vStop(n)); }
   function vRows(){ if(isM()){ var s=MS(),i=0; return siteVenues(s).map(function(r){ var v=SV(s,r.k); return {name:r.k,kind:r.kind,mp:r.mp,dead:r.dead,h5:r.dead?null:++i,v:v}; }).filter(vHit); }
     return zkVenues().filter(vHit); }
   function vHit(r){ var n=r.name;
@@ -1497,11 +1499,11 @@ var FICON={"tile:热门":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABg
     var rows=vRows(),html='';
     if(!isM()){
       $('vTable').style.minWidth='1400px';
-      $('vHead').innerHTML='<tr><th style="width:36px;">'+chkAll('v',rows.filter(function(r){ return vCan(r.name); }).map(function(r){ return r.name; }))+'</th><th>序号</th><th>场馆名称</th><th>场馆类型</th><th>场馆状态</th><th>排序(热门游戏数量)'+mk('vmcnt','本期修改')+'</th><th>排序类型</th><th>置顶'+mk('vpin','本期新增')+'</th><th style="min-width:250px;" class="op-fix">操作'+mk('vcmd','本期新增')+'</th></tr>';
+      $('vHead').innerHTML='<tr><th style="width:36px;">'+chkAll('v',rows.filter(function(r){ return vSel(r.name); }).map(function(r){ return r.name; }))+'</th><th>序号</th><th>场馆名称</th><th>场馆类型</th><th>场馆状态</th><th>排序(热门游戏数量)'+mk('vmcnt','本期修改')+'</th><th>排序类型</th><th>置顶'+mk('vpin','本期新增')+'</th><th style="min-width:250px;" class="op-fix">操作'+mk('vcmd','本期新增')+'</th></tr>';
       var np=T.vPins.length,noF=!VM.name&&!VM.status&&!VM.type&&!VM.pin;
-      var no=0; rows.forEach(function(r,i){ var n=r.name,pst=PS.v[n],dead=false,merged=!!MERGE[n]; if(!merged) no++;
+      var no=0; rows.forEach(function(r,i){ var n=r.name,pst=PS.v[n],dead=vStop(n),merged=!!MERGE[n]; if(!merged) no++;
         var ops=zkStBtns('data-va',n,pst)+(!dead&&!merged?'<button class="bk-btn sm primary" data-va="csort" data-id="'+esc(n)+'" type="button">场馆游戏排序</button>':'');
-        html+='<tr class="'+(r.pin||r.ppin?'row-pin':'')+(merged?' p2':'')+'"><td>'+chk('v',n,!vCan(n))+'</td><td>'+(merged?'':no)+'</td><td'+(merged?' class="l" style="padding-left:28px;"':'')+'>'+(merged?'<span class="muted">└ </span>':'')+esc(n)+(merged?mk('vmy','本期修改'):'')+'</td><td>'+VTYPE[n]+'</td><td>'+pTag(pst)+'</td><td>'+(merged?'<span class="muted">并入 '+esc(MERGE[n])+'</span>':vnumCell(n))+'</td><td>'+(merged?'-':'自动排序')+'</td><td>'+(merged?'':pinCell('data-va',n,r.pin,!dead))+'</td><td class="op-fix"><div class="bk-ops">'+ops+'</div></td></tr>';
+        html+='<tr class="'+(r.pin||r.ppin?'row-pin':'')+(merged?' p2':'')+'"><td>'+chk('v',n,!vSel(n))+'</td><td>'+(merged?'':no)+'</td><td'+(merged?' class="l" style="padding-left:28px;"':'')+'>'+(merged?'<span class="muted">└ </span>':'')+esc(n)+(merged?mk('vmy','本期修改'):'')+'</td><td>'+VTYPE[n]+'</td><td>'+pTag(pst)+'</td><td>'+(merged?'<span class="muted">并入 '+esc(MERGE[n])+'</span>':vnumCell(n))+'</td><td>'+(merged?'-':'自动排序')+'</td><td>'+(merged?'':pinCell('data-va',n,r.pin,!dead))+'</td><td class="op-fix"><div class="bk-ops">'+ops+'</div></td></tr>';
         var last=merged?r.ppin:(VPAIR[n]?null:r.pin); if(noF&&last&&last===np&&i<rows.length-1) html+='<tr class="bk-sep"><td colspan="9"></td></tr>'; });
       $('vBody').innerHTML=html||emptyRow(9,'没有符合条件的场馆');
       $('vPinHint').innerHTML=np?'总控已置顶 '+np+' 个场馆，从第 1 位起连续排列；各站点点「对齐平台排序」后，本站点置顶换成这一份':'';
@@ -1553,9 +1555,9 @@ var FICON={"tile:热门":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABg
   function renderC(){ if(!CM.fv) return; var s=isM()?MS():null,rows=cRows(),html='';
     if(!s){
       var np=(T.cPins[CM.fv]||[]).length;
-      $('cHead').innerHTML='<tr><th style="width:36px;">'+chkAll('c',rows.filter(function(r){ return !r.sub; }).map(function(r){ return r.id; }))+'</th><th>序号</th><th>游戏名称</th><th>所属场馆</th><th>置顶</th></tr>';
+      $('cHead').innerHTML='<tr><th style="width:36px;">'+chkAll('c',rows.filter(function(r){ return !r.sub&&!stopped(r.id); }).map(function(r){ return r.id; }))+'</th><th>序号</th><th>游戏名称</th><th>所属场馆</th><th>置顶</th></tr>';
       rows.forEach(function(r,i){ var sh=showOf(null,r.id),sub=r.sub;
-        html+='<tr class="'+(r.pin?'row-pin ':'')+'"><td>'+chk('c',r.id,sub)+'</td><td>'+r.no+'</td>'+SUBTDX(r.id,sub)+fTag(sh)+'</td><td>'+esc(GI[r.id].venue)+'</td><td>'+(sub?'':pinCell('data-ca',r.id,r.pin,true,r.pin?hidNote(null,r.id):''))+'</td></tr>';
+        html+='<tr class="'+(r.pin?'row-pin ':'')+'"><td>'+chk('c',r.id,sub||stopped(r.id))+'</td><td>'+r.no+'</td>'+SUBTDX(r.id,sub)+fTag(sh)+'</td><td>'+esc(GI[r.id].venue)+'</td><td>'+(sub?'':pinCell('data-ca',r.id,r.pin,!stopped(r.id),r.pin?hidNote(null,r.id):''))+'</td></tr>';
         if(!CM.name&&!CM.pin&&r.pin&&r.pin===np&&i<rows.length-1&&!rows[i+1].sub) html+='<tr class="bk-sep"><td colspan="5"></td></tr>'; });
       $('cBody').innerHTML=html||emptyRow(5,'没有符合条件的游戏');
       $('cHint').textContent='共 '+(function(a){ var ids=a.map(function(r){ return r.id; }); return ids.filter(function(id){ var q=pairOf(id); return !q||id===q.orig||ids.indexOf(q.orig)<0; }).length; })(zkC(CM.fv))+' 个游戏，总控已置顶 '+np+' 个'; $('cOrderHint').textContent='顺序：总控场馆内置顶 → 热门值';
@@ -1797,7 +1799,8 @@ var FICON={"tile:热门":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABg
     ['A58','游戏对设为显示 MY，MY 版、原厂版都被站点 A 关闭（或被总控停用）','站点 A 前台两款都不显示；后台两行都标「前台隐藏」，MY 行名称下方小字「显示的版本已关闭，前台两款都不显示」（停用时为「已停用」）；按「显示原厂 / 显示 MY」筛选时不返回这一对'],
     ['A59','上线前游戏对两款都在热门置顶（原厂第 3 位、MY 第 5 位）','上线后这一对只保留第 3 位，原来的第 5 位取消，后面的置顶依次前移'],
     ['A60','游戏配置总控勾「勾选全部（共 N 条）」，再取消一行、翻页或查询','N 不含子行；勾选后列表上方提示「已勾选全部 N 条，清除选择」，「已选 N 项」显示全部条数；取消一行后退回只选本页；翻页、查询或点「清除选择」后已选清空'],
-    ['A61','前台收藏、最近玩过对应游戏的原厂版后，把这一对切换为 MY 并确定','收藏、最近里显示 MY 版，这一对只出现一次']
+    ['A61','前台收藏、最近玩过对应游戏的原厂版后，把这一对切换为 MY 并确定','收藏、最近里显示 MY 版，这一对只出现一次'],
+    ['A62','场馆配置总控查看被总控停用的场馆（如 JDB电子），并在场馆游戏排序弹窗查看被总控停用的游戏','置顶一列显示「-」，不能勾选；停用的场馆没有「场馆游戏排序」按钮；批量置顶时勾选里有停用的，跳过并在确认框写明数量；停用前已置顶的保留位置，可改位置或取消']
   ];
   $('accBody').innerHTML=ACC.map(function(a){ return '<tr><td>'+a[0]+'</td><td>'+esc(a[1])+'</td><td>'+esc(a[2])+'</td></tr>'; }).join('');
 
@@ -1830,7 +1833,7 @@ var FICON={"tile:热门":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABg
 <div id="chgTip" role="tooltip"><button class="x" type="button" aria-label="关闭">×</button><div class="tt"></div><div class="bd"></div></div>
 <script>(function(){var TIPS={
  'vpinf': ['搜索 · 置顶', '原：无。\n现：下拉只有「已置顶」「未置顶」，筛总控已置顶 / 未置顶的场馆；点「重置」清空。'],
- 'vpin': ['总控场馆置顶', '原：总控没有置顶，场馆置顶只能在各站点商户后台做。\n现：总控可以置顶场馆，全平台一份，作为各站点的模板；点「置顶」排到末尾，点「第 N 位」改位置，「取消」需确认。站点点「对齐平台排序」后，站点的场馆置顶换成这一份。'],
+ 'vpin': ['总控场馆置顶', '原：总控没有置顶，场馆置顶只能在各站点商户后台做。\n现：总控可以置顶场馆，全平台一份，作为各站点的模板；点「置顶」排到末尾，点「第 N 位」改位置，「取消」需确认。站点点「对齐平台排序」后，站点的场馆置顶换成这一份；总控已停用的场馆不能置顶。'],
  'vcmd': ['场馆游戏排序', '原：无。\n现：打开弹窗，给这个场馆里的游戏做总控置顶（全平台一份），规则同商户的场馆游戏排序。'],
  'bfoot': ['工具栏批量操作', '原：无。\n现：勾选后点列表上方工具栏的按钮（场馆配置总控：批量置顶 / 取消；游戏配置总控：批量改为原厂 / MY），按钮后显示已选几项；表头勾选只选本页，「勾选全部」选中筛选结果全部。'],
  'ftpl': ['前台顺序', '原：本站点置顶 → 自动排序；对齐平台排序不改本站点置顶。\n现：顺序不变；商户点「对齐平台排序」后，本站点的场馆置顶、场馆内置顶整个换成总控的。'],
