@@ -446,7 +446,7 @@ textarea.bk-input{height:72px;width:100%;resize:none;padding:6px 11px;}
 </style></head><body>
 <header class="dh-header"><div class="dh-header-inner">
   <h1>总控站点游戏管理调整优化（总控场馆置顶、场馆游戏排序、原厂 / MY 切换与还原）</h1>
-  <div class="dh-meta"><span>模块：<b>总控 · 站点场馆管理（场馆配置总控）· 商户 · 商户游戏管理 · 前台站点</b></span><span>产品经理：<b>Zuno</b></span><span>更新日期：<b>2026-11-18</b></span></div>
+  <div class="dh-meta"><span>模块：<b>总控 · 站点场馆管理（场馆配置总控）· 商户 · 商户游戏管理 · 前台站点</b></span><span>产品经理：<b>Zuno</b></span><span>更新日期：<b>2026-11-28</b></span></div>
 </div></header>
 <nav class="dh-navbar" id="dhNavbar"><div class="dh-navbar-inner dh-primary" id="dhPrimary">
   <button class="dh-primary-btn active" data-primary="proto" type="button">交互原型 <small>总控场馆置顶、场馆游戏排序、原厂 / MY 切换与还原，前台同步</small></button>
@@ -1557,7 +1557,7 @@ var FICON={"tile:热门":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABg
   function renderC(){ if(!CM.fv) return; var s=isM()?MS():null,rows=cRows(),html='';
     if(!s){
       var np=(T.cPins[CM.fv]||[]).length;
-      $('cHead').innerHTML='<tr><th style="width:36px;">'+chkAll('c',rows.filter(function(r){ return !r.sub; }).map(function(r){ return r.id; }))+'</th><th>序号</th><th>游戏名称'+mk('grel','本期新增')+'</th><th>所属场馆</th><th>置顶</th></tr>';
+      $('cHead').innerHTML='<tr><th style="width:36px;">'+chkAll('c',rows.filter(function(r){ return !r.sub; }).map(function(r){ return r.id; }))+'</th><th>序号</th><th>游戏名称</th><th>所属场馆</th><th>置顶</th></tr>';
       rows.forEach(function(r,i){ var sh=showOf(null,r.id),sub=r.sub;
         html+='<tr class="'+(r.pin?'row-pin ':'')+'"><td>'+chk('c',r.id,sub)+'</td><td>'+r.no+'</td>'+SUBTDX(r.id,sub)+fTag(sh)+'</td><td>'+esc(GI[r.id].venue)+'</td><td>'+(sub?'':pinCell('data-ca',r.id,r.pin,true,r.pin?hidNote(null,r.id):''))+'</td></tr>';
         if(!CM.name&&!CM.pin&&r.pin&&r.pin===np&&i<rows.length-1&&!rows[i+1].sub) html+='<tr class="bk-sep"><td colspan="5"></td></tr>'; });
@@ -1853,11 +1853,11 @@ var FICON={"tile:热门":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABg
  'vna': ['显示的版本已关闭或已停用', '原：无。\n现：设为显示原厂而原厂版已关闭或已停用，或设为显示 MY 而 MY 版已关闭或已停用、原厂版也已关闭或已停用时，不自动换，这对游戏前台不显示；可以切到另一款。'],
  'vfb': ['MY 维护中、已关闭或已停用时显示原厂', '原：无。\n现：设为显示 MY 的对应游戏，MY 版维护中而原厂版启用中，或 MY 版已关闭 / 已停用而原厂版启用中或维护中时，前台自动显示原厂；MY 回到启用中后自动显示回 MY，设置不变。'],
  'vhot': ['对应游戏排序合并热门值', '原：原厂版、MY 版各按自己的有效注单排序。\n现：排序时两款的有效注单相加、共用合计；这里显示的有效注单、报表仍按各自的数。'],
-};
-var TIPSM={
  'pairgrp': ['对应游戏分组显示', '原：原厂和 MY 两款各占一行，位置分开。\n现：和厂商管理一样分组，前台显示的那一款为主行、另一款为缩进子行紧跟其后，切换后两行对调；序号、勾选、置顶、切换只在主行。'],
  'pairpin': ['对应游戏的置顶', '原：原厂和 MY 各自置顶、各占一个位置。\n现：置顶记在对应游戏上，一对只有一个位置，在主行显示和操作；前台显示哪一款都排在这里，切换后不会掉出置顶。'],
  'vmcnt': ['排序(热门游戏数量)', '原：PG电子、MyPG电子（TaDa 同理）各算各的数。\n现：PG电子 / TaDa 电子 行算合并场馆的数：两个场馆的游戏一起算，对应游戏只算前台显示的那一款；前台合并场馆按这个数排。'],
+};
+var TIPSM={
  'rvsys': ['操作人 system', '总控修改了本站点的原厂 / MY 显示后自动记的一条；修改内容写本站点变了几款。可以像自己的记录一样还原，只影响本站点。'],
  'vsw': ['原厂 / MY 切换', '原：无。\n现：按场馆把对应游戏一次改为原厂或 MY；先加入待确定，点页面上方「确定」后只影响本站点。总控之后再切换会覆盖本站点的设置。'],
  'gsw': ['改为原厂 / 改为 MY', '原：无。\n现：点「改为原厂」或「改为 MY」先加入待确定，点页面上方「确定」后只影响本站点。'],
@@ -1869,7 +1869,7 @@ var TIPSM={
 var box=document.getElementById('chgTip'),cur=null,pinned=false,ht=null;
 function esc(t){return t.replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c];});}
 function place(){if(!cur)return;var r=cur.getBoundingClientRect(),w=box.offsetWidth,h=box.offsetHeight,vw=document.documentElement.clientWidth,vh=innerHeight;if(r.bottom<0||r.top>vh||!r.width){hide();return;}var x=Math.min(Math.max(16,r.left),vw-w-16),y=r.bottom+6;if(y+h>vh-8)y=Math.max(8,r.top-h-6);box.style.left=x+'px';box.style.top=y+'px';}
-function show(el){var k=el.getAttribute('data-tip'),d=(document.body.classList.contains('mch')&&TIPSM[k])?TIPSM[k]:TIPS[k];if(!d)return;clearTimeout(ht);cur=el;var lab=el.textContent.trim();
+function show(el){var k=el.getAttribute('data-tip'),pn=el.closest('.dh-panel'),um=pn?pn.getAttribute('data-panel')==='front':document.body.classList.contains('mch'),d=(um&&TIPSM[k])?TIPSM[k]:TIPS[k];if(!d)return;clearTimeout(ht);cur=el;var lab=el.textContent.trim();
 box.querySelector('.tt').innerHTML='<i class="'+(lab.indexOf('新增')>-1?'n':'')+'">'+esc(lab)+'</i>'+esc(d[0]);
 box.querySelector('.bd').innerHTML=d[1].split('\n').map(function(l){var m=l.match(/^(原|现)：/);return '<p>'+(m?'<b>'+m[0]+'</b>'+esc(l.slice(2)):esc(l))+'</p>';}).join('');
 box.style.display='block';place();}
