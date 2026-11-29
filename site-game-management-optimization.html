@@ -446,7 +446,7 @@ textarea.bk-input{height:72px;width:100%;resize:none;padding:6px 11px;}
 </style></head><body>
 <header class="dh-header"><div class="dh-header-inner">
   <h1>总控站点游戏管理调整优化（总控场馆置顶、场馆游戏排序、原厂 / MY 切换与还原）</h1>
-  <div class="dh-meta"><span>模块：<b>总控 · 站点场馆管理（场馆配置总控）· 商户 · 商户游戏管理 · 前台站点</b></span><span>产品经理：<b>Zuno</b></span><span>更新日期：<b>2026-11-28</b></span></div>
+  <div class="dh-meta"><span>模块：<b>总控 · 站点场馆管理（场馆配置总控）· 商户 · 商户游戏管理 · 前台站点</b></span><span>产品经理：<b>Zuno</b></span><span>更新日期：<b>2026-11-29</b></span></div>
 </div></header>
 <nav class="dh-navbar" id="dhNavbar"><div class="dh-navbar-inner dh-primary" id="dhPrimary">
   <button class="dh-primary-btn active" data-primary="proto" type="button">交互原型 <small>总控场馆置顶、场馆游戏排序、原厂 / MY 切换与还原，前台同步</small></button>
@@ -801,7 +801,7 @@ textarea.bk-input{height:72px;width:100%;resize:none;padding:6px 11px;}
         <tr><td>搜索区</td><td>—</td><td>新增 游戏状态</td><td>选项只有维护 / 启用 / 停用（「游戏状态」只是提示文字），与其他条件同时生效；重置清空</td></tr>
         <tr><td>搜索区</td><td>—</td><td>新增 前台显示</td><td>单选下拉，选项只有显示原厂 / 显示 MY（「前台显示」只是未选时的提示文字，不作为选项）；按游戏对筛选，返回整组两行，不是游戏对的游戏不返回</td></tr>
         <tr><td>分页 / 工具栏</td><td>每页 50 条可跳页；刷新 / 密度 / 列设置</td><td>保留</td><td>—</td></tr>
-        <tr><td>工具栏</td><td>批量修改有效注单</td><td>修改 游戏对一行<span class="tag-new" data-tip="gbb" tabindex="0">本期修改</span></td><td>批量配置、下载模板里一个游戏对只占主行一行，改的是两款共用的值；其余照现网</td></tr>
+        <tr><td>工具栏</td><td>批量修改有效注单</td><td>修改 游戏对一行<span class="tag-new" data-tip="gbb" tabindex="0">本期修改</span></td><td>批量配置、配置模板里一个游戏对只占主行一行，改的是两款共用的值；弹窗见下方「批量修改有效注单」</td></tr>
         <tr><td>工具栏</td><td>—</td><td>新增 还原显示版本</td><td>和场馆配置总控打开同一个弹窗，见第 3 页</td></tr>
         <tr><td>列表</td><td>序号、游戏ID、游戏名称、场馆名称、游戏状态、游戏图片、创建时间、最近操作人、最近操作时间、备注、有效注单、前1小时有效注单、当前小时注单量</td><td>保留</td><td>有效注单修改方式、表头排序照现网（游戏对见下一行）</td></tr>
         <tr><td>列表</td><td>有效注单</td><td>修改 游戏对共用<span class="tag-new" data-tip="gbet" tabindex="0">本期修改</span></td><td>游戏对两款共用一个有效注单（热门值），一个输入栏、一个值：游戏配置总控只在主行显示和编辑，子行显示「-」；上线时取两款中较高的那个作为初始值，之后只按「批量修改有效注单」或单个编辑修改；批量修改有效注单的批量配置、下载模板里一个游戏对只占主行一行；热门列表、场馆内自动排序、首页热门区与场馆热门游戏数量都按这个值排，不再两款相加；前1小时有效注单、当前小时注单量与各类报表照现网</td></tr>
@@ -810,6 +810,27 @@ textarea.bk-input{height:72px;width:100%;resize:none;padding:6px 11px;}
         <tr><td>列表</td><td>—</td><td>新增 勾选、名称后标签、操作列切换</td><td>只有游戏对有：游戏名称后按总控默认版本、在总控状态下前台实际显示的那一款标「前台显示」或「前台隐藏」，有站点自己改过的在名称下方写「X 个站点自行改为…」；操作列最前面「改为原厂」/「改为 MY」，点击后加入待确定，再点一次撤回；目标版本已被总控停用时写「原厂已停用」/「MY 已停用」并置灰；设为 MY 而前台暂时显示原厂时（判定表第 4、7、8 行），「改为原厂」按钮悬停提示「当前设置为 MY，MY 版恢复启用后自动显示回 MY」</td></tr>
         <tr><td>工具栏</td><td>—</td><td>新增 批量改为原厂 / MY</td><td>批量改为原厂 / 批量改为 MY：可切换的加入待确定，提示不处理的数量；一对游戏算 1 个</td></tr>
         <tr><td>操作列</td><td>维护 / 启用、停用、排序</td><td>保留</td><td>平台级，照现网</td></tr>
+      </tbody></table></div></div>
+    <div class="req-block"><h2>批量修改有效注单</h2>
+      <div class="dh-callout">现网弹窗，只改游戏对的显示和保存方式：一个游戏对只占主行一行，改的是两款共用的值。</div>
+      <div class="dh-flow"><div class="pri-grid">
+        <div class="pri-col"><h4>批量配置</h4>
+          <div class="pri-l pin"><b>① 点「批量修改有效注单」</b>弹窗默认「批量配置」，列出全部游戏，按有效注单从高到低</div><div class="pri-a">↓</div>
+          <div class="pri-l seq"><b>② 改输入框</b>游戏对只有主行一行，名称下方小字「与 {另一款的场馆} 共用」</div><div class="pri-a">↓</div>
+          <div class="pri-l hot"><b>③ 点「确认」</b>保存，列表立即更新；游戏对主行显示新值，子行仍显示「-」</div></div>
+        <div class="pri-col"><h4>批量上传</h4>
+          <div class="pri-l pin"><b>① 选「批量上传」</b>显示「请上传批量修改文档」「下载配置模板」「选择文件」</div><div class="pri-a">↓</div>
+          <div class="pri-l seq"><b>② 下载配置模板，改排序数值</b>.csv：游戏ID / 游戏场馆 / 游戏名称 / 游戏英文名 / 排序数值；游戏对只有主行一行</div><div class="pri-a">↓</div>
+          <div class="pri-l hot"><b>③ 选择文件，点「确认」</b>按文件修改；写的是游戏对任一款的游戏ID，都改这一对的共用值</div></div>
+      </div><div class="cap">图：批量修改有效注单两种方式（点击放大）</div></div>
+      <div class="tbl-wrap"><table class="dh-table-simple"><thead><tr><th>项目</th><th>现网</th><th>本期</th></tr></thead><tbody>
+        <tr><td><b>入口</b></td><td>工具栏「批量修改有效注单」，打开同名弹窗</td><td>照现网</td></tr>
+        <tr><td><b>批量操作方式</b></td><td>单选：批量配置（默认）/ 批量上传</td><td>照现网</td></tr>
+        <tr><td><b>批量配置</b></td><td>列出全部游戏，列 序号 / 游戏名称 / 场馆名称 / 有效注单（输入框），按有效注单从高到低</td><td><span class="tag-new" data-tip="gbb" tabindex="0">本期修改</span>游戏对只占一行：显示主行那一款（前台显示的那一款）的名称和场馆，名称下方小字「与 {另一款的场馆} 共用」，输入框是两款共用的值</td></tr>
+        <tr><td><b>批量上传</b></td><td>「请上传批量修改文档」+「下载配置模板」+「选择文件」（只能选一个 .csv 文件）</td><td>照现网</td></tr>
+        <tr><td><b>配置模板</b></td><td>.csv 文件，列 游戏ID / 游戏场馆 / 游戏名称 / 游戏英文名 / 排序数值，包含全部游戏</td><td><span class="tag-new" data-tip="gbb" tabindex="0">本期修改</span>游戏对只占主行一行，排序数值为两款共用的值</td></tr>
+        <tr><td><b>上传文件</b></td><td>按文件里的排序数值修改有效注单</td><td><span class="tag-new" data-tip="gbb" tabindex="0">本期修改</span>文件里写的是游戏对任一款的游戏ID，都改这一对的共用值；同一对两款都写了且数不同时，以主行那一款为准</td></tr>
+        <tr><td><b>确认 / 取消</b></td><td>「确认」保存，列表立即更新；「取消」关闭，不保存</td><td>照现网；保存后游戏对两行的最近操作人 / 时间同时更新</td></tr>
       </tbody></table></div></div>
   </div>
 
@@ -1033,6 +1054,19 @@ textarea.bk-input{height:72px;width:100%;resize:none;padding:6px 11px;}
   <div class="modal-ft"><button class="bk-btn" data-close type="button">关 闭</button></div>
 </div></div>
 
+
+<div class="modal-mask" id="bbModal" role="dialog" aria-modal="true" aria-labelledby="bbTitle"><div class="modal-box" style="width:820px;">
+  <div class="modal-hd"><span id="bbTitle">批量修改有效注单</span><button class="x" data-close type="button" aria-label="关闭">✕</button></div>
+  <div class="modal-bd">
+    <div style="display:flex;align-items:center;gap:16px;margin-bottom:8px;"><span>批量操作方式</span><label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;"><input type="radio" name="bbWay" value="cfg" checked>批量配置</label><label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;"><input type="radio" name="bbWay" value="up">批量上传</label></div>
+    <div class="muted" style="font-size:12.5px;margin-bottom:10px;">游戏对（原厂版和 MY 版）只占一行，显示前台显示的那一款，改的是两款共用的值<span class="mk" data-tip="gbb" tabindex="0">本期修改</span></div>
+    <div id="bbCfg"><div class="bk-table-wrap" style="max-height:320px;overflow:auto;"><table class="bk-table" style="min-width:700px;"><thead><tr><th style="width:70px;">序号</th><th>游戏名称</th><th>场馆名称</th><th style="width:200px;">有效注单</th></tr></thead><tbody id="bbBody"></tbody></table></div></div>
+    <div id="bbUp" style="display:none;"><div style="margin-bottom:10px;">请上传批量修改文档 <a href="javascript:void(0)" id="bbTpl" style="color:#1677ff;margin-left:6px;">下载配置模板</a></div>
+      <label style="display:inline-flex;flex-direction:column;align-items:center;justify-content:center;width:132px;height:132px;border:1px dashed #d9d9d9;border-radius:6px;background:#fafafa;cursor:pointer;gap:6px;"><span style="font-size:20px;">⤒</span><span>选择文件</span><input type="file" id="bbFile" accept=".csv" style="display:none;"></label>
+      <div class="muted" style="font-size:12.5px;margin-top:8px;" id="bbFileName"></div></div>
+  </div>
+  <div class="modal-ft"><button class="bk-btn" data-close type="button">取 消</button><button class="bk-btn primary" id="bbOk" type="button">确 认</button></div>
+</div></div>
 
 <div class="modal-mask" id="swModal" role="dialog" aria-modal="true" aria-labelledby="swTitle"><div class="modal-box" style="width:900px;">
   <div class="modal-hd"><span id="swTitle">原厂 / MY 切换</span><button class="x" data-close type="button" aria-label="关闭">✕</button></div>
@@ -1667,7 +1701,29 @@ var FICON={"tile:热门":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABg
   function fnEdit(id){ var f=PS.fn[ck(id)]||{zh:'',en:''};
     confirmBox('编辑前台名称','<div class="muted" style="margin-bottom:8px;">'+esc(nm(id))+(pairOf(id)?'（原厂版、MY 版共用）':'')+'</div>中文名称<input class="bk-input" id="fnZh" value="'+esc(f.zh)+'" placeholder="不填则前台显示游戏名称" style="width:100%;margin:6px 0 10px;">英文名称<input class="bk-input" id="fnEn" value="'+esc(f.en)+'" placeholder="不填则前台显示游戏名称" style="width:100%;margin-top:6px;">',function(){ PS.fn[ck(id)]={zh:$('fnZh').value.trim(),en:$('fnEn').value.trim()}; touchG(id); renderAll(); toast('操作成功'); });
     setTimeout(function(){ var i=$('fnZh'); if(i) i.focus(); },0); }
-  document.addEventListener('click',function(e){ if(e.target.closest&&e.target.closest('[data-betbatch]')) toast('批量修改有效注单沿用现网；批量配置和下载模板里一个游戏对只占主行一行，改的是两款共用的值'); });
+  /* 批量修改有效注单（现网弹窗）：游戏对只占主行一行，改两款共用的值 */
+  var BB={file:null};
+  function lname(id){ var g=GI[id]; return g.zh+'（'+g.en+'）'; }
+  function bbIds(){ return GIDS.filter(function(id){ var p=pairOf(id); return !p||id===mainOf(p); }).sort(function(a,b){ return hot(b)-hot(a)||GI[a].base-GI[b].base; }); }
+  function bbWay(){ var r=document.querySelector('input[name=bbWay]:checked'); return r?r.value:'cfg'; }
+  function bbShow(){ var up=bbWay()==='up'; $('bbCfg').style.display=up?'none':''; $('bbUp').style.display=up?'':'none'; }
+  function bbOpen(){ var html=''; bbIds().forEach(function(id,i){ var mt=mate(id);
+      html+='<tr><td>'+(i+1)+'</td><td>'+esc(lname(id))+(mt?'<div class="muted" style="font-size:12px;line-height:16px;">与 '+esc(GI[mt].venue)+' 共用</div>':'')+'</td><td>'+esc(GI[id].venue)+'</td><td><input class="bk-input" data-bb="'+id+'" value="'+hot(id)+'" inputmode="numeric" style="width:100%;"></td></tr>'; });
+    $('bbBody').innerHTML=html; BB.file=null; $('bbFile').value=''; $('bbFileName').textContent=''; document.querySelector('input[name=bbWay][value=cfg]').checked=true; bbShow(); openM('bbModal'); }
+  document.addEventListener('click',function(e){ if(e.target.closest&&e.target.closest('[data-betbatch]')) bbOpen(); });
+  document.querySelectorAll('input[name=bbWay]').forEach(function(r){ r.addEventListener('change',bbShow); });
+  function csvCell(v){ return '"'+String(v).replace(/"/g,'""')+'"'; }
+  $('bbTpl').addEventListener('click',function(){ var L=[['游戏ID','游戏场馆','游戏名称','游戏英文名','排序数值'].map(csvCell).join(',')];
+    bbIds().forEach(function(id){ var g=GI[id]; L.push([id,g.venue,g.zh,g.en,hot(id)].map(csvCell).join(',')); });
+    var a=document.createElement('a'); a.href=URL.createObjectURL(new Blob(['\ufeff'+L.join('\n')],{type:'text/csv'})); a.download='有效注单配置模板.csv'; document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); },500); });
+  $('bbFile').addEventListener('change',function(){ var f=this.files[0]; BB.file=null; $('bbFileName').textContent=''; if(!f) return; var rd=new FileReader(); rd.onload=function(){ BB.file={name:f.name,text:String(rd.result)}; $('bbFileName').textContent='已选择：'+f.name; }; rd.readAsText(f); });
+  function bbParse(text){ var rows=text.replace(/^\ufeff/,'').split(/\r?\n/).filter(function(l){ return l.trim(); }).map(function(l){ return l.split(',').map(function(c){ return c.trim().replace(/^"|"$/g,''); }); });
+    if(!rows.length) return null; var h=rows[0],ix=h.indexOf('游戏ID'),iv=h.indexOf('排序数值'); if(ix<0||iv<0) return null; var out={};
+    rows.slice(1).forEach(function(r){ var id=r[ix],v=r[iv]; if(!GI[id]||!/^\d+$/.test(v||'')) return; var k=ck(id),p=pairOf(id); if(out[k]&&p&&out[k].main&&id!==mainOf(p)) return; out[k]={id:id,v:+v,main:!p||id===mainOf(p)}; }); return out; }
+  function bbSave(ch){ var n=0; Object.keys(ch).forEach(function(k){ var x=ch[k]; if(hot(x.id)!==x.v){ PS.hot[k]=x.v; touchG(x.id); n++; } }); closeM('bbModal'); renderAll(); toast(n?'操作成功，已修改 '+n+' 行':'操作成功'); }
+  $('bbOk').addEventListener('click',function(){ var ch={};
+    if(bbWay()==='cfg'){ var bad=0; $('bbBody').querySelectorAll('[data-bb]').forEach(function(i){ var v=i.value.trim(); if(!/^\d+$/.test(v)||+v>999999999){ bad++; return; } ch[ck(i.getAttribute('data-bb'))]={id:i.getAttribute('data-bb'),v:+v}; }); if(bad){ toast('有效注单请输入 0–999999999 的整数'); return; } bbSave(ch); return; }
+    if(!BB.file){ toast('请选择文件'); return; } var r=bbParse(BB.file.text); if(!r){ toast('文件格式不对，请使用配置模板'); return; } bbSave(r); });
   /* 游戏对子行默认收起：主行「▸」展开；「全部展开 / 全部收起」；搜索、筛选命中子行时自动展开 */
   var FOLD={g:{},c:{},h:{}},FALL={g:false,c:false,h:false},FSIG={g:'',c:'',h:''};
   function foldApply(ns,tb,sig,hitSub){ if(FSIG[ns]!==sig){ FSIG[ns]=sig; FOLD[ns]={}; } var body=$(tb),subs={};
@@ -1840,7 +1896,7 @@ var FICON={"tile:热门":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABg
     ['A60','游戏配置总控勾「勾选全部（共 N 条）」，再取消一行、翻页或查询','N 不含子行；勾选后列表上方提示「已勾选全部 N 条，清除选择」，「已选 N 项」显示全部条数；取消一行后退回只选本页；翻页、查询或点「清除选择」后已选清空'],
     ['A61','前台收藏、最近玩过对应游戏的原厂版后，把这一对切换为 MY 并确定','收藏、最近里显示 MY 版，这一对只出现一次'],
     ['A62','场馆配置总控查看被总控停用的场馆（如 JDB电子），并在场馆游戏排序弹窗查看被总控停用的游戏','置顶一列显示「-」，不能勾选；停用的场馆没有「场馆游戏排序」按钮；批量置顶时勾选里有停用的，跳过并在确认框写明数量；停用前已置顶的保留位置，可改位置或取消'],
-    ['A63','游戏配置总控用「批量修改有效注单」修改游戏对（批量配置、下载模板后上传）','模板和批量配置里一个游戏对只占主行一行；改的是两款共用的值，导入后主行显示新值、子行仍显示「-」，前台按新值排序'],
+    ['A63','游戏配置总控点「批量修改有效注单」，分别用批量配置、批量上传（下载配置模板，改排序数值后选择文件）修改游戏对','弹窗照现网（批量操作方式、列、下载配置模板、选择文件）；批量配置和配置模板里一个游戏对只占主行一行，名称下方小字「与 {另一款的场馆} 共用」；确认后主行显示新值、子行仍显示「-」，前台按新值排序；文件里写的是子行那一款的游戏ID，也改这一对的共用值'],
     ['A64','打开游戏配置总控、商户游戏管理、热门游戏排序、场馆游戏排序弹窗','游戏对子行默认收起，只显示主行；点「▸」展开、「▾」收起；点「全部展开」全部展开并变为「全部收起」；序号、勾选和「勾选全部」的条数不变'],
     ['A65','游戏配置总控按游戏ID搜索游戏对子行那一款','返回这一对，子行自动展开；清空条件重新查询后恢复默认收起'],
     ['A66','游戏配置总控点游戏对主行「前台名称」的「✎」，中文填「麻将胡了 新版」、英文不填，保存','列表前台名称显示中文「麻将胡了 新版」、英文「-」，子行显示「-」；前台中文显示新名称，英文显示现网游戏名称；把这一对切换为原厂并确定后前台名称不变；两行的最近操作人 / 时间都更新；商户后台没有编辑入口'],
@@ -1901,7 +1957,7 @@ var FICON={"tile:热门":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABg
  'pairpin': ['对应游戏的置顶', '原：原厂和 MY 各自置顶、各占一个位置。\n现：置顶记在对应游戏上，一对只有一个位置，在主行显示和操作；前台显示哪一款都排在这里，切换后不会掉出置顶。'],
  'vmcnt': ['排序(热门游戏数量)', '原：PG电子、MyPG电子（TaDa 同理）各算各的数。\n现：PG电子 / TaDa 电子 行算合并场馆的数：两个场馆的游戏一起算，对应游戏只算前台显示的那一款；前台合并场馆按这个数排。'],
  'gbet': ['有效注单（游戏对共用）', '原：原厂版、MY 版各有自己的有效注单。\n现：游戏对共用一个有效注单，上线时取两款中较高的；只在主行显示和编辑，子行显示「-」。'],
- 'gbb': ['批量修改有效注单', '原：每款游戏各占一行。\n现：批量配置、下载模板里一个游戏对只占主行一行，改的是两款共用的值。'],
+ 'gbb': ['批量修改有效注单', '原：每款游戏各占一行。\n现：批量配置、配置模板里一个游戏对只占主行一行，改的是两款共用的值。'],
  'gfn': ['前台名称', '原：无。\n现：可编辑中文、英文前台名称，没填的前台显示游戏名称；游戏对共用一个。'],
  'gfold': ['子行默认收起', '原：对应游戏的子行一直展开。\n现：子行默认收起，点「▸」展开；「全部展开」一次展开全部；搜索命中子行时自动展开。'],
  'fkick': ['切换时退出游戏', '原：无。\n现：切换确定或还原后，正在玩被切走那一款的玩家直接退出游戏、回到大厅，不提示。'],
