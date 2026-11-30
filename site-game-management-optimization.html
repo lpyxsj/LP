@@ -1721,7 +1721,7 @@ var FICON={"tile:热门":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABg
   /* 有效注单统计周期：全平台一份，1–168 小时，默认 1；两列表头与数值、后台定时统计都按这个小时数 */
   function hrLbl(i){ var n=PS.hr; return i?(n===1?'当前小时注单量':'当前'+n+'小时注单量'):'前'+n+'小时有效注单'; }
   document.addEventListener('click',function(e){ if(!(e.target.closest&&e.target.closest('[data-hrset]'))) return;
-    confirmBox('有效注单统计周期','<div style="margin-bottom:10px;">当前：按 <b>'+PS.hr+'</b> 小时统计</div><label style="display:flex;align-items:center;gap:8px;">每<input id="hrIn" class="bk-input" type="text" inputmode="numeric" value="'+PS.hr+'" style="width:80px;">小时统计一次有效注单</label><div class="muted" style="font-size:12px;margin-top:8px;">填 1–168 的整数。统计出的有效注单会加进「有效注单」用于排序；列表两列也按这个小时数显示</div>',function(){ var v=($('hrIn').value||'').trim(); if(!/^\d+$/.test(v)||+v<1||+v>168){ toast('请输入 1–168 的整数'); return false; } PS.hr=+v; renderAll(); toast('操作成功'); }); });
+    confirmBox('有效注单统计周期','<div style="margin-bottom:10px;">当前：每 <b>'+PS.hr+'</b> 小时统计一次</div><label style="display:flex;align-items:center;gap:8px;">每<input id="hrIn" class="bk-input" type="text" inputmode="numeric" value="'+PS.hr+'" style="width:80px;">小时统计一次有效注单</label><div class="muted" style="font-size:12px;margin-top:8px;">填 1–168 的整数。统计出的有效注单会加进「有效注单」用于排序；列表两列也按这个小时数显示</div>',function(){ var v=($('hrIn').value||'').trim(); if(!/^\d+$/.test(v)||+v<1||+v>168){ toast('请输入 1–168 的整数'); return false; } PS.hr=+v; renderAll(); toast('操作成功'); }); });
   document.querySelectorAll('input[name=bbWay]').forEach(function(r){ r.addEventListener('change',bbShow); });
   function csvCell(v){ return '"'+String(v).replace(/"/g,'""')+'"'; }
   function bbTplDl(sub){ var L=[['游戏ID','游戏场馆','游戏名称','游戏英文名','排序数值'].map(csvCell).join(',')];
