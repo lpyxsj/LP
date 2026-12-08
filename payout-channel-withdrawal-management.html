@@ -705,7 +705,7 @@ lb.addEventListener('click',function(){lb.classList.remove('open')});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){lb.classList.remove('open')}});
 
 /* ================= 侧边栏 ================= */
-var MENU=[['平台概况'],['系统管理'],['商户游戏管理'],['会员管理'],['商户财务管理'],['报表查询'],['代理中心(无限极差)'],['商户财务配置',['支付管理','支付方式管理','支付方式排序','充提返现设置','代付渠道管理','提现管理']],['消息管理'],['福利中心'],['运营相关'],['推广渠道管理']];
+var MENU=[['平台概况'],['系统管理'],['商户游戏管理'],['会员管理'],['商户财务管理'],['报表查询'],['代理中心(无限极差)'],['商户财务配置',['代付渠道管理','提现管理']],['消息管理'],['福利中心'],['运营相关'],['推广渠道管理']];
 var ICON='<svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="2.5" y="2.5" width="11" height="11" rx="2"/></svg>';
 function renderMenu(){
   $('menu').innerHTML=MENU.map(function(m){return '<li class="mi'+(m[0]==='商户财务配置'?' open':'')+'"><div class="mt">'+ICON+'<span>'+m[0]+'</span><span class="ar">∨</span></div>'+(m[1]?'<ul class="subs">'+m[1].map(function(s){
