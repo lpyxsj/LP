@@ -370,6 +370,51 @@ table.dt td.mk-mod{background:#fffbf3}
 .rs-box .rs-v{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rs-box .rs-ar{color:#bbb;font-size:12px;margin-left:6px}
 .rs-pop{display:none;position:absolute;left:0;top:34px;z-index:30;background:#fff;border:1px solid #eee;box-shadow:0 3px 12px rgba(0,0,0,.15);border-radius:2px;max-height:280px;overflow-y:auto;overflow-x:hidden;width:max-content;min-width:190px;padding:4px 18px 4px 0}
 .rs-pop.open{display:block}.rs-op{padding:5px 12px;cursor:pointer;white-space:nowrap;line-height:22px}.rs-op:hover{background:#f5f7fa}
+
+/* ===== 页面与弹窗样式规格 ===== */
+.proto-window,.pw-layer{--primary:#0960bd;--primary-hover:#0a6cd5;--primary-active:#084f9c;--primary-soft:#e7eff9;--text-primary:rgba(0,0,0,.88);--border:#d9d9d9}
+.btn{border-radius:6px}
+.btn.sm2{height:24px;padding:0 7px;font-size:14px;border-radius:4px}
+.btn.org{background:#ff5d34;border-color:#ff5d34;color:#fff}
+.btn.grn{background:#008000;border-color:#008000;color:#fff}
+.f-in,.f-sel,.fc input[type=text],.fc select,.fc textarea,.ltbl input,.ltbl select,.rs-box,.slot2 select{border-radius:6px}
+.fc input[type=text]:focus,.fc select:focus,.fc textarea:focus{box-shadow:0 0 0 2px rgba(9,96,189,.2)}
+.cb .bx{border-radius:4px}
+.tblbox{border-radius:8px 8px 0 0}
+table.dt th{font-weight:600}
+table.dt tbody tr:nth-child(even) td{background:#fafafa}
+.pager .pg{background:#fff;color:var(--text-primary);border-color:var(--primary);border-radius:6px}
+.pager .sz{border-radius:6px}
+.warn-red{color:#ef4444;font-size:14px;font-weight:700}
+.ic-btn{font-size:16px}
+.ic-btn.del{color:#ff7875}
+.ic-btn+.ic-btn{border-left:1px solid #e5e5e5;margin-left:2px;padding-left:8px}
+.cat-hd .nm{font-size:14px;font-weight:700}
+.cat-hd .meta{font-size:14px}
+.cat-hd .on{color:#008000}.cat-hd .off{color:#f00}
+.sw.sm{height:22px;min-width:57px;font-size:12px}
+.modal-box{border-radius:8px}
+.modal-hd{font-weight:600;border-bottom-color:#eee}
+.modal-ft{justify-content:center;border-top-color:#eee;padding:12px 16px}
+.mfrm .fi{margin-bottom:24px}
+.mfrm .fi>label{width:var(--lw,180px);font-size:14px;color:var(--text-primary)}
+.mfrm .fi .fc{max-width:var(--cw,none)}
+.fi>label .lt{white-space:nowrap}
+.mfrm .fc input[type=text],.mfrm .fc textarea{max-width:none}
+.mfrm .rng{max-width:none}
+.modal-box .hint,.modal-box .hint.red{color:#f00;font-size:14px}
+.modal-box .sw:not(.txt){font-size:0;min-width:44px;width:44px;padding:0}
+.modal-box .sw.txt{min-width:44px}
+.sec-bar{background:#e6e6e6;padding:10px;font-size:14px;margin:0 0 24px}
+.info-i{display:inline-flex;align-items:center;justify-content:center;width:14px;height:14px;border:1px solid rgba(0,0,0,.45);border-radius:50%;font-size:10px;line-height:1;color:rgba(0,0,0,.45);margin:0 4px;cursor:help;font-style:normal;font-weight:400;vertical-align:-1px;flex:none}
+#infoTip{position:fixed;z-index:9998;max-width:420px;background:rgba(0,0,0,.85);color:#fff;font-size:14px;line-height:1.57;padding:6px 8px;border-radius:6px;white-space:pre-line;pointer-events:none;display:none;box-shadow:0 6px 16px rgba(0,0,0,.08)}
+.slot2{border-collapse:collapse}
+.slot2 th{font-weight:400;padding:0 0 14px;text-align:center;white-space:nowrap}
+.slot2 td{padding:0 0 16px}
+.slot2 select{height:32px;border:1px solid var(--border);background:#fff;font-family:inherit;font-size:14px;padding:0 8px;color:var(--text-primary)}
+.slot2 td:first-child select{width:180px}
+.slot2 td:last-child select{width:390px}
+.mfrm .fi[data-k="slots"]{flex-direction:column}.mfrm .fi[data-k="slots"] .fc{max-width:none;margin:12px 0 0 150px}
 </style></head><body>
 
 <header class="dh-header">
@@ -443,6 +488,7 @@ table.dt td.mk-mod{background:#fffbf3}
       </tbody></table></div>
       <div class="dh-callout">原型与文档里的「新增 / 修改」标记都可以悬停或点击,查看「原:现网怎样 / 现:本期改成怎样」。</div>
     </div>
+    <div class="req-block"><h3>页面样式规格</h3><div class="dh-callout">页面与弹窗按下表做,原型已按此还原。</div><div class="tbl-wrap"><table class="dh-table-simple"><thead><tr><th>项</th><th>规格</th></tr></thead><tbody><tr><td>主色</td><td>#0960BD：主按钮、开关开启、单选 / 复选选中、编辑图标、当前页码边框</td></tr><tr><td>橙红按钮</td><td>#FF5D34：关闭入口、禁用大类</td></tr><tr><td>绿色</td><td>#008000：开启入口、启用大类按钮,块头「状态: 启用」;「禁用」文字红色 #FF0000</td></tr><tr><td>按钮</td><td>高 32px、圆角 6px、字号 14px;大类块头小按钮高 24px、左右内边距 7px、圆角 4px</td></tr><tr><td>输入框 / 下拉</td><td>高 32px、圆角 6px、边框 #D9D9D9;复选框圆角 4px</td></tr><tr><td>表格</td><td>表头底色 #FAFAFA、字重 600、内边距 12px × 8px;偶数行底色 #FAFAFA;表格顶部圆角 8px</td></tr><tr><td>开关</td><td>列表里 57 × 22px,带「开启 / 关闭」文字;弹窗里 44 × 22px 不带文字(提款方式编辑的状态开关带「开 / 关」)</td></tr><tr><td>操作图标</td><td>编辑蓝色、删除浅红色 #FF7875,两个图标之间竖线分隔</td></tr><tr><td>列表红字</td><td>14px 加粗,#EF4444</td></tr><tr><td>弹窗</td><td>圆角 8px;标题 16px、字重 600;标签右对齐,末尾全角冒号「：」;每行间距 24px</td></tr><tr><td>弹窗宽度 / 标签列 / 控件列</td><td>新增 / 编辑代付渠道 1000 / 180 / 580px;提款方式编辑 810 / 180 / 560px;提现设置 1000 / 140 / 620px;「提现管理」弹窗 1000 / 240 / 640px;「代付设置」弹窗 810 / 280 / 440px</td></tr><tr><td>弹窗底部</td><td>只有「确定」一个按钮,居中;不保存点右上角 × 关闭。二次确认框仍为「取消」「确定」</td></tr><tr><td>提示文字</td><td>控件下方或右侧,红色 #FF0000、14px</td></tr><tr><td>灰色标题条</td><td>底色 #E6E6E6、内边距 10px、14px,占整行</td></tr><tr><td>说明图标 ⓘ</td><td>标签后的 ⓘ,悬停显示黑底白字说明,说明文字见各字段</td></tr><tr><td>自动代付渠道</td><td>每个大类一组,表头「大类名 下架方式 ⓘ ｜ 代付渠道」;每行两个下拉(下架方式宽 180px、代付渠道宽 390px),不显示序号</td></tr><tr><td>分页（代付渠道管理）</td><td>每页 10 / 50 / 80 / 100 条,默认 50 条</td></tr></tbody></table></div></div>
     <div class="req-block"><h3>本期改动总表</h3><div class="tbl-wrap" data-tbl="ovAll"></div></div>
     <div class="req-block"><h3>牵扯到的现网其他菜单</h3><div class="dh-callout">下列菜单的页面布局不变,本期只改表中列出的内容,随本需求一并开发、测试;表中没写的沿用现网。</div><div class="tbl-wrap" data-tbl="ovOther"></div>
       <button class="proto-jump" data-goto="ord" type="button">在交互原型中查看「待审核出款订单」 →</button></div>
@@ -502,7 +548,7 @@ table.dt td.mk-mod{background:#fffbf3}
     <div class="req-block"><h3>本页说明</h3><div class="dh-callout">新增菜单和页面,以下各项都是本期新增。现网「代付商户管理」菜单名和位置不变(页面改为维护代付平台、代付商户,不在本需求内),其中的代付通道上线时迁到本页,字段去向见下表。</div><div class="tbl-wrap" data-tbl="payDisp"></div></div>
     <div class="req-block"><h3>搜索区字段说明</h3><div class="tbl-wrap" data-tbl="payFilter"></div></div>
     <div class="req-block"><h3>列表字段</h3><div class="tbl-wrap" data-tbl="payCols"></div>
-      <div class="dh-prose"><ul><li>一行 = 一条代付渠道;按渠道ID 倒序,新建的在最前。</li><li>分页:每页 20 / 50 / 100 条,默认 20 条。</li><li>列表上方红字「请谨慎添加渠道,渠道上线前一定要测试通过」。</li></ul></div></div>
+      <div class="dh-prose"><ul><li>一行 = 一条代付渠道;按渠道ID 倒序,新建的在最前。</li><li>分页:每页 10 / 50 / 80 / 100 条,默认 50 条。</li><li>列表上方红字「请谨慎添加渠道,渠道上线前一定要测试通过」。</li></ul></div></div>
     <div class="req-block"><h3>新增 / 编辑代付渠道弹窗</h3><div class="tbl-wrap" data-tbl="payDlg"></div>
       <div class="dh-prose"><ul><li>确定时逐项校验,未填必填项在字段下方红字提示「请输入渠道名称」「请选择代付方式」「请选择代付平台」「请选择代付商户」;额度最低大于最高提示「最低额度不能大于最高额度」;重名提示「渠道名称已存在」。</li><li>分层一个都不勾选时,确定前弹确认「未选择层级,这条渠道不给任何会员代付,确认保存?」。</li><li>保存成功提示「添加成功」/「修改成功」,关闭弹窗、刷新列表;新增的渠道排第一行。</li></ul></div></div>
     <div class="req-block"><h3>触发条件与反馈</h3><div class="tbl-wrap" data-tbl="payTrig"></div></div>
@@ -525,7 +571,7 @@ table.dt td.mk-mod{background:#fffbf3}
       <li>没有「新增大类」按钮,大类由总控下发。</li></ul></div></div>
     <div class="req-block"><h3>提款方式列表与编辑</h3><div class="tbl-wrap" data-tbl="wdCols"></div>
       <div class="dh-prose"><ul><li>每个大类下列出该大类的提款方式,提款方式由总控下发,商户有哪些就显示哪些,本期不新增提款方式;以后总控下发新的提款方式,直接显示在所属大类下,不用改页面。</li>
-      <li>编辑弹窗:提款方式、CODE 置灰;排序 0 ~ 9999 整数;状态开关;解锁条件单选 不限制 / 首充 / 充值2次 / 充值3次 / CPF首提成功 / 已累计充值,选「已累计充值」时右侧出现金额输入框(必填,大于 0)。保存提示「修改成功」。</li></ul></div></div>
+      <li>编辑弹窗:提款方式、CODE 置灰;排序 0 ~ 9999 整数;状态开关;解锁条件单选 不限制 / 首充 / 充值2次 / 充值3次 / CPF首提成功 / 已累计充值(标签后 ⓘ 说明各选项含义),选「已累计充值」时右侧出现金额输入框(必填,大于 0)。保存提示「修改成功」。</li></ul></div></div>
     <div class="req-block"><h3>触发条件与反馈</h3><div class="tbl-wrap" data-tbl="wdTrig"></div></div>
   </div>
 
@@ -582,7 +628,7 @@ table.dt td.mk-mod{background:#fffbf3}
     <div class="req-block"><h3>提现限额(逻辑沿用现网)</h3><div class="dh-prose"><ul>
       <li>「按用户等级」「按用户层级」两个切换按钮只切换<strong>查看</strong>的表,旁边标签「当前使用:等级配置 / 层级配置」。</li>
       <li>查看的是生效那套:提示条「当前提现限制按 VIP 等级生效,用户层级配置不参与判断。」,「使用等级配置」置灰;查看的不是生效那套:提示条「当前系统已选用等级配置,当前仅查看层级配置,用户层级列表限制不参与判断。」,「使用层级配置」可点。</li>
-      <li>点「使用 X 配置」弹确认「切换后提现限制按 X 生效,确认切换?」,确认后「当前使用」更新,提示「已切换,保存后生效」;点弹窗「确定」保存后才生效,点「取消」不生效。「配置开关」关闭时整张表不参与校验。</li>
+      <li>点「使用 X 配置」弹确认「切换后提现限制按 X 生效,确认切换?」,确认后「当前使用」更新,提示「已切换,保存后生效」;点弹窗「确定」保存后才生效,直接关闭弹窗不生效。「配置开关」关闭时整张表不参与校验。</li>
       <li>列:等级(VIP0 ~ VIP35)或层级(全部会员层级)、单日提款总次数、单日最高提款总额、id、单日提款总次数、单日最高提款总额、银行卡单次提款最低限额、银行卡单次提款最高限额、大额提款标记金额,与现网一致;表内直接输入,0 表示不限制。</li>
       <li>大额提款标记金额:订单金额 ≥ 该值时,待审核出款订单「大额提款」标为是,沿用现网。新增会员层级时层级表自动多一行,默认 0;删除层级时去掉该行。</li></ul></div></div>
     <div class="req-block"><h3>触发条件与反馈</h3><div class="tbl-wrap" data-tbl="gmTrig"></div></div>
@@ -737,7 +783,7 @@ function nowStr(){var d=new Date(Date.now()-3*3600e3);return d.getUTCFullYear()+
 function tick(){$('clock').textContent=nowStr()+' (巴西雷亚尔:UTC-3)'}tick();setInterval(tick,1000);
 
 /* ================= 弹窗 / 确认 / toast ================= */
-function modal(id,title,body,btns,w){var m=$(id);m.querySelector('.t').innerHTML=title;m.querySelector('.modal-bd').innerHTML=body;m.querySelector('.modal-box').style.setProperty('--mw',(w||760)+'px');
+function modal(id,title,body,btns,w,lw,cw){var m=$(id);m.querySelector('.t').innerHTML=title;m.querySelector('.modal-bd').innerHTML=body;var bx=m.querySelector('.modal-box');bx.style.setProperty('--mw',(w||760)+'px');bx.style.setProperty('--lw',(lw||180)+'px');bx.style.setProperty('--cw',cw?cw+'px':'none');
   var ft=m.querySelector('.modal-ft');ft.innerHTML='';(btns||[]).forEach(function(b){var e=document.createElement('button');e.type='button';e.className='btn'+(b.pri?' pri':'');e.textContent=b.t;e.addEventListener('click',b.f);ft.appendChild(e)});
   m.classList.add('open');m.querySelector('.modal-bd').scrollTop=0;return m}
 function close(id){$(id).classList.remove('open')}
@@ -746,7 +792,9 @@ function confirmBox(msg,ok,okText){modal('mm2','提示','<div class="cfm-txt"><s
 var tt;function toast(t){var e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(tt);tt=setTimeout(function(){e.style.display='none'},2600)}
 
 /* 表单小件 */
-function fi(k,label,body,mk,req){return '<div class="fi'+(mk?' '+mk:'')+'" data-k="'+k+'"><label>'+(req?'<span class="req">*</span>':'')+label+'</label><div class="fc">'+body+'<div class="err2"></div></div></div>'}
+function fi(k,label,body,mk,req){var ci=label.indexOf('<span');label=ci<0?'<span class="lt">'+label+'：</span>':'<span class="lt">'+label.slice(0,ci)+'：</span>'+label.slice(ci);return '<div class="fi'+(mk?' '+mk:'')+'" data-k="'+k+'"><label>'+(req?'<span class="req">*</span>':'')+label+'</label><div class="fc">'+body+'<div class="err2"></div></div></div>'}
+function I(t){return '<span class="info-i" data-info="'+esc(t)+'">i</span>'}
+(function(){var tp=document.createElement('div');tp.id='infoTip';document.body.appendChild(tp);document.addEventListener('mouseover',function(e){var t=e.target.closest&&e.target.closest('[data-info]');if(!t){tp.style.display='none';return}tp.textContent=t.dataset.info;tp.style.display='block';var r=t.getBoundingClientRect(),w=tp.offsetWidth,h=tp.offsetHeight;tp.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left+r.width/2-w/2))+'px';tp.style.top=(r.top-h-8<8?r.bottom+8:r.top-h-8)+'px'})})();
 function inp(id,v,ph,dis){return '<input type="text" id="'+id+'" value="'+esc(v)+'" placeholder="'+esc(ph||'请输入')+'"'+(dis?' disabled':'')+'>'}
 function sw(id,on,a,b,dis){return '<button type="button" class="sw'+(on?' on':'')+(dis?' dis':'')+'" id="'+id+'"'+(dis?' disabled':'')+' data-a="'+(a||'开启')+'" data-b="'+(b||'关闭')+'">'+(on?(a||'开启'):(b||'关闭'))+'</button>'}
 function rdg(name,opts,v,dis){return '<span class="rdg" data-rg="'+name+'">'+opts.map(function(o,i){return '<span class="rd'+(i===v?' on':'')+(dis?' dis':'')+'" data-i="'+i+'" tabindex="0"><span class="o"></span>'+o+'</span>'}).join('')+'</span>'}
@@ -772,11 +820,11 @@ function quota(c){var a=c.min&&+c.min?c.min:'不限',b=c.max&&+c.max?c.max:'不�
 function renderPay(){
   var plats=Object.keys(PLATS),mchs=PF.plat?MCHS[PF.plat]:[].concat.apply([],plats.map(function(p){return MCHS[p]}));
   var h='<div class="filters" style="padding-top:16px;align-items:center">'+
-   '<span class="f-item">代付方式<select class="f-sel" id="pfWay" style="width:130px"><option value="">全部</option>'+CATS.map(function(c){return '<option'+(PF.way===c?' selected':'')+'>'+c+'</option>'}).join('')+'</select>'+'</span>'+
-   '<span class="f-item">代付平台<select class="f-sel" id="pfPlat" style="width:150px"><option value="">全部</option>'+plats.map(function(c){return '<option'+(PF.plat===c?' selected':'')+'>'+c+'</option>'}).join('')+'</select>'+'</span>'+
-   '<span class="f-item">代付商户<select class="f-sel" id="pfMch" style="width:160px"><option value="">全部</option>'+mchs.map(function(c){return '<option'+(PF.mch===c?' selected':'')+'>'+c+'</option>'}).join('')+'</select>'+'</span>'+
-   '<span class="f-item">渠道状态'+rdg('pfSt',['全部','启用','禁用'],PF.st)+'</span>'+
-   '<span class="f-item">渠道名称<input class="f-in" id="pfName" style="width:150px" placeholder="请输入渠道名称" value="'+esc(PF.name)+'">'+'</span>'+
+   '<span class="f-item">代付方式：<select class="f-sel" id="pfWay" style="width:130px"><option value="">全部</option>'+CATS.map(function(c){return '<option'+(PF.way===c?' selected':'')+'>'+c+'</option>'}).join('')+'</select>'+'</span>'+
+   '<span class="f-item">代付平台：<select class="f-sel" id="pfPlat" style="width:150px"><option value="">全部</option>'+plats.map(function(c){return '<option'+(PF.plat===c?' selected':'')+'>'+c+'</option>'}).join('')+'</select>'+'</span>'+
+   '<span class="f-item">代付商户：<select class="f-sel" id="pfMch" style="width:160px"><option value="">全部</option>'+mchs.map(function(c){return '<option'+(PF.mch===c?' selected':'')+'>'+c+'</option>'}).join('')+'</select>'+'</span>'+
+   '<span class="f-item">渠道状态：'+rdg('pfSt',['全部','启用','禁用'],PF.st)+'</span>'+
+   '<span class="f-item">渠道名称：<input class="f-in" id="pfName" style="width:150px" placeholder="请输入渠道名称" value="'+esc(PF.name)+'">'+'</span>'+
    '<div class="f-btns"><button class="btn" type="button" id="pfReset">重 置</button><button class="btn pri" type="button" id="pfQuery">查 询</button></div></div>'+
    '<div class="toolbar2"><span class="warn-red">请谨慎添加渠道,渠道上线前一定要测试通过</span>'+'<span class="sp"></span>'+
    '<button class="btn" type="button" id="btnBal">查询代付余额</button>'+'<button class="btn pri" type="button" id="btnAddCh">添加代付渠道</button>'+'</div>';
@@ -791,7 +839,7 @@ function renderPay(){
      '<td style="white-space:nowrap">'+esc(c.ct)+'</td><td>'+lid(PLATS[c.plat])+'</td>'+
      '<td class="op"><button class="ic-btn" type="button" data-ed="'+c.id+'" title="编辑">✎</button><button class="ic-btn del" type="button" data-del="'+c.id+'" title="删除">🗑︎</button></td></tr>'}).join('')
    :'<tr><td colspan="11" style="color:var(--text-secondary);padding:30px">暂无数据</td></tr>')+'</tbody></table></div>'+
-   '<div class="pager"><span>共 '+rows.length+' 条记录</span><span class="pg">1</span><span class="sz">20 条/页 ∨</span><span>跳至 <span class="sz">1</span> 页</span></div>';
+   '<div class="pager"><span>共 '+rows.length+' 条记录</span><span class="pg">1</span><span class="sz">50 条/页 ∨</span><span>跳至 <span class="sz">1</span> 页</span></div>';
   $('page').innerHTML=h;
   bindCommon($('page'),{});
   $('page').querySelector('[data-rg="pfSt"]').onchg=function(i){PF.st=i};
@@ -820,10 +868,10 @@ function openCh(c){
    fi('plat','代付平台','<select id="chPlat"'+(c?' disabled':'')+'><option value="">请选择</option>'+plats.map(function(x){return '<option'+(c&&c.plat===x?' selected':'')+'>'+x+'</option>'}).join('')+'</select>'+(c?'<div class="hint">新增后不能修改</div>':''),'',1)+
    fi('mch','代付商户','<select id="chMch"'+(c?'':' disabled')+'><option value="">'+(c?'请选择':'请先选择代付平台')+'</option>'+(c?MCHS[c.plat].map(function(x){return '<option'+(c.mch===x?' selected':'')+'>'+x+'</option>'}).join(''):'')+'</select>','',1)+
    fi('quota','代付额度(不设置表示不限)','<div class="rng">'+inp('chMin',c?c.min:'','最低额度')+'<span>~</span>'+inp('chMax',c?c.max:'','最高额度')+'</div>','')+
-   fi('tiers','分层',cbs('tiers',TIERS,st.tiers)+'<div class="hint red">不选层级时,这条渠道不给任何会员代付</div>','')+
+   fi('tiers','分层',cbs('tiers',TIERS,st.tiers).replace('全选</span></div>','全选</span><span class="hint red" style="margin:0 0 0 60px;line-height:22px">不选层级时,这条渠道不给任何会员代付</span></div>'),'')+
    fi('desc','渠道说明','<textarea id="chDesc" maxlength="100" placeholder="请输入渠道说明">'+esc(c?c.desc:'')+'</textarea>','')+
    (isNew?fi('st','渠道状态',rdg('chSt',['启用','禁用'],0),'',1):'')+'</div>';
-  var m=modal('mm1',(isNew?'新增代付渠道':'编辑代付渠道'),b,[{t:'取 消',f:function(){close('mm1')}},{t:'确 定',pri:true,f:save}],820);
+  var m=modal('mm1',(isNew?'新增代付渠道':'编辑代付渠道'),b,[{t:'确 定',pri:true,f:save}],1000,180,580);
   var bd=m.querySelector('.modal-bd');bindCommon(bd,st);
   if(!c)$('chPlat').addEventListener('change',function(){var p=this.value,s=$('chMch');s.disabled=!p;s.innerHTML='<option value="">'+(p?'请选择':'请先选择代付平台')+'</option>'+(p?MCHS[p].map(function(x){return '<option>'+x+'</option>'}).join(''):'')});
   function save(){
@@ -922,12 +970,12 @@ function renderWd(){
 }
 function openMethod(m){
   var b='<div class="frm mfrm" style="display:block;min-width:0">'+fi('n','提款方式',inp('mN',m.n,'',1))+fi('c','CODE',inp('mC',m.code,'',1))+fi('s','排序',inp('mS',String(m.sort)))+
-   fi('on','状态',sw('mOn',m.on))+fi('u','解锁条件'+B('e_unlock','m'),rdg('mU',UNLOCK,UNLOCK.indexOf(m.unlock))+'<div id="mAmtBox" style="margin-top:6px;'+(m.unlock==='已累计充值'?'':'display:none')+'">'+inp('mAmt',m.amt,'请输入累计充值金额')+'</div>','mk-mod')+'</div>';
-  var md=modal('mm1','编辑',b,[{t:'取 消',f:function(){close('mm1')}},{t:'确 定',pri:true,f:function(){
+   fi('on','状态',sw('mOn',m.on,'开','关').replace('class="sw','class="sw txt'))+fi('u','解锁条件'+I('不限制：表示该提现方式不受限制；\n首充：表示用户须完成首充，方可显示并使用该提现方式；\n充值2次：表示用户须完成2次充值，方可显示并使用该提现方式；\n充值3次：表示用户须完成3次充值，方可显示并使用该提现方式；\nCPF首提成功：表示用户须至少使用CPF 完成一次成功提现，才能显示并使用该提现方式。\n已累计充值：用户在指定商户或平台下的充值成功金额总和（不包括退款或失败交易）。')+B('e_unlock','m'),rdg('mU',UNLOCK,UNLOCK.indexOf(m.unlock))+'<div id="mAmtBox" style="margin-top:6px;'+(m.unlock==='已累计充值'?'':'display:none')+'">'+inp('mAmt',m.amt,'请输入累计充值金额')+'</div>','mk-mod')+'</div>';
+  var md=modal('mm1','编辑',b,[{t:'确 定',pri:true,f:function(){
     bd.querySelectorAll('.fi').forEach(function(f){f.classList.remove('has-err')});var u=rv(bd,'mU'),s=v('mS'),a=v('mAmt'),bad=0;
     if(!/^\d{1,4}$/.test(s)){err(bd,'s','请输入 0 ~ 9999 的整数');bad++}
     if(UNLOCK[u]==='已累计充值'&&!(isAmt(a)&&+a>0)){err(bd,'u','请输入大于 0 的累计充值金额');bad++}
-    if(bad)return;m.sort=+s;m.on=swv('mOn');m.unlock=UNLOCK[u];m.amt=UNLOCK[u]==='已累计充值'?a:'';close('mm1');renderWd();toast('修改成功')}}],640);
+    if(bad)return;m.sort=+s;m.on=swv('mOn');m.unlock=UNLOCK[u];m.amt=UNLOCK[u]==='已累计充值'?a:'';close('mm1');renderWd();toast('修改成功')}}],810,180,560);
   var bd=md.querySelector('.modal-bd');bindCommon(bd,{});bd.querySelector('[data-rg="mU"]').onchg=function(i){$('mAmtBox').style.display=UNLOCK[i]==='已累计充值'?'':'none'};
 }
 
@@ -949,7 +997,7 @@ function openCat(name){
    fi('audit','提现稽核倍数'+B('s_audit','m'),inp('cAudit',c.audit)+'<div class="hint">0 或正整数;0 表示返现金额不参与提现稽核</div>','mk-mod',1)+
    fi('label','标签'+B('s_label','m'),rdg('cLabel',['无','赠送','推荐'],['无','赠送','推荐'].indexOf(c.label))+'<div class="hint">赠送:前台大类按钮显示「+N%」,N 取返现比例;推荐:显示角标文案</div>','mk-mod',1)+
    '<div id="badgeBox" style="'+(c.label==='推荐'?'':'display:none')+'">'+fi('badge','角标文案'+B('s_badge','m'),inp('cBadge',c.badge,'最多 8 字'),'mk-mod',1)+'</div></div>';
-  var md=modal('mm1','提现设置 - '+name+' '+B('s_title','n'),b,[{t:'取 消',f:function(){close('mm1')}},{t:'确 定',pri:true,f:save}],900);
+  var md=modal('mm1','提现设置 - '+name+' '+B('s_title','n'),b,[{t:'确 定',pri:true,f:save}],1000,140,620);
   var bd=md.querySelector('.modal-bd');bindCommon(bd,st);
   bd.querySelector('[data-rg="cLabel"]').onchg=function(i){$('badgeBox').style.display=i===2?'':'none'};
   function syncFees(){bd.querySelectorAll('[data-fe]').forEach(function(e){fees[+e.dataset.fe][0]=e.value.trim()});bd.querySelectorAll('[data-fm]').forEach(function(e){fees[+e.dataset.fm][1]=e.value});bd.querySelectorAll('[data-fv]').forEach(function(e){fees[+e.dataset.fv][2]=e.value.trim()})}
@@ -993,9 +1041,9 @@ function openGM(){
   var b='<div class="frm mfrm" style="display:block;min-width:0">'+
    fi('min','最低出款'+B('g_min','n'),inp('gMin',g.min,'提现要求最低的金额'),'mk-new')+
    fi('paymax','代付最大额度'+B('g_paymax','n'),inp('gPaymax',g.paymax,'请输入代付最大额度'),'mk-new')+
-   fi('auditway','提现稽核方式'+B('g_auditway','n'),rdg('gAw',['不区分会员层级','区分会员层级'],g.auditWay)+'<div id="awT" style="'+(g.auditWay?'':'display:none')+'"><div class="lscroll" style="max-height:220px">'+auditT()+'</div></div>','mk-new')+
-   '<div id="awPlain" style="'+(g.auditWay?'display:none':'')+'">'+fi('rech','充值稽核倍数'+B('g_rech','n'),inp('gRech',g.rech)+'<div class="hint">充值金额提现时需完成的稽核倍数</div>','mk-new')+
-   fi('promo','优惠稽核倍数'+B('g_promo','n'),inp('gPromo',g.promo)+'<div class="hint">优惠金额提现时需要完成的稽核倍数</div>','mk-new')+'</div>'+
+   fi('auditway','提现稽核方式'+I('不区分会员层级：所有会员的充值与优惠金额，统一采用同一套稽核倍数统计。\n区分会员层级：各会员层级的充值与优惠金额，分别按其对应层级配置的稽核倍数统计。')+B('g_auditway','n'),rdg('gAw',['不区分会员层级','区分会员层级'],g.auditWay)+'<div id="awT" style="'+(g.auditWay?'':'display:none')+'"><div class="lscroll" style="max-height:220px">'+auditT()+'</div></div>','mk-new')+
+   '<div id="awPlain" style="'+(g.auditWay?'display:none':'')+'">'+fi('rech','充值稽核倍数'+I('充值金额提现时需完成的稽核倍数')+B('g_rech','n'),inp('gRech',g.rech),'mk-new')+
+   fi('promo','优惠稽核倍数'+I('优惠金额提现时需要完成的稽核倍数')+B('g_promo','n'),inp('gPromo',g.promo),'mk-new')+'</div>'+
    fi('bind','相同提现资料可同时绑定会员数量'+B('g_bind','m'),inp('gBind',g.bind)+'<div class="hint">0 表示不限制;对全部提款方式的收款资料生效</div>','mk-mod')+
    fi('first','开启玩家首次提款信息绑定'+B('g_first','m'),sw('gFirst',false,'开启','关闭',1)+'<div class="hint">置灰展示,不能操作</div>','mk-mod')+
    fi('concur','允许同时存在订单数量'+B('g_concur','n'),inp('gConcur','1','',1),'mk-new')+
@@ -1009,7 +1057,7 @@ function openGM(){
    fi('sndon','是否开启提示音'+B('g_sndon','n'),sw('gSndOn',g.sndOn),'mk-new')+
    fi('hi','是否开启高额提示音'+B('g_hi','n'),sw('gHiOn',g.hiOn)+'<div style="margin-top:6px">'+inp('gHi',g.hi)+'</div><div class="hint red">出款金额大于或者等于此金额时,有提示音,为避免冲突,请输入高额数量</div>','mk-new')+
    fi('real','是否需要实名'+B('g_real','n'),sw('gReal',g.real),'mk-new')+'</div>';
-  var md=modal('mm1','提现管理',b,[{t:'取 消',f:function(){close('mm1')}},{t:'确 定',pri:true,f:save}],920);
+  var md=modal('mm1','提现管理',b,[{t:'确 定',pri:true,f:save}],1000,240,640);
   var bd=md.querySelector('.modal-bd');bindCommon(bd,st);
   bd.querySelector('[data-rg="gAw"]').onchg=function(i){$('awT').style.display=i?'':'none';$('awPlain').style.display=i?'none':''};
   function syncLim(){bd.querySelectorAll('[data-l]').forEach(function(e){var p=e.dataset.l.split('_');lim[g.limView][+p[0]][+p[1]]=e.value.trim()})}
@@ -1036,26 +1084,26 @@ function openPS(){
   var st={tiers:P.tiers.slice()};var slots=JSON.parse(JSON.stringify(P.slots));
   var cats=CATS.filter(function(c){return CAT[c].on});
   function slotGrp(cat){var opts=CH.filter(function(c){return c.way===cat&&c.on}).map(function(c){return c.name});
-    return '<div class="slot-grp"><div class="gname">'+cat+'</div><table class="ltbl" style="max-width:560px"><thead><tr><th style="width:44px">#</th><th>下架方式</th><th>代付渠道</th></tr></thead><tbody>'+
-     slots[cat].map(function(s,i){var miss=s[1]&&opts.indexOf(s[1])<0;return '<tr><td>'+(i+1)+'</td><td><select data-sd="'+cat+'_'+i+'"><option'+(s[0]==='不自动下架'?' selected':'')+'>不自动下架</option><option'+(s[0]==='按成功率'?' selected':'')+'>按成功率</option></select></td><td><select data-sc="'+cat+'_'+i+'"><option value="">请选择</option>'+opts.map(function(o){return '<option'+(s[1]===o?' selected':'')+'>'+o+'</option>'}).join('')+(miss?'<option selected value="'+esc(s[1])+'">'+esc(s[1])+'(已禁用,出款时跳过)</option>':'')+'</select></td></tr>'}).join('')+'</tbody></table></div>'}
+    return '<div class="slot-grp"><table class="slot2"><thead><tr><th>'+esc(cat)+'&nbsp;&nbsp;下架方式'+I('渠道的成功率低于配置百分比时，渠道将自动下架')+'</th><th>代付渠道</th></tr></thead><tbody>'+
+     slots[cat].map(function(s,i){var miss=s[1]&&opts.indexOf(s[1])<0;return '<tr><td><select data-sd="'+cat+'_'+i+'"><option'+(s[0]==='不自动下架'?' selected':'')+'>不自动下架</option><option'+(s[0]==='按成功率'?' selected':'')+'>按成功率</option></select></td><td><select data-sc="'+cat+'_'+i+'"><option value="">请选择</option>'+opts.map(function(o){return '<option'+(s[1]===o?' selected':'')+'>'+o+'</option>'}).join('')+(miss?'<option selected value="'+esc(s[1])+'">'+esc(s[1])+'(已禁用,出款时跳过)</option>':'')+'</select></td></tr>'}).join('')+'</tbody></table></div>'}
   var b='<div class="frm mfrm" style="display:block;min-width:0">'+
    fi('auto','自动代付'+B('p_auto','m'),sw('pAuto',P.auto),'mk-mod')+
    fi('range','自动代付金额范围'+B('p_range','m'),'<div class="rng">'+inp('pMin',P.rmin,'请输入最低代付金额')+'<span>~</span>'+inp('pMax',P.rmax,'请输入最高代付金额')+'</div><div class="hint red">不输入或者0~0,表示不限制范围</div>','mk-mod')+
    fi('reject','代付失败自动驳回'+B('p_reject','n'),sw('pReject',P.reject)+'<div class="hint">开启:自动代付失败的订单直接驳回,金额退回会员;关闭:转人工审核</div>','mk-new')+
    '<div class="sec-bar">免审条件(同时满足以下设置条件的会员才能自动免审,不填的条件不参与判断)</div>'+
    fi('first','首次提款限制'+B('p_first','m'),rdg('pFirst',['需要达到有效投注','会员首次提现必须审核'],P.first)+'<span id="pFirstX" style="'+(P.first===0?'':'display:none')+';margin-left:8px"><span class="rng" style="display:inline-flex;max-width:260px">'+inp('pFx',P.firstX,'不输入或0等于不限制')+'<span>倍</span></span></span>','mk-mod')+
-   fi('tiers','免审会员层级'+B('p_tier','m')+' <span title="默认都不勾选,若需要让哪个层级内的会员免审,则勾选该层级即可" style="cursor:help">ⓘ</span>',cbs('tiers',TIERS,st.tiers),'mk-mod')+
+   fi('tiers','免审会员层级'+I('默认都不勾选，若需要让哪个层级内的会员免审，则勾选该层级即可')+B('p_tier','m'),cbs('tiers',TIERS,st.tiers),'mk-mod')+
    fi('reg','免审会员注册时长'+B('p_reg','m'),rdg('pReg',['不限','超24小时','超3天','超7天','超30天'],P.reg),'mk-mod')+
-   fi('day','会员单日累计提现金额免审限制'+B('p_day','n'),inp('pDay',P.day,'不填或填 0:不按此项判断')+'<div class="hint">会员当天累计提现金额 ≤ 此金额才免审</div>','mk-new')+
-   fi('dep','单笔人工存入限制'+B('p_dep','n'),inp('pDep',P.dep,'不填或填 0:不按此项判断')+'<div class="hint">会员单笔人工存入超过此金额后,之后第一笔提现需人工审核</div>','mk-new')+
-   fi('promo','单笔人工优惠/单笔批量人工优惠限制'+B('p_promo','n'),inp('pPromo',P.promo,'不填或填 0:不按此项判断')+'<div class="hint">会员单笔人工优惠超过此金额后,之后第一笔提现需人工审核</div>','mk-new')+
+   fi('day','会员单日累计提现金额免审限制'+I('配置额度为上限值，等于该额度的提现金额视为免审。\n例：免审额度为 200，则提现 200 属于免审范围。')+B('p_day','n'),inp('pDay',P.day,'不填或填 0:不按此项判断'),'mk-new')+
+   fi('dep','单笔人工存入限制'+I('单笔人工存入金额每次超过配置金额后的第一笔提现，都需要人工审核')+B('p_dep','n'),inp('pDep',P.dep,'不填或填 0:不按此项判断'),'mk-new')+
+   fi('promo','单笔人工优惠/单笔批量人工优惠限制'+I('单笔人工优惠/单笔批量人工优惠每次超过配置金额后的第一笔提现，都需要人工审核')+B('p_promo','n'),inp('pPromo',P.promo,'不填或填 0:不按此项判断'),'mk-new')+
    fi('other','其他免审条件'+B('p_other','m'),'<div class="cbg" style="flex-direction:column;align-items:flex-start">'+OTHER.map(function(o,i){var on=P.other.indexOf(i)>-1;var extra=i===11?' '+inp('pLb',P.liveBet,'1.00'):i===12?' '+inp('pLw',P.liveWin,'1.00'):'';return '<span style="display:flex;align-items:center;gap:6px"><span class="cb'+(on?' on':'')+'" data-o="'+i+'" tabindex="0"><span class="bx"></span>'+o+'</span>'+(extra?'<span style="width:120px">'+extra+'</span>':'')+'</span>'}).join('')+'</div>','mk-mod')+
    '<div class="sec-bar">自动代付渠道下架规则(若按成功率判断,成功率未达到设置需达到的成功率时,该自动代付渠道自动下架)'+B('p_delist','n')+'</div>'+
-   fi('rate','成功率配置',rdg('pRate',['按接单量成功率','按历史成功率'],P.rate),'mk-new')+
-   fi('cnt','接单量',inp('pCnt',P.cnt)+'<div class="hint red">不输入或者0,表示不限制接单量</div>','mk-new')+
-   fi('pct','成功率低于','<div class="rng" style="max-width:300px">'+inp('pPct',P.pct)+'<span style="white-space:nowrap">%, 则自动下架</span></div><div class="hint red">不输入或者0,表示不限制成功率</div>','mk-new')+
+   fi('rate','成功率配置'+I('按接单量成功率：按照接单的数量计算渠道的成功率。接单量达到配置次数后会更新成功率并重新统计接单量；按历史成功率：按照当前渠道的历史接单数据计算成功率；'),rdg('pRate',['按接单量成功率','按历史成功率'],P.rate),'mk-new')+
+   fi('cnt','接单量'+I('若未输入或输入值为0，代付渠道成功率将每10分钟计算一次，与实际接单数量无关；'),inp('pCnt',P.cnt)+'<div class="hint red">不输入或者0,表示不限制接单量</div>','mk-new')+
+   fi('pct','成功率低于','<div class="rng" style="max-width:300px">'+inp('pPct',P.pct)+'<span style="white-space:nowrap">%, 则自动下架</span>'+I('每10分钟更新一次渠道的成功率，若对应渠道成功率低于配置的成功率则渠道会自动下架')+'</div><div class="hint red">不输入或者0,表示不限制成功率</div>','mk-new')+
    fi('slots','自动代付渠道'+B('p_slots','n'),cats.map(slotGrp).join('')+'<div class="hint">只列启用的大类;自动代付在该组可用渠道之间分配,同一会员固定一条,新会员按第 1 ~ 5 行的顺序轮流分配;下拉只列代付方式为该大类的启用渠道,同一组不能重复</div>','mk-new')+'</div>';
-  var md=modal('mm1','代付设置',b,[{t:'取 消',f:function(){close('mm1')}},{t:'确 定',pri:true,f:save}],920);
+  var md=modal('mm1','代付设置',b,[{t:'确 定',pri:true,f:save}],810,280,440);
   var bd=md.querySelector('.modal-bd');bindCommon(bd,st);
   bd.querySelector('[data-rg="pFirst"]').onchg=function(i){$('pFirstX').style.display=i===0?'':'none'};
   bd.querySelectorAll('[data-o]').forEach(function(c){c.addEventListener('click',function(){c.classList.toggle('on')})});
@@ -1146,7 +1194,7 @@ wdDisp:{h:['现网项','处置','改版后'],r:[
  ['提现等级配置','[[m:g_limit]]','移到「提现管理」弹窗「提现限额」,逻辑和列都与现网一致'],
  ['其他提现配置 · 相同提现资料可同时绑定会员数量','[[m:g_bind]]','移到「提现管理」弹窗'],
  ['其他提现配置 · 开启玩家首次提款信息绑定(置灰)','[[m:g_first]]','移到「提现管理」弹窗,仍置灰展示,无功能'],
- ['各页签「保存」「重置」','[[m:w_mgr]]','改为各弹窗「取消」「确定」'],
+ ['各页签「保存」「重置」','[[m:w_mgr]]','改为各弹窗底部「确定」'],
  ['—','[[n:w_cat]]','提现大类块、关闭入口,以及各弹窗里的新增项(见 3 ~ 5)'],
  ['相关菜单:充提返现设置 ·「提款返现」页签(按提款通道配)','[[d]]','页签去掉,提款返现改在提现大类「编辑」里按大类配;现网按通道的返现数据不带入;「充值返现」页签不变']]},
 wdCols:{h:['列','含义','标记'],r:[
@@ -1188,9 +1236,9 @@ catTrig:{h:['触发条件','系统反馈'],r:[
 gmFields:{h:['字段','类型','规则 / 提示','上线迁移值','标记'],r:[
  ['最低出款','金额','占位「提现要求最低的金额」;不填或 0 不限制','空','[[n:g_min]]'],
  ['代付最大额度','金额','自动代付的单笔上限:订单金额大于该值时不走自动代付,进待审核(原因「金额不符合自动代付范围」);手动代付不受限;不填或 0 不限制','空','[[n:g_paymax]]'],
- ['提现稽核方式','单选 不区分会员层级 / 区分会员层级','选区分时出现按层级的倍数表,每个层级一行','不区分会员层级','[[n:g_auditway]]'],
- ['充值稽核倍数','数字','提示「充值金额提现时需完成的稽核倍数」;0 或正数,两位小数','1','[[n:g_rech]]'],
- ['优惠稽核倍数','数字','提示「优惠金额提现时需要完成的稽核倍数」;同上','1','[[n:g_promo]]'],
+ ['提现稽核方式','单选 不区分会员层级 / 区分会员层级','选区分时出现按层级的倍数表,每个层级一行;标签后 ⓘ 说明两种方式的区别','不区分会员层级','[[n:g_auditway]]'],
+ ['充值稽核倍数','数字','标签后 ⓘ 说明「充值金额提现时需完成的稽核倍数」;0 或正数,两位小数','1','[[n:g_rech]]'],
+ ['优惠稽核倍数','数字','标签后 ⓘ 说明「优惠金额提现时需要完成的稽核倍数」;同上','1','[[n:g_promo]]'],
  ['相同提现资料可同时绑定会员数量','数字','0 表示不限制;对全部提款方式的收款资料生效','原值','[[m:g_bind]]'],
  ['开启玩家首次提款信息绑定','开关,置灰','只展示,不能操作,无对应功能','置灰','[[m:g_first]]'],
  ['允许同时存在订单数量','数字,置灰','固定 1,不能改','1','[[n:g_concur]]'],
@@ -1218,14 +1266,14 @@ psFields:{h:['字段','类型','规则 / 提示','上线迁移值','标记'],r:[
  ['首次提款限制','单选 需要达到有效投注 / 会员首次提现必须审核','选前者右侧出现倍数框(占位「不输入或0等于不限制」+「倍」):首次提现前有效投注需达到首充金额 × 倍数才免审;选后者首次提现一律人工审核','现网勾选 → 会员首次提现必须审核;未勾选 → 需要达到有效投注,倍数空','[[m:p_first]]'],
  ['免审会员层级','「全选」+ 层级多选','图标提示「默认都不勾选,若需要让哪个层级内的会员免审,则勾选该层级即可」','原值','[[m:p_tier]]'],
  ['免审会员注册时长','单选 不限 / 超24小时 / 超3天 / 超7天 / 超30天','—','原值','[[m:p_reg]]'],
- ['会员单日累计提现金额免审限制','金额','占位「不填或填 0:不按此项判断」;下方提示「会员当天累计提现金额 ≤ 此金额才免审」','空','[[n:p_day]]'],
- ['单笔人工存入限制','金额','占位同上;下方提示「会员单笔人工存入超过此金额后,之后第一笔提现需人工审核」;每次超过都触发','空','[[n:p_dep]]'],
- ['单笔人工优惠/单笔批量人工优惠限制','金额','占位同上;下方提示「会员单笔人工优惠超过此金额后,之后第一笔提现需人工审核」;单笔批量人工优惠同样计入,每次超过都触发','空','[[n:p_promo]]'],
+ ['会员单日累计提现金额免审限制','金额','占位「不填或填 0:不按此项判断」;标签后 ⓘ 说明「配置额度为上限值,等于该额度的提现金额视为免审。例:免审额度为 200,则提现 200 属于免审范围。」','空','[[n:p_day]]'],
+ ['单笔人工存入限制','金额','占位同上;标签后 ⓘ 说明「单笔人工存入金额每次超过配置金额后的第一笔提现,都需要人工审核」;每次超过都触发','空','[[n:p_dep]]'],
+ ['单笔人工优惠/单笔批量人工优惠限制','金额','占位同上;标签后 ⓘ 说明「单笔人工优惠/单笔批量人工优惠每次超过配置金额后的第一笔提现,都需要人工审核」;单笔批量人工优惠同样计入,每次超过都触发','空','[[n:p_promo]]'],
  ['其他免审条件','复选 13 项','充提差额大于0的会员才免审核、历史累计亏损会员才免审核、近3天有自动解除稽核的会员必须审核、已完成首充会员才免审、代理提现必须审核(多次)、代理提现必须审核(一次)、游戏撤单后首笔提现必须审核、领取佣金必须审核(多次)、领取佣金必须审核(一次)、会员首次提现若使用CPF方式则免审、修改资金密码后提现必须审核、会员真人场馆游戏注单金额≥(勾选 + 金额,占位 1.00)、会员真人场馆游戏盈利≥(同左);各项规则同现网','勾选状态与两项金额原样带入','[[m:p_other]]'],
- ['成功率配置','单选 按接单量成功率 / 按历史成功率','标题条「自动代付渠道下架规则(若按成功率判断,成功率未达到设置需达到的成功率时,该自动代付渠道自动下架)」','按接单量成功率','[[n:p_delist]]'],
- ['接单量','数字','红字「不输入或者0,表示不限制接单量」;不填或 0 时每 10 分钟算一次','空','[[n:p_delist]]'],
- ['成功率低于 X %, 则自动下架','数字','0 ~ 100;红字「不输入或者0,表示不限制成功率」','空','[[n:p_delist]]'],
- ['自动代付渠道','每个启用大类一组,每组 5 行','每行:下架方式(不自动下架 / 按成功率)+ 代付渠道(只列代付方式为该大类的启用渠道,同组不重复,可清空)','按上线时前台提现通道排序填入,下架方式都为不自动下架','[[n:p_slots]]']]},
+ ['成功率配置','单选 按接单量成功率 / 按历史成功率','标题条「自动代付渠道下架规则(若按成功率判断,成功率未达到设置需达到的成功率时,该自动代付渠道自动下架)」;成功率配置标签后 ⓘ 说明两种算法','按接单量成功率','[[n:p_delist]]'],
+ ['接单量','数字','红字「不输入或者0,表示不限制接单量」;不填或 0 时每 10 分钟算一次;标签后 ⓘ 说明「若未输入或输入值为0,代付渠道成功率将每10分钟计算一次,与实际接单数量无关;」','空','[[n:p_delist]]'],
+ ['成功率低于 X %, 则自动下架','数字','0 ~ 100;红字「不输入或者0,表示不限制成功率」;「%, 则自动下架」后 ⓘ 说明「每10分钟更新一次渠道的成功率,若对应渠道成功率低于配置的成功率则渠道会自动下架」','空','[[n:p_delist]]'],
+ ['自动代付渠道','每个启用大类一组,每组 5 行','每行:下架方式(不自动下架 / 按成功率)+ 代付渠道(只列代付方式为该大类的启用渠道,同组不重复,可清空);表头「下架方式」后 ⓘ 说明「渠道的成功率低于配置百分比时,渠道将自动下架」','按上线时前台提现通道排序填入,下架方式都为不自动下架','[[n:p_slots]]']]},
 psTrig:{h:['触发条件','系统反馈'],r:[
  ['首次提款限制选「需要达到有效投注」','右侧出现倍数输入框与「倍」'],
  ['同一组两行选同一渠道,确定','提示「同一大类的自动代付渠道不能重复」'],
@@ -1274,7 +1322,7 @@ qaDep:{h:['项目','说明'],r:[
  ['风险与注意','迁移后自动代付改由格子决定,上线前要核对每个启用大类的格子都有渠道;快捷金额、返现不迁移,上线当天按钮金额统一、提款没有返现,需提前告知商户;分层不勾选 = 都不可用,已做二次确认;删除渠道前要先从格子移除']]},
 qaAcc:{h:['编号','前置条件与操作','期望结果'],r:[
  ['A1','打开商户财务配置菜单','新增「代付渠道管理」菜单;「代付商户管理」「提现管理」入口仍在'],
- ['A2','代付渠道管理,不改条件点查询','列出全部渠道,按渠道ID 倒序;默认每页 20 条,可选 20 / 50 / 100'],
+ ['A2','代付渠道管理,不改条件点查询','列出全部渠道,按渠道ID 倒序;默认每页 50 条,可选 10 / 50 / 80 / 100'],
  ['A3','代付方式选 PIX、渠道状态选启用、查询','只列代付方式为 PIX 且启用的渠道'],
  ['A4','先选代付平台,再展开代付商户','代付商户只列该平台下的商户'],
  ['A5','渠道名称输入部分文字查询','模糊匹配'],
@@ -1360,7 +1408,7 @@ qaSelf:{h:['检查项','结论'],r:[
  ['多语言 / 多环境','后台中文;前台提示由前台按现有多语言适配;所有商户站点适用'],
  ['特殊模式','大类禁用、入口关闭、自动代付关闭、代付失败自动驳回开 / 关均已覆盖'],
  ['生效范围','确定后对之后提交或进入出款流程的订单生效,已生成订单不变']]},
-_F:['F1【P0】代付渠道列表与筛选:代付方式、代付平台、代付商户、渠道状态、渠道名称筛选;11 列;每页 20 / 50 / 100 条,默认 20 条 [[n:m_pay]]',
+_F:['F1【P0】代付渠道列表与筛选:代付方式、代付平台、代付商户、渠道状态、渠道名称筛选;11 列;每页 10 / 50 / 80 / 100 条,默认 50 条 [[n:m_pay]]',
  'F2【P0】添加 / 编辑代付渠道:渠道名称、代付方式(提现大类)、代付平台、代付商户、代付额度、分层、渠道说明、渠道状态;校验与提示见模块 1 [[n:m_pay]]',
  'F3【P0】渠道启用 / 禁用:列表开关,禁用弹确认;禁用的渠道出款时跳过 [[n:m_pay]]',
  'F4【P1】删除渠道:在自动代付渠道里的不能删;其他弹确认后删除 [[n:m_pay]]',
@@ -1404,7 +1452,7 @@ renderMenu();renderWd();
  m_wd:['侧边栏 · 提现管理','原：5 个页签（提现通道配置、提款方式配置、提现条件配置、提现等级配置、其他提现配置）。\n现：去掉页签，页面主体按提现大类显示提款方式；其余配置放进「代付设置」「提现管理」两个弹窗；新增「关闭入口」。'],
  w_close:['提现管理 · 关闭入口','原：没有关闭全站提现入口的开关。\n现：「关闭入口」二次确认后会员不能提交提现申请，已提交的订单照常处理；按钮变「开启入口」。'],
  w_pay:['提现管理 · 代付设置','原：「提现条件配置」页签。\n现：改为「代付设置」弹窗：原有的自动代付、免审层级、注册时长、其他审核条件移进来；新增代付失败自动驳回、三项金额免审限制、自动下架规则、自动代付渠道；「免除二审」去掉。'],
- w_mgr:['提现管理 · 提现管理按钮','原：「提现等级配置」「其他提现配置」两个页签，各自「保存」「重置」。\n现：合到「提现管理」弹窗，「取消」「确定」；另新增最低出款、代付最大额度、稽核倍数、手续费、提现密码、短信验证、提示音、实名等。'],
+ w_mgr:['提现管理 · 提现管理按钮','原：「提现等级配置」「其他提现配置」两个页签，各自「保存」「重置」。\n现：合到「提现管理」弹窗，底部「确定」；另新增最低出款、代付最大额度、稽核倍数、手续费、提现密码、短信验证、提示音、实名等。'],
  w_cat:['提现管理 · 提现大类','原：没有大类这一层，前台按提现通道展示。\n现：按总控下发的提现大类逐块显示（按前端排序），块头有禁用 / 启用大类、编辑、排序、状态；商户不能新增大类。'],
  w_catdis:['提现管理 · 禁用 / 启用大类','原：没有。\n现：二次确认后切换大类状态；禁用后会员提款页不显示该大类，「代付设置」里也不显示它的一组。'],
  w_catedit:['提现管理 · 大类「编辑」','原：没有。\n现：打开「提现设置」弹窗，按大类配置限额、按钮金额、手续费、提现文案、返现与角标。'],
