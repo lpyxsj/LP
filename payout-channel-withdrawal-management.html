@@ -389,7 +389,7 @@ table.dt td.mk-mod{background:#fffbf3}
   <div class="legend">
     <span><i class="lg-sw n"></i><span class="mk-tag new" style="font-family:inherit">本期新增</span> 现网没有,本期新做</span>
     <span><i class="lg-sw"></i><span class="mk-tag mod" style="font-family:inherit">本期修改</span> 现网有,本期改了位置、叫法、选项或规则</span>
-    <span>角标悬停或点击查看「原 / 现」;没有角标的与现网一致;删掉的项见需求文档各模块的「改版处置」表。</span>
+    <span>角标悬停或点击查看「原 / 现」;「代付渠道管理」整页新增,页内不逐项标;其他页面没有角标的与现网一致;删掉的项见需求文档「提现管理页面」的「改版处置」表。</span>
   </div>
   <div class="legend">
     <span>可操作:侧边栏切换「待审核出款订单」「代付渠道管理」「提现管理」;筛选、查询代付余额、状态开关、添加 / 编辑 / 删除;禁用 / 启用大类、编辑大类、提款方式开关与编辑、关闭 / 开启入口、「代付设置」「提现管理」弹窗;待审核出款订单的审核原因筛选、「代付」弹窗(操作列 ¥ 图标)。页面主体演示 PIX、NewGPay 两个大类,其他总控下发的大类显示方式相同;数据为演示数据。</span>
@@ -429,7 +429,7 @@ table.dt td.mk-mod{background:#fffbf3}
   <div class="dh-panel active" data-panel="overview">
     <h2>总览</h2>
     <div class="req-block"><h3>背景</h3><div class="dh-prose">
-      <p><strong>页面来源</strong>:现网「代付商户管理」「提现管理」改版(原有菜单修改,非新增页面)。</p>
+      <p><strong>页面来源</strong>:「代付渠道管理」为新增菜单(现网「代付商户管理」里的代付通道上线时迁入,「代付商户管理」菜单仍在);「提现管理」为现网改版。</p>
       <p>现网前台提款页让会员先选「提现通道」(LUMO、pix、pix_pay4z 等),快捷金额、返现、推荐角标、提现文案都按通道配;会员选哪个通道,自动代付就走该通道对应的代付通道。后台出款配置分在「代付商户管理」和「提现管理」5 个页签里,提款返现另在「充提返现设置」按通道配。</p>
       <p>前台提款页改为<strong>「选提现大类 + 提款方式」</strong>后,会员不再选通道,按通道配的那一层不再适用。</p>
       <p><strong>目标</strong>:两页按新结构改版,出款渠道由后台决定;提现大类承接原来按通道配的按钮金额、提现文案、提款返现、标签与角标文案;现网在用的提款功能保留;新增渠道额度与分层、自动代付渠道与自动下架、手续费、稽核倍数等能力;上线当天会员提现与自动代付结果和现网一致。</p>
@@ -439,7 +439,7 @@ table.dt td.mk-mod{background:#fffbf3}
         <tr><td><span class="tg n">新增</span></td><td>现网没有,本期新做</td></tr>
         <tr><td><span class="tg m">修改</span></td><td>现网有,本期改了位置、叫法、选项或规则</td></tr>
         <tr><td><span class="tg d">删除</span></td><td>现网有,本期去掉</td></tr>
-        <tr><td>无标记</td><td>与现网一致</td></tr>
+        <tr><td>无标记</td><td>与现网一致(「代付渠道管理」整页新增,页内不逐项标)</td></tr>
       </tbody></table></div>
       <div class="dh-callout">原型与文档里的「新增 / 修改」标记都可以悬停或点击,查看「原:现网怎样 / 现:本期改成怎样」。</div>
     </div>
@@ -449,7 +449,7 @@ table.dt td.mk-mod{background:#fffbf3}
     <div class="req-block"><h3>页面与配置的位置</h3>
       <div class="dh-illustration"><div class="illus-list">
         <div class="illus-item">商户财务配置</div><span class="illus-sep"></span>
-        <div class="illus-item new">代付渠道管理<span class="tag" data-ct="m_pay" tabindex="0">本期修改</span></div><span class="illus-sep"></span>
+        <div class="illus-item new">代付渠道管理<span class="tag" data-ct="m_pay" tabindex="0">本期新增</span></div><span class="illus-sep"></span>
         <div class="illus-item new">提现管理<span class="tag" data-ct="m_wd" tabindex="0">本期修改</span></div>
       </div>
       <div class="illus-list" style="margin-top:10px">
@@ -493,18 +493,18 @@ table.dt td.mk-mod{background:#fffbf3}
     <h2>代付渠道管理</h2>
     <button class="proto-jump" data-goto="pay" type="button">在交互原型中查看「代付渠道管理」 →</button>
     <div class="dh-mind"><div class="mm"><div class="mm-root">代付渠道管理</div><div class="mm-branches">
-      <div class="mm-b"><div class="mm-node">入口</div><div class="mm-leaves"><span class="mm-leaf">菜单改名<span class="tg m" data-ct="m_pay">修改</span></span></div></div>
-      <div class="mm-b"><div class="mm-node">搜索区</div><div class="mm-leaves"><span class="mm-leaf">代付方式<span class="tg n" data-ct="f_way">新增</span></span><span class="mm-leaf">代付平台<span class="tg n" data-ct="f_plat">新增</span></span><span class="mm-leaf">代付商户<span class="tg n" data-ct="f_mch">新增</span></span><span class="mm-leaf">渠道状态<span class="tg m" data-ct="f_st">修改</span></span><span class="mm-leaf">渠道名称<span class="tg m" data-ct="f_name">修改</span></span></div></div>
-      <div class="mm-b"><div class="mm-node">工具栏</div><div class="mm-leaves"><span class="mm-leaf">红字提示<span class="tg n" data-ct="t_warn">新增</span></span><span class="mm-leaf">查询代付余额<span class="tg n" data-ct="t_bal">新增</span></span><span class="mm-leaf">添加代付渠道<span class="tg m" data-ct="t_add">修改</span></span></div></div>
-      <div class="mm-b"><div class="mm-node">列表</div><div class="mm-leaves"><span class="mm-leaf">11 列,7 列新增、4 列修改</span><span class="mm-leaf">状态开关<span class="tg m" data-ct="c_st">修改</span></span><span class="mm-leaf">删除<span class="tg n" data-ct="c_op">新增</span></span></div></div>
-      <div class="mm-b"><div class="mm-node">弹窗</div><div class="mm-leaves"><span class="mm-leaf">新增 / 编辑代付渠道<span class="tg m" data-ct="t_add">修改</span></span><span class="mm-leaf">禁用确认<span class="tg n" data-ct="c_st">新增</span></span><span class="mm-leaf">删除确认<span class="tg n" data-ct="c_op">新增</span></span></div></div>
+      <div class="mm-b"><div class="mm-node">入口</div><div class="mm-leaves"><span class="mm-leaf">新增菜单<span class="tg n" data-ct="m_pay">新增</span></span></div></div>
+      <div class="mm-b"><div class="mm-node">搜索区</div><div class="mm-leaves"><span class="mm-leaf">代付方式</span><span class="mm-leaf">代付平台</span><span class="mm-leaf">代付商户</span><span class="mm-leaf">渠道状态</span><span class="mm-leaf">渠道名称</span></div></div>
+      <div class="mm-b"><div class="mm-node">工具栏</div><div class="mm-leaves"><span class="mm-leaf">红字提示</span><span class="mm-leaf">查询代付余额</span><span class="mm-leaf">添加代付渠道</span></div></div>
+      <div class="mm-b"><div class="mm-node">列表</div><div class="mm-leaves"><span class="mm-leaf">11 列</span><span class="mm-leaf">状态开关</span><span class="mm-leaf">删除</span></div></div>
+      <div class="mm-b"><div class="mm-node">弹窗</div><div class="mm-leaves"><span class="mm-leaf">新增 / 编辑代付渠道</span><span class="mm-leaf">禁用确认</span><span class="mm-leaf">删除确认</span></div></div>
     </div></div><div class="cap">功能结构图(点击放大)</div></div>
-    <div class="req-block"><h3>改版处置</h3><div class="tbl-wrap" data-tbl="payDisp"></div></div>
+    <div class="req-block"><h3>本页说明</h3><div class="dh-callout">新增菜单和页面,以下各项都是本期新增。现网「代付商户管理」菜单名和位置不变(页面改为维护代付平台、代付商户,不在本需求内),其中的代付通道上线时迁到本页,字段去向见下表。</div><div class="tbl-wrap" data-tbl="payDisp"></div></div>
     <div class="req-block"><h3>搜索区字段说明</h3><div class="tbl-wrap" data-tbl="payFilter"></div></div>
     <div class="req-block"><h3>列表字段</h3><div class="tbl-wrap" data-tbl="payCols"></div>
-      <div class="dh-prose"><ul><li>一行 = 一条代付渠道;按渠道ID 倒序,新建的在最前。</li><li>分页:沿用现网,默认 50 条 / 页。</li><li>列表上方红字「请谨慎添加渠道,渠道上线前一定要测试通过」。</li></ul></div></div>
+      <div class="dh-prose"><ul><li>一行 = 一条代付渠道;按渠道ID 倒序,新建的在最前。</li><li>分页:每页 20 / 50 / 100 条,默认 20 条。</li><li>列表上方红字「请谨慎添加渠道,渠道上线前一定要测试通过」。</li></ul></div></div>
     <div class="req-block"><h3>新增 / 编辑代付渠道弹窗</h3><div class="tbl-wrap" data-tbl="payDlg"></div>
-      <div class="dh-prose"><ul><li>删掉的字段:三方通道号、排序。</li><li>确定时逐项校验,未填必填项在字段下方红字提示「请输入渠道名称」「请选择代付方式」「请选择代付平台」「请选择代付商户」;额度最低大于最高提示「最低额度不能大于最高额度」;重名提示「渠道名称已存在」。</li><li>分层一个都不勾选时,确定前弹确认「未选择层级,这条渠道不给任何会员代付,确认保存?」。</li><li>保存成功提示「添加成功」/「修改成功」,关闭弹窗、刷新列表;新增的渠道排第一行。</li></ul></div></div>
+      <div class="dh-prose"><ul><li>确定时逐项校验,未填必填项在字段下方红字提示「请输入渠道名称」「请选择代付方式」「请选择代付平台」「请选择代付商户」;额度最低大于最高提示「最低额度不能大于最高额度」;重名提示「渠道名称已存在」。</li><li>分层一个都不勾选时,确定前弹确认「未选择层级,这条渠道不给任何会员代付,确认保存?」。</li><li>保存成功提示「添加成功」/「修改成功」,关闭弹窗、刷新列表;新增的渠道排第一行。</li></ul></div></div>
     <div class="req-block"><h3>触发条件与反馈</h3><div class="tbl-wrap" data-tbl="payTrig"></div></div>
   </div>
 
@@ -727,7 +727,7 @@ var ICON='<svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" 
 function renderMenu(){
   $('menu').innerHTML=MENU.map(function(m){return '<li class="mi'+(m[1]?' open':'')+'"><div class="mt">'+ICON+'<span>'+m[0]+'</span><span class="ar">∨</span></div>'+(m[1]?'<ul class="subs">'+m[1].map(function(s){
     var k=PGK[s]||'';
-    return '<li'+(k?' data-go="'+k+'" style="cursor:pointer"':'')+(k===curPage?' class="cur"':'')+'>'+s+(k?B('m_'+k,'m'):'')+'</li>'}).join('')+'</ul>':'')+'</li>'}).join('');
+    return '<li'+(k?' data-go="'+k+'" style="cursor:pointer"':'')+(k===curPage?' class="cur"':'')+'>'+s+(k?B('m_'+k,k==='pay'?'n':'m'):'')+'</li>'}).join('')+'</ul>':'')+'</li>'}).join('');
   document.querySelectorAll('#menu [data-go]').forEach(function(li){li.addEventListener('click',function(e){if(e.target.closest('[data-ct]'))return;go(li.dataset.go)})});
   document.querySelectorAll('#menu .mi>.mt').forEach(function(t){t.addEventListener('click',function(){var li=t.parentNode;if(li.querySelector('.subs'))li.classList.toggle('open')})});
 }
@@ -772,17 +772,17 @@ function quota(c){var a=c.min&&+c.min?c.min:'不限',b=c.max&&+c.max?c.max:'不�
 function renderPay(){
   var plats=Object.keys(PLATS),mchs=PF.plat?MCHS[PF.plat]:[].concat.apply([],plats.map(function(p){return MCHS[p]}));
   var h='<div class="filters" style="padding-top:16px;align-items:center">'+
-   '<span class="f-item mk-new">代付方式<select class="f-sel" id="pfWay" style="width:130px"><option value="">全部</option>'+CATS.map(function(c){return '<option'+(PF.way===c?' selected':'')+'>'+c+'</option>'}).join('')+'</select>'+B('f_way','n')+'</span>'+
-   '<span class="f-item mk-new">代付平台<select class="f-sel" id="pfPlat" style="width:150px"><option value="">全部</option>'+plats.map(function(c){return '<option'+(PF.plat===c?' selected':'')+'>'+c+'</option>'}).join('')+'</select>'+B('f_plat','n')+'</span>'+
-   '<span class="f-item mk-new">代付商户<select class="f-sel" id="pfMch" style="width:160px"><option value="">全部</option>'+mchs.map(function(c){return '<option'+(PF.mch===c?' selected':'')+'>'+c+'</option>'}).join('')+'</select>'+B('f_mch','n')+'</span>'+
-   '<span class="f-item mk-mod">渠道状态'+rdg('pfSt',['全部','启用','禁用'],PF.st)+B('f_st','m')+'</span>'+
-   '<span class="f-item mk-mod">渠道名称<input class="f-in" id="pfName" style="width:150px" placeholder="请输入渠道名称" value="'+esc(PF.name)+'">'+B('f_name','m')+'</span>'+
+   '<span class="f-item">代付方式<select class="f-sel" id="pfWay" style="width:130px"><option value="">全部</option>'+CATS.map(function(c){return '<option'+(PF.way===c?' selected':'')+'>'+c+'</option>'}).join('')+'</select>'+'</span>'+
+   '<span class="f-item">代付平台<select class="f-sel" id="pfPlat" style="width:150px"><option value="">全部</option>'+plats.map(function(c){return '<option'+(PF.plat===c?' selected':'')+'>'+c+'</option>'}).join('')+'</select>'+'</span>'+
+   '<span class="f-item">代付商户<select class="f-sel" id="pfMch" style="width:160px"><option value="">全部</option>'+mchs.map(function(c){return '<option'+(PF.mch===c?' selected':'')+'>'+c+'</option>'}).join('')+'</select>'+'</span>'+
+   '<span class="f-item">渠道状态'+rdg('pfSt',['全部','启用','禁用'],PF.st)+'</span>'+
+   '<span class="f-item">渠道名称<input class="f-in" id="pfName" style="width:150px" placeholder="请输入渠道名称" value="'+esc(PF.name)+'">'+'</span>'+
    '<div class="f-btns"><button class="btn" type="button" id="pfReset">重 置</button><button class="btn pri" type="button" id="pfQuery">查 询</button></div></div>'+
-   '<div class="toolbar2"><span class="warn-red">请谨慎添加渠道,渠道上线前一定要测试通过</span>'+B('t_warn','n')+'<span class="sp"></span>'+
-   '<button class="btn" type="button" id="btnBal">查询代付余额</button>'+B('t_bal','n')+'<button class="btn pri" type="button" id="btnAddCh">添加代付渠道</button>'+B('t_add','m')+'</div>';
-  var cols=[['渠道ID','n','c_id'],['渠道名称','m','c_name'],['代付方式','n','c_way'],['所属代付平台','m','c_plat'],['所属代付商户','n','c_mch'],['代付额度','n','c_quota'],['余额','n','c_bal'],['状态','m','c_st'],['创建时间','n','c_ct'],['代付平台ID','n','c_pid'],['操作','m','c_op']];
+   '<div class="toolbar2"><span class="warn-red">请谨慎添加渠道,渠道上线前一定要测试通过</span>'+'<span class="sp"></span>'+
+   '<button class="btn" type="button" id="btnBal">查询代付余额</button>'+'<button class="btn pri" type="button" id="btnAddCh">添加代付渠道</button>'+'</div>';
+  var cols=[['渠道ID'],['渠道名称'],['代付方式'],['所属代付平台'],['所属代付商户'],['代付额度'],['余额'],['状态'],['创建时间'],['代付平台ID'],['操作']];
   var rows=CH.filter(function(c){return (!PF.way||c.way===PF.way)&&(!PF.plat||c.plat===PF.plat)&&(!PF.mch||c.mch===PF.mch)&&(PF.st===0||(PF.st===1)===c.on)&&(!PF.name||c.name.indexOf(PF.name)>-1)}).sort(function(a,b){return b.id-a.id});
-  h+='<div class="tblbox"><table class="dt"><thead><tr>'+cols.map(function(c){return '<th class="'+(c[1]==='n'?'mk-new':'mk-mod')+(c[0]==='操作'?' op':'')+'">'+c[0]+B(c[2],c[1])+'</th>'}).join('')+'</tr></thead><tbody>'+
+  h+='<div class="tblbox"><table class="dt"><thead><tr>'+cols.map(function(c){return '<th'+(c[0]==='操作'?' class="op"':'')+'>'+c[0]+'</th>'}).join('')+'</tr></thead><tbody>'+
    (rows.length?rows.map(function(c){
      var bal=c.bal===null?'--':c.bal==='fail'?'<span class="fail">查询失败</span>':c.bal;
      return '<tr><td>'+lid(c.id)+'</td><td>'+esc(c.name)+'</td><td>'+esc(c.way)+'</td><td>'+esc(c.plat)+'</td><td>'+esc(c.mch)+'</td><td>'+quota(c)+'</td>'+
@@ -791,7 +791,7 @@ function renderPay(){
      '<td style="white-space:nowrap">'+esc(c.ct)+'</td><td>'+lid(PLATS[c.plat])+'</td>'+
      '<td class="op"><button class="ic-btn" type="button" data-ed="'+c.id+'" title="编辑">✎</button><button class="ic-btn del" type="button" data-del="'+c.id+'" title="删除">🗑︎</button></td></tr>'}).join('')
    :'<tr><td colspan="11" style="color:var(--text-secondary);padding:30px">暂无数据</td></tr>')+'</tbody></table></div>'+
-   '<div class="pager"><span>共 '+rows.length+' 条记录</span><span class="pg">1</span><span class="sz">50 条/页 ∨</span><span>跳至 <span class="sz">1</span> 页</span></div>';
+   '<div class="pager"><span>共 '+rows.length+' 条记录</span><span class="pg">1</span><span class="sz">20 条/页 ∨</span><span>跳至 <span class="sz">1</span> 页</span></div>';
   $('page').innerHTML=h;
   bindCommon($('page'),{});
   $('page').querySelector('[data-rg="pfSt"]').onchg=function(i){PF.st=i};
@@ -815,14 +815,14 @@ function openCh(c){
   var st={tiers:c?c.tiers.slice():[]};var isNew=!c;
   var plats=Object.keys(PLATS);
   var b='<div class="frm mfrm" style="display:block;min-width:0">'+
-   fi('name','渠道名称'+B('d_name','m'),inp('chName',c?c.name:'','请输入渠道名称'),'mk-mod',1)+
-   fi('way','代付方式'+B('d_way','m'),'<select id="chWay"'+(c?' disabled':'')+'><option value="">请选择</option>'+CATS.map(function(x){return '<option'+(c&&c.way===x?' selected':'')+'>'+x+'</option>'}).join('')+'</select>'+(c?'<div class="hint">新增后不能修改</div>':''),'mk-mod',1)+
-   fi('plat','代付平台'+B('d_plat','m'),'<select id="chPlat"'+(c?' disabled':'')+'><option value="">请选择</option>'+plats.map(function(x){return '<option'+(c&&c.plat===x?' selected':'')+'>'+x+'</option>'}).join('')+'</select>'+(c?'<div class="hint">新增后不能修改</div>':''),'mk-mod',1)+
-   fi('mch','代付商户'+B('d_mch','n'),'<select id="chMch"'+(c?'':' disabled')+'><option value="">'+(c?'请选择':'请先选择代付平台')+'</option>'+(c?MCHS[c.plat].map(function(x){return '<option'+(c.mch===x?' selected':'')+'>'+x+'</option>'}).join(''):'')+'</select>','mk-new',1)+
-   fi('quota','代付额度(不设置表示不限)'+B('d_quota','n'),'<div class="rng">'+inp('chMin',c?c.min:'','最低额度')+'<span>~</span>'+inp('chMax',c?c.max:'','最高额度')+'</div>','mk-new')+
-   fi('tiers','分层'+B('d_tier','n'),cbs('tiers',TIERS,st.tiers)+'<div class="hint red">不选层级时,这条渠道不给任何会员代付</div>','mk-new')+
-   fi('desc','渠道说明'+B('d_desc','m'),'<textarea id="chDesc" maxlength="100" placeholder="请输入渠道说明">'+esc(c?c.desc:'')+'</textarea>','mk-mod')+
-   (isNew?fi('st','渠道状态'+B('d_st','n'),rdg('chSt',['启用','禁用'],0),'mk-new',1):'')+'</div>';
+   fi('name','渠道名称',inp('chName',c?c.name:'','请输入渠道名称'),'',1)+
+   fi('way','代付方式','<select id="chWay"'+(c?' disabled':'')+'><option value="">请选择</option>'+CATS.map(function(x){return '<option'+(c&&c.way===x?' selected':'')+'>'+x+'</option>'}).join('')+'</select>'+(c?'<div class="hint">新增后不能修改</div>':''),'',1)+
+   fi('plat','代付平台','<select id="chPlat"'+(c?' disabled':'')+'><option value="">请选择</option>'+plats.map(function(x){return '<option'+(c&&c.plat===x?' selected':'')+'>'+x+'</option>'}).join('')+'</select>'+(c?'<div class="hint">新增后不能修改</div>':''),'',1)+
+   fi('mch','代付商户','<select id="chMch"'+(c?'':' disabled')+'><option value="">'+(c?'请选择':'请先选择代付平台')+'</option>'+(c?MCHS[c.plat].map(function(x){return '<option'+(c.mch===x?' selected':'')+'>'+x+'</option>'}).join(''):'')+'</select>','',1)+
+   fi('quota','代付额度(不设置表示不限)','<div class="rng">'+inp('chMin',c?c.min:'','最低额度')+'<span>~</span>'+inp('chMax',c?c.max:'','最高额度')+'</div>','')+
+   fi('tiers','分层',cbs('tiers',TIERS,st.tiers)+'<div class="hint red">不选层级时,这条渠道不给任何会员代付</div>','')+
+   fi('desc','渠道说明','<textarea id="chDesc" maxlength="100" placeholder="请输入渠道说明">'+esc(c?c.desc:'')+'</textarea>','')+
+   (isNew?fi('st','渠道状态',rdg('chSt',['启用','禁用'],0),'',1):'')+'</div>';
   var m=modal('mm1',(isNew?'新增代付渠道':'编辑代付渠道'),b,[{t:'取 消',f:function(){close('mm1')}},{t:'确 定',pri:true,f:save}],820);
   var bd=m.querySelector('.modal-bd');bindCommon(bd,st);
   if(!c)$('chPlat').addEventListener('change',function(){var p=this.value,s=$('chMch');s.disabled=!p;s.innerHTML='<option value="">'+(p?'请选择':'请先选择代付平台')+'</option>'+(p?MCHS[p].map(function(x){return '<option>'+x+'</option>'}).join(''):'')});
@@ -1078,58 +1078,48 @@ function openPS(){
 function T(s){return String(s).replace(/\[\[n:(\w+)\]\]/g,'<span class="tg n" data-ct="$1">新增</span>').replace(/\[\[m:(\w+)\]\]/g,'<span class="tg m" data-ct="$1">修改</span>').replace(/\[\[d\]\]/g,'<span class="tg d">删除</span>').replace(/\[\[k\]\]/g,'保留')}
 var DOCT={
 ovAll:{h:['位置','新增','修改','删除'],r:[
- ['代付渠道管理','筛选:代付方式、代付平台、代付商户;红字提示、查询代付余额;列:渠道ID、代付方式、所属代付商户、代付额度、余额、创建时间、代付平台ID;删除;弹窗:代付商户、代付额度、分层、渠道状态','菜单名(原「代付商户管理」);筛选:渠道状态、渠道名称;添加代付渠道;列:渠道名称、所属代付平台、状态(开关)、操作;弹窗:渠道名称、代付方式(改选大类)、代付平台、渠道说明;禁用加确认','筛选:最近操作时间;列:排序、三方通道号、币种、单位、最近操作时间、最近操作人;详情弹窗;弹窗:三方通道号、排序'],
+ ['代付渠道管理','整页新增:新增菜单;现网「代付商户管理」里的代付通道上线时迁入(字段去向见模块 1)[[n:m_pay]]','—','—'],
  ['提现管理 · 页面主体','提现大类块(禁用 / 启用大类、编辑、排序、状态);图标列;关闭入口','5 个页签改为按大类分块;提款方式列表移到大类下;CPF 可关闭;解锁条件 1 项 → 6 项;代付设置、提现管理两个按钮承接原页签','提现通道配置的提现方式列表'],
  ['提现设置(大类编辑)','单笔限额、金额自定义、分层、提现手续费','按钮金额(原通道快捷金额)、前端排序(原通道排序)、提现文案、提款返现比例 / 每日最高优惠 / 提现稽核倍数(原充提返现设置按通道)、标签与角标文案(原通道是否推荐、角标文案)','—'],
  ['「提现管理」弹窗','最低出款、代付最大额度、稽核方式与倍数、允许同时存在订单数量、每日免手续费笔数、手续费计费方式、APP是否显示稽核记录、提现密码、短信验证、提示音、高额提示音、是否需要实名','提现限额(原提现等级配置,列不变)、相同提现资料可同时绑定会员数量、开启玩家首次提款信息绑定(原其他提现配置,仍置灰)','提现等级配置、其他提现配置两个页签'],
  ['「代付设置」弹窗','代付失败自动驳回、三项金额免审限制、自动代付渠道下架规则、自动代付渠道','自动代付与金额范围、免审会员层级、注册时长(原提现条件配置);首次提款限制(原复选改二选一);其他免审条件(原其他审核条件,13 项不变)','提款金额小于 X 时只需一审免除二审;提现条件配置页签'],
  ['相关菜单','—','提款返现改在提现大类按大类配[[m:rebate]]','充提返现设置的「提款返现」页签[[d]]']]},
-payDisp:{h:['现网项','处置','改版后'],r:[
- ['菜单名「代付商户管理」','[[m:m_pay]]','改名「代付渠道管理」,页面按本模块改版'],
- ['筛选:最近操作时间','[[d]]','—'],
- ['筛选:通道名称','[[m:f_name]]','改名「渠道名称」'],
- ['筛选:状态(下拉)','[[m:f_st]]','改为「渠道状态」单选:全部 / 启用 / 禁用'],
- ['—','[[n:f_way]]','筛选:代付方式、代付平台、代付商户'],
- ['按钮「添加」','[[m:t_add]]','改名「添加代付渠道」,弹窗字段见下'],
- ['—','[[n:t_bal]]','红字提示、「查询代付余额」'],
- ['列:排序','[[d]]','自动代付改由「代付设置」的自动代付渠道决定'],
- ['列:三方通道号 / 通道名称 / 三方平台(合一列)','[[m:c_name]]','拆为「渠道名称」「所属代付平台」两列;三方通道号删除'],
- ['列:通道说明','[[m:d_desc]]','列表不显示,在编辑弹窗「渠道说明」里看'],
- ['列:币种、单位','[[d]]','—'],
- ['列:状态(标签)+ 操作「启用 / 禁用」','[[m:c_st]]','合为「状态」开关列,禁用加确认'],
- ['列:最近操作时间、最近操作人','[[d]]','—'],
- ['操作:详情(三方代付详情弹窗)','[[d]]','—'],
- ['操作:编辑','[[m:c_op]]','弹窗字段见下;新增删除图标'],
- ['—','[[n:c_id]]','列:渠道ID、代付方式、所属代付商户、代付额度、余额、创建时间、代付平台ID'],
- ['分页默认 50 条','[[k]]','沿用现网']]},
-payFilter:{h:['字段','类型','选项 / 占位','默认值','配置效果','标记'],r:[
- ['代付方式','下拉','全部 + 商户当前拥有的提现大类(如 PIX、NewGPay)','全部','按渠道的代付方式筛选','[[n:f_way]]'],
- ['代付平台','下拉','全部 + 新「代付商户管理」页里的代付平台','全部','按所属代付平台筛选','[[n:f_plat]]'],
- ['代付商户','下拉','全部 + 代付商户;选了代付平台后只列该平台下的商户','全部','按所属代付商户筛选','[[n:f_mch]]'],
- ['渠道状态','单选','全部 / 启用 / 禁用','全部','按状态筛选','[[m:f_st]]'],
- ['渠道名称','输入框','请输入渠道名称','空','模糊匹配','[[m:f_name]]'],
- ['重置 / 查询','按钮','—','—','重置恢复默认值并查询;查询按条件刷新列表,回到第 1 页','[[k]]']]},
-payCols:{h:['列','含义 / 取值','示例','标记'],r:[
- ['渠道ID','系统生成,唯一','5700000000000001003','[[n:c_id]]'],
- ['渠道名称','新增时填写','bestpay代付','[[m:c_name]]'],
- ['代付方式','渠道挂的提现大类','PIX','[[n:c_way]]'],
- ['所属代付平台','代付平台名称','bestpay代付','[[m:c_plat]]'],
- ['所属代付商户','代付商户名称','bestpay代付商户','[[n:c_mch]]'],
- ['代付额度','「最低 ~ 最高」;没设显示「不限」;只设一边时另一边显示「不限」','20 ~ 15000','[[n:c_quota]]'],
- ['余额','未查询「--」;查询后显示金额,失败显示「查询失败」;启用的行右侧有刷新图标','4.07','[[n:c_bal]]'],
- ['状态','开关:开启 = 启用,关闭 = 禁用','开启','[[m:c_st]]'],
- ['创建时间','渠道创建时间,带时区','2026-12-07 10:00:00','[[n:c_ct]]'],
- ['代付平台ID','所属代付平台的 ID','5700000000000000021','[[n:c_pid]]'],
- ['操作','编辑图标、删除图标','—','[[m:c_op]]']]},
-payDlg:{h:['字段','类型','必填','规则','新增时默认','编辑时','标记'],r:[
- ['渠道名称','输入框','是','最多 30 字;同一商户下不能重名','空','可改','[[m:d_name]]'],
- ['代付方式','下拉','是','选项为商户当前拥有的提现大类(含已禁用的大类)','空','置灰不可改,下方灰字「新增后不能修改」','[[m:d_way]]'],
- ['代付平台','下拉','是','新「代付商户管理」页里启用的代付平台','空','置灰不可改,下方灰字「新增后不能修改」','[[m:d_plat]]'],
- ['代付商户','下拉','是','只列所选代付平台下启用的代付商户;先选平台才能选','空','可改,仍只列同平台的商户','[[n:d_mch]]'],
- ['代付额度(不设置表示不限)','两个金额输入「最低额度 ~ 最高额度」','否','两位小数;都填时最低 ≤ 最高;不填或填 0 表示该边不限','空','可改','[[n:d_quota]]'],
- ['分层','「全选」+ 会员层级多选','否','红字「不选层级时,这条渠道不给任何会员代付」','不勾选','可改','[[n:d_tier]]'],
- ['渠道说明','多行文本','否','最多 100 字,只给后台看','空','可改','[[m:d_desc]]'],
- ['渠道状态','单选 启用 / 禁用','是','—','启用','不在弹窗里改,在列表开关改','[[n:d_st]]']]},
+payDisp:{h:['现网「代付商户管理」项','代付渠道管理'],r:[
+ ['通道名称','渠道名称'],
+ ['代付方式(选支付方式管理里的一行)','代付方式(选提现大类)'],
+ ['三方平台','所属代付平台(挂到改版后的「代付商户管理」页对应的代付平台、代付商户)'],
+ ['通道说明','渠道说明'],
+ ['状态','状态开关'],
+ ['三方通道号、排序、币种、单位','不迁移,代付渠道上不再设置;自动代付不按排序选渠道,改由「代付设置」的自动代付渠道决定'],
+ ['最近操作时间、最近操作人、详情(三方代付详情弹窗)','不设']]},
+payFilter:{h:['字段','类型','选项 / 占位','默认值','配置效果'],r:[
+ ['代付方式','下拉','全部 + 商户当前拥有的提现大类(如 PIX、NewGPay)','全部','按渠道的代付方式筛选'],
+ ['代付平台','下拉','全部 + 改版后的「代付商户管理」页里的代付平台','全部','按所属代付平台筛选'],
+ ['代付商户','下拉','全部 + 代付商户;选了代付平台后只列该平台下的商户','全部','按所属代付商户筛选'],
+ ['渠道状态','单选','全部 / 启用 / 禁用','全部','按状态筛选'],
+ ['渠道名称','输入框','请输入渠道名称','空','模糊匹配'],
+ ['重置 / 查询','按钮','—','—','重置恢复默认值并查询;查询按条件刷新列表,回到第 1 页']]},
+payCols:{h:['列','含义 / 取值','示例'],r:[
+ ['渠道ID','系统生成,唯一','5700000000000001003'],
+ ['渠道名称','新增时填写','bestpay代付'],
+ ['代付方式','渠道挂的提现大类','PIX'],
+ ['所属代付平台','代付平台名称','bestpay代付'],
+ ['所属代付商户','代付商户名称','bestpay代付商户'],
+ ['代付额度','「最低 ~ 最高」;没设显示「不限」;只设一边时另一边显示「不限」','20 ~ 15000'],
+ ['余额','未查询「--」;查询后显示金额,失败显示「查询失败」;启用的行右侧有刷新图标','4.07'],
+ ['状态','开关:开启 = 启用,关闭 = 禁用','开启'],
+ ['创建时间','渠道创建时间,带时区','2026-12-07 10:00:00'],
+ ['代付平台ID','所属代付平台的 ID','5700000000000000021'],
+ ['操作','编辑图标、删除图标','—']]},
+payDlg:{h:['字段','类型','必填','规则','新增时默认','编辑时'],r:[
+ ['渠道名称','输入框','是','最多 30 字;同一商户下不能重名','空','可改'],
+ ['代付方式','下拉','是','选项为商户当前拥有的提现大类(含已禁用的大类)','空','置灰不可改,下方灰字「新增后不能修改」'],
+ ['代付平台','下拉','是','改版后的「代付商户管理」页里启用的代付平台','空','置灰不可改,下方灰字「新增后不能修改」'],
+ ['代付商户','下拉','是','只列所选代付平台下启用的代付商户;先选平台才能选','空','可改,仍只列同平台的商户'],
+ ['代付额度(不设置表示不限)','两个金额输入「最低额度 ~ 最高额度」','否','两位小数;都填时最低 ≤ 最高;不填或填 0 表示该边不限','空','可改'],
+ ['分层','「全选」+ 会员层级多选','否','红字「不选层级时,这条渠道不给任何会员代付」','不勾选','可改'],
+ ['渠道说明','多行文本','否','最多 100 字,只给后台看','空','可改'],
+ ['渠道状态','单选 启用 / 禁用','是','—','启用','不在弹窗里改,在列表开关改']]},
 payTrig:{h:['触发条件','系统反馈'],r:[
  ['开启禁用的渠道','直接启用,提示「已启用」'],
  ['关闭启用的渠道','弹确认「禁用后该渠道不再用于出款(含自动代付),确认禁用?」;确认后提示「已禁用」;已在自动代付渠道里的保留在格子里,出款时跳过'],
@@ -1244,7 +1234,7 @@ psTrig:{h:['触发条件','系统反馈'],r:[
  ['格子里的渠道被禁用','下拉显示「X(已禁用,出款时跳过)」,保留在格子里'],
  ['保存成功','提示「保存成功」,对之后进入出款流程的订单生效']]},
 migT:{h:['#','现网数据','迁到','迁移规则'],r:[
- ['1','代付商户管理的代付通道','代付渠道','每条通道生成一条代付渠道:渠道名称、状态沿用;代付方式按通道实际出款的大类挂(如 PIX 通道挂 PIX 大类);代付平台、代付商户挂到新「代付商户管理」页里对应的代付平台、代付商户;额度为空(不限);分层全选;渠道说明取通道说明;三方通道号、排序、币种、单位不迁移'],
+ ['1','代付商户管理的代付通道','代付渠道','每条通道生成一条代付渠道:渠道名称、状态沿用;代付方式按通道实际出款的大类挂(如 PIX 通道挂 PIX 大类);代付平台、代付商户挂到改版后的「代付商户管理」页里对应的代付平台、代付商户;额度为空(不限);分层全选;渠道说明取通道说明;三方通道号、排序、币种、单位不迁移'],
  ['2','提款方式配置','PIX 大类下的提款方式','状态、排序沿用;解锁条件「不限制」'],
  ['3','—','PIX 大类','状态启用;分层全选;金额自定义开启;手续费不配;单笔限额最低 = 生效限额表各行单次最低的最小值,最高 = 各行单次最高的最大值,有任一行为 0(不限制)时最高填 0'],
  ['4','提现通道配置的快捷金额','PIX 大类按钮金额','统一填 20, 50, 100, 1000, 5000, 10000, 30000, 50000;现网各通道快捷金额不迁移'],
@@ -1277,14 +1267,14 @@ ovOther:{h:['菜单','本期改什么','规则见','验收','原型'],r:[
  ['三方充值、人工存入 / 人工优惠','三方充值生成稽核、人工存入 / 人工优惠选默认倍数时,读「提现管理」弹窗新增的充值稽核倍数、优惠稽核倍数(提现稽核方式选「区分会员层级」时按会员所在层级取)','「提现管理」弹窗页签 → 字段说明','A72、A78','—'],
  ['会员管理 → 会员层级','新增层级:渠道分层(「代付渠道管理」编辑渠道)、大类分层(「提现管理」大类「编辑」)、免审会员层级(「代付设置」)都不自动勾选;「提现管理」弹窗的提现限额层级表、按层级的稽核倍数表各加一行,默认 0。删除层级:各处去掉该层级','「验收与开发测试」→ 验收标准','A75、A76','—']]},
 qaDep:{h:['项目','说明'],r:[
- ['新「代付商户管理」页','代付平台、代付商户的数据来源'],
+ ['改版后的「代付商户管理」页','代付平台、代付商户的数据来源'],
  ['总控提现大类','大类、提款方式名称 / CODE / 图标由总控下发'],
  ['前台提款页','按本页配置适配:大类、提款方式、解锁条件、按钮金额、金额自定义、手续费与到账金额、提现文案、角标、提现密码、实名、短信验证、稽核记录、关闭入口'],
  ['现网其他菜单','待审核出款订单、已审核出款订单、总出款记录、提现渠道统计、三方代付平台成功率、充提返现设置、三方充值、人工存入 / 人工优惠、会员层级:本期改动见「总览 → 牵扯到的现网其他菜单」'],
  ['风险与注意','迁移后自动代付改由格子决定,上线前要核对每个启用大类的格子都有渠道;快捷金额、返现不迁移,上线当天按钮金额统一、提款没有返现,需提前告知商户;分层不勾选 = 都不可用,已做二次确认;删除渠道前要先从格子移除']]},
 qaAcc:{h:['编号','前置条件与操作','期望结果'],r:[
- ['A1','打开商户财务配置菜单','原「代付商户管理」显示为「代付渠道管理」;「提现管理」入口位置不变'],
- ['A2','代付渠道管理,不改条件点查询','列出全部渠道,按渠道ID 倒序;默认每页 50 条'],
+ ['A1','打开商户财务配置菜单','新增「代付渠道管理」菜单;「代付商户管理」「提现管理」入口仍在'],
+ ['A2','代付渠道管理,不改条件点查询','列出全部渠道,按渠道ID 倒序;默认每页 20 条,可选 20 / 50 / 100'],
  ['A3','代付方式选 PIX、渠道状态选启用、查询','只列代付方式为 PIX 且启用的渠道'],
  ['A4','先选代付平台,再展开代付商户','代付商户只列该平台下的商户'],
  ['A5','渠道名称输入部分文字查询','模糊匹配'],
@@ -1370,11 +1360,11 @@ qaSelf:{h:['检查项','结论'],r:[
  ['多语言 / 多环境','后台中文;前台提示由前台按现有多语言适配;所有商户站点适用'],
  ['特殊模式','大类禁用、入口关闭、自动代付关闭、代付失败自动驳回开 / 关均已覆盖'],
  ['生效范围','确定后对之后提交或进入出款流程的订单生效,已生成订单不变']]},
-_F:['F1【P0】代付渠道列表与筛选:代付方式、代付平台、代付商户、渠道状态、渠道名称筛选;11 列;分页沿用现网,默认 50 条 / 页 [[m:m_pay]]',
- 'F2【P0】添加 / 编辑代付渠道:渠道名称、代付方式(提现大类)、代付平台、代付商户、代付额度、分层、渠道说明、渠道状态;校验与提示见模块 1 [[m:t_add]]',
- 'F3【P0】渠道启用 / 禁用:列表开关,禁用弹确认;禁用的渠道出款时跳过 [[m:c_st]]',
- 'F4【P1】删除渠道:在自动代付渠道里的不能删;其他弹确认后删除 [[n:c_op]]',
- 'F5【P1】查询代付余额:全部启用渠道或单行查询,失败显示「查询失败」 [[n:t_bal]]',
+_F:['F1【P0】代付渠道列表与筛选:代付方式、代付平台、代付商户、渠道状态、渠道名称筛选;11 列;每页 20 / 50 / 100 条,默认 20 条 [[n:m_pay]]',
+ 'F2【P0】添加 / 编辑代付渠道:渠道名称、代付方式(提现大类)、代付平台、代付商户、代付额度、分层、渠道说明、渠道状态;校验与提示见模块 1 [[n:m_pay]]',
+ 'F3【P0】渠道启用 / 禁用:列表开关,禁用弹确认;禁用的渠道出款时跳过 [[n:m_pay]]',
+ 'F4【P1】删除渠道:在自动代付渠道里的不能删;其他弹确认后删除 [[n:m_pay]]',
+ 'F5【P1】查询代付余额:全部启用渠道或单行查询,失败显示「查询失败」 [[n:m_pay]]',
  'F6【P0】提现管理页面按大类分块:禁用 / 启用大类、编辑、排序、状态 [[n:w_cat]]',
  'F7【P0】提款方式列表与编辑:按大类显示总控下发的提款方式;图标列、CPF 可关闭、解锁条件 6 项 [[m:w_list]]',
  'F8【P0】提现设置(大类编辑):单笔限额、按钮金额、金额自定义、前端排序、分层、手续费阶梯、提现文案、提款返现、标签与角标文案 [[n:s_title]]',
@@ -1410,35 +1400,8 @@ renderMenu();renderWd();
  m_ord:['侧边栏 · 待审核出款订单','原：「代付」弹窗按现网规则列出代付通道，PIX 订单也会列出 NewGPay，不看订单金额和会员层级；审核原因 15 个。\n现：「代付」弹窗只列当前订单能用的渠道；审核原因新增 4 个。页面其他部分与现网一致。'],
  o_reason:['待审核出款订单 · 审核原因','原：15 个（首次提现必须审核、会员层级不免审 … 自动代付未开启、金额不符合自动代付范围）。\n现：新增 4 个，原有的不变：\n·「单日提现金额超限」：来自「代付设置」新增免审条件「会员单日累计提现金额免审限制」，当天累计提现超过设定值；\n·「单笔人工存入限制」：来自新增免审条件「单笔人工存入限制」，有单笔人工存入超过设定值后的第一笔提现；\n·「单笔人工优惠/单笔批量人工优惠限制」：来自同名新增免审条件，规则同上；\n以上 3 个审核类型「免审不通过」。\n·「代付异常」：来自新增的自动代付渠道，自动代付失败且「代付失败自动驳回」关闭，或没有可用渠道；审核类型「自动代付条件不符」。\n超出代付最大额度沿用「金额不符合自动代付范围」。'],
  o_pay:['待审核出款订单 ·「代付」弹窗的代付渠道','原：按现网规则列出代付通道，PIX 订单也会列出 NewGPay，不看订单金额和会员层级。\n现：只列启用、代付方式与订单大类一致、代付额度包含订单金额、分层包含会员层级的渠道（代付额度、分层在「代付渠道管理」新增 / 编辑渠道里配）；「代付设置」的代付最大额度不影响手动代付；自动下架的渠道仍可选。'],
- m_pay:['侧边栏 · 代付渠道管理','原：菜单名「代付商户管理」，页面里维护的是代付通道（排序、三方通道号 / 通道名称 / 三方平台、通道说明、币种、单位、状态）。\n现：改名「代付渠道管理」，按渠道维护代付方式（提现大类）、代付平台、代付商户、额度、分层、状态；可删除、查询余额。'],
+ m_pay:['侧边栏 · 代付渠道管理','原：无。现网的代付通道在「代付商户管理」页维护（排序、三方通道号 / 通道名称 / 三方平台、通道说明、币种、单位、状态）。\n现：新增菜单「代付渠道管理」，按渠道维护代付方式（提现大类）、代付平台、代付商户、额度、分层、状态，可删除、查询余额；现网代付通道上线时迁到本页。「代付商户管理」菜单仍在，改为维护代付平台、代付商户。'],
  m_wd:['侧边栏 · 提现管理','原：5 个页签（提现通道配置、提款方式配置、提现条件配置、提现等级配置、其他提现配置）。\n现：去掉页签，页面主体按提现大类显示提款方式；其余配置放进「代付设置」「提现管理」两个弹窗；新增「关闭入口」。'],
- f_way:['代付渠道管理 · 筛选「代付方式」','原：没有这项筛选。\n现：下拉，全部 + 商户当前拥有的提现大类（如 PIX、NewGPay），默认全部。'],
- f_plat:['代付渠道管理 · 筛选「代付平台」','原：没有这项筛选。\n现：下拉，全部 + 新「代付商户管理」页里的代付平台，默认全部。'],
- f_mch:['代付渠道管理 · 筛选「代付商户」','原：没有这项筛选。\n现：下拉，默认全部；选了代付平台后只列该平台下的代付商户。'],
- f_st:['代付渠道管理 · 筛选「渠道状态」','原：「状态」下拉。\n现：改名「渠道状态」，改为单选 全部 / 启用 / 禁用，默认全部。'],
- f_name:['代付渠道管理 · 筛选「渠道名称」','原：「通道名称」输入框；另有「最近操作时间」筛选。\n现：改名「渠道名称」，模糊匹配；「最近操作时间」筛选去掉。'],
- t_warn:['代付渠道管理 · 红字提示','原：列表上方没有提示。\n现：红字「请谨慎添加渠道，渠道上线前一定要测试通过」。'],
- t_bal:['代付渠道管理 · 查询代付余额','原：不能查询代付余额。\n现：查询列表里全部启用渠道的余额，写入「余额」列；失败的行显示「查询失败」。'],
- t_add:['代付渠道管理 · 添加代付渠道','原：按钮「添加」，弹窗字段：三方平台、三方通道号、通道名称、代付方式（选支付方式管理里的一行）、排序、通道说明。\n现：按钮改名「添加代付渠道」；弹窗字段：渠道名称、代付方式（选提现大类）、代付平台、代付商户、代付额度、分层、渠道说明、渠道状态；三方通道号、排序去掉。'],
- c_id:['代付渠道管理 · 渠道ID 等新增列','原：列表没有渠道ID、代付方式、所属代付商户、代付额度、余额、创建时间、代付平台ID。\n现：新增这 7 列；渠道ID 系统生成、唯一，列表按渠道ID 倒序。'],
- c_name:['代付渠道管理 · 渠道名称列','原：「三方通道号 / 通道名称 / 三方平台」合在一列。\n现：拆开，「渠道名称」单独一列；三方通道号不再显示。'],
- c_way:['代付渠道管理 · 代付方式列','原：列表不显示代付方式。\n现：显示渠道挂的提现大类，如 PIX。'],
- c_plat:['代付渠道管理 · 所属代付平台列','原：三方平台写在合并列里。\n现：单独一列「所属代付平台」。'],
- c_mch:['代付渠道管理 · 所属代付商户列','原：没有代付商户这一层。\n现：显示渠道所属的代付商户。'],
- c_quota:['代付渠道管理 · 代付额度列','原：渠道没有额度。\n现：显示「最低 ~ 最高」，没设显示「不限」；订单金额不在额度内时该渠道不能用于这笔订单的代付。'],
- c_bal:['代付渠道管理 · 余额列','原：列表看不到余额。\n现：未查询显示「--」；查询后显示金额，失败显示「查询失败」；启用的行右侧刷新图标单独查询。'],
- c_st:['代付渠道管理 · 状态开关','原：状态是标签，在操作列点「启用 / 禁用」。\n现：状态列直接用开关；关闭（禁用）时弹确认；禁用的渠道不再用于出款，保留在自动代付渠道里、出款时跳过。'],
- c_ct:['代付渠道管理 · 创建时间列','原：列表显示最近操作时间、最近操作人。\n现：改为显示创建时间；最近操作时间、最近操作人两列去掉。'],
- c_pid:['代付渠道管理 · 代付平台ID 列','原：没有。\n现：显示所属代付平台的 ID。'],
- c_op:['代付渠道管理 · 操作列','原：详情（三方代付详情弹窗）、启用 / 禁用、编辑。\n现：编辑图标、删除图标；详情去掉，启用 / 禁用改到状态开关。\n删除：在自动代付渠道里的渠道不能删，其余弹确认后删除。'],
- d_name:['新增 / 编辑代付渠道 · 渠道名称','原：「通道名称」。\n现：改名「渠道名称」，必填，最多 30 字，同一商户下不能重名。'],
- d_way:['新增 / 编辑代付渠道 · 代付方式','原：选「支付方式管理」里的一行（如 LUMO / LUMO11）。\n现：选提现大类（如 PIX）；编辑时置灰不可改，下方灰字「新增后不能修改」。'],
- d_plat:['新增 / 编辑代付渠道 · 代付平台','原：「三方平台」，新增时必选，修改时置灰。\n现：改名「代付平台」，选项来自新「代付商户管理」页；编辑时仍置灰，下方灰字「新增后不能修改」。'],
- d_mch:['新增 / 编辑代付渠道 · 代付商户','原：没有代付商户这一层。\n现：必选，只列所选代付平台下启用的代付商户；先选平台才能选。'],
- d_quota:['新增 / 编辑代付渠道 · 代付额度','原：渠道没有额度。\n现：最低额度 ~ 最高额度，不设置表示不限；最低不能大于最高。'],
- d_tier:['新增 / 编辑代付渠道 · 分层','原：渠道不分层，所有会员的订单都能用。\n现：全选 + 会员层级多选；没勾选的层级会员的订单用不到该渠道；一个都不勾选时保存前确认。'],
- d_desc:['新增 / 编辑代付渠道 · 渠道说明','原：「通道说明」，列表有一列显示。\n现：改名「渠道说明」，只在弹窗里填写和查看，列表不显示。'],
- d_st:['新增代付渠道 · 渠道状态','原：添加弹窗没有状态，添加后在列表启用 / 禁用。\n现：新增时选启用 / 禁用，默认启用；之后在列表开关改。'],
  w_close:['提现管理 · 关闭入口','原：没有关闭全站提现入口的开关。\n现：「关闭入口」二次确认后会员不能提交提现申请，已提交的订单照常处理；按钮变「开启入口」。'],
  w_pay:['提现管理 · 代付设置','原：「提现条件配置」页签。\n现：改为「代付设置」弹窗：原有的自动代付、免审层级、注册时长、其他审核条件移进来；新增代付失败自动驳回、三项金额免审限制、自动下架规则、自动代付渠道；「免除二审」去掉。'],
  w_mgr:['提现管理 · 提现管理按钮','原：「提现等级配置」「其他提现配置」两个页签，各自「保存」「重置」。\n现：合到「提现管理」弹窗，「取消」「确定」；另新增最低出款、代付最大额度、稽核倍数、手续费、提现密码、短信验证、提示音、实名等。'],
