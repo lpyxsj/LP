@@ -351,7 +351,6 @@ table.dt td.mk-mod{background:#fffbf3}
 .lim-info .sp{flex:1;min-width:120px}
 .slot-grp{margin-bottom:12px}
 .slot-grp .gname{font-weight:600;margin:4px 0 6px}
-.delisted{color:var(--danger);font-size:12px;margin-left:4px}
 .fee-row td{white-space:nowrap}
 .lnk2{color:var(--primary);cursor:pointer;font-size:13px;background:none;border:0;padding:0;font-family:inherit}
 .cbg.tiers .cb{min-width:120px}
@@ -677,10 +676,10 @@ table.dt tbody tr:nth-child(even) td{background:#fafafa}
           <div class="flow-branch"><span class="cond">不自动下架</span><span class="arr">→</span><span class="result good">不判断,一直可用</span></div>
           <div class="flow-branch"><span class="cond">按成功率,成功率 ≥ 设定值或未设定</span><span class="arr">→</span><span class="result good">继续使用</span></div>
           <div class="flow-branch"><span class="cond">按成功率,成功率 &lt; 设定值</span><span class="arr">→</span><span class="result bad">该格自动下架,自动代付跳过;渠道状态不变,手动代付仍可选</span></div>
-          <div class="flow-branch"><span class="cond">已下架的格子重新选该渠道并确定</span><span class="arr">→</span><span class="result good">恢复使用,成功率重新计算</span></div>
         </div>
         <div class="cap">图:自动代付渠道的自动下架(点击放大)</div>
       </div>
+      <div class="dh-prose"><ul><li>「代付设置」里不显示下架标记,规则写在「成功率低于 X %, 则自动下架」和自动代付渠道表头「下架方式」后的 ⓘ 说明里。</li></ul></div>
       <div class="dh-callout">成功率由系统按该渠道自动代付的接单、成功笔数单独计算,不读「提现渠道统计」「三方代付平台成功率」两页的数字,两边数字可能不同。</div></div>
     <div class="req-block"><h3>手动代付可选渠道</h3><div class="dh-prose"><p>待审核出款订单「代付」弹窗只列:启用、代付方式与订单大类一致、代付额度包含订单金额、分层包含会员层级的渠道(代付额度、分层在「代付渠道管理」新增 / 编辑渠道里配);代付最大额度不影响手动代付。新增审核原因:三项金额限制(审核类型「免审不通过」)分别为「单日提现金额超限」「单笔人工存入限制」「单笔人工优惠/单笔批量人工优惠限制」;自动代付失败或没有可用渠道(审核类型「自动代付条件不符」)为「代付异常」;超出代付最大额度沿用现网「金额不符合自动代付范围」。</p></div></div>
     <div class="req-block"><h3>触发条件与反馈</h3><div class="tbl-wrap" data-tbl="psTrig"></div></div>
@@ -1385,8 +1384,8 @@ qaAcc:{h:['编号','前置条件与操作','期望结果'],r:[
  ['A62','5 格都没有可用渠道','进待审核,审核原因「代付异常」'],
  ['A63','自动代付失败,代付失败自动驳回开启','订单驳回,金额退回会员'],
  ['A64','自动代付失败,代付失败自动驳回关闭','进待审核,审核原因「代付异常」'],
- ['A65','某格下架方式「按成功率」,渠道成功率低于设定值','该格显示「已下架」,自动代付跳过;手动代付仍可选该渠道'],
- ['A66','已下架的格子重新选该渠道并确定','恢复使用,成功率重新计算'],
+ ['A65','某格下架方式「按成功率」,渠道成功率低于设定值','自动代付跳过该渠道;手动代付仍可选该渠道;「代付设置」里不显示下架标记'],
+ ['A66','悬停「成功率低于 X %, 则自动下架」和表头「下架方式」后的 ⓘ','分别显示「每10分钟更新一次渠道的成功率,若对应渠道成功率低于配置的成功率则渠道会自动下架」「渠道的成功率低于配置百分比时,渠道将自动下架」'],
  ['A67','单日累计提现、单笔人工存入、单笔人工优惠任一超出设定','进待审核,审核类型「免审不通过」,审核原因分别为「单日提现金额超限」「单笔人工存入限制」「单笔人工优惠/单笔批量人工优惠限制」'],
  ['A68','手动代付弹窗','只列启用、代付方式与订单大类一致、额度包含订单金额、分层包含会员层级的渠道'],
  ['A69','大类手续费 0 ~ 100 比例 1%,100.01 ~ 1000 固额 2;向上取整;免手续费笔数 1;会员当天第 2 笔提 50.5','手续费 1(0.505 向上取整);到账 49.5;当天第 1 笔不收'],
