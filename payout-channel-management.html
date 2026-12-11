@@ -423,7 +423,7 @@ table.dt tbody tr:nth-child(even) td{background:#fafafa}
 <nav class="dh-navbar" id="dhNavbar">
   <div class="dh-navbar-inner dh-primary" id="dhPrimary">
     <button class="dh-primary-btn active" data-primary="proto" type="button">交互原型 <small>后台复刻,可点击操作</small></button>
-    <button class="dh-primary-btn" data-primary="docs" type="button">需求文档 <small>改版处置、规则、流程、验收</small></button>
+    <button class="dh-primary-btn" data-primary="docs" type="button">需求文档 <small>字段、规则、迁移、验收</small></button>
   </div>
 </nav>
 
@@ -559,10 +559,6 @@ function B(key,t){return '<span class="mk-tag '+(t==='n'?'new':'mod')+'" data-ct
 
 /* ================= 演示数据 ================= */
 var TIERS=['默认层级','十倍金牛','长期活动dddddddddddddddd','白银会员','人工补单层级','人工存入层级','黄金会员','vega测试层级','铂金会员','钻石会员','黑名单','无优惠','无佣金','套利会员','33','1234','PM测试','小雪层级','anson层级','闪闪闪删除','VIP','子账号日志测试222-1','QA提现验收1010','充值活动回归'];
-var VIPS=[];for(var i=0;i<=35;i++)VIPS.push('VIP'+i);
-var VIPLIM={VIP0:[100,1000,10,300,10000],VIP1:[100,4888,5,48810,10000],VIP2:[100,5000000,0,5000000,20000],VIP3:[100,100000000,0,100000000,10000],VIP4:[5,30000,10,200000,10000]};
-var LIM={vip:VIPS.map(function(v){return [v].concat(VIPLIM[v]||[100,1000000,0,1000000,10000])}),
-  tier:TIERS.map(function(t){return [t].concat(t==='默认层级'?[3,300,100,500,100000]:t==='黄金会员'?[2,180,8,200,100000]:[0,0,0,0,0])})};
 var CATS=['PIX','NewGPay'];
 var PLATS={'LUMO代付':28,'bestpay代付':23,'NewGPay':22,'U2CPAY代付':25,'WINWINPAY代付':24,'PAY4Z代付':21,'YOPAY代付':26};
 var MCHS={'LUMO代付':['LUMO代付商户'],'bestpay代付':['bestpay代付商户'],'NewGPay':['NewGPay商户'],'U2CPAY代付':['U2CPAY代付商户'],'WINWINPAY代付':['WINWINPAY代付商户'],'PAY4Z代付':['PAY4Z代付商户'],'YOPAY代付':['YOPAY代付商户']};
@@ -571,21 +567,8 @@ function ch(id,name,way,plat,on){return {id:id,name:name,way:way,plat:plat,mch:M
 var CH=[ch(1008,'LUMO代付','PIX','LUMO代付',true),ch(1007,'bix','PIX','bestpay代付',true),ch(1006,'bestpay代付','PIX','bestpay代付',true),ch(1005,'NewGPay代付','NewGPay','NewGPay',true),ch(1004,'U2CPAY代付','PIX','U2CPAY代付',true),ch(1003,'WINWINPAY代付','PIX','WINWINPAY代付',true),ch(1002,'PAY4Z代付','PIX','PAY4Z代付',true),ch(1001,'YOPAY代付','PIX','YOPAY代付',false)];
 (function(){function q(n,a,b,t){var c=CH.filter(function(x){return x.name===n})[0];c.min=a;c.max=b;if(t)c.tiers=t}
  q('LUMO代付','10','50000');q('bestpay代付','20','15000');q('bix','20','15000',TIERS.filter(function(t){return t!=='小雪层级'}));q('U2CPAY代付','','',['默认层级','黄金会员']);q('WINWINPAY代付','100','5000');q('PAY4Z代付','','',TIERS.filter(function(t){return t!=='黑名单'}))})();
-var ORD=[{id:'10000001',ph:'55900000001 / -',no:'5520914051031710001',way:'PIX',acct:'EMAIL',amt:'20.00',t:'2026-12-08 07:31:33',tier:'默认层级',big:'否',type:'免审不通过',reason:'单日提现金额超限',lock:false},
- {id:'10000002',ph:'55900000002 / -',no:'5520914051031710002',way:'PIX',acct:'CPF',amt:'20000.00',t:'2026-12-08 07:28:58',tier:'小雪层级',big:'是',type:'自动代付条件不符',reason:'金额不符合自动代付范围',lock:false},
- {id:'10000003',ph:'55900000003 / -',no:'5520914051031710003',way:'PIX',acct:'PHONE',amt:'200.00',t:'2026-12-08 06:31:37',tier:'黑名单',big:'否',type:'自动代付条件不符',reason:'代付异常',lock:false},
- {id:'10000004',ph:'55900000004 / -',no:'5520914051031710004',way:'NewGPay',acct:'NewGPay钱包',amt:'50.00',t:'2026-12-08 02:59:17',tier:'默认层级',big:'否',type:'免审不通过',reason:'会员层级不免审',lock:false}];
-var REASON_OLD=['首次提现必须审核','会员层级不免审','注册时长不满足','充提差额不满足','历史累计亏损条件不满足','近3天自动解除稽核','首充条件不满足','领取佣金后审核','领取相关奖励后审核','游戏撤单后首笔提现','修改资金密码后审核','真人注单金额条件','真人盈利金额条件','自动代付未开启','金额不符合自动代付范围'];
-var REASON_NEW=['单日提现金额超限','单笔人工存入限制','单笔人工优惠/单笔批量人工优惠限制','代付异常'];
 var DEMOBAL={'LUMO代付':'1250.36','bix':'4.07','bestpay代付':'4.07','NewGPay代付':'88.20','U2CPAY代付':'fail','WINWINPAY代付':'0.46','PAY4Z代付':'312.00'};
-var CAT={PIX:{on:true,sort:1,min:'0.00',max:'100000000.00',btn:'20,50,100,1000,5000,10000,30000,50000',custom:true,tiers:TIERS.slice(),fees:[],text:'',rate:'',dmax:'',audit:'0',label:'无',badge:''},
-         'NewGPay':{on:true,sort:2,min:'0.00',max:'1000000.00',btn:'1,5,10,15,20,25,30,35',custom:true,tiers:TIERS.slice(),fees:[],text:'',rate:'',dmax:'',audit:'0',label:'无',badge:''}};
-var UNLOCK=['不限制','首充','充值2次','充值3次','CPF首提成功','已累计充值'];
-var METHODS={PIX:[{n:'CPF',code:'CPF',on:true,unlock:'不限制',amt:'',sort:1},{n:'手机号',code:'PHONE',on:true,unlock:'不限制',amt:'',sort:2},{n:'邮箱',code:'EMAIL',on:true,unlock:'不限制',amt:'',sort:3}],
- 'NewGPay':[{n:'NewGPay钱包',code:'NEWGPAY',on:true,unlock:'不限制',amt:'',sort:1}]};
-var G={min:'',paymax:'',auditWay:0,rech:'1',promo:'1',auditT:TIERS.map(function(){return ['1','1']}),bind:'1',free:'',round:1,app:false,pwd:false,sms:0,limUse:'vip',limView:'vip',limOn:true,snd:'',sndOn:false,hiOn:false,hi:'',real:false};
-var OTHER=['充提差额大于0的会员才免审核','历史累计亏损会员才免审核','近3天有自动解除稽核的会员必须审核','已完成首充会员才免审','代理提现必须审核(多次)','代理提现必须审核(一次)','游戏撤单后首笔提现必须审核','领取佣金必须审核(多次)','领取佣金必须审核(一次)','会员首次提现若使用CPF方式则免审','修改资金密码后提现必须审核','会员真人场馆游戏注单金额≥','会员真人场馆游戏盈利≥'];
-var P={auto:true,rmin:'0.00',rmax:'50.00',reject:false,first:0,firstX:'',tiers:TIERS.slice(0,10),reg:0,day:'',dep:'',promo:'',other:[0,1,3,6],liveBet:'',liveWin:'',rate:0,cnt:'',pct:'',
+var P={
   slots:{PIX:[['不自动下架','LUMO代付'],['不自动下架','bestpay代付'],['不自动下架','PAY4Z代付'],['不自动下架','U2CPAY代付'],['不自动下架','WINWINPAY代付']],'NewGPay':[['不自动下架','NewGPay代付'],['不自动下架',''],['不自动下架',''],['不自动下架',''],['不自动下架','']]}};
 var curPage='pay';
 
