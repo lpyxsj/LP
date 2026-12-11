@@ -1,0 +1,885 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>代付渠道管理</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* 文档壳:暖色纸感令牌;复刻区:Ant Design Vue 后台令牌 */
+:root{
+  --doc-paper:#faf8f4;--doc-paper-raised:#ffffff;--doc-ink:#211f1a;--doc-ink-soft:#5c584e;--doc-ink-faint:#8b8677;
+  --doc-line:#e4ded1;--doc-line-soft:#eee9de;--doc-accent:#a8481f;--doc-accent-soft:#f4e2d3;--doc-teal:#0d6d66;--doc-teal-soft:#dcefec;
+  --doc-p1:#a8481f;--doc-p1-soft:#f6e1d4;--doc-status-done-fg:#0d6d66;--doc-status-done-bg:#dcefec;--doc-status-open-fg:#8a7f5f;--doc-status-open-bg:#f1ecdc;
+  --shadow-card:0 1px 2px rgba(33,31,26,.06),0 4px 14px rgba(33,31,26,.06);
+  --f-serif:'Source Serif 4',Georgia,'Songti SC',serif;--f-sans:'IBM Plex Sans',-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;--f-mono:'IBM Plex Mono',Consolas,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --doc-paper:#18160f;--doc-paper-raised:#221f17;--doc-ink:#f1ece0;--doc-ink-soft:#c2bba8;--doc-ink-faint:#8f8877;--doc-line:#3b3627;--doc-line-soft:#2c2919;
+  --doc-accent:#e2925e;--doc-accent-soft:#3c2a1a;--doc-teal:#63c2b8;--doc-teal-soft:#183430;--doc-p1:#e2925e;--doc-p1-soft:#3c2a1a;
+  --doc-status-done-fg:#63c2b8;--doc-status-done-bg:#183430;--doc-status-open-fg:#cfc29a;--doc-status-open-bg:#2e2a1b;
+  --shadow-card:0 1px 2px rgba(0,0,0,.4),0 4px 14px rgba(0,0,0,.35);color-scheme:dark}}
+:root[data-theme="dark"]{
+  --doc-paper:#18160f;--doc-paper-raised:#221f17;--doc-ink:#f1ece0;--doc-ink-soft:#c2bba8;--doc-ink-faint:#8f8877;--doc-line:#3b3627;--doc-line-soft:#2c2919;
+  --doc-accent:#e2925e;--doc-accent-soft:#3c2a1a;--doc-teal:#63c2b8;--doc-teal-soft:#183430;--doc-p1:#e2925e;--doc-p1-soft:#3c2a1a;
+  --doc-status-done-fg:#63c2b8;--doc-status-done-bg:#183430;--doc-status-open-fg:#cfc29a;--doc-status-open-bg:#2e2a1b;
+  --shadow-card:0 1px 2px rgba(0,0,0,.4),0 4px 14px rgba(0,0,0,.35);color-scheme:dark}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--doc-paper);color:var(--doc-ink);font-family:var(--f-sans);font-size:14.5px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--doc-paper-raised)}
+h1,h2,h3{font-family:var(--f-serif);font-weight:600;text-wrap:balance;color:var(--doc-ink)}
+.mono{font-family:var(--f-mono)}
+button{font-family:inherit}
+:focus-visible{outline:2px solid var(--doc-teal);outline-offset:2px}
+
+/* 页头 */
+.dh-header{max-width:1360px;margin:0 auto;padding-block:28px 14px}
+.dh-header h1{font-size:30px;margin:0 0 8px;letter-spacing:.01em}
+.dh-meta{display:flex;flex-wrap:wrap;gap:6px 20px;color:var(--doc-ink-faint);font-size:13px}
+.dh-meta b{color:var(--doc-ink-soft);font-weight:500}
+.dh-navbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:var(--doc-paper-raised);border-top:1px solid var(--doc-line);border-bottom:1px solid var(--doc-line);
+  margin-left:calc(-1 * max(16px,env(safe-area-inset-left,0px)));margin-right:calc(-1 * max(16px,env(safe-area-inset-right,0px)))}
+.dh-navbar-inner{max-width:1360px;margin:0 auto;display:flex;gap:4px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));overflow-x:auto}
+.dh-primary-btn{background:none;border:0;border-bottom:2px solid transparent;padding:12px 16px 10px;color:var(--doc-ink-soft);font-size:15px;font-weight:600;cursor:pointer;white-space:nowrap;text-align:left}
+.dh-primary-btn small{display:block;font-size:11.5px;font-weight:400;color:var(--doc-ink-faint)}
+.dh-primary-btn.active{color:var(--doc-accent);border-bottom-color:var(--doc-accent)}
+.dh-wrap{max-width:1360px;margin:0 auto;padding-block:20px 64px}
+.dh-primary-panel{display:none}.dh-primary-panel.active{display:block}
+
+/* 需求文档二级 tab */
+.dh-tabs{position:sticky;top:calc(env(safe-area-inset-top,0px) + 62px);z-index:30;background:var(--doc-paper);display:flex;gap:2px;overflow-x:auto;border-bottom:1px solid var(--doc-line);margin-bottom:22px;padding-top:4px}
+.dh-tab{background:none;border:0;border-bottom:2px solid transparent;padding:10px 14px;color:var(--doc-ink-soft);font-size:14px;cursor:pointer;white-space:nowrap}
+.dh-tab .n{font-family:var(--f-mono);color:var(--doc-accent);margin-right:6px;font-size:12px}
+.dh-tab.active{color:var(--doc-ink);border-bottom-color:var(--doc-accent);font-weight:600}
+.dh-panel{display:none}.dh-panel.active{display:block}
+.dh-panel>h2{font-size:23px;margin:4px 0 14px}
+
+.req-block{max-width:1200px;margin:0 0 30px}
+.req-block h3{font-size:18px;margin:0 0 10px;padding-bottom:6px;border-bottom:1px solid var(--doc-line-soft)}
+.dh-prose{max-width:92ch;color:var(--doc-ink-soft)}
+.dh-prose p{margin:0 0 10px}.dh-prose strong{color:var(--doc-ink)}
+.dh-prose ol,.dh-prose ul{margin:0 0 10px;padding-left:22px}.dh-prose li{margin-bottom:6px}
+.dh-callout{max-width:1200px;border-left:3px solid var(--doc-teal);background:var(--doc-paper-raised);padding:10px 14px;margin:12px 0;color:var(--doc-ink-soft);font-size:13.5px;box-shadow:var(--shadow-card);border-radius:0 6px 6px 0}
+.dh-callout.warn{border-left-color:var(--doc-p1)}
+.dh-callout strong{color:var(--doc-ink)}
+
+.tbl-wrap{overflow-x:auto;max-width:1200px;margin:10px 0 14px}
+.dh-table-simple{width:100%;min-width:560px;border-collapse:separate;border-spacing:0;background:var(--doc-paper-raised);border:1px solid var(--doc-line);border-radius:8px;overflow:hidden;font-size:13.5px;box-shadow:var(--shadow-card)}
+.dh-table-simple th,.dh-table-simple td{padding:9px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--doc-line-soft);overflow-wrap:anywhere}
+.dh-table-simple th{background:var(--doc-line-soft);font-weight:600;color:var(--doc-ink)}
+.dh-table-simple td{color:var(--doc-ink-soft)}
+.dh-table-simple tr:last-child td{border-bottom:0}
+.dh-table-simple td:first-child,.dh-table-simple th:first-child{min-width:7em;max-width:34em;color:var(--doc-ink)}
+.dh-table-simple .code{font-family:var(--f-mono);font-size:12.5px;color:var(--doc-accent);white-space:nowrap}
+.tag-new{display:inline-block;margin-left:6px;font-size:10.5px;background:var(--doc-accent);color:#fff;border-radius:3px;padding:0 5px;line-height:17px;vertical-align:1px;font-family:var(--f-sans);font-weight:500}
+
+/* 流程图 */
+.dh-flow{max-width:1200px;background:var(--doc-paper-raised);border:1px solid var(--doc-line);border-radius:8px;padding:16px 16px 12px;margin:12px 0 16px;box-shadow:var(--shadow-card);cursor:zoom-in}
+.flow-diagram{display:flex;flex-wrap:wrap;align-items:center;gap:2px}
+.flow-step{background:var(--doc-paper);border:1px solid var(--doc-line);border-radius:6px;padding:8px 12px;font-size:12.5px;line-height:1.45;text-align:center;max-width:200px;color:var(--doc-ink)}
+.flow-step .sub{display:block;font-size:11px;color:var(--doc-ink-faint);margin-top:2px}
+.flow-arrow{color:var(--doc-ink-faint);font-size:15px;padding:0 4px}
+.flow-branches{display:flex;flex-direction:column;gap:7px;margin-top:10px;padding-left:10px;border-left:2px solid var(--doc-line)}
+.flow-branches.first{margin-top:0;margin-bottom:12px}
+.flow-branch{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12.5px;color:var(--doc-ink-soft)}
+.flow-branch .cond{color:var(--doc-ink)}
+.flow-branch .arr{color:var(--doc-ink-faint)}
+.flow-branch .result{font-weight:600;padding:2px 10px;border-radius:100px;font-size:12px}
+.flow-branch .result.good{color:var(--doc-status-done-fg);background:var(--doc-status-done-bg)}
+.flow-branch .result.bad{color:var(--doc-p1);background:var(--doc-p1-soft)}
+.flow-branch .result.neutral{color:var(--doc-ink-soft);background:var(--doc-line-soft)}
+.cap{font-size:12px;color:var(--doc-ink-faint);margin-top:10px}
+.dh-flow .cap::before,.dh-mind .cap::before{content:"🔍 "}
+
+/* 示意图 */
+.dh-illustration{margin:14px 0;max-width:1200px;overflow-x:auto}
+.illus-list{display:flex;flex-wrap:wrap;align-items:center;gap:6px 0}
+.illus-item{background:var(--doc-paper-raised);border:1px solid var(--doc-line);border-radius:6px;padding:8px 14px;font-size:12.5px;color:var(--doc-ink-soft);white-space:nowrap}
+.illus-item.new{border-color:var(--doc-accent);color:var(--doc-accent);background:var(--doc-accent-soft);font-weight:600}
+.illus-item .tag{display:inline-block;margin-left:6px;font-size:10px;background:var(--doc-accent);color:#fff;border-radius:3px;padding:0 4px;vertical-align:1px}
+.illus-sep{width:16px;height:1px;background:var(--doc-line);margin:0 2px;flex:none}
+
+/* 功能结构图 */
+.dh-mind{max-width:1200px;background:var(--doc-paper-raised);border:1px solid var(--doc-line);border-radius:8px;padding:18px 16px 12px;margin:6px 0 22px;box-shadow:var(--shadow-card);cursor:zoom-in;overflow-x:auto}
+.mm{display:flex;align-items:center}
+.mm-root{background:var(--doc-accent);color:#fff;padding:10px 16px;border-radius:6px;font-weight:600;white-space:nowrap;font-size:14px}
+.mm-branches{display:flex;flex-direction:column;gap:10px;margin-left:28px;position:relative;padding-left:18px;border-left:1px solid var(--doc-line)}
+.mm-branches::before{content:"";position:absolute;left:-29px;top:50%;width:28px;border-top:1px solid var(--doc-line)}
+.mm-b{display:flex;align-items:center;gap:12px;position:relative}
+.mm-b::before{content:"";position:absolute;left:-18px;top:50%;width:18px;border-top:1px solid var(--doc-line)}
+.mm-node{border:1px solid var(--doc-accent);color:var(--doc-accent);background:var(--doc-accent-soft);border-radius:6px;padding:5px 12px;font-weight:600;white-space:nowrap;font-size:13px;min-width:84px;text-align:center}
+.mm-leaves{display:flex;flex-wrap:wrap;gap:6px}
+.mm-leaf{border:1px solid var(--doc-line);background:var(--doc-paper);border-radius:4px;padding:4px 10px;font-size:12.5px;color:var(--doc-ink-soft)}
+@media (max-width:720px){
+  .mm{flex-direction:column;align-items:flex-start;gap:12px}
+  .mm-branches{margin-left:10px}.mm-branches::before{display:none}
+  .mm-b{flex-direction:column;align-items:flex-start;gap:6px}
+}
+
+/* lightbox */
+.dh-lightbox{position:fixed;inset:0;z-index:200;background:rgba(20,18,12,.72);display:none;align-items:center;justify-content:center;padding:32px max(16px,env(safe-area-inset-left,0px))}
+.dh-lightbox.open{display:flex}
+.dh-lightbox-body .dh-flow,.dh-lightbox-body .dh-mind{max-width:min(94vw,1300px);max-height:calc(100vh - 64px);overflow:auto;box-shadow:0 12px 40px rgba(0,0,0,.4);cursor:zoom-out;margin:0}
+.dh-lightbox-body .dh-flow .flow-step{font-size:16px;padding:12px 18px;max-width:260px}
+.dh-lightbox-body .dh-flow .flow-arrow{font-size:20px}
+.dh-lightbox-body .dh-flow .flow-branch{font-size:15px}
+.dh-lightbox-body .mm-leaf{font-size:15px}.dh-lightbox-body .mm-node{font-size:15px}
+
+.proto-jump{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--doc-teal);color:var(--doc-teal);background:var(--doc-teal-soft);border-radius:100px;padding:5px 14px;font-size:13px;cursor:pointer;margin:2px 0 14px}
+
+/* 规则演示 */
+.sim{max-width:1200px;background:var(--doc-paper-raised);border:1px solid var(--doc-line);border-radius:8px;padding:16px;box-shadow:var(--shadow-card);margin:12px 0 18px}
+.sim-row{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:flex-end;margin-bottom:14px}
+.sim-row label{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--doc-ink-faint)}
+.sim-row select{font:inherit;font-size:13.5px;padding:6px 8px;border:1px solid var(--doc-line);border-radius:6px;background:var(--doc-paper);color:var(--doc-ink);min-width:150px;max-width:100%}
+.sim-out{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.sim-card{border:1px solid var(--doc-line);border-radius:6px;padding:10px 12px;background:var(--doc-paper);min-width:0}
+.sim-card .nm{font-weight:600;color:var(--doc-ink);font-size:13.5px}
+.sim-card .st{display:inline-block;margin-top:6px;font-size:12px;font-weight:600;padding:1px 10px;border-radius:100px}
+.sim-card .st.ok{color:var(--doc-status-done-fg);background:var(--doc-status-done-bg)}
+.sim-card .st.no{color:var(--doc-p1);background:var(--doc-p1-soft)}
+.sim-card .why{font-size:12px;color:var(--doc-ink-faint);margin-top:4px}
+
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;font-size:13px;color:var(--doc-ink-soft);margin:0 0 12px}
+.legend .lg-sw{display:inline-block;width:14px;height:14px;border-left:3px solid #fa8c16;background:#fff7e6;vertical-align:-2px;margin-right:6px}
+.proto-scroll{overflow-x:auto;border-radius:10px}
+
+/* ================= 复刻区 ================= */
+.proto-window,.pw-layer{
+  --primary:#1890ff;--primary-hover:#40a9ff;--primary-active:#096dd9;--primary-soft:#e6f7ff;--danger:#ff4d4f;--success:#52c41a;
+  --border:#d9d9d9;--split:#f0f0f0;--th-bg:#fafafa;--page-bg:#f0f2f5;--text-primary:rgba(0,0,0,.85);--text-secondary:rgba(0,0,0,.45);--text-ph:#bfbfbf;
+  --disabled-bg:#f5f5f5;--disabled-text:rgba(0,0,0,.25);--sider:#001529;--sider-sub:#000c17;--sider-text:rgba(255,255,255,.65);
+  --mark:#fa8c16;--mark-bg:#fff7e6;
+  color-scheme:light;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans","PingFang SC","Microsoft YaHei",sans-serif;font-size:14px;color:var(--text-primary);line-height:1.5715}
+.proto-window{min-width:1240px;border:1px solid var(--doc-line);border-radius:10px;overflow:hidden;box-shadow:0 2px 4px rgba(33,31,26,.08),0 12px 32px rgba(33,31,26,.10);background:var(--page-bg);display:flex;height:820px;position:relative}
+.sider{width:210px;flex:none;background:var(--sider);color:var(--sider-text);overflow-y:auto}
+.logo{height:48px;display:flex;align-items:center;gap:10px;padding:0 14px;color:#fff;font-weight:600;font-size:16px}
+.logo .badge{width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#5d7fa8,#1f3550);border:2px solid #c9a74e;display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:700;color:#fff;letter-spacing:.02em}
+.menu{list-style:none;margin:0;padding:0}
+.mi>.mt{height:42px;display:flex;align-items:center;gap:8px;padding:0 16px 0 14px;cursor:pointer;font-size:14px}
+.mi>.mt:hover{color:#fff}
+.mi>.mt .ic{width:14px;height:14px;opacity:.85;flex:none}
+.mi>.mt .ar{margin-left:auto;font-size:10px;transition:transform .2s}
+.mi.open>.mt{color:#fff}.mi.open>.mt .ar{transform:rotate(180deg)}
+.mi .subs{list-style:none;margin:0;padding:0;background:var(--sider-sub);display:none}
+.mi.open .subs{display:block}
+.subs li{height:42px;line-height:42px;padding-left:34px;font-size:14px;cursor:default}
+.subs li.cur{background:var(--primary);color:#fff;cursor:pointer}
+.mainc{flex:1;min-width:0;display:flex;flex-direction:column}
+.phdr{height:48px;background:#fff;display:flex;align-items:center;padding:0 16px;gap:12px;box-shadow:0 1px 4px rgba(0,21,41,.08);flex:none}
+.phdr .crumb{color:var(--text-secondary);font-size:14px}.phdr .crumb b{color:var(--text-secondary);font-weight:400}
+.phdr .right{margin-left:auto;display:flex;align-items:center;gap:18px;color:var(--text-secondary);font-size:13px}
+.phdr .user{color:var(--text-primary);font-size:15px}
+.phdr .av{width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,#8fb98a,#c8a46b)}
+.ptabs{height:32px;background:#fff;border-bottom:1px solid var(--split);display:flex;align-items:flex-end;padding:0 6px;flex:none}
+.ptabs span{background:var(--primary);color:#fff;font-size:12px;padding:3px 12px;border-radius:2px 2px 0 0}
+.pcont{flex:1;overflow:auto;padding:14px 14px 18px}
+.card{background:#fff;border-radius:2px;padding:0 16px 16px}
+.itabs{display:flex;gap:2px;padding-top:14px;border-bottom:1px solid var(--split);margin-bottom:18px}
+.itabs button{background:#fafafa;border:1px solid var(--split);border-bottom:0;padding:7px 14px;font-size:14px;color:var(--text-primary);cursor:pointer;border-radius:2px 2px 0 0}
+.itabs button.on{background:#fff;color:var(--primary);margin-bottom:-1px;border-bottom:1px solid #fff}
+.filters{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start}
+.f-in,.f-sel{height:32px;border:1px solid var(--border);border-radius:2px;padding:0 11px;font-size:14px;color:var(--text-primary);background:#fff;font-family:inherit}
+.f-in::placeholder{color:var(--text-ph)}
+.f-range{display:flex;align-items:center;height:32px;border:1px solid var(--border);border-radius:2px;padding:0 11px;color:var(--text-ph);gap:12px;width:372px;font-size:14px;white-space:nowrap}
+.f-range .cal{margin-left:auto}
+.tz{color:var(--danger);font-size:12px;margin-top:4px}
+.f-btns{margin-left:auto;display:flex;gap:8px}
+.btn{height:32px;padding:0 15px;border-radius:2px;border:1px solid var(--border);background:#fff;color:var(--text-primary);font-size:14px;cursor:pointer;font-family:inherit;white-space:nowrap}
+.btn.pri{background:var(--primary);border-color:var(--primary);color:#fff}
+.btn.pri:hover{background:var(--primary-hover);border-color:var(--primary-hover)}
+.btn.sm{height:24px;padding:0 7px;font-size:13px}
+.toolbar{display:flex;justify-content:flex-end;align-items:center;gap:8px;margin:28px 0 10px}
+.toolbar .icons{display:flex;gap:12px;margin-left:10px;color:var(--text-primary);font-size:16px}
+.tblbox{overflow-x:auto;border:1px solid var(--split)}
+table.dt{border-collapse:collapse;width:max-content;min-width:100%;font-size:14px}
+table.dt th{background:var(--th-bg);font-weight:500;padding:12px 8px;border-bottom:1px solid var(--split);border-right:1px solid var(--split);text-align:center;white-space:nowrap}
+table.dt td{padding:12px 8px;border-bottom:1px solid var(--split);border-right:1px solid var(--split);text-align:center;vertical-align:middle}
+table.dt td.wrap{white-space:normal;max-width:84px;word-break:break-all;line-height:1.55;font-size:13px}
+table.dt td.op{position:sticky;right:0;background:#fff;box-shadow:-4px 0 6px rgba(0,0,0,.04)}
+table.dt th.op{position:sticky;right:0;z-index:1}
+table.dt .lnk{color:var(--primary);white-space:nowrap}
+table.dt th.mk{background:var(--mark-bg);box-shadow:inset 3px 0 0 var(--mark)}
+table.dt td.mk{background:#fffbf3;box-shadow:inset 3px 0 0 var(--mark)}
+.th-tip{display:inline-block;width:14px;height:14px;border:1px solid var(--text-secondary);border-radius:50%;font-size:10px;line-height:12px;text-align:center;color:var(--text-secondary);margin-left:4px;vertical-align:1px;cursor:pointer;font-style:normal;font-weight:400}
+[data-ct]{cursor:help}
+[data-ct]:hover,[data-ct]:focus{filter:brightness(1.12);text-decoration:underline dotted;outline:none}
+#chgTip{position:fixed;z-index:9999;max-width:340px;width:calc(100vw - 32px);box-sizing:border-box;background:#1f2433;color:#eef1f7;border-radius:8px;padding:12px 14px;font-size:13px;line-height:1.65;box-shadow:0 8px 28px rgba(0,0,0,.28);display:none;text-align:left;font-weight:400;white-space:normal;font-family:var(--f-sans)}
+#chgTip .tt{font-weight:600;font-size:13px;margin-bottom:6px;display:flex;align-items:center;gap:8px;padding-right:18px}
+#chgTip .tt i{font-style:normal;font-size:11px;padding:1px 6px;border-radius:3px;background:#ff8a00;color:#fff;font-weight:500;white-space:nowrap}
+#chgTip .tt i.n{background:#19be6b}
+#chgTip p{margin:0 0 4px;white-space:pre-wrap}
+#chgTip p b{color:#ffcf70;font-weight:500}
+#chgTip .x{position:absolute;right:8px;top:6px;cursor:pointer;color:#9aa3b5;font-size:16px;line-height:1;background:none;border:0;padding:2px}
+.sider .mk-tag,.itabs .mk-tag{margin-left:6px}
+.mk-tag{display:inline-block;font-size:10px;line-height:15px;padding:0 4px;border-radius:2px;background:var(--mark);color:#fff;margin-left:4px;vertical-align:1px;font-weight:400}
+.st-tag{display:inline-block;font-size:12px;padding:0 7px;line-height:20px;border-radius:2px;border:1px solid #b7eb8f;background:#f6ffed;color:#52c41a}
+.st-tag.off{border-color:#ffccc7;background:#fff2f0;color:var(--danger)}
+.no{color:var(--danger)}
+.pager{display:flex;justify-content:flex-end;align-items:center;gap:10px;margin-top:14px;font-size:14px}
+.pager .pg{width:24px;height:24px;line-height:22px;text-align:center;border:1px solid var(--primary);background:var(--primary);color:#fff;border-radius:2px;font-size:13px}
+.pager .sz{border:1px solid var(--border);padding:1px 8px;border-radius:2px;font-size:13px}
+.placeholder{padding:60px 0;text-align:center;color:var(--text-secondary)}
+
+/* 抽屉 */
+.pw-mask{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:100;display:none}
+.pw-mask.open{display:block}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(1180px,100vw);background:#fff;z-index:101;transform:translateX(100%);transition:transform .25s ease;display:flex;flex-direction:column;box-shadow:-6px 0 16px rgba(0,0,0,.08)}
+.drawer.open{transform:none}
+.dr-hd{height:55px;flex:none;display:flex;align-items:center;gap:14px;padding:0 24px;padding-top:env(safe-area-inset-top,0px);border-bottom:1px solid var(--split);font-size:16px;font-weight:500}
+.dr-hd .x{background:none;border:0;font-size:18px;color:var(--text-secondary);cursor:pointer;padding:0}
+.dr-bd{flex:1;overflow:auto;padding:14px 24px 20px 0}
+.dr-ft{flex:none;border-top:1px solid var(--split);padding:10px 24px;padding-bottom:calc(10px + env(safe-area-inset-bottom,0px));display:flex;justify-content:flex-end;gap:8px}
+.frm{display:grid;grid-template-columns:1fr 1fr;column-gap:16px;min-width:900px}
+.fi{display:flex;align-items:flex-start;margin-bottom:12px;min-width:0}
+.fi.full{grid-column:1 / -1}
+.fi>label{flex:none;width:140px;text-align:right;padding-right:8px;line-height:32px;color:var(--text-primary);white-space:nowrap}
+.fi>label .req{color:var(--danger);margin-right:4px;font-family:SimSun,sans-serif}
+.fi>label .info{display:inline-block;width:13px;height:13px;border:1px solid var(--text-secondary);border-radius:50%;font-size:9px;line-height:11px;text-align:center;color:var(--text-secondary);margin-left:4px;vertical-align:1px;cursor:help;font-style:normal}
+.fc{flex:1;min-width:0}
+.fc input[type=text],.fc select,.fc textarea{width:100%;height:32px;border:1px solid var(--border);border-radius:2px;padding:4px 11px;font-size:14px;font-family:inherit;color:var(--text-primary);background:#fff}
+.fc input[type=text]::placeholder,.fc textarea::placeholder{color:var(--text-ph)}
+.fc input[type=text]:focus,.fc select:focus,.fc textarea:focus{outline:0;border-color:var(--primary-hover);box-shadow:0 0 0 2px rgba(24,144,255,.2)}
+.fc input:disabled{background:var(--disabled-bg);color:var(--disabled-text)}
+.fc select.ph{color:var(--text-ph)}
+.fc textarea{height:auto;min-height:102px;resize:vertical;line-height:1.5}
+.suffix{display:flex}.suffix input{border-radius:2px 0 0 2px!important}
+.suffix span{border:1px solid var(--border);border-left:0;background:#fafafa;padding:0 11px;line-height:30px;border-radius:0 2px 2px 0}
+.err{color:var(--danger);font-size:14px;line-height:1.5;min-height:0;display:none}
+.fi.has-err .err{display:block}
+.fi.has-err input[type=text],.fi.has-err select{border-color:var(--danger)}
+.extra{color:var(--danger);font-size:13px;margin-top:2px}
+.cnt{text-align:right;color:var(--text-secondary);font-size:13px}
+.cbg{display:flex;flex-wrap:wrap;gap:3px 0;padding-top:5px}
+.cb{display:inline-flex;align-items:center;gap:8px;margin-right:14px;cursor:pointer;line-height:22px;user-select:none;white-space:nowrap}
+.cb .bx{width:16px;height:16px;border:1px solid var(--border);border-radius:2px;background:#fff;position:relative;flex:none}
+.cb.on .bx{background:var(--primary);border-color:var(--primary)}
+.cb.on .bx::after{content:"";position:absolute;left:4.5px;top:1.5px;width:4px;height:8px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.cb.half .bx::after{content:"";position:absolute;left:3px;top:3px;width:8px;height:8px;background:var(--primary)}
+.cb:hover .bx{border-color:var(--primary)}
+.cbg.vip .cb{min-width:62px;margin-right:10px}
+.tier-note{color:var(--text-secondary);font-size:12px;margin-top:4px}
+.tier-all{padding-top:5px;margin-bottom:6px}
+.fi.mk{background:var(--mark-bg);box-shadow:inset 3px 0 0 var(--mark);padding:8px 0;border-radius:2px}
+.fi.mk>label{padding-left:8px}
+.sw{display:inline-flex;align-items:center;height:22px;min-width:44px;border-radius:100px;background:rgba(0,0,0,.25);color:#fff;font-size:12px;cursor:pointer;position:relative;padding:0 7px 0 25px;margin-top:5px;border:0;font-family:inherit}
+.sw::before{content:"";position:absolute;left:2px;top:2px;width:18px;height:18px;border-radius:50%;background:#fff;transition:left .2s}
+.sw.on{background:var(--primary);padding:0 25px 0 7px}
+.sw.on::before{left:calc(100% - 20px)}
+.tipbox{position:fixed;z-index:120;background:rgba(0,0,0,.75);color:#fff;font-size:13px;padding:6px 8px;border-radius:2px;pointer-events:none;display:none;max-width:280px}
+.toast{position:fixed;left:50%;top:calc(24px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:130;background:var(--doc-paper-raised);color:var(--doc-ink);border:1px solid var(--doc-line);border-left:3px solid var(--doc-teal);box-shadow:var(--shadow-card);padding:9px 14px;border-radius:6px;font-family:var(--f-sans);font-size:13.5px;display:none;max-width:calc(100vw - 32px)}
+.toast a{color:var(--doc-teal);cursor:pointer;margin-left:8px;text-decoration:underline}
+@media (prefers-reduced-motion:reduce){.drawer,.sw::before,.mi>.mt .ar{transition:none}}
+
+/* ===== 本原型补充 ===== */
+.proto-window{height:860px}
+.mk-tag.new{background:#52c41a}.mk-tag.mod{background:#fa8c16}
+.mk-tag{cursor:help}
+.legend .lg-sw.n{border-left-color:#52c41a;background:#f6ffed}
+table.dt th.mk-new{background:#f6ffed;box-shadow:inset 3px 0 0 #52c41a}
+table.dt th.mk-mod{background:var(--mark-bg);box-shadow:inset 3px 0 0 var(--mark)}
+table.dt td.mk-new{background:#fbfff7}
+table.dt td.mk-mod{background:#fffbf3}
+.fi.mk-new{background:#f6ffed;box-shadow:inset 3px 0 0 #52c41a;padding:8px 0;border-radius:2px}
+.fi.mk-mod{background:var(--mark-bg);box-shadow:inset 3px 0 0 var(--mark);padding:8px 0;border-radius:2px}
+.fi.mk-new>label,.fi.mk-mod>label{padding-left:8px}
+.fi>label .mk-tag{margin-left:4px}
+.f-item{display:flex;align-items:center;gap:6px;font-size:14px;white-space:nowrap}
+.f-item.mk-new{background:#f6ffed;box-shadow:inset 0 -2px 0 #52c41a;padding:2px 4px}
+.f-item.mk-mod{background:var(--mark-bg);box-shadow:inset 0 -2px 0 var(--mark);padding:2px 4px}
+.rdg{display:inline-flex;flex-wrap:wrap;gap:4px 16px;align-items:center;line-height:32px}
+.rd{display:inline-flex;align-items:center;gap:6px;cursor:pointer;user-select:none;white-space:nowrap}
+.rd .o{width:16px;height:16px;border:1px solid var(--border);border-radius:50%;background:#fff;position:relative;flex:none}
+.rd.on .o{border-color:var(--primary)}
+.rd.on .o::after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--primary)}
+.rd.dis{cursor:not-allowed;color:var(--disabled-text)}
+.warn-red{color:var(--danger);font-size:13px}
+.toolbar2{display:flex;align-items:center;gap:8px;margin:18px 0 10px;flex-wrap:wrap}
+.toolbar2 .sp{flex:1}
+.ic-btn{background:none;border:0;color:var(--primary);cursor:pointer;font-size:15px;padding:0 5px;font-family:inherit}
+.ic-btn.del{color:var(--danger)}
+.ic-btn:disabled{color:var(--disabled-text);cursor:not-allowed}
+.bal{display:inline-flex;align-items:center;gap:6px}
+.bal .rf{color:var(--primary);cursor:pointer;font-size:13px}
+.bal .fail{color:var(--danger)}
+.sw.sm{height:20px;min-width:40px;font-size:11px;margin-top:0;padding:0 6px 0 22px}
+.sw.sm::before{width:16px;height:16px}
+.sw.sm.on{padding:0 22px 0 6px}.sw.sm.on::before{left:calc(100% - 18px)}
+.sw.dis{opacity:.45;cursor:not-allowed}
+.btn.org{background:#fa8c16;border-color:#fa8c16;color:#fff}
+.btn.grn{background:#52c41a;border-color:#52c41a;color:#fff}
+.btn.sm2{height:26px;padding:0 10px;font-size:13px}
+.btn:disabled{background:var(--disabled-bg);color:var(--disabled-text);border-color:var(--border);cursor:not-allowed}
+.wd-top{display:flex;justify-content:flex-end;gap:8px;align-items:center;margin:16px 0 6px;flex-wrap:wrap}
+.entry-off{background:#fff2f0;border:1px solid #ffccc7;color:var(--danger);padding:8px 12px;margin-top:14px;font-size:13px}
+.cat-hd{display:flex;align-items:center;gap:10px;margin:18px 0 10px;flex-wrap:wrap}
+.cat-hd .nm{font-weight:600;font-size:15px}
+.cat-hd .meta{color:var(--text-primary);font-size:13px}
+.cat-hd .on{color:#52c41a}.cat-hd .off{color:var(--danger)}
+.m-ico{display:inline-flex;width:26px;height:26px;border-radius:6px;background:#e6f7ff;color:#1890ff;font-size:10px;font-weight:700;align-items:center;justify-content:center}
+.pw-note{color:var(--text-secondary);font-size:12px;margin-top:10px}
+/* 居中弹窗 */
+.modal-mask{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:110;display:none;align-items:flex-start;justify-content:center;padding:48px 12px;overflow:auto}
+.modal-mask.open{display:flex}
+.modal-box{background:#fff;border-radius:2px;width:min(var(--mw,760px),100%);box-shadow:0 6px 16px rgba(0,0,0,.08),0 9px 28px rgba(0,0,0,.05);display:flex;flex-direction:column;max-height:calc(100vh - 96px)}
+.modal-hd{padding:16px 24px;border-bottom:1px solid var(--split);font-size:16px;font-weight:500;display:flex;align-items:center;gap:8px}
+.modal-hd .x{margin-left:auto;background:none;border:0;font-size:18px;color:var(--text-secondary);cursor:pointer}
+.modal-bd{padding:20px 24px 8px;overflow:auto;flex:1}
+.modal-ft{padding:10px 16px;border-top:1px solid var(--split);display:flex;justify-content:flex-end;gap:8px}
+.mfrm .fi>label{width:210px;white-space:normal;line-height:1.4;padding-top:6px;text-align:right}
+.mfrm .fi .fc{padding-top:0}
+.mfrm .fc input[type=text]{max-width:320px}
+.mfrm .fc textarea{max-width:460px}
+.rng{display:flex;align-items:center;gap:8px;max-width:420px}
+.rng input{flex:1}
+.sec-bar{background:#f0f0f0;padding:8px 12px;margin:8px 0 14px;font-size:13.5px;color:var(--text-primary);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.hint{color:var(--text-secondary);font-size:12.5px;margin-top:4px;line-height:1.5}
+.hint.red{color:var(--danger)}
+.ltbl{border-collapse:collapse;font-size:13px;width:100%;max-width:640px}
+.ltbl th,.ltbl td{border:1px solid var(--split);padding:5px 6px;text-align:center}
+.ltbl th{background:var(--th-bg);font-weight:500}
+.ltbl input{width:100%;min-width:60px;height:28px;border:1px solid var(--border);border-radius:2px;padding:0 6px;font-family:inherit;font-size:13px}
+.ltbl input:disabled{background:var(--disabled-bg);color:var(--disabled-text)}
+.ltbl select{height:28px;border:1px solid var(--border);border-radius:2px;font-family:inherit;font-size:13px;width:100%}
+.lscroll{max-height:300px;overflow:auto;border:1px solid var(--split)}
+.lscroll .ltbl{max-width:none}
+.lscroll .ltbl th{position:sticky;top:0;z-index:1}
+.seg{display:inline-flex}
+.seg button{height:30px;padding:0 14px;border:1px solid var(--border);background:#fff;cursor:pointer;font-family:inherit;font-size:13.5px}
+.seg button+button{border-left:0}
+.seg button.on{background:var(--primary);border-color:var(--primary);color:#fff}
+.use-tag{display:inline-block;font-size:12px;background:#f0f5ff;border:1px solid #d6e4ff;color:#2f54eb;padding:0 8px;line-height:22px;margin-left:8px}
+.lim-info{display:flex;align-items:center;gap:10px;background:#e6f7ff;border:1px solid #91d5ff;padding:8px 12px;margin:10px 0;font-size:13px;flex-wrap:wrap}
+.lim-info .sp{flex:1;min-width:120px}
+.slot-grp{margin-bottom:12px}
+.slot-grp .gname{font-weight:600;margin:4px 0 6px}
+.fee-row td{white-space:nowrap}
+.lnk2{color:var(--primary);cursor:pointer;font-size:13px;background:none;border:0;padding:0;font-family:inherit}
+.cbg.tiers .cb{min-width:120px}
+.fi .err2{color:var(--danger);font-size:13px;margin-top:2px;display:none}
+.fi.has-err .err2{display:block}
+.fi.has-err input[type=text]{border-color:var(--danger)}
+.cfm-txt{font-size:14px;line-height:1.7;padding:4px 0 12px;display:flex;gap:10px}
+.cfm-txt .q{color:#faad14;font-size:20px;line-height:1.2}
+.tg{display:inline-block;font-size:11px;line-height:18px;padding:0 6px;border-radius:3px;color:#fff;white-space:nowrap;cursor:help;font-family:var(--f-sans)}
+.tg.n{background:#3f9b2c}.tg.m{background:var(--doc-accent)}.tg.d{background:#8b8677;cursor:default}
+.dh-table-simple td .tg{margin-right:4px}
+.mm-leaf .tg{margin-left:4px;font-size:10px;line-height:16px;padding:0 4px}
+@media (max-width:720px){.mfrm .fi{flex-direction:column}.mfrm .fi>label{width:auto;text-align:left;padding-left:0}}
+.rs-wrap{position:relative;display:inline-block}
+.rs-box{display:inline-flex;align-items:center;justify-content:space-between;width:190px;height:32px;padding:0 10px;border:1px solid var(--border,#d9d9d9);border-radius:2px;background:#fff;cursor:pointer;box-sizing:border-box}
+.rs-box .rs-v{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rs-box .rs-ar{color:#bbb;font-size:12px;margin-left:6px}
+.rs-pop{display:none;position:absolute;left:0;top:34px;z-index:30;background:#fff;border:1px solid #eee;box-shadow:0 3px 12px rgba(0,0,0,.15);border-radius:2px;max-height:280px;overflow-y:auto;overflow-x:hidden;width:max-content;min-width:190px;padding:4px 18px 4px 0}
+.rs-pop.open{display:block}.rs-op{padding:5px 12px;cursor:pointer;white-space:nowrap;line-height:22px}.rs-op:hover{background:#f5f7fa}
+
+/* ===== 页面与弹窗样式规格 ===== */
+.proto-window,.pw-layer{--primary:#0960bd;--primary-hover:#0a6cd5;--primary-active:#084f9c;--primary-soft:#e7eff9;--text-primary:rgba(0,0,0,.88);--border:#d9d9d9}
+.btn{border-radius:6px}
+.btn.sm2{height:24px;padding:0 7px;font-size:14px;border-radius:4px}
+.btn.org{background:#ff5d34;border-color:#ff5d34;color:#fff}
+.btn.grn{background:#008000;border-color:#008000;color:#fff}
+.f-in,.f-sel,.fc input[type=text],.fc select,.fc textarea,.ltbl input,.ltbl select,.rs-box,.slot2 select{border-radius:6px}
+.fc input[type=text]:focus,.fc select:focus,.fc textarea:focus{box-shadow:0 0 0 2px rgba(9,96,189,.2)}
+.cb .bx{border-radius:4px}
+.tblbox{border-radius:8px 8px 0 0}
+table.dt th{font-weight:600}
+table.dt tbody tr:nth-child(even) td{background:#fafafa}
+.pager .pg{background:#fff;color:var(--text-primary);border-color:var(--primary);border-radius:6px}
+.pager .sz{border-radius:6px}
+.warn-red{color:#ef4444;font-size:14px;font-weight:700}
+.ic-btn{font-size:16px}
+.ic-btn.del{color:#ff7875}
+.ic-btn+.ic-btn{border-left:1px solid #e5e5e5;margin-left:2px;padding-left:8px}
+.cat-hd .nm{font-size:14px;font-weight:700}
+.cat-hd .meta{font-size:14px}
+.cat-hd .on{color:#008000}.cat-hd .off{color:#f00}
+.sw.sm{height:22px;min-width:57px;font-size:12px}
+.modal-box{border-radius:8px}
+.modal-hd{font-weight:600;border-bottom-color:#eee}
+.modal-ft{justify-content:center;border-top-color:#eee;padding:12px 16px}
+.mfrm .fi{margin-bottom:24px}
+.mfrm .fi>label{width:var(--lw,180px);font-size:14px;color:var(--text-primary)}
+.mfrm .fi .fc{max-width:var(--cw,none)}
+.fi>label .lt{white-space:nowrap}
+.mfrm .fc input[type=text],.mfrm .fc textarea{max-width:none}
+.mfrm .rng{max-width:none}
+.modal-box .hint,.modal-box .hint.red{color:#f00;font-size:14px}
+.modal-box .sw:not(.txt){font-size:0;min-width:44px;width:44px;padding:0}
+.modal-box .sw.txt{min-width:44px}
+.sec-bar{background:#e6e6e6;padding:10px;font-size:14px;margin:0 0 24px}
+.info-i{display:inline-flex;align-items:center;justify-content:center;width:14px;height:14px;border:1px solid rgba(0,0,0,.45);border-radius:50%;font-size:10px;line-height:1;color:rgba(0,0,0,.45);margin:0 4px;cursor:help;font-style:normal;font-weight:400;vertical-align:-1px;flex:none}
+#infoTip{position:fixed;z-index:9998;max-width:420px;background:rgba(0,0,0,.85);color:#fff;font-size:14px;line-height:1.57;padding:6px 8px;border-radius:6px;white-space:pre-line;pointer-events:none;display:none;box-shadow:0 6px 16px rgba(0,0,0,.08)}
+.slot2{border-collapse:collapse}
+.slot2 th{font-weight:400;padding:0 0 14px;text-align:center;white-space:nowrap}
+.slot2 td{padding:0 0 16px}
+.slot2 select{height:32px;border:1px solid var(--border);background:#fff;font-family:inherit;font-size:14px;padding:0 8px;color:var(--text-primary)}
+.slot2 td:first-child select{width:180px}
+.slot2 td:last-child select{width:390px}
+.mfrm .fi[data-k="slots"]{flex-direction:column}.mfrm .fi[data-k="slots"] .fc{max-width:none;margin:12px 0 0 150px}
+</style></head><body>
+
+<header class="dh-header">
+  <h1>代付渠道管理</h1>
+  <div class="dh-meta"><span>模块:<b>商户财务配置 / 代付渠道管理</b></span><span>产品经理:<b>Zuno</b></span><span>更新日期:<b class="mono">2026-12-11</b></span></div>
+</header>
+<nav class="dh-navbar" id="dhNavbar">
+  <div class="dh-navbar-inner dh-primary" id="dhPrimary">
+    <button class="dh-primary-btn active" data-primary="proto" type="button">交互原型 <small>后台复刻,可点击操作</small></button>
+    <button class="dh-primary-btn" data-primary="docs" type="button">需求文档 <small>改版处置、规则、流程、验收</small></button>
+  </div>
+</nav>
+
+<div class="dh-wrap"><main class="dh-main">
+
+<section class="dh-primary-panel active" data-primary-panel="proto">
+  <div class="legend">
+    <span><i class="lg-sw n"></i><span class="mk-tag new" style="font-family:inherit">本期新增</span> 现网没有,本期新做</span>
+    <span>角标悬停或点击查看「原 / 现」;「代付渠道管理」整页新增,页内不逐项标,只在侧边栏菜单上标一处。</span>
+  </div>
+  <div class="legend">
+    <span>可操作:筛选、查询代付余额、状态开关、添加 / 编辑 / 删除。数据为演示数据。</span>
+  </div>
+  <div class="proto-scroll">
+  <div class="proto-window" id="pw">
+    <aside class="sider">
+      <div class="logo"><span class="badge">TEST</span>DD.GG</div>
+      <ul class="menu" id="menu"></ul>
+    </aside>
+    <div class="mainc">
+      <div class="phdr">
+        <span style="font-size:16px;color:var(--text-primary)">☰</span>
+        <span class="crumb"><span id="crumbPar">商户财务配置</span> ∨ / <b id="crumbPg">代付渠道管理</b></span>
+        <div class="right"><span id="clock">2026-12-07 03:05:00 (巴西雷亚尔:UTC-3)</span><span class="user">zune01</span><span>⤓</span><span>🔔︎</span><span class="av"></span></div>
+      </div>
+      <div class="ptabs"><span id="ptab">代付渠道管理</span></div>
+      <div class="pcont"><div class="card" id="page"></div></div>
+    </div>
+  </div>
+  </div>
+</section>
+
+<section class="dh-primary-panel" data-primary-panel="docs">
+  <nav class="dh-tabs" id="dhTabs">
+    <button class="dh-tab active" data-tab="overview" type="button"><span class="n">0</span>总览</button>
+    <button class="dh-tab" data-tab="pay" type="button"><span class="n">1</span>代付渠道管理</button>
+    <button class="dh-tab" data-tab="mig" type="button"><span class="n">2</span>上线数据迁移</button>
+    <button class="dh-tab" data-tab="qa" type="button"><span class="n">3</span>验收与开发测试</button>
+  </nav>
+
+  <!-- 0 总览 -->
+  <div class="dh-panel active" data-panel="overview">
+    <h2>总览</h2>
+    <div class="req-block"><h3>背景</h3><div class="dh-prose">
+      <p><strong>页面来源</strong>:「代付渠道管理」为新增菜单(现网「代付商户管理」里的代付通道上线时迁入,「代付商户管理」菜单仍在)。「提现管理」改版是另一需求,两边的接口见本页下方。</p>
+      <p>现网前台提款页让会员先选「提现通道」(LUMO、pix、pix_pay4z 等),快捷金额、返现、推荐角标、提现文案都按通道配;会员选哪个通道,自动代付就走该通道对应的代付通道。后台出款配置分在「代付商户管理」和「提现管理」5 个页签里,提款返现另在「充提返现设置」按通道配。</p>
+      <p>前台提款页改为<strong>「选提现大类 + 提款方式」</strong>后,会员不再选通道,按通道配的那一层不再适用。</p>
+      <p><strong>目标</strong>:新增「代付渠道管理」,出款渠道由后台决定;新增渠道额度与分层、查询代付余额;上线当天自动代付结果和现网一致,现网代付通道自动迁移成代付渠道。</p>
+    </div></div>
+    <div class="req-block"><h3>标记说明</h3>
+      <div class="tbl-wrap"><table class="dh-table-simple"><thead><tr><th>标记</th><th>含义</th></tr></thead><tbody>
+        <tr><td><span class="tg n">新增</span></td><td>现网没有,本期新做</td></tr>
+        <tr><td>无标记</td><td>与现网一致(「代付渠道管理」整页新增,页内不逐项标)</td></tr>
+      </tbody></table></div>
+      <div class="dh-callout">原型与文档里的「新增」标记都可以悬停或点击,查看「原:现网怎样 / 现:本期改成怎样」。</div>
+    </div>
+    <div class="req-block"><h3>页面样式规格</h3><div class="dh-callout">页面与弹窗按下表做,原型已按此还原。</div><div class="tbl-wrap"><table class="dh-table-simple"><thead><tr><th>项</th><th>规格</th></tr></thead><tbody><tr><td>主色</td><td>#0960BD：主按钮、开关开启、单选 / 复选选中、编辑图标、当前页码边框</td></tr><tr><td>按钮</td><td>高 32px、圆角 6px、字号 14px</td></tr><tr><td>输入框 / 下拉</td><td>高 32px、圆角 6px、边框 #D9D9D9;复选框圆角 4px</td></tr><tr><td>表格</td><td>表头底色 #FAFAFA、字重 600、内边距 12px × 8px;偶数行底色 #FAFAFA;表格顶部圆角 8px</td></tr><tr><td>开关</td><td>列表里 57 × 22px,带「开启 / 关闭」文字</td></tr><tr><td>操作图标</td><td>编辑蓝色、删除浅红色 #FF7875,两个图标之间竖线分隔</td></tr><tr><td>列表红字</td><td>14px 加粗,#EF4444</td></tr><tr><td>弹窗</td><td>圆角 8px;标题 16px、字重 600;标签右对齐,末尾全角冒号「：」;每行间距 24px</td></tr><tr><td>弹窗宽度 / 标签列 / 控件列</td><td>新增 / 编辑代付渠道 1000 / 180 / 580px</td></tr><tr><td>弹窗底部</td><td>只有「确定」一个按钮,居中;不保存点右上角 × 关闭。二次确认框仍为「取消」「确定」</td></tr><tr><td>提示文字</td><td>控件下方或右侧,红色 #FF0000、14px</td></tr><tr><td>分页（代付渠道管理）</td><td>每页 10 / 50 / 80 / 100 条,默认 50 条</td></tr></tbody></table></div></div>
+    <div class="req-block"><h3>本期改动总表</h3><div class="tbl-wrap" data-tbl="ovAll"></div></div>
+    <div class="req-block"><h3>牵扯到的现网其他菜单</h3><div class="dh-callout">下列菜单的页面布局不变,本期只改表中列出的内容,随本需求一并开发、测试;表中没写的沿用现网。</div><div class="tbl-wrap" data-tbl="ovOther"></div></div>
+    <div class="req-block"><h3>页面与配置的位置</h3>
+      <div class="dh-illustration"><div class="illus-list">
+        <div class="illus-item">商户财务配置</div><span class="illus-sep"></span>
+        <div class="illus-item new">代付渠道管理<span class="tag" data-ct="m_pay" tabindex="0">本期新增</span></div>
+      </div>
+      <div class="cap">示意图:代付渠道管理在菜单中的位置(非流程)</div></div>
+    </div>
+    <div class="req-block"><h3>会员提款与后台出款分开</h3>
+      <div class="tbl-wrap"><table class="dh-table-simple"><thead><tr><th>一侧</th><th>包含的配置</th><th>什么时候用</th></tr></thead><tbody>
+        <tr><td>会员提款</td><td>大类单笔限额、按钮金额、金额自定义、分层、提款方式与解锁条件、最低出款、提现限额(按 VIP 等级 / 会员层级)、相同提现资料可绑定会员数量、关闭入口</td><td>会员提交提现时校验,决定能不能提、能提多少</td></tr>
+        <tr><td>后台出款</td><td>代付渠道(额度、分层、状态)、代付设置(自动代付、免审、自动代付渠道、自动下架)、代付最大额度</td><td>订单生成后决定走自动代付还是人工审核、走哪条渠道;渠道额度不限制会员提交</td></tr>
+      </tbody></table></div>
+    </div>
+    <div class="req-block"><h3>与「提现管理改版」需求的接口</h3><div class="dh-callout">「提现管理改版」由另一组开发;下表是两边要对齐的数据和规则。</div><div class="tbl-wrap" data-tbl="iface"></div></div>
+  </div>
+
+  <!-- 1 代付渠道管理 -->
+  <div class="dh-panel" data-panel="pay">
+    <h2>代付渠道管理</h2>
+    <button class="proto-jump" data-goto="pay" type="button">在交互原型中查看「代付渠道管理」 →</button>
+    <div class="dh-mind"><div class="mm"><div class="mm-root">代付渠道管理</div><div class="mm-branches">
+      <div class="mm-b"><div class="mm-node">入口</div><div class="mm-leaves"><span class="mm-leaf">新增菜单<span class="tg n" data-ct="m_pay">新增</span></span></div></div>
+      <div class="mm-b"><div class="mm-node">搜索区</div><div class="mm-leaves"><span class="mm-leaf">代付方式</span><span class="mm-leaf">代付平台</span><span class="mm-leaf">代付商户</span><span class="mm-leaf">渠道状态</span><span class="mm-leaf">渠道名称</span></div></div>
+      <div class="mm-b"><div class="mm-node">工具栏</div><div class="mm-leaves"><span class="mm-leaf">红字提示</span><span class="mm-leaf">查询代付余额</span><span class="mm-leaf">添加代付渠道</span></div></div>
+      <div class="mm-b"><div class="mm-node">列表</div><div class="mm-leaves"><span class="mm-leaf">11 列</span><span class="mm-leaf">状态开关</span><span class="mm-leaf">删除</span></div></div>
+      <div class="mm-b"><div class="mm-node">弹窗</div><div class="mm-leaves"><span class="mm-leaf">新增 / 编辑代付渠道</span><span class="mm-leaf">禁用确认</span><span class="mm-leaf">删除确认</span></div></div>
+    </div></div><div class="cap">功能结构图(点击放大)</div></div>
+    <div class="req-block"><h3>本页说明</h3><div class="dh-callout">新增菜单和页面,以下各项都是本期新增。现网「代付商户管理」菜单名和位置不变(页面改为维护代付平台、代付商户,不在本需求内),其中的代付通道上线时迁到本页,字段去向见下表。</div><div class="tbl-wrap" data-tbl="payDisp"></div></div>
+    <div class="req-block"><h3>搜索区字段说明</h3><div class="tbl-wrap" data-tbl="payFilter"></div></div>
+    <div class="req-block"><h3>列表字段</h3><div class="tbl-wrap" data-tbl="payCols"></div>
+      <div class="dh-prose"><ul><li>一行 = 一条代付渠道;按渠道ID 倒序,新建的在最前。</li><li>分页:每页 10 / 50 / 80 / 100 条,默认 50 条。</li><li>列表上方红字「请谨慎添加渠道,渠道上线前一定要测试通过」。</li></ul></div></div>
+    <div class="req-block"><h3>新增 / 编辑代付渠道弹窗</h3><div class="tbl-wrap" data-tbl="payDlg"></div>
+      <div class="dh-prose"><ul><li>确定时逐项校验,未填必填项在字段下方红字提示「请输入渠道名称」「请选择代付方式」「请选择代付平台」「请选择代付商户」;额度最低大于最高提示「最低额度不能大于最高额度」;重名提示「渠道名称已存在」。</li><li>分层一个都不勾选时,确定前弹确认「未选择层级,这条渠道不给任何会员代付,确认保存?」。</li><li>保存成功提示「添加成功」/「修改成功」,关闭弹窗、刷新列表;新增的渠道排第一行。</li></ul></div></div>
+    <div class="req-block"><h3>触发条件与反馈</h3><div class="tbl-wrap" data-tbl="payTrig"></div></div>
+  </div>
+
+  <!-- 6 迁移 -->
+  <div class="dh-panel" data-panel="mig">
+    <h2>上线数据迁移</h2>
+    <div class="req-block"><h3>迁移规则</h3><div class="tbl-wrap" data-tbl="migT"></div>
+            <div class="dh-callout">字段去向见「代付渠道管理」→「本页说明」。</div>
+      <div class="dh-callout"><strong>迁移失败</strong>:按商户迁移,一个商户要么全部迁完,要么整体回滚(含「提现管理改版」需求的迁移项);记下失败的商户,修好后单独重跑。全部商户迁移完成,并按本文验收 A71 和「提现管理改版」验收 A71、A72 核对通过后再切换上线;迁移失败不自动关闭提现入口。</div>
+    </div>
+  </div>
+
+  <!-- 7 验收与开发测试 -->
+  <div class="dh-panel" data-panel="qa">
+    <h2>验收与开发测试</h2>
+    <div class="req-block"><h3>范围</h3><div class="tbl-wrap" data-tbl="qaScope"></div></div>
+    <div class="req-block"><h3>用户与场景</h3><div class="tbl-wrap" data-tbl="qaUser"></div></div>
+    <div class="req-block"><h3>功能点清单</h3><div class="dh-prose"><ol id="fList"></ol></div></div>
+    <div class="req-block"><h3>数据与埋点</h3><div class="tbl-wrap" data-tbl="qaData"></div></div>
+    <div class="req-block"><h3>依赖、影响与风险</h3><div class="tbl-wrap" data-tbl="qaDep"></div></div>
+    <div class="req-block"><h3>验收标准</h3><div class="tbl-wrap" data-tbl="qaAcc"></div></div>
+    <div class="req-block"><h3>需求完整性自查</h3><div class="tbl-wrap" data-tbl="qaSelf"></div></div>
+    <div class="req-block"><h3>开发测试重点说明</h3><div class="dh-prose"><ol id="devList"></ol></div></div>
+  </div>
+</section>
+</main></div>
+
+<div class="dh-lightbox" id="dhLightbox"><div class="dh-lightbox-body" id="dhLightboxBody"></div></div>
+<div class="pw-layer">
+  <div class="modal-mask" id="mm1"><div class="modal-box" role="dialog"><div class="modal-hd"><span class="t"></span><button class="x" type="button" aria-label="关闭">✕</button></div><div class="modal-bd"></div><div class="modal-ft"></div></div></div>
+  <div class="modal-mask" id="mm2" style="z-index:115"><div class="modal-box" role="dialog"><div class="modal-hd"><span class="t"></span><button class="x" type="button" aria-label="关闭">✕</button></div><div class="modal-bd"></div><div class="modal-ft"></div></div></div>
+</div>
+<div class="toast" id="toast"></div>
+<div id="chgTip" role="tooltip"><button class="x" type="button" aria-label="关闭">×</button><div class="tt"></div><div class="bd"></div></div>
+<script>
+(function(){
+'use strict';
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function B(key,t){return '<span class="mk-tag '+(t==='n'?'new':'mod')+'" data-ct="'+key+'" tabindex="0">'+(t==='n'?'本期新增':'本期修改')+'</span>'}
+
+/* ================= 演示数据 ================= */
+var TIERS=['默认层级','十倍金牛','长期活动dddddddddddddddd','白银会员','人工补单层级','人工存入层级','黄金会员','vega测试层级','铂金会员','钻石会员','黑名单','无优惠','无佣金','套利会员','33','1234','PM测试','小雪层级','anson层级','闪闪闪删除','VIP','子账号日志测试222-1','QA提现验收1010','充值活动回归'];
+var VIPS=[];for(var i=0;i<=35;i++)VIPS.push('VIP'+i);
+var VIPLIM={VIP0:[100,1000,10,300,10000],VIP1:[100,4888,5,48810,10000],VIP2:[100,5000000,0,5000000,20000],VIP3:[100,100000000,0,100000000,10000],VIP4:[5,30000,10,200000,10000]};
+var LIM={vip:VIPS.map(function(v){return [v].concat(VIPLIM[v]||[100,1000000,0,1000000,10000])}),
+  tier:TIERS.map(function(t){return [t].concat(t==='默认层级'?[3,300,100,500,100000]:t==='黄金会员'?[2,180,8,200,100000]:[0,0,0,0,0])})};
+var CATS=['PIX','NewGPay'];
+var PLATS={'LUMO代付':28,'bestpay代付':23,'NewGPay':22,'U2CPAY代付':25,'WINWINPAY代付':24,'PAY4Z代付':21,'YOPAY代付':26};
+var MCHS={'LUMO代付':['LUMO代付商户'],'bestpay代付':['bestpay代付商户'],'NewGPay':['NewGPay商户'],'U2CPAY代付':['U2CPAY代付商户'],'WINWINPAY代付':['WINWINPAY代付商户'],'PAY4Z代付':['PAY4Z代付商户'],'YOPAY代付':['YOPAY代付商户']};
+var CT='2026-12-07 00:00:00 (UTC-3)';
+function ch(id,name,way,plat,on){return {id:id,name:name,way:way,plat:plat,mch:MCHS[plat][0],min:'',max:'',tiers:TIERS.slice(),desc:'',on:on,ct:CT,bal:null}}
+var CH=[ch(1008,'LUMO代付','PIX','LUMO代付',true),ch(1007,'bix','PIX','bestpay代付',true),ch(1006,'bestpay代付','PIX','bestpay代付',true),ch(1005,'NewGPay代付','NewGPay','NewGPay',true),ch(1004,'U2CPAY代付','PIX','U2CPAY代付',true),ch(1003,'WINWINPAY代付','PIX','WINWINPAY代付',true),ch(1002,'PAY4Z代付','PIX','PAY4Z代付',true),ch(1001,'YOPAY代付','PIX','YOPAY代付',false)];
+(function(){function q(n,a,b,t){var c=CH.filter(function(x){return x.name===n})[0];c.min=a;c.max=b;if(t)c.tiers=t}
+ q('LUMO代付','10','50000');q('bestpay代付','20','15000');q('bix','20','15000',TIERS.filter(function(t){return t!=='小雪层级'}));q('U2CPAY代付','','',['默认层级','黄金会员']);q('WINWINPAY代付','100','5000');q('PAY4Z代付','','',TIERS.filter(function(t){return t!=='黑名单'}))})();
+var ORD=[{id:'10000001',ph:'55900000001 / -',no:'5520914051031710001',way:'PIX',acct:'EMAIL',amt:'20.00',t:'2026-12-08 07:31:33',tier:'默认层级',big:'否',type:'免审不通过',reason:'单日提现金额超限',lock:false},
+ {id:'10000002',ph:'55900000002 / -',no:'5520914051031710002',way:'PIX',acct:'CPF',amt:'20000.00',t:'2026-12-08 07:28:58',tier:'小雪层级',big:'是',type:'自动代付条件不符',reason:'金额不符合自动代付范围',lock:false},
+ {id:'10000003',ph:'55900000003 / -',no:'5520914051031710003',way:'PIX',acct:'PHONE',amt:'200.00',t:'2026-12-08 06:31:37',tier:'黑名单',big:'否',type:'自动代付条件不符',reason:'代付异常',lock:false},
+ {id:'10000004',ph:'55900000004 / -',no:'5520914051031710004',way:'NewGPay',acct:'NewGPay钱包',amt:'50.00',t:'2026-12-08 02:59:17',tier:'默认层级',big:'否',type:'免审不通过',reason:'会员层级不免审',lock:false}];
+var REASON_OLD=['首次提现必须审核','会员层级不免审','注册时长不满足','充提差额不满足','历史累计亏损条件不满足','近3天自动解除稽核','首充条件不满足','领取佣金后审核','领取相关奖励后审核','游戏撤单后首笔提现','修改资金密码后审核','真人注单金额条件','真人盈利金额条件','自动代付未开启','金额不符合自动代付范围'];
+var REASON_NEW=['单日提现金额超限','单笔人工存入限制','单笔人工优惠/单笔批量人工优惠限制','代付异常'];
+var DEMOBAL={'LUMO代付':'1250.36','bix':'4.07','bestpay代付':'4.07','NewGPay代付':'88.20','U2CPAY代付':'fail','WINWINPAY代付':'0.46','PAY4Z代付':'312.00'};
+var CAT={PIX:{on:true,sort:1,min:'0.00',max:'100000000.00',btn:'20,50,100,1000,5000,10000,30000,50000',custom:true,tiers:TIERS.slice(),fees:[],text:'',rate:'',dmax:'',audit:'0',label:'无',badge:''},
+         'NewGPay':{on:true,sort:2,min:'0.00',max:'1000000.00',btn:'1,5,10,15,20,25,30,35',custom:true,tiers:TIERS.slice(),fees:[],text:'',rate:'',dmax:'',audit:'0',label:'无',badge:''}};
+var UNLOCK=['不限制','首充','充值2次','充值3次','CPF首提成功','已累计充值'];
+var METHODS={PIX:[{n:'CPF',code:'CPF',on:true,unlock:'不限制',amt:'',sort:1},{n:'手机号',code:'PHONE',on:true,unlock:'不限制',amt:'',sort:2},{n:'邮箱',code:'EMAIL',on:true,unlock:'不限制',amt:'',sort:3}],
+ 'NewGPay':[{n:'NewGPay钱包',code:'NEWGPAY',on:true,unlock:'不限制',amt:'',sort:1}]};
+var G={min:'',paymax:'',auditWay:0,rech:'1',promo:'1',auditT:TIERS.map(function(){return ['1','1']}),bind:'1',free:'',round:1,app:false,pwd:false,sms:0,limUse:'vip',limView:'vip',limOn:true,snd:'',sndOn:false,hiOn:false,hi:'',real:false};
+var OTHER=['充提差额大于0的会员才免审核','历史累计亏损会员才免审核','近3天有自动解除稽核的会员必须审核','已完成首充会员才免审','代理提现必须审核(多次)','代理提现必须审核(一次)','游戏撤单后首笔提现必须审核','领取佣金必须审核(多次)','领取佣金必须审核(一次)','会员首次提现若使用CPF方式则免审','修改资金密码后提现必须审核','会员真人场馆游戏注单金额≥','会员真人场馆游戏盈利≥'];
+var P={auto:true,rmin:'0.00',rmax:'50.00',reject:false,first:0,firstX:'',tiers:TIERS.slice(0,10),reg:0,day:'',dep:'',promo:'',other:[0,1,3,6],liveBet:'',liveWin:'',rate:0,cnt:'',pct:'',
+  slots:{PIX:[['不自动下架','LUMO代付'],['不自动下架','bestpay代付'],['不自动下架','PAY4Z代付'],['不自动下架','U2CPAY代付'],['不自动下架','WINWINPAY代付']],'NewGPay':[['不自动下架','NewGPay代付'],['不自动下架',''],['不自动下架',''],['不自动下架',''],['不自动下架','']]}};
+var curPage='pay';
+
+/* ================= 文档壳交互 ================= */
+function showPrimary(k){document.querySelectorAll('.dh-primary-btn').forEach(function(b){b.classList.toggle('active',b.dataset.primary===k)});document.querySelectorAll('.dh-primary-panel').forEach(function(p){p.classList.toggle('active',p.dataset.primaryPanel===k)})}
+document.querySelectorAll('.dh-primary-btn').forEach(function(b){b.addEventListener('click',function(){showPrimary(b.dataset.primary);window.scrollTo(0,0)})});
+document.querySelectorAll('.dh-tab').forEach(function(t){t.addEventListener('click',function(){document.querySelectorAll('.dh-tab').forEach(function(x){x.classList.toggle('active',x===t)});document.querySelectorAll('.dh-panel').forEach(function(p){p.classList.toggle('active',p.dataset.panel===t.dataset.tab)})})});
+document.querySelectorAll('.proto-jump').forEach(function(b){b.addEventListener('click',function(){showPrimary('proto');window.scrollTo(0,0);var g=b.dataset.goto;
+  go(g)})});
+var lb=$('dhLightbox'),lbb=$('dhLightboxBody');
+document.querySelectorAll('.dh-flow,.dh-mind').forEach(function(f){f.addEventListener('click',function(e){if(e.target.closest('[data-ct]'))return;e.stopPropagation();lbb.innerHTML='';lbb.appendChild(f.cloneNode(true));lb.classList.add('open')})});
+lb.addEventListener('click',function(){lb.classList.remove('open')});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){lb.classList.remove('open')}});
+
+/* ================= 侧边栏 ================= */
+var MENU=[['平台概况'],['系统管理'],['商户游戏管理'],['会员管理'],['商户财务管理'],['报表查询'],['代理中心(无限极差)'],['商户财务配置',['代付渠道管理']],['消息管理'],['福利中心'],['运营相关'],['推广渠道管理']];
+var PGK={'代付渠道管理':'pay'},PGN={pay:'代付渠道管理'};
+var ICON='<svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="2.5" y="2.5" width="11" height="11" rx="2"/></svg>';
+function renderMenu(){
+  $('menu').innerHTML=MENU.map(function(m){return '<li class="mi'+(m[1]?' open':'')+'"><div class="mt">'+ICON+'<span>'+m[0]+'</span><span class="ar">∨</span></div>'+(m[1]?'<ul class="subs">'+m[1].map(function(s){
+    var k=PGK[s]||'';
+    return '<li'+(k?' data-go="'+k+'" style="cursor:pointer"':'')+(k===curPage?' class="cur"':'')+'>'+s+(k?B('m_'+k,k==='pay'?'n':'m'):'')+'</li>'}).join('')+'</ul>':'')+'</li>'}).join('');
+  document.querySelectorAll('#menu [data-go]').forEach(function(li){li.addEventListener('click',function(e){if(e.target.closest('[data-ct]'))return;go(li.dataset.go)})});
+  document.querySelectorAll('#menu .mi>.mt').forEach(function(t){t.addEventListener('click',function(){var li=t.parentNode;if(li.querySelector('.subs'))li.classList.toggle('open')})});
+}
+function go(k){curPage=k;renderMenu();var nm=PGN[k];$('crumbPar').textContent='商户财务配置';$('crumbPg').textContent=nm;$('ptab').textContent=nm;renderPay()}
+function pad(n){return n<10?'0'+n:n}
+function nowStr(){var d=new Date(Date.now()-3*3600e3);return d.getUTCFullYear()+'-'+pad(d.getUTCMonth()+1)+'-'+pad(d.getUTCDate())+' '+pad(d.getUTCHours())+':'+pad(d.getUTCMinutes())+':'+pad(d.getUTCSeconds())}
+function tick(){$('clock').textContent=nowStr()+' (巴西雷亚尔:UTC-3)'}tick();setInterval(tick,1000);
+
+/* ================= 弹窗 / 确认 / toast ================= */
+function modal(id,title,body,btns,w,lw,cw){var m=$(id);m.querySelector('.t').innerHTML=title;m.querySelector('.modal-bd').innerHTML=body;var bx=m.querySelector('.modal-box');bx.style.setProperty('--mw',(w||760)+'px');bx.style.setProperty('--lw',(lw||180)+'px');bx.style.setProperty('--cw',cw?cw+'px':'none');
+  var ft=m.querySelector('.modal-ft');ft.innerHTML='';(btns||[]).forEach(function(b){var e=document.createElement('button');e.type='button';e.className='btn'+(b.pri?' pri':'');e.textContent=b.t;e.addEventListener('click',b.f);ft.appendChild(e)});
+  m.classList.add('open');m.querySelector('.modal-bd').scrollTop=0;return m}
+function close(id){$(id).classList.remove('open')}
+['mm1','mm2'].forEach(function(id){var m=$(id);m.querySelector('.x').addEventListener('click',function(){close(id)});m.addEventListener('click',function(e){if(e.target===m)close(id)})});
+function confirmBox(msg,ok,okText){modal('mm2','提示','<div class="cfm-txt"><span class="q">ⓘ</span><div>'+msg+'</div></div>',[{t:'取 消',f:function(){close('mm2')}},{t:okText||'确 定',pri:true,f:function(){close('mm2');ok()}}],420)}
+var tt;function toast(t){var e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(tt);tt=setTimeout(function(){e.style.display='none'},2600)}
+
+/* 表单小件 */
+function fi(k,label,body,mk,req){var ci=label.indexOf('<span');label=ci<0?'<span class="lt">'+label+'：</span>':'<span class="lt">'+label.slice(0,ci)+'：</span>'+label.slice(ci);return '<div class="fi'+(mk?' '+mk:'')+'" data-k="'+k+'"><label>'+(req?'<span class="req">*</span>':'')+label+'</label><div class="fc">'+body+'<div class="err2"></div></div></div>'}
+function I(t){return '<span class="info-i" data-info="'+esc(t)+'">i</span>'}
+(function(){var tp=document.createElement('div');tp.id='infoTip';document.body.appendChild(tp);document.addEventListener('mouseover',function(e){var t=e.target.closest&&e.target.closest('[data-info]');if(!t){tp.style.display='none';return}tp.textContent=t.dataset.info;tp.style.display='block';var r=t.getBoundingClientRect(),w=tp.offsetWidth,h=tp.offsetHeight;tp.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left+r.width/2-w/2))+'px';tp.style.top=(r.top-h-8<8?r.bottom+8:r.top-h-8)+'px'})})();
+function inp(id,v,ph,dis){return '<input type="text" id="'+id+'" value="'+esc(v)+'" placeholder="'+esc(ph||'请输入')+'"'+(dis?' disabled':'')+'>'}
+function sw(id,on,a,b,dis){return '<button type="button" class="sw'+(on?' on':'')+(dis?' dis':'')+'" id="'+id+'"'+(dis?' disabled':'')+' data-a="'+(a||'开启')+'" data-b="'+(b||'关闭')+'">'+(on?(a||'开启'):(b||'关闭'))+'</button>'}
+function rdg(name,opts,v,dis){return '<span class="rdg" data-rg="'+name+'">'+opts.map(function(o,i){return '<span class="rd'+(i===v?' on':'')+(dis?' dis':'')+'" data-i="'+i+'" tabindex="0"><span class="o"></span>'+o+'</span>'}).join('')+'</span>'}
+function cbs(g,list,sel){return '<div class="cbg tiers" data-g="'+g+'"><span class="cb'+(sel.length===list.length?' on':(sel.length?' half':''))+'" data-all="1" tabindex="0"><span class="bx"></span>全选</span></div><div class="cbg tiers" data-g="'+g+'">'+list.map(function(v){return '<span class="cb'+(sel.indexOf(v)>-1?' on':'')+'" data-v="'+esc(v)+'" tabindex="0"><span class="bx"></span>'+esc(v)+'</span>'}).join('')+'</div>'}
+function bindCommon(root,st){
+  root.querySelectorAll('.sw:not(.dis)').forEach(function(b){b.addEventListener('click',function(){b.classList.toggle('on');b.textContent=b.classList.contains('on')?b.dataset.a:b.dataset.b;if(b.onchg)b.onchg()})});
+  root.querySelectorAll('.rdg').forEach(function(g){g.querySelectorAll('.rd:not(.dis)').forEach(function(r){r.addEventListener('click',function(){g.querySelectorAll('.rd').forEach(function(x){x.classList.toggle('on',x===r)});if(g.onchg)g.onchg(+r.dataset.i)})})});
+  root.querySelectorAll('.cbg[data-g]').forEach(function(box){box.querySelectorAll('.cb').forEach(function(c){c.addEventListener('click',function(){var g=box.dataset.g,a=st[g];
+    if(c.dataset.all){st[g]=a.length===TIERS.length?[]:TIERS.slice()}else{var k=a.indexOf(c.dataset.v);if(k>-1)a.splice(k,1);else a.push(c.dataset.v)}
+    root.querySelectorAll('.cbg[data-g="'+g+'"] .cb').forEach(function(x){if(x.dataset.all){x.classList.toggle('on',st[g].length===TIERS.length);x.classList.toggle('half',st[g].length>0&&st[g].length<TIERS.length)}else x.classList.toggle('on',st[g].indexOf(x.dataset.v)>-1)})})})});
+  root.querySelectorAll('input').forEach(function(i){i.addEventListener('input',function(){var f=i.closest('.fi');if(f)f.classList.remove('has-err')})});
+}
+function rv(root,name){var r=root.querySelector('[data-rg="'+name+'"] .rd.on');return r?+r.dataset.i:-1}
+function swv(id){var b=$(id);return b?b.classList.contains('on'):false}
+function v(id){var e=$(id);return e?e.value.trim():''}
+function err(root,k,msg){var f=root.querySelector('.fi[data-k="'+k+'"]');if(!f)return;f.classList.add('has-err');f.querySelector('.err2').textContent=msg}
+function num(s){return s===''?NaN:Number(s)}
+function isAmt(s){return /^\d+(\.\d{1,2})?$/.test(s)}
+
+/* ================= 代付渠道管理 ================= */
+var PF={way:'',plat:'',mch:'',st:0,name:''};
+function quota(c){var a=c.min&&+c.min?c.min:'不限',b=c.max&&+c.max?c.max:'不限';return a==='不限'&&b==='不限'?'不限':a+' ~ '+b}
+function renderPay(){
+  var plats=Object.keys(PLATS),mchs=PF.plat?MCHS[PF.plat]:[].concat.apply([],plats.map(function(p){return MCHS[p]}));
+  var h='<div class="filters" style="padding-top:16px;align-items:center">'+
+   '<span class="f-item">代付方式：<select class="f-sel" id="pfWay" style="width:130px"><option value="">全部</option>'+CATS.map(function(c){return '<option'+(PF.way===c?' selected':'')+'>'+c+'</option>'}).join('')+'</select>'+'</span>'+
+   '<span class="f-item">代付平台：<select class="f-sel" id="pfPlat" style="width:150px"><option value="">全部</option>'+plats.map(function(c){return '<option'+(PF.plat===c?' selected':'')+'>'+c+'</option>'}).join('')+'</select>'+'</span>'+
+   '<span class="f-item">代付商户：<select class="f-sel" id="pfMch" style="width:160px"><option value="">全部</option>'+mchs.map(function(c){return '<option'+(PF.mch===c?' selected':'')+'>'+c+'</option>'}).join('')+'</select>'+'</span>'+
+   '<span class="f-item">渠道状态：'+rdg('pfSt',['全部','启用','禁用'],PF.st)+'</span>'+
+   '<span class="f-item">渠道名称：<input class="f-in" id="pfName" style="width:150px" placeholder="请输入渠道名称" value="'+esc(PF.name)+'">'+'</span>'+
+   '<div class="f-btns"><button class="btn" type="button" id="pfReset">重 置</button><button class="btn pri" type="button" id="pfQuery">查 询</button></div></div>'+
+   '<div class="toolbar2"><span class="warn-red">请谨慎添加渠道,渠道上线前一定要测试通过</span>'+'<span class="sp"></span>'+
+   '<button class="btn" type="button" id="btnBal">查询代付余额</button>'+'<button class="btn pri" type="button" id="btnAddCh">添加代付渠道</button>'+'</div>';
+  var cols=[['渠道ID'],['渠道名称'],['代付方式'],['所属代付平台'],['所属代付商户'],['代付额度'],['余额'],['状态'],['创建时间'],['代付平台ID'],['操作']];
+  var rows=CH.filter(function(c){return (!PF.way||c.way===PF.way)&&(!PF.plat||c.plat===PF.plat)&&(!PF.mch||c.mch===PF.mch)&&(PF.st===0||(PF.st===1)===c.on)&&(!PF.name||c.name.indexOf(PF.name)>-1)}).sort(function(a,b){return b.id-a.id});
+  h+='<div class="tblbox"><table class="dt"><thead><tr>'+cols.map(function(c){return '<th'+(c[0]==='操作'?' class="op"':'')+'>'+c[0]+'</th>'}).join('')+'</tr></thead><tbody>'+
+   (rows.length?rows.map(function(c){
+     var bal=c.bal===null?'--':c.bal==='fail'?'<span class="fail">查询失败</span>':c.bal;
+     return '<tr><td>'+lid(c.id)+'</td><td>'+esc(c.name)+'</td><td>'+esc(c.way)+'</td><td>'+esc(c.plat)+'</td><td>'+esc(c.mch)+'</td><td>'+quota(c)+'</td>'+
+     '<td><span class="bal">'+bal+(c.on?'<span class="rf" data-rf="'+c.id+'" title="刷新余额">⟳</span>':'')+'</span></td>'+
+     '<td><button type="button" class="sw sm'+(c.on?' on':'')+'" data-tg="'+c.id+'">'+(c.on?'开启':'关闭')+'</button></td>'+
+     '<td style="white-space:nowrap">'+esc(c.ct)+'</td><td>'+lid(PLATS[c.plat])+'</td>'+
+     '<td class="op"><button class="ic-btn" type="button" data-ed="'+c.id+'" title="编辑">✎</button><button class="ic-btn del" type="button" data-del="'+c.id+'" title="删除">🗑︎</button></td></tr>'}).join('')
+   :'<tr><td colspan="11" style="color:var(--text-secondary);padding:30px">暂无数据</td></tr>')+'</tbody></table></div>'+
+   '<div class="pager"><span>共 '+rows.length+' 条记录</span><span class="pg">1</span><span class="sz">50 条/页 ∨</span><span>跳至 <span class="sz">1</span> 页</span></div>';
+  $('page').innerHTML=h;
+  bindCommon($('page'),{});
+  $('page').querySelector('[data-rg="pfSt"]').onchg=function(i){PF.st=i};
+  $('pfPlat').addEventListener('change',function(){PF.plat=this.value;PF.mch='';var ms=PF.plat?MCHS[PF.plat]:[].concat.apply([],Object.keys(PLATS).map(function(p){return MCHS[p]}));$('pfMch').innerHTML='<option value="">全部</option>'+ms.map(function(m){return '<option>'+m+'</option>'}).join('')});
+  $('pfQuery').addEventListener('click',function(){PF.way=$('pfWay').value;PF.plat=$('pfPlat').value;PF.mch=$('pfMch').value;PF.name=$('pfName').value.trim();renderPay()});
+  $('pfReset').addEventListener('click',function(){PF={way:'',plat:'',mch:'',st:0,name:''};renderPay()});
+  $('btnBal').addEventListener('click',function(){var b=this;b.disabled=true;b.textContent='查询中…';setTimeout(function(){CH.forEach(function(c){if(c.on)c.bal=DEMOBAL[c.name]||'0.00'});renderPay();toast('余额已更新')},700)});
+  $('btnAddCh').addEventListener('click',function(){openCh(null)});
+  $('page').querySelectorAll('[data-rf]').forEach(function(r){r.addEventListener('click',function(){var c=find(+r.dataset.rf);c.bal=DEMOBAL[c.name]||'0.00';renderPay()})});
+  $('page').querySelectorAll('[data-tg]').forEach(function(s){s.addEventListener('click',function(){var c=find(+s.dataset.tg);
+    if(c.on)confirmBox('禁用后该渠道不再用于出款(含自动代付),确认禁用?',function(){c.on=false;c.bal=null;renderPay();toast('已禁用')});else{c.on=true;renderPay();toast('已启用')}})});
+  $('page').querySelectorAll('[data-ed]').forEach(function(s){s.addEventListener('click',function(){openCh(find(+s.dataset.ed))})});
+  $('page').querySelectorAll('[data-del]').forEach(function(s){s.addEventListener('click',function(){var c=find(+s.dataset.del);
+    if(inSlots(c.name)){toast('该渠道已配置在自动代付渠道中,请先在代付设置里移除');return}
+    confirmBox('确认删除渠道「'+esc(c.name)+'」?删除后不可恢复。',function(){CH.splice(CH.indexOf(c),1);renderPay();toast('删除成功')})})});
+}
+function lid(n){var t=String(n);return '5700000000000000000'.slice(0,19-t.length)+t}
+function find(id){for(var i=0;i<CH.length;i++)if(CH[i].id===id)return CH[i]}
+function inSlots(name){var r=false;Object.keys(P.slots).forEach(function(k){P.slots[k].forEach(function(s){if(s[1]===name)r=true})});return r}
+function openCh(c){
+  var st={tiers:c?c.tiers.slice():[]};var isNew=!c;
+  var plats=Object.keys(PLATS);
+  var b='<div class="frm mfrm" style="display:block;min-width:0">'+
+   fi('name','渠道名称',inp('chName',c?c.name:'','请输入渠道名称'),'',1)+
+   fi('way','代付方式','<select id="chWay"'+(c?' disabled':'')+'><option value="">请选择</option>'+CATS.map(function(x){return '<option'+(c&&c.way===x?' selected':'')+'>'+x+'</option>'}).join('')+'</select>'+(c?'<div class="hint">新增后不能修改</div>':''),'',1)+
+   fi('plat','代付平台','<select id="chPlat"'+(c?' disabled':'')+'><option value="">请选择</option>'+plats.map(function(x){return '<option'+(c&&c.plat===x?' selected':'')+'>'+x+'</option>'}).join('')+'</select>'+(c?'<div class="hint">新增后不能修改</div>':''),'',1)+
+   fi('mch','代付商户','<select id="chMch"'+(c?'':' disabled')+'><option value="">'+(c?'请选择':'请先选择代付平台')+'</option>'+(c?MCHS[c.plat].map(function(x){return '<option'+(c.mch===x?' selected':'')+'>'+x+'</option>'}).join(''):'')+'</select>','',1)+
+   fi('quota','代付额度(不设置表示不限)','<div class="rng">'+inp('chMin',c?c.min:'','最低额度')+'<span>~</span>'+inp('chMax',c?c.max:'','最高额度')+'</div>','')+
+   fi('tiers','分层',cbs('tiers',TIERS,st.tiers).replace('全选</span></div>','全选</span><span class="hint red" style="margin:0 0 0 60px;line-height:22px">不选层级时,这条渠道不给任何会员代付</span></div>'),'')+
+   fi('desc','渠道说明','<textarea id="chDesc" maxlength="100" placeholder="请输入渠道说明">'+esc(c?c.desc:'')+'</textarea>','')+
+   (isNew?fi('st','渠道状态',rdg('chSt',['启用','禁用'],0),'',1):'')+'</div>';
+  var m=modal('mm1',(isNew?'新增代付渠道':'编辑代付渠道'),b,[{t:'确 定',pri:true,f:save}],1000,180,580);
+  var bd=m.querySelector('.modal-bd');bindCommon(bd,st);
+  if(!c)$('chPlat').addEventListener('change',function(){var p=this.value,s=$('chMch');s.disabled=!p;s.innerHTML='<option value="">'+(p?'请选择':'请先选择代付平台')+'</option>'+(p?MCHS[p].map(function(x){return '<option>'+x+'</option>'}).join(''):'')});
+  function save(){
+    bd.querySelectorAll('.fi').forEach(function(f){f.classList.remove('has-err')});var bad=0;
+    var name=v('chName');if(!name){err(bd,'name','请输入渠道名称');bad++}else if(CH.some(function(x){return x.name===name&&x!==c})){err(bd,'name','渠道名称已存在');bad++}
+    if(!c){if(!v('chWay')){err(bd,'way','请选择代付方式');bad++}if(!v('chPlat')){err(bd,'plat','请选择代付平台');bad++}}
+    if(!v('chMch')){err(bd,'mch','请选择代付商户');bad++}
+    var mn=v('chMin'),mx=v('chMax');if((mn&&!isAmt(mn))||(mx&&!isAmt(mx))){err(bd,'quota','请输入金额,最多两位小数');bad++}else if(mn&&mx&&+mx>0&&+mn>+mx){err(bd,'quota','最低额度不能大于最高额度');bad++}
+    if(bad)return;
+    function done(){var o=c||{id:Math.max.apply(null,CH.map(function(x){return x.id}).concat([1000]))+1,way:v('chWay'),plat:v('chPlat'),ct:nowStr()+' (UTC-3)',bal:null,on:rv(bd,'chSt')===0};
+      o.name=name;o.mch=v('chMch');o.min=mn;o.max=mx;o.tiers=st.tiers.slice();o.desc=v('chDesc');if(!c)CH.push(o);close('mm1');renderPay();toast(c?'修改成功':'添加成功')}
+    if(!st.tiers.length)confirmBox('未选择层级,这条渠道不给任何会员代付,确认保存?',done);else done();
+  }
+}
+
+/* ================= 需求文档表格 ================= */
+function T(s){return String(s).replace(/\[\[n:(\w+)\]\]/g,'<span class="tg n" data-ct="$1">新增</span>').replace(/\[\[m:(\w+)\]\]/g,'<span class="tg m" data-ct="$1">修改</span>').replace(/\[\[d\]\]/g,'<span class="tg d">删除</span>').replace(/\[\[k\]\]/g,'保留')}
+var DOCT={
+iface:{h:['接口','提供方','使用方','规则'],r:[
+ ['代付渠道数据','代付渠道管理','提现管理改版','自动代付选渠道、「代付设置」自动代付渠道下拉、待审核出款订单「代付」弹窗读取渠道的渠道名称、代付方式、代付额度、分层、状态;怎么用见「提现管理改版」需求的「代付设置与出款」'],
+ ['渠道禁用','代付渠道管理','提现管理改版','已放在自动代付渠道里的,格子保留,出款时跳过;「代付设置」下拉显示「X(已禁用,出款时跳过)」'],
+ ['删除渠道前查自动代付渠道','提现管理改版','代付渠道管理','渠道在「代付设置」的自动代付渠道里时不能删,提示「该渠道已配置在自动代付渠道中,请先在代付设置里移除」'],
+ ['自动下架','提现管理改版','—','只影响自动代付渠道里的那一格,不改渠道状态,手动代付仍可选;成功率按该渠道自动代付的接单、成功笔数单独计算,不读「提现渠道统计」「三方代付平台成功率」两页的数字'],
+ ['代付方式选项','总控下发的提现大类','代付渠道管理','选项为商户当前拥有的提现大类(含已禁用的大类);大类的启用 / 禁用在「提现管理」页面操作'],
+ ['上线数据迁移','两份需求','—','代付渠道由「代付渠道管理」需求迁移生成(现网每条代付通道生成一条);「提现管理改版」需求迁移第 8 行再按前台提现通道排序把对应的启用渠道填进格子,在代付渠道迁完之后执行;按商户迁移,一个商户的两部分要么全部迁完,要么整体回滚']]},
+ovAll:{h:['位置','新增','修改','删除'],r:[
+ ['代付渠道管理','整页新增:新增菜单;现网「代付商户管理」里的代付通道上线时迁入(字段去向见模块 1)[[n:m_pay]]','—','—']]},
+payDisp:{h:['现网「代付商户管理」项','代付渠道管理'],r:[
+ ['通道名称','渠道名称'],
+ ['代付方式(选支付方式管理里的一行)','代付方式(选提现大类)'],
+ ['三方平台','所属代付平台(挂到改版后的「代付商户管理」页对应的代付平台、代付商户)'],
+ ['通道说明','渠道说明'],
+ ['状态','状态开关'],
+ ['三方通道号、排序、币种、单位','不迁移,代付渠道上不再设置;自动代付不按排序选渠道,改由「代付设置」的自动代付渠道决定'],
+ ['最近操作时间、最近操作人、详情(三方代付详情弹窗)','不设']]},
+payFilter:{h:['字段','类型','选项 / 占位','默认值','配置效果'],r:[
+ ['代付方式','下拉','全部 + 商户当前拥有的提现大类(如 PIX、NewGPay)','全部','按渠道的代付方式筛选'],
+ ['代付平台','下拉','全部 + 改版后的「代付商户管理」页里的代付平台','全部','按所属代付平台筛选'],
+ ['代付商户','下拉','全部 + 代付商户;选了代付平台后只列该平台下的商户','全部','按所属代付商户筛选'],
+ ['渠道状态','单选','全部 / 启用 / 禁用','全部','按状态筛选'],
+ ['渠道名称','输入框','请输入渠道名称','空','模糊匹配'],
+ ['重置 / 查询','按钮','—','—','重置恢复默认值并查询;查询按条件刷新列表,回到第 1 页']]},
+payCols:{h:['列','含义 / 取值','示例'],r:[
+ ['渠道ID','系统生成,唯一','5700000000000001003'],
+ ['渠道名称','新增时填写','bestpay代付'],
+ ['代付方式','渠道挂的提现大类','PIX'],
+ ['所属代付平台','代付平台名称','bestpay代付'],
+ ['所属代付商户','代付商户名称','bestpay代付商户'],
+ ['代付额度','「最低 ~ 最高」;没设显示「不限」;只设一边时另一边显示「不限」','20 ~ 15000'],
+ ['余额','未查询「--」;查询后显示金额,失败显示「查询失败」;启用的行右侧有刷新图标','4.07'],
+ ['状态','开关:开启 = 启用,关闭 = 禁用','开启'],
+ ['创建时间','渠道创建时间,带时区','2026-12-07 10:00:00'],
+ ['代付平台ID','所属代付平台的 ID','5700000000000000021'],
+ ['操作','编辑图标、删除图标','—']]},
+payDlg:{h:['字段','类型','必填','规则','新增时默认','编辑时'],r:[
+ ['渠道名称','输入框','是','最多 30 字;同一商户下不能重名','空','可改'],
+ ['代付方式','下拉','是','选项为商户当前拥有的提现大类(含已禁用的大类)','空','置灰不可改,下方灰字「新增后不能修改」'],
+ ['代付平台','下拉','是','改版后的「代付商户管理」页里启用的代付平台','空','置灰不可改,下方灰字「新增后不能修改」'],
+ ['代付商户','下拉','是','只列所选代付平台下启用的代付商户;先选平台才能选','空','可改,仍只列同平台的商户'],
+ ['代付额度(不设置表示不限)','两个金额输入「最低额度 ~ 最高额度」','否','两位小数;都填时最低 ≤ 最高;不填或填 0 表示该边不限','空','可改'],
+ ['分层','「全选」+ 会员层级多选','否','红字「不选层级时,这条渠道不给任何会员代付」','不勾选','可改'],
+ ['渠道说明','多行文本','否','最多 100 字,只给后台看','空','可改'],
+ ['渠道状态','单选 启用 / 禁用','是','—','启用','不在弹窗里改,在列表开关改']]},
+payTrig:{h:['触发条件','系统反馈'],r:[
+ ['开启禁用的渠道','直接启用,提示「已启用」'],
+ ['关闭启用的渠道','弹确认「禁用后该渠道不再用于出款(含自动代付),确认禁用?」;确认后提示「已禁用」;已在自动代付渠道里的保留在格子里,出款时跳过'],
+ ['删除在自动代付渠道里的渠道','提示「该渠道已配置在自动代付渠道中,请先在代付设置里移除」,不删除'],
+ ['删除其他渠道','弹确认「确认删除渠道「X」?删除后不可恢复。」;确认后提示「删除成功」;历史出款订单上的渠道名称不变'],
+ ['点「查询代付余额」','按钮显示加载中;启用渠道的余额写入「余额」列,失败的行显示「查询失败」,禁用的行保持「--」'],
+ ['点行内刷新图标','只查询该行余额'],
+ ['新增 / 编辑确定,有必填项未填或格式不对','对应字段下方红字提示,弹窗不关'],
+ ['新增 / 编辑确定,分层一个都不勾选','弹确认「未选择层级,这条渠道不给任何会员代付,确认保存?」'],
+ ['新增 / 编辑保存成功','提示「添加成功」/「修改成功」,关闭弹窗,刷新列表']]},
+migT:{h:['#','现网数据','迁到','迁移规则'],r:[
+ ['1','代付商户管理的代付通道','代付渠道','每条通道生成一条代付渠道:渠道名称、状态沿用;代付方式按通道实际出款的大类挂(如 PIX 通道挂 PIX 大类);代付平台、代付商户挂到改版后的「代付商户管理」页里对应的代付平台、代付商户;额度为空(不限);分层全选;渠道说明取通道说明;三方通道号、排序、币种、单位不迁移']]},
+qaScope:{h:['项目','说明'],r:[
+ ['本期做','代付渠道管理(新增菜单和页面);已审核出款订单、总出款记录、提现渠道统计、三方代付平台成功率改读本页的渠道;上线数据迁移(现网代付通道迁到本页)'],
+ ['本期不做','商户财务配置内其他页面的改版(含「代付商户管理」页);「提现管理」改版、「代付设置」里的自动代付渠道与自动下架、待审核出款订单的改动(见「提现管理改版」需求);提现大类的新增(由总控预设下发);本页的按钮权限(随商户财务配置整体统一梳理,本期沿用现网菜单权限)'],
+ ['适用范围','所有商户站点的商户后台;配置以商户为单位,保存后对该商户全部会员生效;金额按商户结算货币,两位小数']]},
+qaUser:{h:['项目','说明'],r:[
+ ['商户财务 / 运营管理员','需要商户财务配置 → 代付渠道管理菜单权限;上线新代付渠道并设额度与分层、查询代付余额'],
+ ['主要场景','接入新代付 → 添加渠道、测试通过后启用,再在「代付设置」放进自动代付渠道(「提现管理改版」需求)']]},
+qaData:{h:['项目','说明'],r:[
+ ['埋点','不新增前台埋点'],
+ ['新增存储','代付渠道额度、分层、代付商户']]},
+ovOther:{h:['菜单','本期改什么','规则见','验收','原型'],r:[
+ ['商户财务管理 → 已审核出款订单、总出款记录','代付渠道的筛选与显示改读「代付渠道管理」里的渠道','—','A77','—'],
+ ['商户财务管理 → 提现渠道统计、三方代付平台成功率','按「代付渠道管理」里的渠道统计','—','A77','—'],
+ ['会员管理 → 会员层级','新增层级:渠道分层(「代付渠道管理」编辑渠道)不自动勾选。删除层级:渠道分层去掉该层级','「验收与开发测试」→ 验收标准','A75、A76','—']]},
+qaDep:{h:['项目','说明'],r:[
+ ['改版后的「代付商户管理」页','代付平台、代付商户的数据来源'],
+ ['总控提现大类','代付方式的选项(提现大类)由总控下发'],
+ ['「提现管理改版」需求','自动代付、手动代付怎么用渠道;接口见「总览 → 与「提现管理改版」需求的接口」'],
+ ['现网其他菜单','已审核出款订单、总出款记录、提现渠道统计、三方代付平台成功率、会员层级:本期改动见「总览 → 牵扯到的现网其他菜单」'],
+ ['风险与注意','分层不勾选 = 都不可用,已做二次确认;删除渠道前要先从格子移除']]},
+qaAcc:{h:['编号','前置条件与操作','期望结果'],r:[
+ ['A1','打开商户财务配置菜单','新增「代付渠道管理」菜单;「代付商户管理」入口仍在'],
+ ['A2','代付渠道管理,不改条件点查询','列出全部渠道,按渠道ID 倒序;默认每页 50 条,可选 10 / 50 / 80 / 100'],
+ ['A3','代付方式选 PIX、渠道状态选启用、查询','只列代付方式为 PIX 且启用的渠道'],
+ ['A4','先选代付平台,再展开代付商户','代付商户只列该平台下的商户'],
+ ['A5','渠道名称输入部分文字查询','模糊匹配'],
+ ['A6','点重置','条件恢复默认并刷新列表'],
+ ['A7','未查询余额时看余额列','显示「--」'],
+ ['A8','点「查询代付余额」','启用渠道的余额列显示金额;禁用渠道仍为「--」;查询失败的行显示「查询失败」'],
+ ['A9','点某启用行余额旁刷新图标','只更新该行余额'],
+ ['A10','点「添加代付渠道」,不填直接确定','渠道名称、代付方式、代付平台、代付商户下方红字提示,弹窗不关'],
+ ['A11','添加时未选代付平台,展开代付商户','不可选,提示先选代付平台'],
+ ['A12','添加时额度填 100 ~ 50','提示「最低额度不能大于最高额度」'],
+ ['A13','添加时渠道名称与已有渠道相同','提示「渠道名称已存在」'],
+ ['A14','添加时分层一个都不勾选,点确定','弹确认「未选择层级…」,确认后保存'],
+ ['A15','填齐必填项确定','提示「添加成功」,新渠道排第一行,状态为所选状态,额度未填显示「不限」'],
+ ['A16','编辑已有渠道','代付方式、代付平台置灰,下方灰字「新增后不能修改」;其余可改;保存提示「修改成功」'],
+ ['A17','关闭一个启用渠道的开关','弹确认;确认后状态为关闭,提示「已禁用」;取消则开关不变'],
+ ['A18','打开一个禁用渠道的开关','直接启用,提示「已启用」'],
+ ['A19','删除一个在自动代付渠道里的渠道','提示「该渠道已配置在自动代付渠道中,请先在代付设置里移除」,不删除'],
+ ['A20','删除一个不在自动代付渠道里的渠道','弹确认;确认后提示「删除成功」,列表去掉该行;历史出款订单上的渠道名称不变'],
+ ['A71','上线迁移后','代付渠道数与现网通道数一致,额度不限、分层全选'],
+ ['A75','会员层级新增一个层级','代付渠道分层没有勾选新层级'],
+ ['A76','删除一个会员层级','代付渠道分层不再有该层级'],
+ ['A77','打开已审核出款订单、总出款记录、提现渠道统计、三方代付平台成功率的代付渠道筛选','下拉列出「代付渠道管理」里的渠道;统计按这些渠道汇总']]},
+qaSelf:{h:['检查项','结论'],r:[
+ ['权限','本页的按钮权限随商户财务配置整体统一梳理;本期沿用现网菜单权限,能进页面即可操作'],
+ ['操作留痕','本期不新增操作记录展示'],
+ ['边界状态','余额未查询「--」、查询失败、额度不限、分层不选、渠道被删除前在格子里,均已写规则'],
+ ['口径与单位','金额按商户结算货币两位小数;代付额度不填或 0 表示该边不限'],
+ ['批量操作','无'],
+ ['多语言 / 多环境','后台中文;所有商户站点适用'],
+ ['特殊模式','渠道启用 / 禁用已覆盖'],
+ ['生效范围','确定后对之后进入出款流程的订单生效,已生成订单不变'],
+ ['性能','本期不设单独的性能要求,迁移、查询代付余额按现网同类功能的标准']]},
+_F:[
+ 'F1【P0】代付渠道列表与筛选:代付方式、代付平台、代付商户、渠道状态、渠道名称筛选;11 列;每页 10 / 50 / 80 / 100 条,默认 50 条 [[n:m_pay]]',
+ 'F2【P0】添加 / 编辑代付渠道:渠道名称、代付方式(提现大类)、代付平台、代付商户、代付额度、分层、渠道说明、渠道状态;校验与提示见模块 1 [[n:m_pay]]',
+ 'F3【P0】渠道启用 / 禁用:列表开关,禁用弹确认;禁用的渠道出款时跳过 [[n:m_pay]]',
+ 'F4【P1】删除渠道:在自动代付渠道里的不能删;其他弹确认后删除 [[n:m_pay]]',
+ 'F5【P1】查询代付余额:全部启用渠道或单行查询,失败显示「查询失败」 [[n:m_pay]]',
+ 'F6【P0】上线数据迁移:现网代付通道按「上线数据迁移」迁移成代付渠道 [[n:m_pay]]'],
+_DEV:[
+ '<strong>会员提款和后台出款是两套限制。</strong>大类单笔限额、提现限额表、最低出款只在会员提交时校验;代付渠道额度、分层、代付最大额度只在选出款渠道时判断,不能拿渠道额度去拦会员提交。',
+ '<strong>代付方式就是提现大类。</strong>渠道的代付方式、自动代付渠道分组、手动代付弹窗过滤都按订单所属大类对应,不再用现网的支付方式管理。',
+ '<strong>禁用和删除不同。</strong>禁用渠道保留在格子里、出款时跳过;删除前必须先从格子移除;自动下架只影响该格子,不改渠道状态,手动代付仍能选。',
+ '<strong>分层都是「不勾选 = 都不可用」。</strong>大类分层、渠道分层都一样;新增层级时各处都不自动勾选。',
+ '<strong>迁移按商户回滚重跑。</strong>一个商户要么全部迁完、要么整体回滚;全部商户迁移完成并核对通过后再切换上线,失败不自动关闭提现入口。']
+};
+document.querySelectorAll('[data-tbl]').forEach(function(w){var d=DOCT[w.dataset.tbl];if(!d)return;
+  w.innerHTML='<table class="dh-table-simple"><thead><tr>'+d.h.map(function(x){return '<th>'+x+'</th>'}).join('')+'</tr></thead><tbody>'+d.r.map(function(r){return '<tr>'+r.map(function(c){return '<td>'+T(c)+'</td>'}).join('')+'</tr>'}).join('')+'</tbody></table>'});
+$('fList').innerHTML=DOCT._F.map(function(x){return '<li>'+T(x)+'</li>'}).join('');
+$('devList').innerHTML=DOCT._DEV.map(function(x){return '<li>'+x+'</li>'}).join('');
+
+renderMenu();renderPay();
+})();
+
+</script>
+<script>
+(function(){var TIPS={
+ m_pay:['侧边栏 · 代付渠道管理','原：无。现网的代付通道在「代付商户管理」页维护（排序、三方通道号 / 通道名称 / 三方平台、通道说明、币种、单位、状态）。\n现：新增菜单「代付渠道管理」，按渠道维护代付方式（提现大类）、代付平台、代付商户、额度、分层、状态，可删除、查询余额；现网代付通道上线时迁到本页。「代付商户管理」菜单仍在，改为维护代付平台、代付商户。']
+};
+var box=document.getElementById('chgTip'),cur=null,pinned=false,ht=null;
+function esc(t){return t.replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c];});}
+function place(){if(!cur)return;var r=cur.getBoundingClientRect(),w=box.offsetWidth,h=box.offsetHeight,vw=document.documentElement.clientWidth,vh=innerHeight;if(r.bottom<0||r.top>vh||!r.width){hide();return;}var x=Math.min(Math.max(16,r.left),vw-w-16),y=r.bottom+6;if(y+h>vh-8)y=Math.max(8,r.top-h-6);box.style.left=x+'px';box.style.top=y+'px';}
+function show(el){var d=TIPS[el.getAttribute('data-ct')];if(!d)return;clearTimeout(ht);cur=el;var lab=el.textContent.trim();
+box.querySelector('.tt').innerHTML='<i class="'+(lab.indexOf('新增')>-1?'n':'')+'">'+esc(lab.indexOf('新增')>-1?'本期新增':'本期修改')+'</i>'+esc(d[0]);
+box.querySelector('.bd').innerHTML=d[1].split('\n').map(function(l){var m=l.match(/^(原|现)：/);return '<p>'+(m?'<b>'+m[0]+'</b>'+esc(l.slice(2)):esc(l))+'</p>';}).join('');
+box.style.display='block';place();}
+function hide(){box.style.display='none';cur=null;pinned=false;}
+function tipOf(t){return t&&t.closest?t.closest('[data-ct]'):null;}
+document.addEventListener('mouseover',function(e){var el=tipOf(e.target);if(el&&!pinned)show(el);else if(!el&&!pinned&&cur&&!(e.target.closest&&e.target.closest('#chgTip'))){clearTimeout(ht);ht=setTimeout(function(){if(!pinned)hide();},150);}});
+document.addEventListener('click',function(e){var el=tipOf(e.target);
+if(el){e.preventDefault();e.stopPropagation();show(el);pinned=box.style.display==='block';return;}
+if(e.target.closest&&e.target.closest('#chgTip')&&!e.target.closest('.x'))return;hide();},true);
+document.addEventListener('focusin',function(e){var el=tipOf(e.target);if(el)show(el);});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')hide();});
+addEventListener('scroll',place,true);addEventListener('resize',place);
+window.__TIPKEYS=Object.keys(TIPS);})();
+
+</script>
+</body></html>

@@ -1,0 +1,1390 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>提现管理改版</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* 文档壳:暖色纸感令牌;复刻区:Ant Design Vue 后台令牌 */
+:root{
+  --doc-paper:#faf8f4;--doc-paper-raised:#ffffff;--doc-ink:#211f1a;--doc-ink-soft:#5c584e;--doc-ink-faint:#8b8677;
+  --doc-line:#e4ded1;--doc-line-soft:#eee9de;--doc-accent:#a8481f;--doc-accent-soft:#f4e2d3;--doc-teal:#0d6d66;--doc-teal-soft:#dcefec;
+  --doc-p1:#a8481f;--doc-p1-soft:#f6e1d4;--doc-status-done-fg:#0d6d66;--doc-status-done-bg:#dcefec;--doc-status-open-fg:#8a7f5f;--doc-status-open-bg:#f1ecdc;
+  --shadow-card:0 1px 2px rgba(33,31,26,.06),0 4px 14px rgba(33,31,26,.06);
+  --f-serif:'Source Serif 4',Georgia,'Songti SC',serif;--f-sans:'IBM Plex Sans',-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;--f-mono:'IBM Plex Mono',Consolas,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --doc-paper:#18160f;--doc-paper-raised:#221f17;--doc-ink:#f1ece0;--doc-ink-soft:#c2bba8;--doc-ink-faint:#8f8877;--doc-line:#3b3627;--doc-line-soft:#2c2919;
+  --doc-accent:#e2925e;--doc-accent-soft:#3c2a1a;--doc-teal:#63c2b8;--doc-teal-soft:#183430;--doc-p1:#e2925e;--doc-p1-soft:#3c2a1a;
+  --doc-status-done-fg:#63c2b8;--doc-status-done-bg:#183430;--doc-status-open-fg:#cfc29a;--doc-status-open-bg:#2e2a1b;
+  --shadow-card:0 1px 2px rgba(0,0,0,.4),0 4px 14px rgba(0,0,0,.35);color-scheme:dark}}
+:root[data-theme="dark"]{
+  --doc-paper:#18160f;--doc-paper-raised:#221f17;--doc-ink:#f1ece0;--doc-ink-soft:#c2bba8;--doc-ink-faint:#8f8877;--doc-line:#3b3627;--doc-line-soft:#2c2919;
+  --doc-accent:#e2925e;--doc-accent-soft:#3c2a1a;--doc-teal:#63c2b8;--doc-teal-soft:#183430;--doc-p1:#e2925e;--doc-p1-soft:#3c2a1a;
+  --doc-status-done-fg:#63c2b8;--doc-status-done-bg:#183430;--doc-status-open-fg:#cfc29a;--doc-status-open-bg:#2e2a1b;
+  --shadow-card:0 1px 2px rgba(0,0,0,.4),0 4px 14px rgba(0,0,0,.35);color-scheme:dark}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--doc-paper);color:var(--doc-ink);font-family:var(--f-sans);font-size:14.5px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--doc-paper-raised)}
+h1,h2,h3{font-family:var(--f-serif);font-weight:600;text-wrap:balance;color:var(--doc-ink)}
+.mono{font-family:var(--f-mono)}
+button{font-family:inherit}
+:focus-visible{outline:2px solid var(--doc-teal);outline-offset:2px}
+
+/* 页头 */
+.dh-header{max-width:1360px;margin:0 auto;padding-block:28px 14px}
+.dh-header h1{font-size:30px;margin:0 0 8px;letter-spacing:.01em}
+.dh-meta{display:flex;flex-wrap:wrap;gap:6px 20px;color:var(--doc-ink-faint);font-size:13px}
+.dh-meta b{color:var(--doc-ink-soft);font-weight:500}
+.dh-navbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:var(--doc-paper-raised);border-top:1px solid var(--doc-line);border-bottom:1px solid var(--doc-line);
+  margin-left:calc(-1 * max(16px,env(safe-area-inset-left,0px)));margin-right:calc(-1 * max(16px,env(safe-area-inset-right,0px)))}
+.dh-navbar-inner{max-width:1360px;margin:0 auto;display:flex;gap:4px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));overflow-x:auto}
+.dh-primary-btn{background:none;border:0;border-bottom:2px solid transparent;padding:12px 16px 10px;color:var(--doc-ink-soft);font-size:15px;font-weight:600;cursor:pointer;white-space:nowrap;text-align:left}
+.dh-primary-btn small{display:block;font-size:11.5px;font-weight:400;color:var(--doc-ink-faint)}
+.dh-primary-btn.active{color:var(--doc-accent);border-bottom-color:var(--doc-accent)}
+.dh-wrap{max-width:1360px;margin:0 auto;padding-block:20px 64px}
+.dh-primary-panel{display:none}.dh-primary-panel.active{display:block}
+
+/* 需求文档二级 tab */
+.dh-tabs{position:sticky;top:calc(env(safe-area-inset-top,0px) + 62px);z-index:30;background:var(--doc-paper);display:flex;gap:2px;overflow-x:auto;border-bottom:1px solid var(--doc-line);margin-bottom:22px;padding-top:4px}
+.dh-tab{background:none;border:0;border-bottom:2px solid transparent;padding:10px 14px;color:var(--doc-ink-soft);font-size:14px;cursor:pointer;white-space:nowrap}
+.dh-tab .n{font-family:var(--f-mono);color:var(--doc-accent);margin-right:6px;font-size:12px}
+.dh-tab.active{color:var(--doc-ink);border-bottom-color:var(--doc-accent);font-weight:600}
+.dh-panel{display:none}.dh-panel.active{display:block}
+.dh-panel>h2{font-size:23px;margin:4px 0 14px}
+
+.req-block{max-width:1200px;margin:0 0 30px}
+.req-block h3{font-size:18px;margin:0 0 10px;padding-bottom:6px;border-bottom:1px solid var(--doc-line-soft)}
+.dh-prose{max-width:92ch;color:var(--doc-ink-soft)}
+.dh-prose p{margin:0 0 10px}.dh-prose strong{color:var(--doc-ink)}
+.dh-prose ol,.dh-prose ul{margin:0 0 10px;padding-left:22px}.dh-prose li{margin-bottom:6px}
+.dh-callout{max-width:1200px;border-left:3px solid var(--doc-teal);background:var(--doc-paper-raised);padding:10px 14px;margin:12px 0;color:var(--doc-ink-soft);font-size:13.5px;box-shadow:var(--shadow-card);border-radius:0 6px 6px 0}
+.dh-callout.warn{border-left-color:var(--doc-p1)}
+.dh-callout strong{color:var(--doc-ink)}
+
+.tbl-wrap{overflow-x:auto;max-width:1200px;margin:10px 0 14px}
+.dh-table-simple{width:100%;min-width:560px;border-collapse:separate;border-spacing:0;background:var(--doc-paper-raised);border:1px solid var(--doc-line);border-radius:8px;overflow:hidden;font-size:13.5px;box-shadow:var(--shadow-card)}
+.dh-table-simple th,.dh-table-simple td{padding:9px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--doc-line-soft);overflow-wrap:anywhere}
+.dh-table-simple th{background:var(--doc-line-soft);font-weight:600;color:var(--doc-ink)}
+.dh-table-simple td{color:var(--doc-ink-soft)}
+.dh-table-simple tr:last-child td{border-bottom:0}
+.dh-table-simple td:first-child,.dh-table-simple th:first-child{min-width:7em;max-width:34em;color:var(--doc-ink)}
+.dh-table-simple .code{font-family:var(--f-mono);font-size:12.5px;color:var(--doc-accent);white-space:nowrap}
+.tag-new{display:inline-block;margin-left:6px;font-size:10.5px;background:var(--doc-accent);color:#fff;border-radius:3px;padding:0 5px;line-height:17px;vertical-align:1px;font-family:var(--f-sans);font-weight:500}
+
+/* 流程图 */
+.dh-flow{max-width:1200px;background:var(--doc-paper-raised);border:1px solid var(--doc-line);border-radius:8px;padding:16px 16px 12px;margin:12px 0 16px;box-shadow:var(--shadow-card);cursor:zoom-in}
+.flow-diagram{display:flex;flex-wrap:wrap;align-items:center;gap:2px}
+.flow-step{background:var(--doc-paper);border:1px solid var(--doc-line);border-radius:6px;padding:8px 12px;font-size:12.5px;line-height:1.45;text-align:center;max-width:200px;color:var(--doc-ink)}
+.flow-step .sub{display:block;font-size:11px;color:var(--doc-ink-faint);margin-top:2px}
+.flow-arrow{color:var(--doc-ink-faint);font-size:15px;padding:0 4px}
+.flow-branches{display:flex;flex-direction:column;gap:7px;margin-top:10px;padding-left:10px;border-left:2px solid var(--doc-line)}
+.flow-branches.first{margin-top:0;margin-bottom:12px}
+.flow-branch{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12.5px;color:var(--doc-ink-soft)}
+.flow-branch .cond{color:var(--doc-ink)}
+.flow-branch .arr{color:var(--doc-ink-faint)}
+.flow-branch .result{font-weight:600;padding:2px 10px;border-radius:100px;font-size:12px}
+.flow-branch .result.good{color:var(--doc-status-done-fg);background:var(--doc-status-done-bg)}
+.flow-branch .result.bad{color:var(--doc-p1);background:var(--doc-p1-soft)}
+.flow-branch .result.neutral{color:var(--doc-ink-soft);background:var(--doc-line-soft)}
+.cap{font-size:12px;color:var(--doc-ink-faint);margin-top:10px}
+.dh-flow .cap::before,.dh-mind .cap::before{content:"🔍 "}
+
+/* 示意图 */
+.dh-illustration{margin:14px 0;max-width:1200px;overflow-x:auto}
+.illus-list{display:flex;flex-wrap:wrap;align-items:center;gap:6px 0}
+.illus-item{background:var(--doc-paper-raised);border:1px solid var(--doc-line);border-radius:6px;padding:8px 14px;font-size:12.5px;color:var(--doc-ink-soft);white-space:nowrap}
+.illus-item.new{border-color:var(--doc-accent);color:var(--doc-accent);background:var(--doc-accent-soft);font-weight:600}
+.illus-item .tag{display:inline-block;margin-left:6px;font-size:10px;background:var(--doc-accent);color:#fff;border-radius:3px;padding:0 4px;vertical-align:1px}
+.illus-sep{width:16px;height:1px;background:var(--doc-line);margin:0 2px;flex:none}
+
+/* 功能结构图 */
+.dh-mind{max-width:1200px;background:var(--doc-paper-raised);border:1px solid var(--doc-line);border-radius:8px;padding:18px 16px 12px;margin:6px 0 22px;box-shadow:var(--shadow-card);cursor:zoom-in;overflow-x:auto}
+.mm{display:flex;align-items:center}
+.mm-root{background:var(--doc-accent);color:#fff;padding:10px 16px;border-radius:6px;font-weight:600;white-space:nowrap;font-size:14px}
+.mm-branches{display:flex;flex-direction:column;gap:10px;margin-left:28px;position:relative;padding-left:18px;border-left:1px solid var(--doc-line)}
+.mm-branches::before{content:"";position:absolute;left:-29px;top:50%;width:28px;border-top:1px solid var(--doc-line)}
+.mm-b{display:flex;align-items:center;gap:12px;position:relative}
+.mm-b::before{content:"";position:absolute;left:-18px;top:50%;width:18px;border-top:1px solid var(--doc-line)}
+.mm-node{border:1px solid var(--doc-accent);color:var(--doc-accent);background:var(--doc-accent-soft);border-radius:6px;padding:5px 12px;font-weight:600;white-space:nowrap;font-size:13px;min-width:84px;text-align:center}
+.mm-leaves{display:flex;flex-wrap:wrap;gap:6px}
+.mm-leaf{border:1px solid var(--doc-line);background:var(--doc-paper);border-radius:4px;padding:4px 10px;font-size:12.5px;color:var(--doc-ink-soft)}
+@media (max-width:720px){
+  .mm{flex-direction:column;align-items:flex-start;gap:12px}
+  .mm-branches{margin-left:10px}.mm-branches::before{display:none}
+  .mm-b{flex-direction:column;align-items:flex-start;gap:6px}
+}
+
+/* lightbox */
+.dh-lightbox{position:fixed;inset:0;z-index:200;background:rgba(20,18,12,.72);display:none;align-items:center;justify-content:center;padding:32px max(16px,env(safe-area-inset-left,0px))}
+.dh-lightbox.open{display:flex}
+.dh-lightbox-body .dh-flow,.dh-lightbox-body .dh-mind{max-width:min(94vw,1300px);max-height:calc(100vh - 64px);overflow:auto;box-shadow:0 12px 40px rgba(0,0,0,.4);cursor:zoom-out;margin:0}
+.dh-lightbox-body .dh-flow .flow-step{font-size:16px;padding:12px 18px;max-width:260px}
+.dh-lightbox-body .dh-flow .flow-arrow{font-size:20px}
+.dh-lightbox-body .dh-flow .flow-branch{font-size:15px}
+.dh-lightbox-body .mm-leaf{font-size:15px}.dh-lightbox-body .mm-node{font-size:15px}
+
+.proto-jump{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--doc-teal);color:var(--doc-teal);background:var(--doc-teal-soft);border-radius:100px;padding:5px 14px;font-size:13px;cursor:pointer;margin:2px 0 14px}
+
+/* 规则演示 */
+.sim{max-width:1200px;background:var(--doc-paper-raised);border:1px solid var(--doc-line);border-radius:8px;padding:16px;box-shadow:var(--shadow-card);margin:12px 0 18px}
+.sim-row{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:flex-end;margin-bottom:14px}
+.sim-row label{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--doc-ink-faint)}
+.sim-row select{font:inherit;font-size:13.5px;padding:6px 8px;border:1px solid var(--doc-line);border-radius:6px;background:var(--doc-paper);color:var(--doc-ink);min-width:150px;max-width:100%}
+.sim-out{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.sim-card{border:1px solid var(--doc-line);border-radius:6px;padding:10px 12px;background:var(--doc-paper);min-width:0}
+.sim-card .nm{font-weight:600;color:var(--doc-ink);font-size:13.5px}
+.sim-card .st{display:inline-block;margin-top:6px;font-size:12px;font-weight:600;padding:1px 10px;border-radius:100px}
+.sim-card .st.ok{color:var(--doc-status-done-fg);background:var(--doc-status-done-bg)}
+.sim-card .st.no{color:var(--doc-p1);background:var(--doc-p1-soft)}
+.sim-card .why{font-size:12px;color:var(--doc-ink-faint);margin-top:4px}
+
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;font-size:13px;color:var(--doc-ink-soft);margin:0 0 12px}
+.legend .lg-sw{display:inline-block;width:14px;height:14px;border-left:3px solid #fa8c16;background:#fff7e6;vertical-align:-2px;margin-right:6px}
+.proto-scroll{overflow-x:auto;border-radius:10px}
+
+/* ================= 复刻区 ================= */
+.proto-window,.pw-layer{
+  --primary:#1890ff;--primary-hover:#40a9ff;--primary-active:#096dd9;--primary-soft:#e6f7ff;--danger:#ff4d4f;--success:#52c41a;
+  --border:#d9d9d9;--split:#f0f0f0;--th-bg:#fafafa;--page-bg:#f0f2f5;--text-primary:rgba(0,0,0,.85);--text-secondary:rgba(0,0,0,.45);--text-ph:#bfbfbf;
+  --disabled-bg:#f5f5f5;--disabled-text:rgba(0,0,0,.25);--sider:#001529;--sider-sub:#000c17;--sider-text:rgba(255,255,255,.65);
+  --mark:#fa8c16;--mark-bg:#fff7e6;
+  color-scheme:light;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans","PingFang SC","Microsoft YaHei",sans-serif;font-size:14px;color:var(--text-primary);line-height:1.5715}
+.proto-window{min-width:1240px;border:1px solid var(--doc-line);border-radius:10px;overflow:hidden;box-shadow:0 2px 4px rgba(33,31,26,.08),0 12px 32px rgba(33,31,26,.10);background:var(--page-bg);display:flex;height:820px;position:relative}
+.sider{width:210px;flex:none;background:var(--sider);color:var(--sider-text);overflow-y:auto}
+.logo{height:48px;display:flex;align-items:center;gap:10px;padding:0 14px;color:#fff;font-weight:600;font-size:16px}
+.logo .badge{width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#5d7fa8,#1f3550);border:2px solid #c9a74e;display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:700;color:#fff;letter-spacing:.02em}
+.menu{list-style:none;margin:0;padding:0}
+.mi>.mt{height:42px;display:flex;align-items:center;gap:8px;padding:0 16px 0 14px;cursor:pointer;font-size:14px}
+.mi>.mt:hover{color:#fff}
+.mi>.mt .ic{width:14px;height:14px;opacity:.85;flex:none}
+.mi>.mt .ar{margin-left:auto;font-size:10px;transition:transform .2s}
+.mi.open>.mt{color:#fff}.mi.open>.mt .ar{transform:rotate(180deg)}
+.mi .subs{list-style:none;margin:0;padding:0;background:var(--sider-sub);display:none}
+.mi.open .subs{display:block}
+.subs li{height:42px;line-height:42px;padding-left:34px;font-size:14px;cursor:default}
+.subs li.cur{background:var(--primary);color:#fff;cursor:pointer}
+.mainc{flex:1;min-width:0;display:flex;flex-direction:column}
+.phdr{height:48px;background:#fff;display:flex;align-items:center;padding:0 16px;gap:12px;box-shadow:0 1px 4px rgba(0,21,41,.08);flex:none}
+.phdr .crumb{color:var(--text-secondary);font-size:14px}.phdr .crumb b{color:var(--text-secondary);font-weight:400}
+.phdr .right{margin-left:auto;display:flex;align-items:center;gap:18px;color:var(--text-secondary);font-size:13px}
+.phdr .user{color:var(--text-primary);font-size:15px}
+.phdr .av{width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,#8fb98a,#c8a46b)}
+.ptabs{height:32px;background:#fff;border-bottom:1px solid var(--split);display:flex;align-items:flex-end;padding:0 6px;flex:none}
+.ptabs span{background:var(--primary);color:#fff;font-size:12px;padding:3px 12px;border-radius:2px 2px 0 0}
+.pcont{flex:1;overflow:auto;padding:14px 14px 18px}
+.card{background:#fff;border-radius:2px;padding:0 16px 16px}
+.itabs{display:flex;gap:2px;padding-top:14px;border-bottom:1px solid var(--split);margin-bottom:18px}
+.itabs button{background:#fafafa;border:1px solid var(--split);border-bottom:0;padding:7px 14px;font-size:14px;color:var(--text-primary);cursor:pointer;border-radius:2px 2px 0 0}
+.itabs button.on{background:#fff;color:var(--primary);margin-bottom:-1px;border-bottom:1px solid #fff}
+.filters{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start}
+.f-in,.f-sel{height:32px;border:1px solid var(--border);border-radius:2px;padding:0 11px;font-size:14px;color:var(--text-primary);background:#fff;font-family:inherit}
+.f-in::placeholder{color:var(--text-ph)}
+.f-range{display:flex;align-items:center;height:32px;border:1px solid var(--border);border-radius:2px;padding:0 11px;color:var(--text-ph);gap:12px;width:372px;font-size:14px;white-space:nowrap}
+.f-range .cal{margin-left:auto}
+.tz{color:var(--danger);font-size:12px;margin-top:4px}
+.f-btns{margin-left:auto;display:flex;gap:8px}
+.btn{height:32px;padding:0 15px;border-radius:2px;border:1px solid var(--border);background:#fff;color:var(--text-primary);font-size:14px;cursor:pointer;font-family:inherit;white-space:nowrap}
+.btn.pri{background:var(--primary);border-color:var(--primary);color:#fff}
+.btn.pri:hover{background:var(--primary-hover);border-color:var(--primary-hover)}
+.btn.sm{height:24px;padding:0 7px;font-size:13px}
+.toolbar{display:flex;justify-content:flex-end;align-items:center;gap:8px;margin:28px 0 10px}
+.toolbar .icons{display:flex;gap:12px;margin-left:10px;color:var(--text-primary);font-size:16px}
+.tblbox{overflow-x:auto;border:1px solid var(--split)}
+table.dt{border-collapse:collapse;width:max-content;min-width:100%;font-size:14px}
+table.dt th{background:var(--th-bg);font-weight:500;padding:12px 8px;border-bottom:1px solid var(--split);border-right:1px solid var(--split);text-align:center;white-space:nowrap}
+table.dt td{padding:12px 8px;border-bottom:1px solid var(--split);border-right:1px solid var(--split);text-align:center;vertical-align:middle}
+table.dt td.wrap{white-space:normal;max-width:84px;word-break:break-all;line-height:1.55;font-size:13px}
+table.dt td.op{position:sticky;right:0;background:#fff;box-shadow:-4px 0 6px rgba(0,0,0,.04)}
+table.dt th.op{position:sticky;right:0;z-index:1}
+table.dt .lnk{color:var(--primary);white-space:nowrap}
+table.dt th.mk{background:var(--mark-bg);box-shadow:inset 3px 0 0 var(--mark)}
+table.dt td.mk{background:#fffbf3;box-shadow:inset 3px 0 0 var(--mark)}
+.th-tip{display:inline-block;width:14px;height:14px;border:1px solid var(--text-secondary);border-radius:50%;font-size:10px;line-height:12px;text-align:center;color:var(--text-secondary);margin-left:4px;vertical-align:1px;cursor:pointer;font-style:normal;font-weight:400}
+[data-ct]{cursor:help}
+[data-ct]:hover,[data-ct]:focus{filter:brightness(1.12);text-decoration:underline dotted;outline:none}
+#chgTip{position:fixed;z-index:9999;max-width:340px;width:calc(100vw - 32px);box-sizing:border-box;background:#1f2433;color:#eef1f7;border-radius:8px;padding:12px 14px;font-size:13px;line-height:1.65;box-shadow:0 8px 28px rgba(0,0,0,.28);display:none;text-align:left;font-weight:400;white-space:normal;font-family:var(--f-sans)}
+#chgTip .tt{font-weight:600;font-size:13px;margin-bottom:6px;display:flex;align-items:center;gap:8px;padding-right:18px}
+#chgTip .tt i{font-style:normal;font-size:11px;padding:1px 6px;border-radius:3px;background:#ff8a00;color:#fff;font-weight:500;white-space:nowrap}
+#chgTip .tt i.n{background:#19be6b}
+#chgTip p{margin:0 0 4px;white-space:pre-wrap}
+#chgTip p b{color:#ffcf70;font-weight:500}
+#chgTip .x{position:absolute;right:8px;top:6px;cursor:pointer;color:#9aa3b5;font-size:16px;line-height:1;background:none;border:0;padding:2px}
+.sider .mk-tag,.itabs .mk-tag{margin-left:6px}
+.mk-tag{display:inline-block;font-size:10px;line-height:15px;padding:0 4px;border-radius:2px;background:var(--mark);color:#fff;margin-left:4px;vertical-align:1px;font-weight:400}
+.st-tag{display:inline-block;font-size:12px;padding:0 7px;line-height:20px;border-radius:2px;border:1px solid #b7eb8f;background:#f6ffed;color:#52c41a}
+.st-tag.off{border-color:#ffccc7;background:#fff2f0;color:var(--danger)}
+.no{color:var(--danger)}
+.pager{display:flex;justify-content:flex-end;align-items:center;gap:10px;margin-top:14px;font-size:14px}
+.pager .pg{width:24px;height:24px;line-height:22px;text-align:center;border:1px solid var(--primary);background:var(--primary);color:#fff;border-radius:2px;font-size:13px}
+.pager .sz{border:1px solid var(--border);padding:1px 8px;border-radius:2px;font-size:13px}
+.placeholder{padding:60px 0;text-align:center;color:var(--text-secondary)}
+
+/* 抽屉 */
+.pw-mask{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:100;display:none}
+.pw-mask.open{display:block}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(1180px,100vw);background:#fff;z-index:101;transform:translateX(100%);transition:transform .25s ease;display:flex;flex-direction:column;box-shadow:-6px 0 16px rgba(0,0,0,.08)}
+.drawer.open{transform:none}
+.dr-hd{height:55px;flex:none;display:flex;align-items:center;gap:14px;padding:0 24px;padding-top:env(safe-area-inset-top,0px);border-bottom:1px solid var(--split);font-size:16px;font-weight:500}
+.dr-hd .x{background:none;border:0;font-size:18px;color:var(--text-secondary);cursor:pointer;padding:0}
+.dr-bd{flex:1;overflow:auto;padding:14px 24px 20px 0}
+.dr-ft{flex:none;border-top:1px solid var(--split);padding:10px 24px;padding-bottom:calc(10px + env(safe-area-inset-bottom,0px));display:flex;justify-content:flex-end;gap:8px}
+.frm{display:grid;grid-template-columns:1fr 1fr;column-gap:16px;min-width:900px}
+.fi{display:flex;align-items:flex-start;margin-bottom:12px;min-width:0}
+.fi.full{grid-column:1 / -1}
+.fi>label{flex:none;width:140px;text-align:right;padding-right:8px;line-height:32px;color:var(--text-primary);white-space:nowrap}
+.fi>label .req{color:var(--danger);margin-right:4px;font-family:SimSun,sans-serif}
+.fi>label .info{display:inline-block;width:13px;height:13px;border:1px solid var(--text-secondary);border-radius:50%;font-size:9px;line-height:11px;text-align:center;color:var(--text-secondary);margin-left:4px;vertical-align:1px;cursor:help;font-style:normal}
+.fc{flex:1;min-width:0}
+.fc input[type=text],.fc select,.fc textarea{width:100%;height:32px;border:1px solid var(--border);border-radius:2px;padding:4px 11px;font-size:14px;font-family:inherit;color:var(--text-primary);background:#fff}
+.fc input[type=text]::placeholder,.fc textarea::placeholder{color:var(--text-ph)}
+.fc input[type=text]:focus,.fc select:focus,.fc textarea:focus{outline:0;border-color:var(--primary-hover);box-shadow:0 0 0 2px rgba(24,144,255,.2)}
+.fc input:disabled{background:var(--disabled-bg);color:var(--disabled-text)}
+.fc select.ph{color:var(--text-ph)}
+.fc textarea{height:auto;min-height:102px;resize:vertical;line-height:1.5}
+.suffix{display:flex}.suffix input{border-radius:2px 0 0 2px!important}
+.suffix span{border:1px solid var(--border);border-left:0;background:#fafafa;padding:0 11px;line-height:30px;border-radius:0 2px 2px 0}
+.err{color:var(--danger);font-size:14px;line-height:1.5;min-height:0;display:none}
+.fi.has-err .err{display:block}
+.fi.has-err input[type=text],.fi.has-err select{border-color:var(--danger)}
+.extra{color:var(--danger);font-size:13px;margin-top:2px}
+.cnt{text-align:right;color:var(--text-secondary);font-size:13px}
+.cbg{display:flex;flex-wrap:wrap;gap:3px 0;padding-top:5px}
+.cb{display:inline-flex;align-items:center;gap:8px;margin-right:14px;cursor:pointer;line-height:22px;user-select:none;white-space:nowrap}
+.cb .bx{width:16px;height:16px;border:1px solid var(--border);border-radius:2px;background:#fff;position:relative;flex:none}
+.cb.on .bx{background:var(--primary);border-color:var(--primary)}
+.cb.on .bx::after{content:"";position:absolute;left:4.5px;top:1.5px;width:4px;height:8px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.cb.half .bx::after{content:"";position:absolute;left:3px;top:3px;width:8px;height:8px;background:var(--primary)}
+.cb:hover .bx{border-color:var(--primary)}
+.cbg.vip .cb{min-width:62px;margin-right:10px}
+.tier-note{color:var(--text-secondary);font-size:12px;margin-top:4px}
+.tier-all{padding-top:5px;margin-bottom:6px}
+.fi.mk{background:var(--mark-bg);box-shadow:inset 3px 0 0 var(--mark);padding:8px 0;border-radius:2px}
+.fi.mk>label{padding-left:8px}
+.sw{display:inline-flex;align-items:center;height:22px;min-width:44px;border-radius:100px;background:rgba(0,0,0,.25);color:#fff;font-size:12px;cursor:pointer;position:relative;padding:0 7px 0 25px;margin-top:5px;border:0;font-family:inherit}
+.sw::before{content:"";position:absolute;left:2px;top:2px;width:18px;height:18px;border-radius:50%;background:#fff;transition:left .2s}
+.sw.on{background:var(--primary);padding:0 25px 0 7px}
+.sw.on::before{left:calc(100% - 20px)}
+.tipbox{position:fixed;z-index:120;background:rgba(0,0,0,.75);color:#fff;font-size:13px;padding:6px 8px;border-radius:2px;pointer-events:none;display:none;max-width:280px}
+.toast{position:fixed;left:50%;top:calc(24px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:130;background:var(--doc-paper-raised);color:var(--doc-ink);border:1px solid var(--doc-line);border-left:3px solid var(--doc-teal);box-shadow:var(--shadow-card);padding:9px 14px;border-radius:6px;font-family:var(--f-sans);font-size:13.5px;display:none;max-width:calc(100vw - 32px)}
+.toast a{color:var(--doc-teal);cursor:pointer;margin-left:8px;text-decoration:underline}
+@media (prefers-reduced-motion:reduce){.drawer,.sw::before,.mi>.mt .ar{transition:none}}
+
+/* ===== 本原型补充 ===== */
+.proto-window{height:860px}
+.mk-tag.new{background:#52c41a}.mk-tag.mod{background:#fa8c16}
+.mk-tag{cursor:help}
+.legend .lg-sw.n{border-left-color:#52c41a;background:#f6ffed}
+table.dt th.mk-new{background:#f6ffed;box-shadow:inset 3px 0 0 #52c41a}
+table.dt th.mk-mod{background:var(--mark-bg);box-shadow:inset 3px 0 0 var(--mark)}
+table.dt td.mk-new{background:#fbfff7}
+table.dt td.mk-mod{background:#fffbf3}
+.fi.mk-new{background:#f6ffed;box-shadow:inset 3px 0 0 #52c41a;padding:8px 0;border-radius:2px}
+.fi.mk-mod{background:var(--mark-bg);box-shadow:inset 3px 0 0 var(--mark);padding:8px 0;border-radius:2px}
+.fi.mk-new>label,.fi.mk-mod>label{padding-left:8px}
+.fi>label .mk-tag{margin-left:4px}
+.f-item{display:flex;align-items:center;gap:6px;font-size:14px;white-space:nowrap}
+.f-item.mk-new{background:#f6ffed;box-shadow:inset 0 -2px 0 #52c41a;padding:2px 4px}
+.f-item.mk-mod{background:var(--mark-bg);box-shadow:inset 0 -2px 0 var(--mark);padding:2px 4px}
+.rdg{display:inline-flex;flex-wrap:wrap;gap:4px 16px;align-items:center;line-height:32px}
+.rd{display:inline-flex;align-items:center;gap:6px;cursor:pointer;user-select:none;white-space:nowrap}
+.rd .o{width:16px;height:16px;border:1px solid var(--border);border-radius:50%;background:#fff;position:relative;flex:none}
+.rd.on .o{border-color:var(--primary)}
+.rd.on .o::after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--primary)}
+.rd.dis{cursor:not-allowed;color:var(--disabled-text)}
+.warn-red{color:var(--danger);font-size:13px}
+.toolbar2{display:flex;align-items:center;gap:8px;margin:18px 0 10px;flex-wrap:wrap}
+.toolbar2 .sp{flex:1}
+.ic-btn{background:none;border:0;color:var(--primary);cursor:pointer;font-size:15px;padding:0 5px;font-family:inherit}
+.ic-btn.del{color:var(--danger)}
+.ic-btn:disabled{color:var(--disabled-text);cursor:not-allowed}
+.bal{display:inline-flex;align-items:center;gap:6px}
+.bal .rf{color:var(--primary);cursor:pointer;font-size:13px}
+.bal .fail{color:var(--danger)}
+.sw.sm{height:20px;min-width:40px;font-size:11px;margin-top:0;padding:0 6px 0 22px}
+.sw.sm::before{width:16px;height:16px}
+.sw.sm.on{padding:0 22px 0 6px}.sw.sm.on::before{left:calc(100% - 18px)}
+.sw.dis{opacity:.45;cursor:not-allowed}
+.btn.org{background:#fa8c16;border-color:#fa8c16;color:#fff}
+.btn.grn{background:#52c41a;border-color:#52c41a;color:#fff}
+.btn.sm2{height:26px;padding:0 10px;font-size:13px}
+.btn:disabled{background:var(--disabled-bg);color:var(--disabled-text);border-color:var(--border);cursor:not-allowed}
+.wd-top{display:flex;justify-content:flex-end;gap:8px;align-items:center;margin:16px 0 6px;flex-wrap:wrap}
+.entry-off{background:#fff2f0;border:1px solid #ffccc7;color:var(--danger);padding:8px 12px;margin-top:14px;font-size:13px}
+.cat-hd{display:flex;align-items:center;gap:10px;margin:18px 0 10px;flex-wrap:wrap}
+.cat-hd .nm{font-weight:600;font-size:15px}
+.cat-hd .meta{color:var(--text-primary);font-size:13px}
+.cat-hd .on{color:#52c41a}.cat-hd .off{color:var(--danger)}
+.m-ico{display:inline-flex;width:26px;height:26px;border-radius:6px;background:#e6f7ff;color:#1890ff;font-size:10px;font-weight:700;align-items:center;justify-content:center}
+.pw-note{color:var(--text-secondary);font-size:12px;margin-top:10px}
+/* 居中弹窗 */
+.modal-mask{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:110;display:none;align-items:flex-start;justify-content:center;padding:48px 12px;overflow:auto}
+.modal-mask.open{display:flex}
+.modal-box{background:#fff;border-radius:2px;width:min(var(--mw,760px),100%);box-shadow:0 6px 16px rgba(0,0,0,.08),0 9px 28px rgba(0,0,0,.05);display:flex;flex-direction:column;max-height:calc(100vh - 96px)}
+.modal-hd{padding:16px 24px;border-bottom:1px solid var(--split);font-size:16px;font-weight:500;display:flex;align-items:center;gap:8px}
+.modal-hd .x{margin-left:auto;background:none;border:0;font-size:18px;color:var(--text-secondary);cursor:pointer}
+.modal-bd{padding:20px 24px 8px;overflow:auto;flex:1}
+.modal-ft{padding:10px 16px;border-top:1px solid var(--split);display:flex;justify-content:flex-end;gap:8px}
+.mfrm .fi>label{width:210px;white-space:normal;line-height:1.4;padding-top:6px;text-align:right}
+.mfrm .fi .fc{padding-top:0}
+.mfrm .fc input[type=text]{max-width:320px}
+.mfrm .fc textarea{max-width:460px}
+.rng{display:flex;align-items:center;gap:8px;max-width:420px}
+.rng input{flex:1}
+.sec-bar{background:#f0f0f0;padding:8px 12px;margin:8px 0 14px;font-size:13.5px;color:var(--text-primary);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.hint{color:var(--text-secondary);font-size:12.5px;margin-top:4px;line-height:1.5}
+.hint.red{color:var(--danger)}
+.ltbl{border-collapse:collapse;font-size:13px;width:100%;max-width:640px}
+.ltbl th,.ltbl td{border:1px solid var(--split);padding:5px 6px;text-align:center}
+.ltbl th{background:var(--th-bg);font-weight:500}
+.ltbl input{width:100%;min-width:60px;height:28px;border:1px solid var(--border);border-radius:2px;padding:0 6px;font-family:inherit;font-size:13px}
+.ltbl input:disabled{background:var(--disabled-bg);color:var(--disabled-text)}
+.ltbl select{height:28px;border:1px solid var(--border);border-radius:2px;font-family:inherit;font-size:13px;width:100%}
+.lscroll{max-height:300px;overflow:auto;border:1px solid var(--split)}
+.lscroll .ltbl{max-width:none}
+.lscroll .ltbl th{position:sticky;top:0;z-index:1}
+.seg{display:inline-flex}
+.seg button{height:30px;padding:0 14px;border:1px solid var(--border);background:#fff;cursor:pointer;font-family:inherit;font-size:13.5px}
+.seg button+button{border-left:0}
+.seg button.on{background:var(--primary);border-color:var(--primary);color:#fff}
+.use-tag{display:inline-block;font-size:12px;background:#f0f5ff;border:1px solid #d6e4ff;color:#2f54eb;padding:0 8px;line-height:22px;margin-left:8px}
+.lim-info{display:flex;align-items:center;gap:10px;background:#e6f7ff;border:1px solid #91d5ff;padding:8px 12px;margin:10px 0;font-size:13px;flex-wrap:wrap}
+.lim-info .sp{flex:1;min-width:120px}
+.slot-grp{margin-bottom:12px}
+.slot-grp .gname{font-weight:600;margin:4px 0 6px}
+.fee-row td{white-space:nowrap}
+.lnk2{color:var(--primary);cursor:pointer;font-size:13px;background:none;border:0;padding:0;font-family:inherit}
+.cbg.tiers .cb{min-width:120px}
+.fi .err2{color:var(--danger);font-size:13px;margin-top:2px;display:none}
+.fi.has-err .err2{display:block}
+.fi.has-err input[type=text]{border-color:var(--danger)}
+.cfm-txt{font-size:14px;line-height:1.7;padding:4px 0 12px;display:flex;gap:10px}
+.cfm-txt .q{color:#faad14;font-size:20px;line-height:1.2}
+.tg{display:inline-block;font-size:11px;line-height:18px;padding:0 6px;border-radius:3px;color:#fff;white-space:nowrap;cursor:help;font-family:var(--f-sans)}
+.tg.n{background:#3f9b2c}.tg.m{background:var(--doc-accent)}.tg.d{background:#8b8677;cursor:default}
+.dh-table-simple td .tg{margin-right:4px}
+.mm-leaf .tg{margin-left:4px;font-size:10px;line-height:16px;padding:0 4px}
+@media (max-width:720px){.mfrm .fi{flex-direction:column}.mfrm .fi>label{width:auto;text-align:left;padding-left:0}}
+.rs-wrap{position:relative;display:inline-block}
+.rs-box{display:inline-flex;align-items:center;justify-content:space-between;width:190px;height:32px;padding:0 10px;border:1px solid var(--border,#d9d9d9);border-radius:2px;background:#fff;cursor:pointer;box-sizing:border-box}
+.rs-box .rs-v{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rs-box .rs-ar{color:#bbb;font-size:12px;margin-left:6px}
+.rs-pop{display:none;position:absolute;left:0;top:34px;z-index:30;background:#fff;border:1px solid #eee;box-shadow:0 3px 12px rgba(0,0,0,.15);border-radius:2px;max-height:280px;overflow-y:auto;overflow-x:hidden;width:max-content;min-width:190px;padding:4px 18px 4px 0}
+.rs-pop.open{display:block}.rs-op{padding:5px 12px;cursor:pointer;white-space:nowrap;line-height:22px}.rs-op:hover{background:#f5f7fa}
+
+/* ===== 页面与弹窗样式规格 ===== */
+.proto-window,.pw-layer{--primary:#0960bd;--primary-hover:#0a6cd5;--primary-active:#084f9c;--primary-soft:#e7eff9;--text-primary:rgba(0,0,0,.88);--border:#d9d9d9}
+.btn{border-radius:6px}
+.btn.sm2{height:24px;padding:0 7px;font-size:14px;border-radius:4px}
+.btn.org{background:#ff5d34;border-color:#ff5d34;color:#fff}
+.btn.grn{background:#008000;border-color:#008000;color:#fff}
+.f-in,.f-sel,.fc input[type=text],.fc select,.fc textarea,.ltbl input,.ltbl select,.rs-box,.slot2 select{border-radius:6px}
+.fc input[type=text]:focus,.fc select:focus,.fc textarea:focus{box-shadow:0 0 0 2px rgba(9,96,189,.2)}
+.cb .bx{border-radius:4px}
+.tblbox{border-radius:8px 8px 0 0}
+table.dt th{font-weight:600}
+table.dt tbody tr:nth-child(even) td{background:#fafafa}
+.pager .pg{background:#fff;color:var(--text-primary);border-color:var(--primary);border-radius:6px}
+.pager .sz{border-radius:6px}
+.warn-red{color:#ef4444;font-size:14px;font-weight:700}
+.ic-btn{font-size:16px}
+.ic-btn.del{color:#ff7875}
+.ic-btn+.ic-btn{border-left:1px solid #e5e5e5;margin-left:2px;padding-left:8px}
+.cat-hd .nm{font-size:14px;font-weight:700}
+.cat-hd .meta{font-size:14px}
+.cat-hd .on{color:#008000}.cat-hd .off{color:#f00}
+.sw.sm{height:22px;min-width:57px;font-size:12px}
+.modal-box{border-radius:8px}
+.modal-hd{font-weight:600;border-bottom-color:#eee}
+.modal-ft{justify-content:center;border-top-color:#eee;padding:12px 16px}
+.mfrm .fi{margin-bottom:24px}
+.mfrm .fi>label{width:var(--lw,180px);font-size:14px;color:var(--text-primary)}
+.mfrm .fi .fc{max-width:var(--cw,none)}
+.fi>label .lt{white-space:nowrap}
+.mfrm .fc input[type=text],.mfrm .fc textarea{max-width:none}
+.mfrm .rng{max-width:none}
+.modal-box .hint,.modal-box .hint.red{color:#f00;font-size:14px}
+.modal-box .sw:not(.txt){font-size:0;min-width:44px;width:44px;padding:0}
+.modal-box .sw.txt{min-width:44px}
+.sec-bar{background:#e6e6e6;padding:10px;font-size:14px;margin:0 0 24px}
+.info-i{display:inline-flex;align-items:center;justify-content:center;width:14px;height:14px;border:1px solid rgba(0,0,0,.45);border-radius:50%;font-size:10px;line-height:1;color:rgba(0,0,0,.45);margin:0 4px;cursor:help;font-style:normal;font-weight:400;vertical-align:-1px;flex:none}
+#infoTip{position:fixed;z-index:9998;max-width:420px;background:rgba(0,0,0,.85);color:#fff;font-size:14px;line-height:1.57;padding:6px 8px;border-radius:6px;white-space:pre-line;pointer-events:none;display:none;box-shadow:0 6px 16px rgba(0,0,0,.08)}
+.slot2{border-collapse:collapse}
+.slot2 th{font-weight:400;padding:0 0 14px;text-align:center;white-space:nowrap}
+.slot2 td{padding:0 0 16px}
+.slot2 select{height:32px;border:1px solid var(--border);background:#fff;font-family:inherit;font-size:14px;padding:0 8px;color:var(--text-primary)}
+.slot2 td:first-child select{width:180px}
+.slot2 td:last-child select{width:390px}
+.mfrm .fi[data-k="slots"]{flex-direction:column}.mfrm .fi[data-k="slots"] .fc{max-width:none;margin:12px 0 0 150px}
+</style></head><body>
+
+<header class="dh-header">
+  <h1>提现管理改版</h1>
+  <div class="dh-meta"><span>模块:<b>商户财务配置 / 提现管理</b></span><span>产品经理:<b>Zuno</b></span><span>更新日期:<b class="mono">2026-12-11</b></span></div>
+</header>
+<nav class="dh-navbar" id="dhNavbar">
+  <div class="dh-navbar-inner dh-primary" id="dhPrimary">
+    <button class="dh-primary-btn active" data-primary="proto" type="button">交互原型 <small>后台复刻,可点击操作</small></button>
+    <button class="dh-primary-btn" data-primary="docs" type="button">需求文档 <small>改版处置、规则、流程、验收</small></button>
+  </div>
+</nav>
+
+<div class="dh-wrap"><main class="dh-main">
+
+<section class="dh-primary-panel active" data-primary-panel="proto">
+  <div class="legend">
+    <span><i class="lg-sw n"></i><span class="mk-tag new" style="font-family:inherit">本期新增</span> 现网没有,本期新做</span>
+    <span><i class="lg-sw"></i><span class="mk-tag mod" style="font-family:inherit">本期修改</span> 现网有,本期改了位置、叫法、选项或规则</span>
+    <span>角标悬停或点击查看「原 / 现」;没有角标的与现网一致;删掉的项见需求文档「提现管理页面」的「改版处置」表。</span>
+  </div>
+  <div class="legend">
+    <span>可操作:侧边栏切换「待审核出款订单」「提现管理」;禁用 / 启用大类、编辑大类、提款方式开关与编辑、关闭 / 开启入口、「代付设置」「提现管理」弹窗;待审核出款订单的审核原因筛选、「代付」弹窗(操作列 ¥ 图标)。页面主体演示 PIX、NewGPay 两个大类,其他总控下发的大类显示方式相同;数据为演示数据,代付渠道在「代付渠道管理」维护(另一需求)。</span>
+  </div>
+  <div class="proto-scroll">
+  <div class="proto-window" id="pw">
+    <aside class="sider">
+      <div class="logo"><span class="badge">TEST</span>DD.GG</div>
+      <ul class="menu" id="menu"></ul>
+    </aside>
+    <div class="mainc">
+      <div class="phdr">
+        <span style="font-size:16px;color:var(--text-primary)">☰</span>
+        <span class="crumb"><span id="crumbPar">商户财务配置</span> ∨ / <b id="crumbPg">提现管理</b></span>
+        <div class="right"><span id="clock">2026-12-07 03:05:00 (巴西雷亚尔:UTC-3)</span><span class="user">zune01</span><span>⤓</span><span>🔔︎</span><span class="av"></span></div>
+      </div>
+      <div class="ptabs"><span id="ptab">提现管理</span></div>
+      <div class="pcont"><div class="card" id="page"></div></div>
+    </div>
+  </div>
+  </div>
+</section>
+
+<section class="dh-primary-panel" data-primary-panel="docs">
+  <nav class="dh-tabs" id="dhTabs">
+    <button class="dh-tab active" data-tab="overview" type="button"><span class="n">0</span>总览</button>
+    <button class="dh-tab" data-tab="wd" type="button"><span class="n">1</span>提现管理页面</button>
+    <button class="dh-tab" data-tab="cat" type="button"><span class="n">2</span>提现设置(大类)</button>
+    <button class="dh-tab" data-tab="gm" type="button"><span class="n">3</span>「提现管理」弹窗</button>
+    <button class="dh-tab" data-tab="ps" type="button"><span class="n">4</span>代付设置与出款</button>
+    <button class="dh-tab" data-tab="mig" type="button"><span class="n">5</span>上线数据迁移</button>
+    <button class="dh-tab" data-tab="qa" type="button"><span class="n">6</span>验收与开发测试</button>
+  </nav>
+
+  <!-- 0 总览 -->
+  <div class="dh-panel active" data-panel="overview">
+    <h2>总览</h2>
+    <div class="req-block"><h3>背景</h3><div class="dh-prose">
+      <p><strong>页面来源</strong>:「提现管理」为现网改版。出款用的代付渠道在「代付渠道管理」维护,是另一需求,两边的接口见本页下方。</p>
+      <p>现网前台提款页让会员先选「提现通道」(LUMO、pix、pix_pay4z 等),快捷金额、返现、推荐角标、提现文案都按通道配;会员选哪个通道,自动代付就走该通道对应的代付通道。后台出款配置分在「代付商户管理」和「提现管理」5 个页签里,提款返现另在「充提返现设置」按通道配。</p>
+      <p>前台提款页改为<strong>「选提现大类 + 提款方式」</strong>后,会员不再选通道,按通道配的那一层不再适用。</p>
+      <p><strong>目标</strong>:「提现管理」按新结构改版,出款渠道由后台决定;提现大类承接原来按通道配的按钮金额、提现文案、提款返现、标签与角标文案;现网在用的提款功能保留;新增自动代付渠道与自动下架、手续费、稽核倍数等能力;上线当天会员提现与自动代付结果和现网一致。</p>
+    </div></div>
+    <div class="req-block"><h3>标记说明</h3>
+      <div class="tbl-wrap"><table class="dh-table-simple"><thead><tr><th>标记</th><th>含义</th></tr></thead><tbody>
+        <tr><td><span class="tg n">新增</span></td><td>现网没有,本期新做</td></tr>
+        <tr><td><span class="tg m">修改</span></td><td>现网有,本期改了位置、叫法、选项或规则</td></tr>
+        <tr><td><span class="tg d">删除</span></td><td>现网有,本期去掉</td></tr>
+        <tr><td>无标记</td><td>与现网一致</td></tr>
+      </tbody></table></div>
+      <div class="dh-callout">原型与文档里的「新增 / 修改」标记都可以悬停或点击,查看「原:现网怎样 / 现:本期改成怎样」。</div>
+    </div>
+    <div class="req-block"><h3>页面样式规格</h3><div class="dh-callout">页面与弹窗按下表做,原型已按此还原。</div><div class="tbl-wrap"><table class="dh-table-simple"><thead><tr><th>项</th><th>规格</th></tr></thead><tbody><tr><td>主色</td><td>#0960BD：主按钮、开关开启、单选 / 复选选中、编辑图标、当前页码边框</td></tr><tr><td>橙红按钮</td><td>#FF5D34：关闭入口、禁用大类</td></tr><tr><td>绿色</td><td>#008000：开启入口、启用大类按钮,块头「状态: 启用」;「禁用」文字红色 #FF0000</td></tr><tr><td>按钮</td><td>高 32px、圆角 6px、字号 14px;大类块头小按钮高 24px、左右内边距 7px、圆角 4px</td></tr><tr><td>输入框 / 下拉</td><td>高 32px、圆角 6px、边框 #D9D9D9;复选框圆角 4px</td></tr><tr><td>表格</td><td>表头底色 #FAFAFA、字重 600、内边距 12px × 8px;偶数行底色 #FAFAFA;表格顶部圆角 8px</td></tr><tr><td>开关</td><td>列表里 57 × 22px,带「开启 / 关闭」文字;弹窗里 44 × 22px 不带文字(提款方式编辑的状态开关带「开 / 关」)</td></tr><tr><td>操作图标</td><td>编辑蓝色、删除浅红色 #FF7875,两个图标之间竖线分隔</td></tr><tr><td>列表红字</td><td>14px 加粗,#EF4444</td></tr><tr><td>弹窗</td><td>圆角 8px;标题 16px、字重 600;标签右对齐,末尾全角冒号「：」;每行间距 24px</td></tr><tr><td>弹窗宽度 / 标签列 / 控件列</td><td>提款方式编辑 810 / 180 / 560px;提现设置 1000 / 140 / 620px;「提现管理」弹窗 1000 / 240 / 640px;「代付设置」弹窗 810 / 280 / 440px</td></tr><tr><td>弹窗底部</td><td>只有「确定」一个按钮,居中;不保存点右上角 × 关闭。二次确认框仍为「取消」「确定」</td></tr><tr><td>提示文字</td><td>控件下方或右侧,红色 #FF0000、14px</td></tr><tr><td>灰色标题条</td><td>底色 #E6E6E6、内边距 10px、14px,占整行</td></tr><tr><td>说明图标 ⓘ</td><td>标签后的 ⓘ,悬停显示黑底白字说明,说明文字见各字段</td></tr><tr><td>自动代付渠道</td><td>每个大类一组,表头「大类名 下架方式 ⓘ ｜ 代付渠道」;每行两个下拉(下架方式宽 180px、代付渠道宽 390px),不显示序号</td></tr></tbody></table></div></div>
+    <div class="req-block"><h3>本期改动总表</h3><div class="tbl-wrap" data-tbl="ovAll"></div></div>
+    <div class="req-block"><h3>牵扯到的现网其他菜单</h3><div class="dh-callout">下列菜单的页面布局不变,本期只改表中列出的内容,随本需求一并开发、测试;表中没写的沿用现网。</div><div class="tbl-wrap" data-tbl="ovOther"></div>
+      <button class="proto-jump" data-goto="ord" type="button">在交互原型中查看「待审核出款订单」 →</button></div>
+    <div class="req-block"><h3>页面与配置的位置</h3>
+      <div class="dh-illustration"><div class="illus-list">
+        <div class="illus-item">商户财务配置</div><span class="illus-sep"></span>
+        <div class="illus-item new">提现管理<span class="tag" data-ct="m_wd" tabindex="0">本期修改</span></div>
+      </div>
+      <div class="illus-list" style="margin-top:10px">
+        <div class="illus-item">提现管理</div><span class="illus-sep"></span>
+        <div class="illus-item new">页面主体:大类 + 提款方式</div><span class="illus-sep"></span>
+        <div class="illus-item new">提现设置(每个大类)</div><span class="illus-sep"></span>
+        <div class="illus-item new">「提现管理」弹窗</div><span class="illus-sep"></span>
+        <div class="illus-item new">「代付设置」弹窗</div><span class="illus-sep"></span>
+        <div class="illus-item new">关闭入口</div>
+      </div>
+      <div class="cap">示意图:改版后「提现管理」内部的组成(非流程)</div></div>
+    </div>
+    <div class="req-block"><h3>会员提款与后台出款分开</h3>
+      <div class="tbl-wrap"><table class="dh-table-simple"><thead><tr><th>一侧</th><th>包含的配置</th><th>什么时候用</th></tr></thead><tbody>
+        <tr><td>会员提款</td><td>大类单笔限额、按钮金额、金额自定义、分层、提款方式与解锁条件、最低出款、提现限额(按 VIP 等级 / 会员层级)、相同提现资料可绑定会员数量、关闭入口</td><td>会员提交提现时校验,决定能不能提、能提多少</td></tr>
+        <tr><td>后台出款</td><td>代付渠道(额度、分层、状态)、代付设置(自动代付、免审、自动代付渠道、自动下架)、代付最大额度</td><td>订单生成后决定走自动代付还是人工审核、走哪条渠道;渠道额度不限制会员提交</td></tr>
+      </tbody></table></div>
+    </div>
+    <div class="req-block"><h3>整体流程:会员提现到出款</h3>
+      <div class="dh-flow">
+        <div class="flow-diagram">
+          <div class="flow-step">会员选大类、提款方式、金额<span class="sub">大类看分层,提款方式看解锁条件</span></div><div class="flow-arrow">→</div>
+          <div class="flow-step">提交校验<span class="sub">入口、最低出款、大类单笔限额、会员单次与单日限额、绑定数量</span></div><div class="flow-arrow">→</div>
+          <div class="flow-step">生成订单<span class="sub">按大类手续费阶梯算手续费</span></div><div class="flow-arrow">→</div>
+          <div class="flow-step">免审判断<span class="sub">代付设置</span></div><div class="flow-arrow">→</div>
+          <div class="flow-step">选自动代付渠道<span class="sub">同一会员固定一条,新会员按格子轮流分配</span></div>
+        </div>
+        <div class="flow-branches">
+          <div class="flow-branch"><span class="cond">任一校验不通过</span><span class="arr">→</span><span class="result bad">不能提交,不生成订单</span></div>
+          <div class="flow-branch"><span class="cond">不满足免审 / 自动代付关闭 / 超出范围或代付最大额度</span><span class="arr">→</span><span class="result neutral">进入待审核出款订单,人工处理</span></div>
+          <div class="flow-branch"><span class="cond">找到可用渠道且代付成功</span><span class="arr">→</span><span class="result good">出款成功</span></div>
+          <div class="flow-branch"><span class="cond">代付失败,详见「代付设置与出款」</span><span class="arr">→</span><span class="result bad">驳回或转人工审核</span></div>
+        </div>
+        <div class="cap">图:一笔提现从提交到出款(点击放大)</div>
+      </div>
+    </div>
+    <div class="req-block"><h3>与「代付渠道管理」需求的接口</h3><div class="dh-callout">「代付渠道管理」由另一组开发;下表是两边要对齐的数据和规则。</div><div class="tbl-wrap" data-tbl="iface"></div></div>
+  </div>
+
+  <!-- 2 提现管理页面 -->
+  <div class="dh-panel" data-panel="wd">
+    <h2>提现管理页面</h2>
+    <button class="proto-jump" data-goto="wd" type="button">在交互原型中查看「提现管理」 →</button>
+    <div class="dh-mind"><div class="mm"><div class="mm-root">提现管理</div><div class="mm-branches">
+      <div class="mm-b"><div class="mm-node">页面结构</div><div class="mm-leaves"><span class="mm-leaf">去掉 5 个页签<span class="tg m" data-ct="m_wd">修改</span></span><span class="mm-leaf">按大类分块<span class="tg n" data-ct="w_cat">新增</span></span></div></div>
+      <div class="mm-b"><div class="mm-node">右上按钮</div><div class="mm-leaves"><span class="mm-leaf">关闭入口<span class="tg n" data-ct="w_close">新增</span></span><span class="mm-leaf">代付设置<span class="tg m" data-ct="w_pay">修改</span></span><span class="mm-leaf">提现管理<span class="tg m" data-ct="w_mgr">修改</span></span></div></div>
+      <div class="mm-b"><div class="mm-node">大类块</div><div class="mm-leaves"><span class="mm-leaf">禁用 / 启用大类<span class="tg n" data-ct="w_catdis">新增</span></span><span class="mm-leaf">编辑(提现设置)<span class="tg n" data-ct="w_catedit">新增</span></span><span class="mm-leaf">排序、状态<span class="tg n" data-ct="w_cat">新增</span></span></div></div>
+      <div class="mm-b"><div class="mm-node">提款方式</div><div class="mm-leaves"><span class="mm-leaf">列表移到大类下<span class="tg m" data-ct="w_list">修改</span></span><span class="mm-leaf">图标列<span class="tg n" data-ct="w_icon">新增</span></span><span class="mm-leaf">CPF 可关闭<span class="tg m" data-ct="w_st">修改</span></span><span class="mm-leaf">解锁条件 6 项<span class="tg m" data-ct="w_unlock">修改</span></span></div></div>
+    </div></div><div class="cap">功能结构图(点击放大)</div></div>
+    <div class="req-block"><h3>改版处置</h3><div class="tbl-wrap" data-tbl="wdDisp"></div></div>
+    <div class="req-block"><h3>页面布局</h3><div class="dh-prose"><ul>
+      <li>右上三个按钮:「关闭入口」(橙色)、「代付设置」、「提现管理」。</li>
+      <li>下方按大类「前端排序」从小到大逐块显示。块头:大类名称、「禁用大类」/「启用大类」、「编辑」、「排序: N」、「状态: 启用 / 禁用」。</li>
+      <li>没有「新增大类」按钮,大类由总控下发。</li></ul></div></div>
+    <div class="req-block"><h3>提款方式列表与编辑</h3><div class="tbl-wrap" data-tbl="wdCols"></div>
+      <div class="dh-prose"><ul><li>每个大类下列出该大类的提款方式,提款方式由总控下发,商户有哪些就显示哪些,本期不新增提款方式;以后总控下发新的提款方式,直接显示在所属大类下,不用改页面。</li>
+      <li>编辑弹窗:提款方式、CODE 置灰;排序 0 ~ 9999 整数;状态开关;解锁条件单选 不限制 / 首充 / 充值2次 / 充值3次 / CPF首提成功 / 已累计充值(标签后 ⓘ 说明各选项含义),选「已累计充值」时右侧出现金额输入框(必填,大于 0)。保存提示「修改成功」。</li></ul></div></div>
+    <div class="req-block"><h3>触发条件与反馈</h3><div class="tbl-wrap" data-tbl="wdTrig"></div></div>
+  </div>
+
+  <!-- 3 提现设置 -->
+  <div class="dh-panel" data-panel="cat">
+    <h2>提现设置(大类「编辑」弹窗)</h2>
+    <button class="proto-jump" data-goto="cat" type="button">在交互原型中打开「提现设置 - PIX」 →</button>
+    <div class="dh-mind"><div class="mm"><div class="mm-root">提现设置</div><div class="mm-branches">
+      <div class="mm-b"><div class="mm-node">金额</div><div class="mm-leaves"><span class="mm-leaf">单笔限额<span class="tg n" data-ct="s_limit">新增</span></span><span class="mm-leaf">按钮金额<span class="tg m" data-ct="s_btn">修改</span></span><span class="mm-leaf">金额自定义<span class="tg n" data-ct="s_custom">新增</span></span></div></div>
+      <div class="mm-b"><div class="mm-node">展示</div><div class="mm-leaves"><span class="mm-leaf">前端排序<span class="tg m" data-ct="s_sort">修改</span></span><span class="mm-leaf">分层<span class="tg n" data-ct="s_tier">新增</span></span><span class="mm-leaf">提现文案<span class="tg m" data-ct="s_text">修改</span></span></div></div>
+      <div class="mm-b"><div class="mm-node">手续费</div><div class="mm-leaves"><span class="mm-leaf">阶梯:起止、比例 / 固额<span class="tg n" data-ct="s_fee">新增</span></span></div></div>
+      <div class="mm-b"><div class="mm-node">提款返现</div><div class="mm-leaves"><span class="mm-leaf">返现比例<span class="tg m" data-ct="s_rate">修改</span></span><span class="mm-leaf">每日最高优惠<span class="tg m" data-ct="s_max">修改</span></span><span class="mm-leaf">提现稽核倍数<span class="tg m" data-ct="s_audit">修改</span></span></div></div>
+      <div class="mm-b"><div class="mm-node">角标</div><div class="mm-leaves"><span class="mm-leaf">标签 无 / 赠送 / 推荐<span class="tg m" data-ct="s_label">修改</span></span><span class="mm-leaf">角标文案<span class="tg m" data-ct="s_badge">修改</span></span></div></div>
+    </div></div><div class="cap">功能结构图(点击放大)</div></div>
+    <div class="req-block"><h3>字段说明</h3><div class="tbl-wrap" data-tbl="catFields"></div></div>
+    <div class="req-block"><h3>规则</h3><div class="dh-prose"><ul>
+      <li><strong>两处限额都校验</strong>:大类单笔限额是该大类每笔的上下限;「提现管理」里的银行卡单次提款最低 / 最高限额是会员自身的限额。会员每笔要同时满足两处,大类区间应包含所有会员的区间。</li>
+      <li><strong>手续费</strong>:金额落在哪一档按该档计费,比例 = 金额 × 比例,固额 = 该档手续费;按「手续费计费方式」取整;会员当天前 N 笔(每日免手续费笔数)不收;金额不在任何一档内不收。会员实际到账 = 提现金额 − 手续费。</li>
+      <li><strong>提款返现</strong>:会员用该大类提款成功后,按「提款金额 × 返现比例」发返现,填了每日最高优惠时当天累计不超过该值,不填不设上限;返现按提现稽核倍数生成稽核。返现比例不填或为 0 不发放。</li>
+      <li><strong>角标</strong>:一个大类按钮最多 1 个角标,赠送优先于推荐;按钮金额上的返现角标属于活动功能,沿用现网,本页不配置。</li>
+    </ul></div></div>
+    <div class="req-block"><h3>会员提交时的校验顺序</h3>
+      <div class="dh-flow">
+        <div class="flow-diagram">
+          <div class="flow-step">提现入口开启?</div><div class="flow-arrow">→</div>
+          <div class="flow-step">金额 ≥ 最低出款?</div><div class="flow-arrow">→</div>
+          <div class="flow-step">在大类单笔限额内?</div><div class="flow-arrow">→</div>
+          <div class="flow-step">在会员单次限额内?<span class="sub">按生效的 VIP 等级 / 会员层级</span></div><div class="flow-arrow">→</div>
+          <div class="flow-step">未超单日次数、总额?</div><div class="flow-arrow">→</div>
+          <div class="flow-step">收款资料绑定数未满?</div>
+        </div>
+        <div class="flow-branches">
+          <div class="flow-branch"><span class="cond">任一项不满足</span><span class="arr">→</span><span class="result bad">不能提交,前台提示</span></div>
+          <div class="flow-branch"><span class="cond">全部满足</span><span class="arr">→</span><span class="result good">生成订单,算手续费,进入出款流程</span></div>
+        </div>
+        <div class="cap">图:会员提交提现时的校验(点击放大)。大类禁用或会员层级不在大类分层里时,会员看不到该大类;提款方式未开启或未满足解锁条件时不能选</div>
+      </div></div>
+    <div class="req-block"><h3>触发条件与反馈</h3><div class="tbl-wrap" data-tbl="catTrig"></div></div>
+  </div>
+
+  <!-- 4 提现管理弹窗 -->
+  <div class="dh-panel" data-panel="gm">
+    <h2>「提现管理」弹窗</h2>
+    <button class="proto-jump" data-goto="gm" type="button">在交互原型中打开「提现管理」弹窗 →</button>
+    <div class="dh-mind"><div class="mm"><div class="mm-root">「提现管理」弹窗</div><div class="mm-branches">
+      <div class="mm-b"><div class="mm-node">出款与稽核</div><div class="mm-leaves"><span class="mm-leaf">最低出款<span class="tg n" data-ct="g_min">新增</span></span><span class="mm-leaf">代付最大额度<span class="tg n" data-ct="g_paymax">新增</span></span><span class="mm-leaf">稽核方式与倍数<span class="tg n" data-ct="g_auditway">新增</span></span></div></div>
+      <div class="mm-b"><div class="mm-node">提现资料</div><div class="mm-leaves"><span class="mm-leaf">相同资料绑定数量<span class="tg m" data-ct="g_bind">修改</span></span><span class="mm-leaf">首次提款信息绑定(置灰)<span class="tg m" data-ct="g_first">修改</span></span><span class="mm-leaf">同时存在订单数(置灰)<span class="tg n" data-ct="g_concur">新增</span></span></div></div>
+      <div class="mm-b"><div class="mm-node">手续费</div><div class="mm-leaves"><span class="mm-leaf">每日免手续费笔数<span class="tg n" data-ct="g_free">新增</span></span><span class="mm-leaf">取整方式<span class="tg n" data-ct="g_round">新增</span></span></div></div>
+      <div class="mm-b"><div class="mm-node">安全与展示</div><div class="mm-leaves"><span class="mm-leaf">稽核记录显示<span class="tg n" data-ct="g_app">新增</span></span><span class="mm-leaf">提现密码<span class="tg n" data-ct="g_pwd">新增</span></span><span class="mm-leaf">短信验证<span class="tg n" data-ct="g_sms">新增</span></span><span class="mm-leaf">实名<span class="tg n" data-ct="g_real">新增</span></span></div></div>
+      <div class="mm-b"><div class="mm-node">提现限额</div><div class="mm-leaves"><span class="mm-leaf">按 VIP 等级 / 会员层级<span class="tg m" data-ct="g_limit">修改</span></span></div></div>
+      <div class="mm-b"><div class="mm-node">提示音</div><div class="mm-leaves"><span class="mm-leaf">提示音金额与开关<span class="tg n" data-ct="g_snd">新增</span></span><span class="mm-leaf">高额提示音<span class="tg n" data-ct="g_hi">新增</span></span></div></div>
+    </div></div><div class="cap">功能结构图(点击放大)</div></div>
+    <div class="req-block"><h3>字段说明</h3><div class="tbl-wrap" data-tbl="gmFields"></div></div>
+    <div class="req-block"><h3>提现限额(逻辑沿用现网)</h3><div class="dh-prose"><ul>
+      <li>「按用户等级」「按用户层级」两个切换按钮只切换<strong>查看</strong>的表,旁边标签「当前使用:等级配置 / 层级配置」。</li>
+      <li>查看的是生效那套:提示条「当前提现限制按 VIP 等级生效,用户层级配置不参与判断。」,「使用等级配置」置灰;查看的不是生效那套:提示条「当前系统已选用等级配置,当前仅查看层级配置,用户层级列表限制不参与判断。」,「使用层级配置」可点。</li>
+      <li>点「使用 X 配置」弹确认「切换后提现限制按 X 生效,确认切换?」,确认后「当前使用」更新,提示「已切换,保存后生效」;点弹窗「确定」保存后才生效,直接关闭弹窗不生效。「配置开关」关闭时整张表不参与校验。</li>
+      <li>列:等级(VIP0 ~ VIP35)或层级(全部会员层级)、单日提款总次数、单日最高提款总额、id、单日提款总次数、单日最高提款总额、银行卡单次提款最低限额、银行卡单次提款最高限额、大额提款标记金额,与现网一致;表内直接输入,0 表示不限制。</li>
+      <li>大额提款标记金额:订单金额 ≥ 该值时,待审核出款订单「大额提款」标为是,沿用现网。新增会员层级时层级表自动多一行,默认 0;删除层级时去掉该行。</li></ul></div></div>
+    <div class="req-block"><h3>触发条件与反馈</h3><div class="tbl-wrap" data-tbl="gmTrig"></div></div>
+  </div>
+
+  <!-- 5 代付设置 -->
+  <div class="dh-panel" data-panel="ps">
+    <h2>代付设置与出款</h2>
+    <button class="proto-jump" data-goto="ps" type="button">在交互原型中打开「代付设置」弹窗 →</button>
+    <div class="dh-mind"><div class="mm"><div class="mm-root">代付设置</div><div class="mm-branches">
+      <div class="mm-b"><div class="mm-node">自动代付</div><div class="mm-leaves"><span class="mm-leaf">开关<span class="tg m" data-ct="p_auto">修改</span></span><span class="mm-leaf">金额范围<span class="tg m" data-ct="p_range">修改</span></span><span class="mm-leaf">代付失败自动驳回<span class="tg n" data-ct="p_reject">新增</span></span></div></div>
+      <div class="mm-b"><div class="mm-node">免审条件</div><div class="mm-leaves"><span class="mm-leaf">首次提款限制<span class="tg m" data-ct="p_first">修改</span></span><span class="mm-leaf">免审会员层级<span class="tg m" data-ct="p_tier">修改</span></span><span class="mm-leaf">注册时长<span class="tg m" data-ct="p_reg">修改</span></span><span class="mm-leaf">单日累计提现<span class="tg n" data-ct="p_day">新增</span></span><span class="mm-leaf">单笔人工存入<span class="tg n" data-ct="p_dep">新增</span></span><span class="mm-leaf">单笔人工优惠<span class="tg n" data-ct="p_promo">新增</span></span><span class="mm-leaf">其他免审条件 13 项<span class="tg m" data-ct="p_other">修改</span></span></div></div>
+      <div class="mm-b"><div class="mm-node">自动代付渠道</div><div class="mm-leaves"><span class="mm-leaf">下架规则<span class="tg n" data-ct="p_delist">新增</span></span><span class="mm-leaf">每个大类 5 格<span class="tg n" data-ct="p_slots">新增</span></span></div></div>
+    </div></div><div class="cap">功能结构图(点击放大)</div></div>
+    <div class="req-block"><h3>字段说明</h3><div class="tbl-wrap" data-tbl="psFields"></div>
+      <div class="dh-prose"><ul><li>「自动代付渠道」只列启用的大类;大类禁用后它的一组不显示,配置保留,重新启用后恢复。</li><li>删掉:「提款金额小于 X 时只需【一审】免除【二审】」。</li></ul></div></div>
+    <div class="req-block"><h3>出款流程:自动代付选渠道</h3>
+      <div class="dh-flow">
+        <div class="flow-branches first">
+          <div class="flow-branch"><span class="cond">自动代付关闭</span><span class="arr">→</span><span class="result neutral">待审核,原因「自动代付未开启」</span></div>
+          <div class="flow-branch"><span class="cond">金额不在自动代付金额范围</span><span class="arr">→</span><span class="result neutral">待审核,原因「金额不符合自动代付范围」</span></div>
+          <div class="flow-branch"><span class="cond">不满足任一免审条件</span><span class="arr">→</span><span class="result neutral">待审核,原因为对应条件</span></div>
+          <div class="flow-branch"><span class="cond">金额大于代付最大额度</span><span class="arr">→</span><span class="result neutral">待审核,原因「金额不符合自动代付范围」</span></div>
+        </div>
+        <div class="flow-diagram">
+          <div class="flow-step">免审通过</div><div class="flow-arrow">→</div>
+          <div class="flow-step">取订单大类那一组格子</div><div class="flow-arrow">→</div>
+          <div class="flow-step">选一条可用渠道<span class="sub">会员已有固定渠道且可用就用它,否则按格子轮流取下一条可用的并改为固定;可用 = 格子有值、渠道启用、未下架、额度含订单金额、分层含会员层级</span></div><div class="flow-arrow">→</div>
+          <div class="flow-step">发起代付</div>
+        </div>
+        <div class="flow-branches">
+          <div class="flow-branch"><span class="cond">5 行都没有可用渠道</span><span class="arr">→</span><span class="result neutral">待审核,原因「代付异常」</span></div>
+          <div class="flow-branch"><span class="cond">代付成功</span><span class="arr">→</span><span class="result good">出款成功</span></div>
+          <div class="flow-branch"><span class="cond">代付失败,代付失败自动驳回开启</span><span class="arr">→</span><span class="result bad">订单驳回,金额退回会员</span></div>
+          <div class="flow-branch"><span class="cond">代付失败,代付失败自动驳回关闭</span><span class="arr">→</span><span class="result neutral">待审核,原因「代付异常」</span></div>
+        </div>
+        <div class="cap">图:订单生成后的出款流程(点击放大)</div>
+      </div></div>
+    <div class="req-block"><h3>自动下架</h3>
+      <div class="dh-flow">
+        <div class="flow-diagram">
+          <div class="flow-step">格子下架方式</div><div class="flow-arrow">→</div>
+          <div class="flow-step">按成功率配置计算渠道成功率<span class="sub">成功率 = 成功 ÷ (成功 + 失败);按接单量:每出 N 笔结果算一次后从 0 重新数;不填或 0 同按历史;按历史:每 10 分钟按全部已出结果的单算</span></div>
+        </div>
+        <div class="flow-branches">
+          <div class="flow-branch"><span class="cond">不自动下架</span><span class="arr">→</span><span class="result good">不判断,一直可用</span></div>
+          <div class="flow-branch"><span class="cond">按成功率,没满 N 笔或还没有已出结果的单</span><span class="arr">→</span><span class="result good">不判断,继续使用</span></div>
+          <div class="flow-branch"><span class="cond">按成功率,成功率 ≥ 设定值或未设定</span><span class="arr">→</span><span class="result good">继续使用</span></div>
+          <div class="flow-branch"><span class="cond">按成功率,成功率 &lt; 设定值</span><span class="arr">→</span><span class="result bad">该格自动下架,自动代付跳过;渠道状态不变,手动代付仍可选</span></div>
+          <div class="flow-branch"><span class="cond">已下架,商户改为「不自动下架」或调低 / 清空设定值并确定</span><span class="arr">→</span><span class="result good">保存后马上重新可用,之后按新设置判断</span></div>
+        </div>
+        <div class="cap">图:自动代付渠道的自动下架(点击放大)</div>
+      </div>
+      <div class="dh-prose"><ul><li>下架后这一格一直不参与自动代付;手动代付的单不计入成功率。商户把这一格改为「不自动下架」,或调低 / 清空「成功率低于 X %」,点「确定」保存后马上重新可用。</li><li>「代付设置」里不显示下架标记,规则写在「成功率低于 X %, 则自动下架」和自动代付渠道表头「下架方式」后的 ⓘ 说明里。</li></ul></div>
+      <div class="dh-prose"><p><strong>成功率怎么算</strong></p><p>计算公式:<strong>成功率 = 成功笔数 ÷(成功笔数 + 失败笔数)× 100%</strong></p><ul><li>只算该渠道的自动代付单:已发起代付、还在等结果的单不计入;成功、失败以现网最终判定为准;代付失败转人工后再手动代付的不计入。</li><li>「接单量」就是成功笔数 + 失败笔数(已出结果的单数)。</li></ul></div>
+      <div class="tbl-wrap"><table class="dh-table-simple"><thead><tr><th>成功率配置</th><th>什么时候算</th><th>用哪些单算</th><th>算完以后</th></tr></thead><tbody><tr><td>按接单量成功率,接单量填 N</td><td>每出 N 笔结果,马上算一次;没满 N 笔不判断、不下架</td><td>刚数满的这 N 笔</td><td>从 0 重新数,前面的单不再参与</td></tr><tr><td>按接单量成功率,接单量不填或 0</td><td>每 10 分钟算一次</td><td>该渠道全部已出结果的单</td><td>不清零,与按历史成功率相同</td></tr><tr><td>按历史成功率</td><td>每 10 分钟算一次</td><td>该渠道全部已出结果的单</td><td>不清零</td></tr></tbody></table></div>
+      <div class="dh-prose"><ul><li>还没有已出结果的单时不判断、不下架;不设最低单数。</li><li>「成功率低于 X %」ⓘ 里的「每10分钟更新一次」指不填接单量和按历史两种情况;填了接单量时按满 N 笔算。</li></ul><p>举例(「成功率低于 60%, 则自动下架」,这一格下架方式为「按成功率」):</p><p>按接单量成功率,接单量 20:</p></div>
+      <div class="tbl-wrap"><table class="dh-table-simple"><thead><tr><th>出结果的顺序</th><th>成功 / 失败</th><th>成功率</th><th>结果</th></tr></thead><tbody><tr><td>第 1 ~ 19 笔</td><td>没满 20 笔</td><td>不算</td><td>不判断,继续使用</td></tr><tr><td>第 1 ~ 20 笔</td><td>14 / 6</td><td>14 ÷ 20 = 70%</td><td>继续使用,从 0 重新数</td></tr><tr><td>第 21 ~ 40 笔</td><td>10 / 10</td><td>10 ÷ 20 = 50%</td><td>低于 60%,下架</td></tr></tbody></table></div>
+      <div class="dh-prose"><p>按历史成功率(或按接单量但接单量不填):</p></div>
+      <div class="tbl-wrap"><table class="dh-table-simple"><thead><tr><th>计算时间</th><th>累计成功 / 失败</th><th>成功率</th><th>结果</th></tr></thead><tbody><tr><td>10:00</td><td>15 / 5</td><td>15 ÷ 20 = 75%</td><td>继续使用</td></tr><tr><td>10:10</td><td>18 / 12</td><td>18 ÷ 30 = 60%</td><td>不低于 60%,继续使用</td></tr><tr><td>10:20</td><td>20 / 20</td><td>20 ÷ 40 = 50%</td><td>低于 60%,下架</td></tr></tbody></table></div>
+      <div class="dh-callout">成功率由系统按该渠道自动代付的接单、成功笔数单独计算,不读「提现渠道统计」「三方代付平台成功率」两页的数字,两边数字可能不同。</div></div>
+    <div class="req-block"><h3>手动代付可选渠道</h3><div class="dh-prose"><p>待审核出款订单「代付」弹窗只列:启用、代付方式与订单大类一致、代付额度包含订单金额、分层包含会员层级的渠道(代付额度、分层在「代付渠道管理」新增 / 编辑渠道里配);代付最大额度不影响手动代付。新增审核原因:三项金额限制(审核类型「免审不通过」)分别为「单日提现金额超限」「单笔人工存入限制」「单笔人工优惠/单笔批量人工优惠限制」;自动代付失败或没有可用渠道(审核类型「自动代付条件不符」)为「代付异常」;超出代付最大额度沿用现网「金额不符合自动代付范围」。</p></div></div>
+    <div class="req-block"><h3>触发条件与反馈</h3><div class="tbl-wrap" data-tbl="psTrig"></div></div>
+  </div>
+
+  <!-- 6 迁移 -->
+  <div class="dh-panel" data-panel="mig">
+    <h2>上线数据迁移</h2>
+    <div class="req-block"><h3>迁移规则</h3><div class="tbl-wrap" data-tbl="migT"></div>
+      <div class="dh-callout warn"><strong>上线前要告知商户</strong>:按钮金额统一为 20、50、100、1000、5000、10000、30000、50000;各通道原来的返现不迁移,上线当天提款没有返现,商户需在大类「编辑」里重新配。</div>
+      <div class="dh-callout">第 8 行用到的代付渠道由「代付渠道管理」需求迁移生成(现网每条代付通道生成一条),第 8 行在代付渠道迁完之后执行。</div>
+      <div class="dh-callout"><strong>迁移失败</strong>:按商户迁移,一个商户要么全部迁完,要么整体回滚(含「代付渠道管理」需求的代付渠道迁移);记下失败的商户,修好后单独重跑。全部商户迁移完成,并按本文验收 A71、A72 和「代付渠道管理」验收 A71 核对通过后再切换上线;迁移失败不自动关闭提现入口。</div>
+    </div>
+  </div>
+
+  <!-- 7 验收与开发测试 -->
+  <div class="dh-panel" data-panel="qa">
+    <h2>验收与开发测试</h2>
+    <div class="req-block"><h3>范围</h3><div class="tbl-wrap" data-tbl="qaScope"></div></div>
+    <div class="req-block"><h3>用户与场景</h3><div class="tbl-wrap" data-tbl="qaUser"></div></div>
+    <div class="req-block"><h3>功能点清单</h3><div class="dh-prose"><ol id="fList"></ol></div></div>
+    <div class="req-block"><h3>数据与埋点</h3><div class="tbl-wrap" data-tbl="qaData"></div></div>
+    <div class="req-block"><h3>依赖、影响与风险</h3><div class="tbl-wrap" data-tbl="qaDep"></div></div>
+    <div class="req-block"><h3>验收标准</h3><div class="tbl-wrap" data-tbl="qaAcc"></div></div>
+    <div class="req-block"><h3>需求完整性自查</h3><div class="tbl-wrap" data-tbl="qaSelf"></div></div>
+    <div class="req-block"><h3>开发测试重点说明</h3><div class="dh-prose"><ol id="devList"></ol></div></div>
+  </div>
+</section>
+</main></div>
+
+<div class="dh-lightbox" id="dhLightbox"><div class="dh-lightbox-body" id="dhLightboxBody"></div></div>
+<div class="pw-layer">
+  <div class="modal-mask" id="mm1"><div class="modal-box" role="dialog"><div class="modal-hd"><span class="t"></span><button class="x" type="button" aria-label="关闭">✕</button></div><div class="modal-bd"></div><div class="modal-ft"></div></div></div>
+  <div class="modal-mask" id="mm2" style="z-index:115"><div class="modal-box" role="dialog"><div class="modal-hd"><span class="t"></span><button class="x" type="button" aria-label="关闭">✕</button></div><div class="modal-bd"></div><div class="modal-ft"></div></div></div>
+</div>
+<div class="toast" id="toast"></div>
+<div id="chgTip" role="tooltip"><button class="x" type="button" aria-label="关闭">×</button><div class="tt"></div><div class="bd"></div></div>
+<script>
+(function(){
+'use strict';
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function B(key,t){return '<span class="mk-tag '+(t==='n'?'new':'mod')+'" data-ct="'+key+'" tabindex="0">'+(t==='n'?'本期新增':'本期修改')+'</span>'}
+
+/* ================= 演示数据 ================= */
+var TIERS=['默认层级','十倍金牛','长期活动dddddddddddddddd','白银会员','人工补单层级','人工存入层级','黄金会员','vega测试层级','铂金会员','钻石会员','黑名单','无优惠','无佣金','套利会员','33','1234','PM测试','小雪层级','anson层级','闪闪闪删除','VIP','子账号日志测试222-1','QA提现验收1010','充值活动回归'];
+var VIPS=[];for(var i=0;i<=35;i++)VIPS.push('VIP'+i);
+var VIPLIM={VIP0:[100,1000,10,300,10000],VIP1:[100,4888,5,48810,10000],VIP2:[100,5000000,0,5000000,20000],VIP3:[100,100000000,0,100000000,10000],VIP4:[5,30000,10,200000,10000]};
+var LIM={vip:VIPS.map(function(v){return [v].concat(VIPLIM[v]||[100,1000000,0,1000000,10000])}),
+  tier:TIERS.map(function(t){return [t].concat(t==='默认层级'?[3,300,100,500,100000]:t==='黄金会员'?[2,180,8,200,100000]:[0,0,0,0,0])})};
+var CATS=['PIX','NewGPay'];
+var PLATS={'LUMO代付':28,'bestpay代付':23,'NewGPay':22,'U2CPAY代付':25,'WINWINPAY代付':24,'PAY4Z代付':21,'YOPAY代付':26};
+var MCHS={'LUMO代付':['LUMO代付商户'],'bestpay代付':['bestpay代付商户'],'NewGPay':['NewGPay商户'],'U2CPAY代付':['U2CPAY代付商户'],'WINWINPAY代付':['WINWINPAY代付商户'],'PAY4Z代付':['PAY4Z代付商户'],'YOPAY代付':['YOPAY代付商户']};
+var CT='2026-12-07 00:00:00 (UTC-3)';
+function ch(id,name,way,plat,on){return {id:id,name:name,way:way,plat:plat,mch:MCHS[plat][0],min:'',max:'',tiers:TIERS.slice(),desc:'',on:on,ct:CT,bal:null}}
+var CH=[ch(1008,'LUMO代付','PIX','LUMO代付',true),ch(1007,'bix','PIX','bestpay代付',true),ch(1006,'bestpay代付','PIX','bestpay代付',true),ch(1005,'NewGPay代付','NewGPay','NewGPay',true),ch(1004,'U2CPAY代付','PIX','U2CPAY代付',true),ch(1003,'WINWINPAY代付','PIX','WINWINPAY代付',true),ch(1002,'PAY4Z代付','PIX','PAY4Z代付',true),ch(1001,'YOPAY代付','PIX','YOPAY代付',false)];
+(function(){function q(n,a,b,t){var c=CH.filter(function(x){return x.name===n})[0];c.min=a;c.max=b;if(t)c.tiers=t}
+ q('LUMO代付','10','50000');q('bestpay代付','20','15000');q('bix','20','15000',TIERS.filter(function(t){return t!=='小雪层级'}));q('U2CPAY代付','','',['默认层级','黄金会员']);q('WINWINPAY代付','100','5000');q('PAY4Z代付','','',TIERS.filter(function(t){return t!=='黑名单'}))})();
+var ORD=[{id:'10000001',ph:'55900000001 / -',no:'5520914051031710001',way:'PIX',acct:'EMAIL',amt:'20.00',t:'2026-12-08 07:31:33',tier:'默认层级',big:'否',type:'免审不通过',reason:'单日提现金额超限',lock:false},
+ {id:'10000002',ph:'55900000002 / -',no:'5520914051031710002',way:'PIX',acct:'CPF',amt:'20000.00',t:'2026-12-08 07:28:58',tier:'小雪层级',big:'是',type:'自动代付条件不符',reason:'金额不符合自动代付范围',lock:false},
+ {id:'10000003',ph:'55900000003 / -',no:'5520914051031710003',way:'PIX',acct:'PHONE',amt:'200.00',t:'2026-12-08 06:31:37',tier:'黑名单',big:'否',type:'自动代付条件不符',reason:'代付异常',lock:false},
+ {id:'10000004',ph:'55900000004 / -',no:'5520914051031710004',way:'NewGPay',acct:'NewGPay钱包',amt:'50.00',t:'2026-12-08 02:59:17',tier:'默认层级',big:'否',type:'免审不通过',reason:'会员层级不免审',lock:false}];
+var REASON_OLD=['首次提现必须审核','会员层级不免审','注册时长不满足','充提差额不满足','历史累计亏损条件不满足','近3天自动解除稽核','首充条件不满足','领取佣金后审核','领取相关奖励后审核','游戏撤单后首笔提现','修改资金密码后审核','真人注单金额条件','真人盈利金额条件','自动代付未开启','金额不符合自动代付范围'];
+var REASON_NEW=['单日提现金额超限','单笔人工存入限制','单笔人工优惠/单笔批量人工优惠限制','代付异常'];
+var DEMOBAL={'LUMO代付':'1250.36','bix':'4.07','bestpay代付':'4.07','NewGPay代付':'88.20','U2CPAY代付':'fail','WINWINPAY代付':'0.46','PAY4Z代付':'312.00'};
+var CAT={PIX:{on:true,sort:1,min:'0.00',max:'100000000.00',btn:'20,50,100,1000,5000,10000,30000,50000',custom:true,tiers:TIERS.slice(),fees:[],text:'',rate:'',dmax:'',audit:'0',label:'无',badge:''},
+         'NewGPay':{on:true,sort:2,min:'0.00',max:'1000000.00',btn:'1,5,10,15,20,25,30,35',custom:true,tiers:TIERS.slice(),fees:[],text:'',rate:'',dmax:'',audit:'0',label:'无',badge:''}};
+var UNLOCK=['不限制','首充','充值2次','充值3次','CPF首提成功','已累计充值'];
+var METHODS={PIX:[{n:'CPF',code:'CPF',on:true,unlock:'不限制',amt:'',sort:1},{n:'手机号',code:'PHONE',on:true,unlock:'不限制',amt:'',sort:2},{n:'邮箱',code:'EMAIL',on:true,unlock:'不限制',amt:'',sort:3}],
+ 'NewGPay':[{n:'NewGPay钱包',code:'NEWGPAY',on:true,unlock:'不限制',amt:'',sort:1}]};
+var G={min:'',paymax:'',auditWay:0,rech:'1',promo:'1',auditT:TIERS.map(function(){return ['1','1']}),bind:'1',free:'',round:1,app:false,pwd:false,sms:0,limUse:'vip',limView:'vip',limOn:true,snd:'',sndOn:false,hiOn:false,hi:'',real:false};
+var OTHER=['充提差额大于0的会员才免审核','历史累计亏损会员才免审核','近3天有自动解除稽核的会员必须审核','已完成首充会员才免审','代理提现必须审核(多次)','代理提现必须审核(一次)','游戏撤单后首笔提现必须审核','领取佣金必须审核(多次)','领取佣金必须审核(一次)','会员首次提现若使用CPF方式则免审','修改资金密码后提现必须审核','会员真人场馆游戏注单金额≥','会员真人场馆游戏盈利≥'];
+var P={auto:true,rmin:'0.00',rmax:'50.00',reject:false,first:0,firstX:'',tiers:TIERS.slice(0,10),reg:0,day:'',dep:'',promo:'',other:[0,1,3,6],liveBet:'',liveWin:'',rate:0,cnt:'',pct:'',
+  slots:{PIX:[['不自动下架','LUMO代付'],['不自动下架','bestpay代付'],['不自动下架','PAY4Z代付'],['不自动下架','U2CPAY代付'],['不自动下架','WINWINPAY代付']],'NewGPay':[['不自动下架','NewGPay代付'],['不自动下架',''],['不自动下架',''],['不自动下架',''],['不自动下架','']]}};
+var entryOpen=true,curPage='wd';
+
+/* ================= 文档壳交互 ================= */
+function showPrimary(k){document.querySelectorAll('.dh-primary-btn').forEach(function(b){b.classList.toggle('active',b.dataset.primary===k)});document.querySelectorAll('.dh-primary-panel').forEach(function(p){p.classList.toggle('active',p.dataset.primaryPanel===k)})}
+document.querySelectorAll('.dh-primary-btn').forEach(function(b){b.addEventListener('click',function(){showPrimary(b.dataset.primary);window.scrollTo(0,0)})});
+document.querySelectorAll('.dh-tab').forEach(function(t){t.addEventListener('click',function(){document.querySelectorAll('.dh-tab').forEach(function(x){x.classList.toggle('active',x===t)});document.querySelectorAll('.dh-panel').forEach(function(p){p.classList.toggle('active',p.dataset.panel===t.dataset.tab)})})});
+document.querySelectorAll('.proto-jump').forEach(function(b){b.addEventListener('click',function(){showPrimary('proto');window.scrollTo(0,0);var g=b.dataset.goto;
+  if(g==='ord')go(g);else{go('wd');setTimeout(function(){if(g==='cat')openCat('PIX');else if(g==='gm')openGM();else if(g==='ps')openPS()},200)}})});
+var lb=$('dhLightbox'),lbb=$('dhLightboxBody');
+document.querySelectorAll('.dh-flow,.dh-mind').forEach(function(f){f.addEventListener('click',function(e){if(e.target.closest('[data-ct]'))return;e.stopPropagation();lbb.innerHTML='';lbb.appendChild(f.cloneNode(true));lb.classList.add('open')})});
+lb.addEventListener('click',function(){lb.classList.remove('open')});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){lb.classList.remove('open')}});
+
+/* ================= 侧边栏 ================= */
+var MENU=[['平台概况'],['系统管理'],['商户游戏管理'],['会员管理'],['商户财务管理',['待审核出款订单']],['报表查询'],['代理中心(无限极差)'],['商户财务配置',['提现管理']],['消息管理'],['福利中心'],['运营相关'],['推广渠道管理']];
+var PGK={'提现管理':'wd','待审核出款订单':'ord'},PGN={wd:'提现管理',ord:'待审核出款订单'};
+var ICON='<svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="2.5" y="2.5" width="11" height="11" rx="2"/></svg>';
+function renderMenu(){
+  $('menu').innerHTML=MENU.map(function(m){return '<li class="mi'+(m[1]?' open':'')+'"><div class="mt">'+ICON+'<span>'+m[0]+'</span><span class="ar">∨</span></div>'+(m[1]?'<ul class="subs">'+m[1].map(function(s){
+    var k=PGK[s]||'';
+    return '<li'+(k?' data-go="'+k+'" style="cursor:pointer"':'')+(k===curPage?' class="cur"':'')+'>'+s+(k?B('m_'+k,k==='pay'?'n':'m'):'')+'</li>'}).join('')+'</ul>':'')+'</li>'}).join('');
+  document.querySelectorAll('#menu [data-go]').forEach(function(li){li.addEventListener('click',function(e){if(e.target.closest('[data-ct]'))return;go(li.dataset.go)})});
+  document.querySelectorAll('#menu .mi>.mt').forEach(function(t){t.addEventListener('click',function(){var li=t.parentNode;if(li.querySelector('.subs'))li.classList.toggle('open')})});
+}
+function go(k){curPage=k;renderMenu();var nm=PGN[k];$('crumbPar').textContent=k==='ord'?'商户财务管理':'商户财务配置';$('crumbPg').textContent=nm;$('ptab').textContent=nm;if(k==='ord')renderOrd();else renderWd()}
+function pad(n){return n<10?'0'+n:n}
+function nowStr(){var d=new Date(Date.now()-3*3600e3);return d.getUTCFullYear()+'-'+pad(d.getUTCMonth()+1)+'-'+pad(d.getUTCDate())+' '+pad(d.getUTCHours())+':'+pad(d.getUTCMinutes())+':'+pad(d.getUTCSeconds())}
+function tick(){$('clock').textContent=nowStr()+' (巴西雷亚尔:UTC-3)'}tick();setInterval(tick,1000);
+
+/* ================= 弹窗 / 确认 / toast ================= */
+function modal(id,title,body,btns,w,lw,cw){var m=$(id);m.querySelector('.t').innerHTML=title;m.querySelector('.modal-bd').innerHTML=body;var bx=m.querySelector('.modal-box');bx.style.setProperty('--mw',(w||760)+'px');bx.style.setProperty('--lw',(lw||180)+'px');bx.style.setProperty('--cw',cw?cw+'px':'none');
+  var ft=m.querySelector('.modal-ft');ft.innerHTML='';(btns||[]).forEach(function(b){var e=document.createElement('button');e.type='button';e.className='btn'+(b.pri?' pri':'');e.textContent=b.t;e.addEventListener('click',b.f);ft.appendChild(e)});
+  m.classList.add('open');m.querySelector('.modal-bd').scrollTop=0;return m}
+function close(id){$(id).classList.remove('open')}
+['mm1','mm2'].forEach(function(id){var m=$(id);m.querySelector('.x').addEventListener('click',function(){close(id)});m.addEventListener('click',function(e){if(e.target===m)close(id)})});
+function confirmBox(msg,ok,okText){modal('mm2','提示','<div class="cfm-txt"><span class="q">ⓘ</span><div>'+msg+'</div></div>',[{t:'取 消',f:function(){close('mm2')}},{t:okText||'确 定',pri:true,f:function(){close('mm2');ok()}}],420)}
+var tt;function toast(t){var e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(tt);tt=setTimeout(function(){e.style.display='none'},2600)}
+
+/* 表单小件 */
+function fi(k,label,body,mk,req){var ci=label.indexOf('<span');label=ci<0?'<span class="lt">'+label+'：</span>':'<span class="lt">'+label.slice(0,ci)+'：</span>'+label.slice(ci);return '<div class="fi'+(mk?' '+mk:'')+'" data-k="'+k+'"><label>'+(req?'<span class="req">*</span>':'')+label+'</label><div class="fc">'+body+'<div class="err2"></div></div></div>'}
+function I(t){return '<span class="info-i" data-info="'+esc(t)+'">i</span>'}
+(function(){var tp=document.createElement('div');tp.id='infoTip';document.body.appendChild(tp);document.addEventListener('mouseover',function(e){var t=e.target.closest&&e.target.closest('[data-info]');if(!t){tp.style.display='none';return}tp.textContent=t.dataset.info;tp.style.display='block';var r=t.getBoundingClientRect(),w=tp.offsetWidth,h=tp.offsetHeight;tp.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left+r.width/2-w/2))+'px';tp.style.top=(r.top-h-8<8?r.bottom+8:r.top-h-8)+'px'})})();
+function inp(id,v,ph,dis){return '<input type="text" id="'+id+'" value="'+esc(v)+'" placeholder="'+esc(ph||'请输入')+'"'+(dis?' disabled':'')+'>'}
+function sw(id,on,a,b,dis){return '<button type="button" class="sw'+(on?' on':'')+(dis?' dis':'')+'" id="'+id+'"'+(dis?' disabled':'')+' data-a="'+(a||'开启')+'" data-b="'+(b||'关闭')+'">'+(on?(a||'开启'):(b||'关闭'))+'</button>'}
+function rdg(name,opts,v,dis){return '<span class="rdg" data-rg="'+name+'">'+opts.map(function(o,i){return '<span class="rd'+(i===v?' on':'')+(dis?' dis':'')+'" data-i="'+i+'" tabindex="0"><span class="o"></span>'+o+'</span>'}).join('')+'</span>'}
+function cbs(g,list,sel){return '<div class="cbg tiers" data-g="'+g+'"><span class="cb'+(sel.length===list.length?' on':(sel.length?' half':''))+'" data-all="1" tabindex="0"><span class="bx"></span>全选</span></div><div class="cbg tiers" data-g="'+g+'">'+list.map(function(v){return '<span class="cb'+(sel.indexOf(v)>-1?' on':'')+'" data-v="'+esc(v)+'" tabindex="0"><span class="bx"></span>'+esc(v)+'</span>'}).join('')+'</div>'}
+function bindCommon(root,st){
+  root.querySelectorAll('.sw:not(.dis)').forEach(function(b){b.addEventListener('click',function(){b.classList.toggle('on');b.textContent=b.classList.contains('on')?b.dataset.a:b.dataset.b;if(b.onchg)b.onchg()})});
+  root.querySelectorAll('.rdg').forEach(function(g){g.querySelectorAll('.rd:not(.dis)').forEach(function(r){r.addEventListener('click',function(){g.querySelectorAll('.rd').forEach(function(x){x.classList.toggle('on',x===r)});if(g.onchg)g.onchg(+r.dataset.i)})})});
+  root.querySelectorAll('.cbg[data-g]').forEach(function(box){box.querySelectorAll('.cb').forEach(function(c){c.addEventListener('click',function(){var g=box.dataset.g,a=st[g];
+    if(c.dataset.all){st[g]=a.length===TIERS.length?[]:TIERS.slice()}else{var k=a.indexOf(c.dataset.v);if(k>-1)a.splice(k,1);else a.push(c.dataset.v)}
+    root.querySelectorAll('.cbg[data-g="'+g+'"] .cb').forEach(function(x){if(x.dataset.all){x.classList.toggle('on',st[g].length===TIERS.length);x.classList.toggle('half',st[g].length>0&&st[g].length<TIERS.length)}else x.classList.toggle('on',st[g].indexOf(x.dataset.v)>-1)})})})});
+  root.querySelectorAll('input').forEach(function(i){i.addEventListener('input',function(){var f=i.closest('.fi');if(f)f.classList.remove('has-err')})});
+}
+function rv(root,name){var r=root.querySelector('[data-rg="'+name+'"] .rd.on');return r?+r.dataset.i:-1}
+function swv(id){var b=$(id);return b?b.classList.contains('on'):false}
+function v(id){var e=$(id);return e?e.value.trim():''}
+function err(root,k,msg){var f=root.querySelector('.fi[data-k="'+k+'"]');if(!f)return;f.classList.add('has-err');f.querySelector('.err2').textContent=msg}
+function num(s){return s===''?NaN:Number(s)}
+function isAmt(s){return /^\d+(\.\d{1,2})?$/.test(s)}
+
+/* ================= 待审核出款订单(只演示本期改动) ================= */
+var OF={type:'',reason:''};
+function fsel(lbl,id,opts,cur,mk,bk){return '<span class="f-item'+(mk?' '+mk:'')+'">'+lbl+'<select class="f-sel" id="'+id+'" style="width:150px">'+opts.map(function(o){var vv=o==='全部'?'':o;return '<option value="'+esc(vv)+'"'+(cur===vv?' selected':'')+'>'+esc(o)+'</option>'}).join('')+'</select>'+(bk?B(bk,'m'):'')+'</span>'}
+function fstat(lbl,val){return '<span class="f-item">'+lbl+'<select class="f-sel" style="width:150px"><option>'+(val||'全部')+'</option></select></span>'}
+function fin(lbl,ph,w){return '<span class="f-item">'+lbl+'<input class="f-in" style="width:'+(w||150)+'px" placeholder="'+ph+'"></span>'}
+function inQ(c,a){a=+a;if(c.min&&+c.min&&a<+c.min)return false;if(c.max&&+c.max&&a>+c.max)return false;return true}
+function chFor(o){return CH.filter(function(c){return c.on&&c.way===o.way&&inQ(c,o.amt)&&c.tiers.indexOf(o.tier)>-1})}
+document.addEventListener('click',function(){var p=$('ofReasonPop');if(p)p.classList.remove('open')});
+function renderOrd(){
+  var types=['全部','免审不通过','自动代付条件不符'];
+  var h='<div style="margin-top:12px;padding:10px 14px;background:var(--mark-bg);border:1px solid var(--mark);border-radius:2px;font-size:13px;line-height:1.9"><b>本页本期改动(其余与现网一致)</b><br>'+
+   '① 审核原因新增 4 个,在筛选下拉的最上面,带「本期新增」标识:「单日提现金额超限」「单笔人工存入限制」「单笔人工优惠/单笔批量人工优惠限制」来自「代付设置」新增的 3 个免审条件;「代付异常」来自新增的自动代付渠道(自动代付失败或没有可用渠道)。<br>'+
+   '② 「代付」弹窗:只列当前订单能用的渠道。点操作列带「本期修改」标识的 ¥(代付)图标打开;4 笔演示订单的大类、金额、会员层级不同,列出的渠道也不同。</div>'+
+   '<div class="filters" style="padding-top:16px;align-items:center">'+
+   fstat('地区','巴西站-测试')+fstat('商户','888')+fstat('注册渠道')+fstat('会员层级')+fin('会员ID','请输入会员ID')+fin('订单号','订单号')+fin('外部订单号','外部订单号')+fstat('订单状态')+
+   fstat('出款类型')+fstat('代付平台')+fstat('代付渠道')+fstat('提款方式')+fstat('账户类型')+
+   fsel('审核类型','ofType',types,OF.type)+'<span class="f-item mk-mod">审核原因<span class="rs-wrap"><span class="rs-box" id="ofReason" tabindex="0" data-v="'+esc(OF.reason)+'"><span class="rs-v">'+(OF.reason?esc(OF.reason):'全部')+'</span><span class="rs-ar">∨</span></span><div class="rs-pop" id="ofReasonPop">'+
+   '<div class="rs-op" data-v="">全部</div>'+REASON_NEW.map(function(o){return '<div class="rs-op" data-v="'+esc(o)+'">'+esc(o)+'<span class="mk-tag new">本期新增</span></div>'}).join('')+REASON_OLD.map(function(o){return '<div class="rs-op" data-v="'+esc(o)+'">'+esc(o)+'</div>'}).join('')+'</div></span>'+B('o_reason','m')+'</span>'+
+   fin('申请时间','开始时间 ~ 结束时间',220)+fin('提款金额','最小 ~ 最大',150)+fstat('大额提款')+fstat('提款类型')+
+   '<div class="f-btns"><button class="btn" type="button" id="ofReset">重 置</button><button class="btn pri" type="button" id="ofQuery">查 询</button></div></div>'+
+   '<div class="toolbar2"><span class="sp"></span>'+['批量锁定','批量解锁','批量拒绝','批量罚没','批量代付','批量异常处理'].map(function(t){return '<button class="btn pri" type="button" data-na="1">'+t+'</button>'}).join('')+'</div>';
+  var cols=['会员ID','手机号(会员账号)/姓名','订单号','提款方式','账户类型','提款金额','申请时间','订单状态','会员层级','大额提款','代付渠道','审核类型','操作'];
+  var rows=ORD.filter(function(o){return (!OF.type||o.type===OF.type)&&(!OF.reason||o.reason===OF.reason)});
+  h+='<div class="tblbox"><table class="dt"><thead><tr>'+cols.map(function(c){return c==='操作'?'<th class="op">操作</th>':'<th>'+c+'</th>'}).join('')+'</tr></thead><tbody>'+
+   (rows.length?rows.map(function(o){var i=ORD.indexOf(o);
+     var op='<button class="ic-btn" type="button" data-na="1" title="明细">☰</button><button class="ic-btn" type="button" data-na="1" title="解锁">🔓︎</button><button class="ic-btn" type="button" data-na="1" title="处理">✎</button><button class="ic-btn" type="button" data-na="1" title="拒绝">⊗</button><button class="ic-btn" type="button" data-na="1" title="罚没">⊘</button>'+
+       '<span style="background:var(--mark-bg);box-shadow:inset 0 -2px 0 var(--mark);padding:2px 2px 2px 0;white-space:nowrap"><button class="ic-btn" type="button" data-po="'+i+'" title="代付">¥</button>'+B('o_pay','m')+'</span>';
+     return '<tr><td>'+o.id+'</td><td>'+o.ph+'</td><td>'+o.no+'</td><td>'+esc(o.way)+'</td><td>'+esc(o.acct)+'</td><td>'+o.amt+'(BRL)</td><td style="white-space:nowrap">'+o.t+'</td>'+
+     '<td><span class="st-tag">审核中</span></td><td>'+esc(o.tier)+'</td><td>'+o.big+'</td><td>-</td><td>'+o.type+'</td>'+
+     '<td class="op" style="white-space:nowrap">'+op+'</td></tr>'}).join('')
+   :'<tr><td colspan="13" style="color:var(--text-secondary);padding:30px">暂无数据</td></tr>')+'</tbody></table></div>'+
+   '<div class="pager"><span>共 '+rows.length+' 条数据</span><span class="pg">1</span><span class="sz">50 条/页 ∨</span></div>'+
+   '<div class="pw-note">演示订单都是已锁定(审核中)状态,操作列图标与现网锁定后一致。其余列、明细、锁定、处理、拒绝、罚没、批量操作与现网一致,原型不演示。</div>';
+  $('page').innerHTML=h;
+  $('ofQuery').addEventListener('click',function(){OF.type=$('ofType').value;OF.reason=$('ofReason').dataset.v;renderOrd()});
+  $('ofReason').addEventListener('click',function(e){e.stopPropagation();$('ofReasonPop').classList.toggle('open')});
+  $('ofReasonPop').querySelectorAll('.rs-op').forEach(function(op){op.addEventListener('click',function(e){e.stopPropagation();$('ofReason').dataset.v=op.dataset.v;$('ofReason').querySelector('.rs-v').textContent=op.dataset.v||'全部';$('ofReasonPop').classList.remove('open')})});
+  $('ofReset').addEventListener('click',function(){OF={type:'',reason:''};renderOrd()});
+  $('page').querySelectorAll('[data-na]').forEach(function(b){b.addEventListener('click',function(){toast('与现网一致,原型不演示')})});
+  $('page').querySelectorAll('[data-po]').forEach(function(b){b.addEventListener('click',function(){openOrdPay(ORD[+b.dataset.po])})});
+}
+function openOrdPay(o){
+  var list=chFor(o),sel=-1;
+  var body='<div class="mk-mod" style="padding:8px 10px"><div style="margin-bottom:6px"><span class="req">*</span>代付渠道(必选,显示实时余额,提交时逐笔校验)'+B('o_pay','m')+'</div>'+
+   '<div class="ord-ch">'+list.map(function(c,i){var b=DEMOBAL[c.name];b=b&&b!=='fail'?b+' BRL':'-';
+     return '<div class="rd" data-i="'+i+'" tabindex="0" style="display:flex;line-height:32px"><span class="o"></span>'+esc(c.name)+'【'+esc(c.plat)+'】 (余额:'+b+')</div>'}).join('')+'</div></div>'+
+   '<div class="pw-note">演示说明:本单大类 '+esc(o.way)+'、金额 '+o.amt+'、会员层级「'+esc(o.tier)+'」。只列启用、代付方式为 '+esc(o.way)+'、代付额度包含 '+o.amt+'、分层包含「'+esc(o.tier)+'」的渠道;可到「代付渠道管理」查看各渠道的额度与分层。</div>';
+  var m=modal('mm1','代付',body,[{t:'取 消',f:function(){close('mm1')}},{t:'提交代付',pri:true,f:function(){if(sel<0){toast('原型演示:请先选择一条代付渠道');return}close('mm1');toast('原型演示:已提交代付,之后的出款流程与现网一致')}}],460);
+  m.querySelectorAll('.ord-ch .rd').forEach(function(r){r.addEventListener('click',function(){sel=+r.dataset.i;m.querySelectorAll('.ord-ch .rd').forEach(function(x){x.classList.toggle('on',x===r)})})});
+}
+
+/* ================= 提现管理页面 ================= */
+function renderWd(){
+  var cats=CATS.slice().sort(function(a,b){return CAT[a].sort-CAT[b].sort});
+  function block(name,first){var cat=CAT[name],ms=METHODS[name]||[];
+    function b(k,t){return first?B(k,t):''}
+    return '<div class="cat-hd"><span class="nm">'+esc(name)+'</span>'+b('w_cat','n')+
+    (cat.on?'<button class="btn org sm2" type="button" data-con="'+esc(name)+'">禁用大类</button>':'<button class="btn grn sm2" type="button" data-con="'+esc(name)+'">启用大类</button>')+b('w_catdis','n')+
+    '<button class="btn pri sm2" type="button" data-ced="'+esc(name)+'">编辑</button>'+b('w_catedit','n')+
+    '<span class="meta">排序: '+cat.sort+'</span><span class="meta">状态: <span class="'+(cat.on?'on':'off')+'">'+(cat.on?'启用':'禁用')+'</span></span>'+
+    '<span style="margin-left:auto;font-size:12px;color:var(--text-secondary)">提款方式列表'+b('w_list','m')+'</span></div>'+
+    '<div class="tblbox"><table class="dt" style="width:100%"><thead><tr><th>提款方式</th><th>CODE</th><th'+(first?' class="mk-new"':'')+'>图标'+b('w_icon','n')+'</th><th'+(first?' class="mk-mod"':'')+'>状态'+b('w_st','m')+'</th><th'+(first?' class="mk-mod"':'')+'>解锁条件'+b('w_unlock','m')+'</th><th>排序</th><th>操作</th></tr></thead><tbody>'+
+    (ms.length?ms.slice().sort(function(x,y){return x.sort-y.sort}).map(function(m){var i=ms.indexOf(m);
+      return '<tr><td>'+esc(m.n)+'</td><td>'+esc(m.code)+'</td><td><span class="m-ico">'+esc(m.code.slice(0,3))+'</span></td>'+
+      '<td><button type="button" class="sw sm'+(m.on?' on':'')+'" data-mt="'+esc(name)+'|'+i+'">'+(m.on?'开启':'关闭')+'</button></td><td>'+m.unlock+(m.unlock==='已累计充值'?' '+esc(m.amt):'')+'</td><td>'+m.sort+'</td>'+
+      '<td><button class="ic-btn" type="button" data-me="'+esc(name)+'|'+i+'" title="编辑">✎</button></td></tr>'}).join(''):'<tr><td colspan="7" style="color:var(--text-secondary);padding:20px">暂无提款方式</td></tr>')+'</tbody></table></div>'}
+  var h=(entryOpen?'':'<div class="entry-off">提现入口已关闭,会员不能提交提现申请</div>')+
+   '<div class="wd-top">'+(entryOpen?'<button class="btn org" type="button" id="btnEntry">关闭入口</button>':'<button class="btn grn" type="button" id="btnEntry">开启入口</button>')+B('w_close','n')+
+   '<button class="btn pri" type="button" id="btnPS">代付设置</button>'+B('w_pay','m')+'<button class="btn pri" type="button" id="btnGM">提现管理</button>'+B('w_mgr','m')+'</div>'+
+   cats.map(function(c,i){return block(c,i===0)}).join('')+
+   '<div class="pw-note">页面按总控下发的大类逐块显示,按前端排序从小到大排;没有「新增大类」按钮。角标只标在第一块,其他大类相同。</div>';
+  $('page').innerHTML=h;
+  $('btnEntry').addEventListener('click',function(){if(entryOpen)confirmBox('关闭后会员不能提交提现申请(已提交的订单照常处理),确认关闭?',function(){entryOpen=false;renderWd();toast('提现入口已关闭')});else confirmBox('确认开启提现入口?',function(){entryOpen=true;renderWd();toast('提现入口已开启')})});
+  $('page').querySelectorAll('[data-con]').forEach(function(x){x.addEventListener('click',function(){var n=x.dataset.con,cat=CAT[n];
+    if(cat.on)confirmBox('禁用后会员提款页不再显示「'+esc(n)+'」,确认禁用?',function(){cat.on=false;renderWd();toast('已禁用')});else confirmBox('启用后会员提款页显示「'+esc(n)+'」,确认启用?',function(){cat.on=true;renderWd();toast('已启用')})})});
+  $('page').querySelectorAll('[data-ced]').forEach(function(x){x.addEventListener('click',function(){openCat(x.dataset.ced)})});
+  $('btnGM').addEventListener('click',openGM);$('btnPS').addEventListener('click',openPS);
+  $('page').querySelectorAll('[data-mt]').forEach(function(s){s.addEventListener('click',function(){var p=s.dataset.mt.split('|'),ms=METHODS[p[0]],m=ms[+p[1]];
+    if(m.on){var left=ms.filter(function(x){return x.on&&x!==m}).length;if(!left)confirmBox('关闭后「'+esc(p[0])+'」没有可用的提款方式,会员无法使用该大类提款,确认关闭?',function(){m.on=false;renderWd();toast('已关闭')});else{m.on=false;renderWd();toast('已关闭')}}else{m.on=true;renderWd();toast('已开启')}})});
+  $('page').querySelectorAll('[data-me]').forEach(function(s){s.addEventListener('click',function(){var p=s.dataset.me.split('|');openMethod(METHODS[p[0]][+p[1]])})});
+}
+function openMethod(m){
+  var b='<div class="frm mfrm" style="display:block;min-width:0">'+fi('n','提款方式',inp('mN',m.n,'',1))+fi('c','CODE',inp('mC',m.code,'',1))+fi('s','排序',inp('mS',String(m.sort)))+
+   fi('on','状态',sw('mOn',m.on,'开','关').replace('class="sw','class="sw txt'))+fi('u','解锁条件'+I('不限制：表示该提现方式不受限制；\n首充：表示用户须完成首充，方可显示并使用该提现方式；\n充值2次：表示用户须完成2次充值，方可显示并使用该提现方式；\n充值3次：表示用户须完成3次充值，方可显示并使用该提现方式；\nCPF首提成功：表示用户须至少使用CPF 完成一次成功提现，才能显示并使用该提现方式。\n已累计充值：用户在指定商户或平台下的充值成功金额总和（不包括退款或失败交易）。')+B('e_unlock','m'),rdg('mU',UNLOCK,UNLOCK.indexOf(m.unlock))+'<div id="mAmtBox" style="margin-top:6px;'+(m.unlock==='已累计充值'?'':'display:none')+'">'+inp('mAmt',m.amt,'请输入累计充值金额')+'</div>','mk-mod')+'</div>';
+  var md=modal('mm1','编辑',b,[{t:'确 定',pri:true,f:function(){
+    bd.querySelectorAll('.fi').forEach(function(f){f.classList.remove('has-err')});var u=rv(bd,'mU'),s=v('mS'),a=v('mAmt'),bad=0;
+    if(!/^\d{1,4}$/.test(s)){err(bd,'s','请输入 0 ~ 9999 的整数');bad++}
+    if(UNLOCK[u]==='已累计充值'&&!(isAmt(a)&&+a>0)){err(bd,'u','请输入大于 0 的累计充值金额');bad++}
+    if(bad)return;m.sort=+s;m.on=swv('mOn');m.unlock=UNLOCK[u];m.amt=UNLOCK[u]==='已累计充值'?a:'';close('mm1');renderWd();toast('修改成功')}}],810,180,560);
+  var bd=md.querySelector('.modal-bd');bindCommon(bd,{});bd.querySelector('[data-rg="mU"]').onchg=function(i){$('mAmtBox').style.display=UNLOCK[i]==='已累计充值'?'':'none'};
+}
+
+/* ================= 提现设置(大类编辑) ================= */
+function openCat(name){
+  var c=CAT[name],st={tiers:c.tiers.slice()},fees=c.fees.map(function(f){return f.slice()});
+  function feeRows(){return fees.map(function(f,i){var start=i===0?'0.00':(fees[i-1][0]?(Math.round((+fees[i-1][0]+0.01)*100)/100).toFixed(2):'—');
+    return '<tr class="fee-row"><td>'+start+'</td><td><input type="text" data-fe="'+i+'" value="'+esc(f[0])+'" placeholder="止"></td><td><select data-fm="'+i+'"><option'+(f[1]==='比例(%)'?' selected':'')+'>比例(%)</option><option'+(f[1]==='固额'?' selected':'')+'>固额</option></select></td><td><input type="text" data-fv="'+i+'" value="'+esc(f[2])+'" placeholder="手续费"></td><td><button class="lnk2" type="button" data-fd="'+i+'" style="color:var(--danger)">删除</button></td></tr>'}).join('')}
+  var b='<div class="frm mfrm" style="display:block;min-width:0">'+
+   fi('limit','单笔限额'+B('s_limit','n'),'<div class="rng">'+inp('cMin',c.min,'最低')+'<span>~</span>'+inp('cMax',c.max,'最高')+'</div><div class="hint">最高填 0 表示不限。会员每笔还要同时满足「提现管理」里的银行卡单次提款最低 / 最高限额,大类区间应包含所有会员的区间</div>','mk-new',1)+
+   fi('btn','按钮金额'+B('s_btn','m'),inp('cBtn',c.btn,'使用逗号隔开,最多可以设置999个'),'mk-mod')+
+   fi('custom','是否允许金额自定义'+B('s_custom','n'),sw('cCustom',c.custom),'mk-new')+
+   fi('sort','前端排序'+B('s_sort','m'),inp('cSort',String(c.sort)),'mk-mod',1)+
+   fi('tiers','分层'+B('s_tier','n'),cbs('tiers',TIERS,st.tiers)+'<div class="hint">勾选的层级会员才能看到该大类</div>','mk-new')+
+   fi('fee','提现手续费'+B('s_fee','n'),'<table class="ltbl"><thead><tr><th>提现金额 起</th><th>到 止</th><th>计费方式</th><th>手续费</th><th>操作</th></tr></thead><tbody id="feeBody">'+feeRows()+'</tbody></table><button class="lnk2" type="button" id="feeAdd" style="margin-top:6px">+ 添加提现手续费配置</button><div class="hint">不添加表示不收手续费;后一档起点 = 上一档终点 + 0.01,自动带出</div>','mk-new')+
+   fi('text','提现文案'+B('s_text','m'),'<textarea id="cText" maxlength="300" placeholder="请输入提现文案">'+esc(c.text)+'</textarea>','mk-mod')+
+   fi('rate','提款返现比例(%)'+B('s_rate','m'),inp('cRate',c.rate)+'<div class="hint">0 ~ 100,不填或填 0 不返现</div>','mk-mod')+
+   fi('dmax','每日最高优惠'+B('s_max','m'),inp('cDmax',c.dmax)+'<div class="hint">0.01 ~ 1000000.00,不填表示不设上限</div>','mk-mod')+
+   fi('audit','提现稽核倍数'+B('s_audit','m'),inp('cAudit',c.audit)+'<div class="hint">0 或正整数;0 表示返现金额不参与提现稽核</div>','mk-mod',1)+
+   fi('label','标签'+B('s_label','m'),rdg('cLabel',['无','赠送','推荐'],['无','赠送','推荐'].indexOf(c.label))+'<div class="hint">赠送:前台大类按钮显示「+N%」,N 取返现比例;推荐:显示角标文案</div>','mk-mod',1)+
+   '<div id="badgeBox" style="'+(c.label==='推荐'?'':'display:none')+'">'+fi('badge','角标文案'+B('s_badge','m'),inp('cBadge',c.badge,'最多 8 字'),'mk-mod',1)+'</div></div>';
+  var md=modal('mm1','提现设置 - '+name+' '+B('s_title','n'),b,[{t:'确 定',pri:true,f:save}],1000,140,620);
+  var bd=md.querySelector('.modal-bd');bindCommon(bd,st);
+  bd.querySelector('[data-rg="cLabel"]').onchg=function(i){$('badgeBox').style.display=i===2?'':'none'};
+  function syncFees(){bd.querySelectorAll('[data-fe]').forEach(function(e){fees[+e.dataset.fe][0]=e.value.trim()});bd.querySelectorAll('[data-fm]').forEach(function(e){fees[+e.dataset.fm][1]=e.value});bd.querySelectorAll('[data-fv]').forEach(function(e){fees[+e.dataset.fv][2]=e.value.trim()})}
+  function redraw(){$('feeBody').innerHTML=feeRows();bindFee()}
+  function bindFee(){bd.querySelectorAll('[data-fd]').forEach(function(x){x.addEventListener('click',function(){syncFees();fees.splice(+x.dataset.fd,1);redraw()})});bd.querySelectorAll('[data-fe]').forEach(function(x){x.addEventListener('change',function(){syncFees();redraw()})})}
+  bindFee();$('feeAdd').addEventListener('click',function(){syncFees();fees.push(['','比例(%)','']);redraw()});
+  function save(){
+    syncFees();bd.querySelectorAll('.fi').forEach(function(f){f.classList.remove('has-err')});var bad=0;
+    var mn=v('cMin'),mx=v('cMax');if(!isAmt(mn)||!isAmt(mx)){err(bd,'limit','请输入单笔限额,最多两位小数');bad++}else if(+mx>0&&+mn>+mx){err(bd,'limit','最低不能大于最高');bad++}
+    var btn=v('cBtn').replace(/，/g,','),arr=btn?btn.split(',').map(function(s){return s.trim()}):[];
+    if(arr.length>999){err(bd,'btn','按钮金额最多 999 个');bad++}
+    else if(arr.some(function(a){return !isAmt(a)})){err(bd,'btn','按钮金额请输入数字,用英文逗号分隔');bad++}
+    else if(arr.some(function(a){return +a<+mn||(+mx>0&&+a>+mx)})){err(bd,'btn','按钮金额需在单笔限额内');bad++}
+    else if(arr.length!==arr.filter(function(a,i){return arr.indexOf(a)===i}).length){err(bd,'btn','按钮金额不能重复');bad++}
+    if(!swv('cCustom')&&!arr.length){err(bd,'custom','不允许自定义金额时,按钮金额不能为空');bad++}
+    if(!/^\d{1,4}$/.test(v('cSort'))){err(bd,'sort','请输入 0 ~ 9999 的整数');bad++}
+    for(var i=0;i<fees.length;i++){var s=i===0?0:+fees[i-1][0]+0.01;if(!isAmt(fees[i][0])||+fees[i][0]<=s){err(bd,'fee','第 '+(i+1)+' 档终点需大于起点');bad++;break}if(!isAmt(fees[i][2])||(fees[i][1]==='比例(%)'&&+fees[i][2]>100)){err(bd,'fee','第 '+(i+1)+' 档手续费填写有误(比例 0 ~ 100,固额 ≥ 0,两位小数)');bad++;break}}
+    var r=v('cRate'),d=v('cDmax'),a=v('cAudit');
+    if(r!==''&&(!/^\d+(\.\d{1,3})?$/.test(r)||+r>100)){err(bd,'rate','请输入 0 ~ 100,最多 3 位小数');bad++}
+    if(d!==''&&(!isAmt(d)||+d<0.01||+d>1000000)){err(bd,'dmax','请输入 0.01 ~ 1000000.00,不填表示不设上限');bad++}
+    if(!/^\d+$/.test(a)){err(bd,'audit','请输入 0 或正整数');bad++}
+    var lab=['无','赠送','推荐'][rv(bd,'cLabel')];
+    if(lab==='赠送'&&!(+r>0)){err(bd,'label','标签为赠送时,提款返现比例需大于 0');bad++}
+    if(lab==='推荐'){var bg=v('cBadge');if(!bg){err(bd,'badge','请输入角标文案');bad++}else if(bg.length>8){err(bd,'badge','角标文案最多 8 字');bad++}}
+    if(bad){var f=bd.querySelector('.fi.has-err');if(f)f.scrollIntoView({block:'center'});return}
+    function done(){c.min=(+mn).toFixed(2);c.max=(+mx).toFixed(2);c.btn=arr.map(Number).sort(function(x,y){return x-y}).join(',');c.custom=swv('cCustom');c.sort=+v('cSort');c.tiers=st.tiers.slice();c.fees=fees;c.text=v('cText');c.rate=r;c.dmax=d;c.audit=a;c.label=lab;c.badge=lab==='推荐'?v('cBadge'):'';close('mm1');renderWd();toast('修改成功')}
+    if(!st.tiers.length)confirmBox('未选择层级,所有会员都看不到该大类,确认保存?',done);else done();
+  }
+}
+
+/* ================= 「提现管理」弹窗 ================= */
+function openGM(){
+  var st={},g=JSON.parse(JSON.stringify(G)),lim=JSON.parse(JSON.stringify(LIM));
+  function limTable(){var k=g.limView,rows=lim[k];
+    return '<div class="lscroll"><table class="ltbl"><thead><tr><th>'+(k==='vip'?'等级':'层级')+'</th><th>id</th><th>单日提款总次数</th><th>单日最高提款总额</th><th>银行卡单次提款最低限额</th><th>银行卡单次提款最高限额</th><th>大额提款标记金额</th></tr></thead><tbody>'+
+     rows.map(function(r,i){return '<tr><td style="white-space:nowrap">'+esc(r[0])+'</td><td>'+(i+1)+'</td>'+[1,2,3,4,5].map(function(j){return '<td><input type="text" data-l="'+i+'_'+j+'" value="'+r[j]+'"></td>'}).join('')+'</tr>'}).join('')+'</tbody></table></div>'}
+  function limInfo(){var same=g.limView===g.limUse,nm=g.limView==='vip'?'等级':'层级',use=g.limUse==='vip'?'等级':'层级';
+    return '<div class="lim-info"><span class="sp">'+(same?(g.limUse==='vip'?'当前提现限制按 VIP 等级生效,用户层级配置不参与判断。':'当前提现限制按会员层级生效,用户等级配置不参与判断。'):'当前系统已选用'+use+'配置,当前仅查看'+nm+'配置,用户'+nm+'列表限制不参与判断。')+'</span>'+
+     '<button class="btn sm2" type="button" id="limUseBtn"'+(same?' disabled':'')+'>使用'+nm+'配置</button><span>配置开关:</span>'+sw('limOn',g.limOn)+'</div>'}
+  function auditT(){return '<table class="ltbl" style="margin-top:8px"><thead><tr><th>会员层级</th><th>充值稽核倍数</th><th>优惠稽核倍数</th></tr></thead><tbody>'+TIERS.map(function(t,i){return '<tr><td>'+esc(t)+'</td><td><input type="text" data-ar="'+i+'" value="'+g.auditT[i][0]+'"></td><td><input type="text" data-ap="'+i+'" value="'+g.auditT[i][1]+'"></td></tr>'}).join('')+'</tbody></table>'}
+  var b='<div class="frm mfrm" style="display:block;min-width:0">'+
+   fi('min','最低出款'+B('g_min','n'),inp('gMin',g.min,'提现要求最低的金额'),'mk-new')+
+   fi('paymax','代付最大额度'+B('g_paymax','n'),inp('gPaymax',g.paymax,'请输入代付最大额度'),'mk-new')+
+   fi('auditway','提现稽核方式'+I('不区分会员层级：所有会员的充值与优惠金额，统一采用同一套稽核倍数统计。\n区分会员层级：各会员层级的充值与优惠金额，分别按其对应层级配置的稽核倍数统计。')+B('g_auditway','n'),rdg('gAw',['不区分会员层级','区分会员层级'],g.auditWay)+'<div id="awT" style="'+(g.auditWay?'':'display:none')+'"><div class="lscroll" style="max-height:220px">'+auditT()+'</div></div>','mk-new')+
+   '<div id="awPlain" style="'+(g.auditWay?'display:none':'')+'">'+fi('rech','充值稽核倍数'+I('充值金额提现时需完成的稽核倍数')+B('g_rech','n'),inp('gRech',g.rech),'mk-new')+
+   fi('promo','优惠稽核倍数'+I('优惠金额提现时需要完成的稽核倍数')+B('g_promo','n'),inp('gPromo',g.promo),'mk-new')+'</div>'+
+   fi('bind','相同提现资料可同时绑定会员数量'+B('g_bind','m'),inp('gBind',g.bind)+'<div class="hint">0 表示不限制;对全部提款方式的收款资料生效</div>','mk-mod')+
+   fi('first','开启玩家首次提款信息绑定'+B('g_first','m'),sw('gFirst',false,'开启','关闭',1)+'<div class="hint">置灰展示,不能操作</div>','mk-mod')+
+   fi('concur','允许同时存在订单数量'+B('g_concur','n'),inp('gConcur','1','',1),'mk-new')+
+   fi('free','每日免手续费笔数'+B('g_free','n'),inp('gFree',g.free,'每日免除手续费笔数,填0表示不免除'),'mk-new')+
+   fi('round','手续费计费方式'+B('g_round','n'),rdg('gRound',['向上取整','向下取整'],g.round)+'<div class="hint red">10.01向下取整10, 向上取整11</div>','mk-new')+
+   fi('app','APP是否显示稽核记录'+B('g_app','n'),sw('gApp',g.app),'mk-new')+
+   fi('pwd','是否开启提现密码'+B('g_pwd','n'),sw('gPwd',g.pwd),'mk-new')+
+   fi('sms','取款页面 找回资金密码短信验证'+B('g_sms','n'),rdg('gSms',['关闭','开启'],g.sms),'mk-new')+
+   fi('limit','提现限额'+B('g_limit','m'),'<div><span>配置方式:</span> <span class="seg" id="limSeg"><button type="button" data-lv="vip"'+(g.limView==='vip'?' class="on"':'')+'>按用户等级</button><button type="button" data-lv="tier"'+(g.limView==='tier'?' class="on"':'')+'>按用户层级</button></span><span class="use-tag" id="useTag">当前使用:'+(g.limUse==='vip'?'等级':'层级')+'配置</span></div><div id="limInfo">'+limInfo()+'</div><div id="limTbl">'+limTable()+'</div><div class="hint">表内直接输入,0 表示不限制</div>','mk-mod')+
+   fi('snd','提示音金额'+B('g_snd','n'),inp('gSnd',g.snd)+'<div class="hint red">出款金额大于或等于此金额时,有提示音!</div>','mk-new')+
+   fi('sndon','是否开启提示音'+B('g_sndon','n'),sw('gSndOn',g.sndOn),'mk-new')+
+   fi('hi','是否开启高额提示音'+B('g_hi','n'),sw('gHiOn',g.hiOn)+'<div style="margin-top:6px">'+inp('gHi',g.hi)+'</div><div class="hint red">出款金额大于或者等于此金额时,有提示音,为避免冲突,请输入高额数量</div>','mk-new')+
+   fi('real','是否需要实名'+B('g_real','n'),sw('gReal',g.real),'mk-new')+'</div>';
+  var md=modal('mm1','提现管理',b,[{t:'确 定',pri:true,f:save}],1000,240,640);
+  var bd=md.querySelector('.modal-bd');bindCommon(bd,st);
+  bd.querySelector('[data-rg="gAw"]').onchg=function(i){$('awT').style.display=i?'':'none';$('awPlain').style.display=i?'none':''};
+  function syncLim(){bd.querySelectorAll('[data-l]').forEach(function(e){var p=e.dataset.l.split('_');lim[g.limView][+p[0]][+p[1]]=e.value.trim()})}
+  function bindLim(){var ub=$('limUseBtn');if(ub)ub.addEventListener('click',function(){var nm=g.limView==='vip'?'VIP 等级':'会员层级';confirmBox('切换后提现限制按'+nm+'生效,确认切换?',function(){g.limUse=g.limView;$('useTag').textContent='当前使用:'+(g.limUse==='vip'?'等级':'层级')+'配置';g.limOn=swv('limOn');$('limInfo').innerHTML=limInfo();bindCommon($('limInfo'),{});bindLim();toast('已切换,保存后生效')})})}
+  bindLim();
+  bd.querySelectorAll('#limSeg button').forEach(function(x){x.addEventListener('click',function(){syncLim();g.limOn=swv('limOn');g.limView=x.dataset.lv;bd.querySelectorAll('#limSeg button').forEach(function(y){y.classList.toggle('on',y===x)});$('limInfo').innerHTML=limInfo();bindCommon($('limInfo'),{});bindLim();$('limTbl').innerHTML=limTable()})});
+  function save(){
+    syncLim();bd.querySelectorAll('.fi').forEach(function(f){f.classList.remove('has-err')});var bad=0;
+    [['gMin','min'],['gPaymax','paymax'],['gSnd','snd']].forEach(function(p){var x=v(p[0]);if(x&&!isAmt(x)){err(bd,p[1],'请输入金额,最多两位小数');bad++}});
+    if(rv(bd,'gAw')===0){[['gRech','rech'],['gPromo','promo']].forEach(function(p){var x=v(p[0]);if(!isAmt(x)){err(bd,p[1],'请输入 0 或正数,最多两位小数');bad++}})}
+    if(!/^\d+$/.test(v('gBind'))){err(bd,'bind','请输入 0 或正整数');bad++}
+    var fr=v('gFree');if(fr&&!/^\d+$/.test(fr)){err(bd,'free','请输入 0 或正整数');bad++}
+    var badL=false;Object.keys(lim).forEach(function(k){lim[k].forEach(function(r){[1,2,3,4,5].forEach(function(j){if(!/^\d+(\.\d{1,2})?$/.test(String(r[j])))badL=true})})});if(badL){err(bd,'limit','限额请输入 0 或正数');bad++}
+    if(swv('gHiOn')){var hi=v('gHi'),sn=v('gSnd');if(!isAmt(hi)){err(bd,'hi','请输入高额提示音金额');bad++}else if(sn&&+hi<=+sn){err(bd,'hi','高额提示音金额需大于提示音金额');bad++}}
+    if(bad){var f=bd.querySelector('.fi.has-err');if(f)f.scrollIntoView({block:'center'});return}
+    G.min=v('gMin');G.paymax=v('gPaymax');G.auditWay=rv(bd,'gAw');G.rech=v('gRech');G.promo=v('gPromo');
+    bd.querySelectorAll('[data-ar]').forEach(function(e){G.auditT[+e.dataset.ar][0]=e.value.trim()});bd.querySelectorAll('[data-ap]').forEach(function(e){G.auditT[+e.dataset.ap][1]=e.value.trim()});
+    G.bind=v('gBind');G.free=fr;G.round=rv(bd,'gRound');G.app=swv('gApp');G.pwd=swv('gPwd');G.sms=rv(bd,'gSms');G.limUse=g.limUse;G.limView=g.limView;G.limOn=swv('limOn');LIM=lim;
+    G.snd=v('gSnd');G.sndOn=swv('gSndOn');G.hiOn=swv('gHiOn');G.hi=v('gHi');G.real=swv('gReal');close('mm1');toast('保存成功')}
+}
+
+/* ================= 「代付设置」弹窗 ================= */
+function openPS(){
+  var st={tiers:P.tiers.slice()};var slots=JSON.parse(JSON.stringify(P.slots));
+  var cats=CATS.filter(function(c){return CAT[c].on});
+  function slotGrp(cat){var opts=CH.filter(function(c){return c.way===cat&&c.on}).map(function(c){return c.name});
+    return '<div class="slot-grp"><table class="slot2"><thead><tr><th>'+esc(cat)+'&nbsp;&nbsp;下架方式'+I('渠道的成功率低于配置百分比时，渠道将自动下架')+'</th><th>代付渠道</th></tr></thead><tbody>'+
+     slots[cat].map(function(s,i){var miss=s[1]&&opts.indexOf(s[1])<0;return '<tr><td><select data-sd="'+cat+'_'+i+'"><option'+(s[0]==='不自动下架'?' selected':'')+'>不自动下架</option><option'+(s[0]==='按成功率'?' selected':'')+'>按成功率</option></select></td><td><select data-sc="'+cat+'_'+i+'"><option value="">请选择</option>'+opts.map(function(o){return '<option'+(s[1]===o?' selected':'')+'>'+o+'</option>'}).join('')+(miss?'<option selected value="'+esc(s[1])+'">'+esc(s[1])+'(已禁用,出款时跳过)</option>':'')+'</select></td></tr>'}).join('')+'</tbody></table></div>'}
+  var b='<div class="frm mfrm" style="display:block;min-width:0">'+
+   fi('auto','自动代付'+B('p_auto','m'),sw('pAuto',P.auto),'mk-mod')+
+   fi('range','自动代付金额范围'+B('p_range','m'),'<div class="rng">'+inp('pMin',P.rmin,'请输入最低代付金额')+'<span>~</span>'+inp('pMax',P.rmax,'请输入最高代付金额')+'</div><div class="hint red">不输入或者0~0,表示不限制范围</div>','mk-mod')+
+   fi('reject','代付失败自动驳回'+B('p_reject','n'),sw('pReject',P.reject)+'<div class="hint">开启:自动代付失败的订单直接驳回,金额退回会员;关闭:转人工审核</div>','mk-new')+
+   '<div class="sec-bar">免审条件(同时满足以下设置条件的会员才能自动免审,不填的条件不参与判断)</div>'+
+   fi('first','首次提款限制'+B('p_first','m'),rdg('pFirst',['需要达到有效投注','会员首次提现必须审核'],P.first)+'<span id="pFirstX" style="'+(P.first===0?'':'display:none')+';margin-left:8px"><span class="rng" style="display:inline-flex;max-width:260px">'+inp('pFx',P.firstX,'不输入或0等于不限制')+'<span>倍</span></span></span>','mk-mod')+
+   fi('tiers','免审会员层级'+I('默认都不勾选，若需要让哪个层级内的会员免审，则勾选该层级即可')+B('p_tier','m'),cbs('tiers',TIERS,st.tiers),'mk-mod')+
+   fi('reg','免审会员注册时长'+B('p_reg','m'),rdg('pReg',['不限','超24小时','超3天','超7天','超30天'],P.reg),'mk-mod')+
+   fi('day','会员单日累计提现金额免审限制'+I('配置额度为上限值，等于该额度的提现金额视为免审。\n例：免审额度为 200，则提现 200 属于免审范围。')+B('p_day','n'),inp('pDay',P.day,'不填或填 0:不按此项判断'),'mk-new')+
+   fi('dep','单笔人工存入限制'+I('单笔人工存入金额每次超过配置金额后的第一笔提现，都需要人工审核')+B('p_dep','n'),inp('pDep',P.dep,'不填或填 0:不按此项判断'),'mk-new')+
+   fi('promo','单笔人工优惠/单笔批量人工优惠限制'+I('单笔人工优惠/单笔批量人工优惠每次超过配置金额后的第一笔提现，都需要人工审核')+B('p_promo','n'),inp('pPromo',P.promo,'不填或填 0:不按此项判断'),'mk-new')+
+   fi('other','其他免审条件'+B('p_other','m'),'<div class="cbg" style="flex-direction:column;align-items:flex-start">'+OTHER.map(function(o,i){var on=P.other.indexOf(i)>-1;var extra=i===11?' '+inp('pLb',P.liveBet,'1.00'):i===12?' '+inp('pLw',P.liveWin,'1.00'):'';return '<span style="display:flex;align-items:center;gap:6px"><span class="cb'+(on?' on':'')+'" data-o="'+i+'" tabindex="0"><span class="bx"></span>'+o+'</span>'+(extra?'<span style="width:120px">'+extra+'</span>':'')+'</span>'}).join('')+'</div>','mk-mod')+
+   '<div class="sec-bar">自动代付渠道下架规则(若按成功率判断,成功率未达到设置需达到的成功率时,该自动代付渠道自动下架)'+B('p_delist','n')+'</div>'+
+   fi('rate','成功率配置'+I('按接单量成功率：按照接单的数量计算渠道的成功率。接单量达到配置次数后会更新成功率并重新统计接单量；按历史成功率：按照当前渠道的历史接单数据计算成功率；'),rdg('pRate',['按接单量成功率','按历史成功率'],P.rate),'mk-new')+
+   fi('cnt','接单量'+I('若未输入或输入值为0，代付渠道成功率将每10分钟计算一次，与实际接单数量无关；'),inp('pCnt',P.cnt)+'<div class="hint red">不输入或者0,表示不限制接单量</div>','mk-new')+
+   fi('pct','成功率低于','<div class="rng" style="max-width:300px">'+inp('pPct',P.pct)+'<span style="white-space:nowrap">%, 则自动下架</span>'+I('每10分钟更新一次渠道的成功率，若对应渠道成功率低于配置的成功率则渠道会自动下架')+'</div><div class="hint red">不输入或者0,表示不限制成功率</div>','mk-new')+
+   fi('slots','自动代付渠道'+B('p_slots','n'),cats.map(slotGrp).join('')+'<div class="hint">只列启用的大类;自动代付在该组可用渠道之间分配,同一会员固定一条,新会员按第 1 ~ 5 行的顺序轮流分配;下拉只列代付方式为该大类的启用渠道,同一组不能重复</div>','mk-new')+'</div>';
+  var md=modal('mm1','代付设置',b,[{t:'确 定',pri:true,f:save}],810,280,440);
+  var bd=md.querySelector('.modal-bd');bindCommon(bd,st);
+  bd.querySelector('[data-rg="pFirst"]').onchg=function(i){$('pFirstX').style.display=i===0?'':'none'};
+  bd.querySelectorAll('[data-o]').forEach(function(c){c.addEventListener('click',function(){c.classList.toggle('on')})});
+  function save(){
+    bd.querySelectorAll('.fi').forEach(function(f){f.classList.remove('has-err')});var bad=0;
+    var mn=v('pMin'),mx=v('pMax');if((mn&&!isAmt(mn))||(mx&&!isAmt(mx))){err(bd,'range','请输入金额,最多两位小数');bad++}else if(mn&&mx&&+mx>0&&+mn>+mx){err(bd,'range','最低代付金额不能大于最高代付金额');bad++}
+    [['pDay','day'],['pDep','dep'],['pPromo','promo']].forEach(function(p){var x=v(p[0]);if(x&&!isAmt(x)){err(bd,p[1],'请输入金额,最多两位小数');bad++}});
+    var pc=v('pPct');if(pc&&!(isAmt(pc)&&+pc<=100)){err(bd,'pct','请输入 0 ~ 100');bad++}
+    bd.querySelectorAll('[data-sd]').forEach(function(e){var p=e.dataset.sd.split('_');slots[p[0]][+p[1]][0]=e.value});
+    bd.querySelectorAll('[data-sc]').forEach(function(e){var p=e.dataset.sc.split('_');slots[p[0]][+p[1]][1]=e.value});
+    var empty=[];cats.forEach(function(c){var ns=slots[c].map(function(s){return s[1]}).filter(Boolean);if(ns.length!==ns.filter(function(a,i){return ns.indexOf(a)===i}).length){err(bd,'slots','同一大类的自动代付渠道不能重复');bad++}if(!ns.length)empty.push(c)});
+    if(bad){var f=bd.querySelector('.fi.has-err');if(f)f.scrollIntoView({block:'center'});return}
+    function done(){P.auto=swv('pAuto');P.rmin=mn;P.rmax=mx;P.reject=swv('pReject');P.first=rv(bd,'pFirst');P.firstX=v('pFx');P.tiers=st.tiers.slice();P.reg=rv(bd,'pReg');P.day=v('pDay');P.dep=v('pDep');P.promo=v('pPromo');
+      P.other=[];bd.querySelectorAll('[data-o].on').forEach(function(c){P.other.push(+c.dataset.o)});P.liveBet=v('pLb');P.liveWin=v('pLw');P.rate=rv(bd,'pRate');P.cnt=v('pCnt');P.pct=pc;P.slots=slots;close('mm1');toast('保存成功')}
+    if(swv('pAuto')&&empty.length)confirmBox('自动代付已开启,以下大类没有配置自动代付渠道:'+empty.join('、')+'。这些大类的订单将全部进入人工审核,确认保存?',done);else done();
+  }
+}
+
+/* ================= 需求文档表格 ================= */
+function T(s){return String(s).replace(/\[\[n:(\w+)\]\]/g,'<span class="tg n" data-ct="$1">新增</span>').replace(/\[\[m:(\w+)\]\]/g,'<span class="tg m" data-ct="$1">修改</span>').replace(/\[\[d\]\]/g,'<span class="tg d">删除</span>').replace(/\[\[k\]\]/g,'保留')}
+var DOCT={
+iface:{h:['接口','提供方','使用方','规则'],r:[
+ ['代付渠道数据','代付渠道管理','提现管理改版','自动代付选渠道、「代付设置」自动代付渠道下拉、待审核出款订单「代付」弹窗读取渠道的渠道名称、代付方式、代付额度、分层、状态;怎么用见「提现管理改版」需求的「代付设置与出款」'],
+ ['渠道禁用','代付渠道管理','提现管理改版','已放在自动代付渠道里的,格子保留,出款时跳过;「代付设置」下拉显示「X(已禁用,出款时跳过)」'],
+ ['删除渠道前查自动代付渠道','提现管理改版','代付渠道管理','渠道在「代付设置」的自动代付渠道里时不能删,提示「该渠道已配置在自动代付渠道中,请先在代付设置里移除」'],
+ ['自动下架','提现管理改版','—','只影响自动代付渠道里的那一格,不改渠道状态,手动代付仍可选;成功率按该渠道自动代付的接单、成功笔数单独计算,不读「提现渠道统计」「三方代付平台成功率」两页的数字'],
+ ['代付方式选项','总控下发的提现大类','代付渠道管理','选项为商户当前拥有的提现大类(含已禁用的大类);大类的启用 / 禁用在「提现管理」页面操作'],
+ ['上线数据迁移','两份需求','—','代付渠道由「代付渠道管理」需求迁移生成(现网每条代付通道生成一条);「提现管理改版」需求迁移第 8 行再按前台提现通道排序把对应的启用渠道填进格子,在代付渠道迁完之后执行;按商户迁移,一个商户的两部分要么全部迁完,要么整体回滚']]},
+ovAll:{h:['位置','新增','修改','删除'],r:[
+ ['提现管理 · 页面主体','提现大类块(禁用 / 启用大类、编辑、排序、状态);图标列;关闭入口','5 个页签改为按大类分块;提款方式列表移到大类下;CPF 可关闭;解锁条件 1 项 → 6 项;代付设置、提现管理两个按钮承接原页签','提现通道配置的提现方式列表'],
+ ['提现设置(大类编辑)','单笔限额、金额自定义、分层、提现手续费','按钮金额(原通道快捷金额)、前端排序(原通道排序)、提现文案、提款返现比例 / 每日最高优惠 / 提现稽核倍数(原充提返现设置按通道)、标签与角标文案(原通道是否推荐、角标文案)','—'],
+ ['「提现管理」弹窗','最低出款、代付最大额度、稽核方式与倍数、允许同时存在订单数量、每日免手续费笔数、手续费计费方式、APP是否显示稽核记录、提现密码、短信验证、提示音、高额提示音、是否需要实名','提现限额(原提现等级配置,列不变)、相同提现资料可同时绑定会员数量、开启玩家首次提款信息绑定(原其他提现配置,仍置灰)','提现等级配置、其他提现配置两个页签'],
+ ['「代付设置」弹窗','代付失败自动驳回、三项金额免审限制、自动代付渠道下架规则、自动代付渠道','自动代付与金额范围、免审会员层级、注册时长(原提现条件配置);首次提款限制(原复选改二选一);其他免审条件(原其他审核条件,13 项不变)','提款金额小于 X 时只需一审免除二审;提现条件配置页签'],
+ ['相关菜单','—','提款返现改在提现大类按大类配[[m:rebate]]','充提返现设置的「提款返现」页签[[d]]']]},
+wdDisp:{h:['现网项','处置','改版后'],r:[
+ ['5 个页签的页面结构','[[m:m_wd]]','页面主体按大类分块显示提款方式,其余配置放进右上三个按钮的弹窗'],
+ ['提现通道配置 · 提现方式列表','[[d]]','前台不再按通道展示,会员选大类'],
+ ['提现通道配置 · 快捷金额','[[m:s_btn]]','并入大类「按钮金额」,最多 999 个,同现网'],
+ ['提现通道配置 · 编辑文案','[[m:s_text]]','并入大类「提现文案」'],
+ ['提现通道配置 · 是否推荐、角标文案','[[m:s_label]]','并入大类「标签」「角标文案」'],
+ ['提现通道配置 · 排序','[[m:s_sort]]','改为大类「前端排序」'],
+ ['提款方式配置','[[m:w_list]]','移到页面主体所属大类下;加图标列;解锁条件增加选项;CPF 可关闭'],
+ ['提现条件配置 · 提款金额小于 X 时只需一审、免除二审','[[d]]','—'],
+ ['提现条件配置 · 会员首次提款必须进入审核','[[m:p_first]]','改为「代付设置」的「首次提款限制」二选一'],
+ ['提现条件配置 · 自动代付、自动代付金额范围','[[m:p_auto]]','移到「代付设置」'],
+ ['提现条件配置 · 免审会员层级、免审会员注册时长','[[m:p_tier]]','移到「代付设置」'],
+ ['提现条件配置 · 其他审核条件(13 项)','[[m:p_other]]','移到「代付设置」,改名「其他免审条件」,13 项不变'],
+ ['提现等级配置','[[m:g_limit]]','移到「提现管理」弹窗「提现限额」,逻辑和列都与现网一致'],
+ ['其他提现配置 · 相同提现资料可同时绑定会员数量','[[m:g_bind]]','移到「提现管理」弹窗'],
+ ['其他提现配置 · 开启玩家首次提款信息绑定(置灰)','[[m:g_first]]','移到「提现管理」弹窗,仍置灰展示,无功能'],
+ ['各页签「保存」「重置」','[[m:w_mgr]]','改为各弹窗底部「确定」'],
+ ['—','[[n:w_cat]]','提现大类块、关闭入口,以及各弹窗里的新增项(见 3 ~ 5)'],
+ ['相关菜单:充提返现设置 ·「提款返现」页签(按提款通道配)','[[d]]','页签去掉,提款返现改在提现大类「编辑」里按大类配;现网按通道的返现数据不带入;「充值返现」页签不变']]},
+wdCols:{h:['列','含义','标记'],r:[
+ ['提款方式','名称,总控下发','[[k]]'],['CODE','编码,总控下发','[[k]]'],['图标','前台显示的图标,总控下发','[[n:w_icon]]'],
+ ['状态','开关,开启后会员可选;CPF 也可以关闭','[[m:w_st]]'],['解锁条件','会员满足条件后才能用该提款方式','[[m:w_unlock]]'],['排序','数字,前台从小到大排','[[k]]'],['操作','编辑图标','[[k]]']]},
+wdTrig:{h:['触发条件','系统反馈'],r:[
+ ['启用的大类点「禁用大类」','弹确认「禁用后会员提款页不再显示「X」,确认禁用?」;确认后状态变禁用,按钮变绿色「启用大类」;「代付设置」不再显示该大类的一组'],
+ ['禁用的大类点「启用大类」','弹确认「启用后会员提款页显示「X」,确认启用?」;确认后状态变启用,按钮变「禁用大类」'],
+ ['点大类「编辑」','打开「提现设置 - X」'],
+ ['打开某提款方式开关','直接开启,提示「已开启」'],
+ ['关闭提款方式,大类下还有其他开启的','直接关闭,提示「已关闭」'],
+ ['关闭大类下最后一个开启的提款方式','弹确认「关闭后「X」没有可用的提款方式,会员无法使用该大类提款,确认关闭?」'],
+ ['编辑提款方式,解锁条件选「已累计充值」','右侧出现金额输入框,必填且大于 0'],
+ ['点「关闭入口」','弹确认「关闭后会员不能提交提现申请(已提交的订单照常处理),确认关闭?」;确认后按钮变绿色「开启入口」,页面顶部红字「提现入口已关闭,会员不能提交提现申请」'],
+ ['点「开启入口」','弹确认「确认开启提现入口?」;确认后按钮变回「关闭入口」,红字消失']]},
+catFields:{h:['字段','类型','必填','规则 / 提示','上线迁移值(PIX)','标记'],r:[
+ ['单笔限额','两个金额输入「最低 ~ 最高」','是','两位小数;最高填 0 表示不限,否则最低 ≤ 最高;提示会员每笔还要满足单次提款限额','最低 = 生效限额表各行单次最低的最小值;最高 = 各行单次最高的最大值,有一行为 0 时填 0','[[n:s_limit]]'],
+ ['按钮金额','输入框','否','占位「使用逗号隔开,最多可以设置999个」(同现网);最多 999 个,都在单笔限额内,不重复;保存后从小到大排','20,50,100,1000,5000,10000,30000,50000','[[m:s_btn]]'],
+ ['是否允许金额自定义','开关','—','关闭且按钮金额为空时提示「不允许自定义金额时,按钮金额不能为空」','开启','[[n:s_custom]]'],
+ ['前端排序','数字','是','0 ~ 9999 整数,前台和本页都从小到大排','沿用','[[m:s_sort]]'],
+ ['分层','「全选」+ 会员层级多选','否','勾选的层级会员才能看到该大类;都不勾选时确认','全选','[[n:s_tier]]'],
+ ['提现手续费','阶梯表','否','每档:起 ~ 止、计费方式(比例(%) / 固额)、手续费;第 1 档起点 0,后续起点 = 上一档终点 + 0.01(自动、不可改);终点 > 起点;比例 0 ~ 100,固额 ≥ 0,两位小数;可增删档;不加档不收','不配','[[n:s_fee]]'],
+ ['提现文案','多行文本','否','最多 300 字,给前台提款页显示','取现网 pix 那条的提现文案','[[m:s_text]]'],
+ ['提款返现比例(%)','数字','否','0 ~ 100,最多 3 位小数;不填或填 0 不返现','空','[[m:s_rate]]'],
+ ['每日最高优惠','金额','否','0.01 ~ 1000000.00;不填表示不设上限','空','[[m:s_max]]'],
+ ['提现稽核倍数','数字','是','0 或正整数;0 表示返现金额不参与稽核','0','[[m:s_audit]]'],
+ ['标签','单选 无 / 赠送 / 推荐','是','赠送:前台大类按钮显示「+N%」,返现比例须 > 0;推荐:显示角标文案','无','[[m:s_label]]'],
+ ['角标文案','输入框','标签为推荐时必填','最多 8 字;只在标签选推荐时显示','空','[[m:s_badge]]']]},
+catTrig:{h:['触发条件','系统反馈'],r:[
+ ['单笔限额最低大于最高(最高不为 0)','提示「最低不能大于最高」'],
+ ['按钮金额超过 999 个 / 超出单笔限额 / 重复','提示「按钮金额最多 999 个」/「按钮金额需在单笔限额内」/「按钮金额不能重复」'],
+ ['金额自定义关闭且按钮金额为空','提示「不允许自定义金额时,按钮金额不能为空」'],
+ ['点「添加提现手续费配置」','加一档,起点自动为上一档终点 + 0.01'],
+ ['手续费某档终点 ≤ 起点','提示「第 N 档终点需大于起点」'],
+ ['标签选「推荐」','出现角标文案,必填,最多 8 字'],
+ ['标签选「赠送」但返现比例不填或为 0','提示「标签为赠送时,提款返现比例需大于 0」'],
+ ['每日最高优惠填 0','提示「请输入 0.01 ~ 1000000.00,不填表示不设上限」'],
+ ['分层一个都不勾选,确定','弹确认「未选择层级,所有会员都看不到该大类,确认保存?」'],
+ ['保存成功','提示「修改成功」;块头「排序: N」更新,大类块按新顺序排列']]},
+gmFields:{h:['字段','类型','规则 / 提示','上线迁移值','标记'],r:[
+ ['最低出款','金额','占位「提现要求最低的金额」;不填或 0 不限制','空','[[n:g_min]]'],
+ ['代付最大额度','金额','自动代付的单笔上限:订单金额大于该值时不走自动代付,进待审核(原因「金额不符合自动代付范围」);手动代付不受限;不填或 0 不限制','空','[[n:g_paymax]]'],
+ ['提现稽核方式','单选 不区分会员层级 / 区分会员层级','选区分时出现按层级的倍数表,每个层级一行;标签后 ⓘ 说明两种方式的区别','不区分会员层级','[[n:g_auditway]]'],
+ ['充值稽核倍数','数字','标签后 ⓘ 说明「充值金额提现时需完成的稽核倍数」;0 或正数,两位小数','1','[[n:g_rech]]'],
+ ['优惠稽核倍数','数字','标签后 ⓘ 说明「优惠金额提现时需要完成的稽核倍数」;同上','1','[[n:g_promo]]'],
+ ['相同提现资料可同时绑定会员数量','数字','0 表示不限制;对全部提款方式的收款资料生效','原值','[[m:g_bind]]'],
+ ['开启玩家首次提款信息绑定','开关,置灰','只展示,不能操作,无对应功能','置灰','[[m:g_first]]'],
+ ['允许同时存在订单数量','数字,置灰','固定 1,不能改','1','[[n:g_concur]]'],
+ ['每日免手续费笔数','数字','占位「每日免除手续费笔数,填0表示不免除」;会员当天前 N 笔不收手续费','空','[[n:g_free]]'],
+ ['手续费计费方式','单选 向上取整 / 向下取整','红字「10.01向下取整10, 向上取整11」','向下取整','[[n:g_round]]'],
+ ['APP是否显示稽核记录','开关','开启后前台提款记录显示稽核记录页签','关闭','[[n:g_app]]'],
+ ['是否开启提现密码','开关','开启后会员提现需输入资金密码','关闭','[[n:g_pwd]]'],
+ ['取款页面 找回资金密码短信验证','单选 关闭 / 开启','开启后会员在取款页找回资金密码要短信验证','关闭','[[n:g_sms]]'],
+ ['提现限额','配置方式 + 限额表','见下方「提现限额」','两套数据、生效方式、配置开关原样带入','[[m:g_limit]]'],
+ ['提示音金额','金额','红字「出款金额大于或等于此金额时,有提示音!」','空','[[n:g_snd]]'],
+ ['是否开启提示音','开关','开启后待审核出款订单有新订单且金额 ≥ 提示音金额时播放','关闭','[[n:g_sndon]]'],
+ ['是否开启高额提示音','开关 + 金额','红字「出款金额大于或者等于此金额时,有提示音,为避免冲突,请输入高额数量」;高额金额须大于提示音金额','关闭','[[n:g_hi]]'],
+ ['是否需要实名','开关','开启后会员提现前要完成实名','关闭','[[n:g_real]]']]},
+gmTrig:{h:['触发条件','系统反馈'],r:[
+ ['提现稽核方式切到「区分会员层级」','出现按层级的倍数表,充值 / 优惠稽核倍数两项隐藏'],
+ ['提现限额点另一种配置方式','只切换查看的表与提示条,生效方式不变'],
+ ['点「使用 X 配置」','弹确认「切换后提现限制按 X 生效,确认切换?」;确认后「当前使用」更新,提示「已切换,保存后生效」;点弹窗「确定」后才生效'],
+ ['开启高额提示音,高额金额 ≤ 提示音金额','提示「高额提示音金额需大于提示音金额」'],
+ ['有字段格式不对,点确定','定位到第一处,字段下方红字提示'],
+ ['保存成功','提示「保存成功」,再次打开回显']]},
+psFields:{h:['字段','类型','规则 / 提示','上线迁移值','标记'],r:[
+ ['自动代付','开关','开启后符合免审条件的订单自动代付','原值','[[m:p_auto]]'],
+ ['自动代付金额范围','两个金额','占位「请输入最低代付金额」「请输入最高代付金额」;红字「不输入或者0~0,表示不限制范围」','原值','[[m:p_range]]'],
+ ['代付失败自动驳回','开关','开启:自动代付失败直接驳回,金额退回会员;关闭:转人工审核','关闭','[[n:p_reject]]'],
+ ['首次提款限制','单选 需要达到有效投注 / 会员首次提现必须审核','选前者右侧出现倍数框(占位「不输入或0等于不限制」+「倍」):首次提现前有效投注需达到首充金额 × 倍数才免审;选后者首次提现一律人工审核','现网勾选 → 会员首次提现必须审核;未勾选 → 需要达到有效投注,倍数空','[[m:p_first]]'],
+ ['免审会员层级','「全选」+ 层级多选','图标提示「默认都不勾选,若需要让哪个层级内的会员免审,则勾选该层级即可」','原值','[[m:p_tier]]'],
+ ['免审会员注册时长','单选 不限 / 超24小时 / 超3天 / 超7天 / 超30天','—','原值','[[m:p_reg]]'],
+ ['会员单日累计提现金额免审限制','金额','占位「不填或填 0:不按此项判断」;标签后 ⓘ 说明「配置额度为上限值,等于该额度的提现金额视为免审。例:免审额度为 200,则提现 200 属于免审范围。」','空','[[n:p_day]]'],
+ ['单笔人工存入限制','金额','占位同上;标签后 ⓘ 说明「单笔人工存入金额每次超过配置金额后的第一笔提现,都需要人工审核」;每次超过都触发','空','[[n:p_dep]]'],
+ ['单笔人工优惠/单笔批量人工优惠限制','金额','占位同上;标签后 ⓘ 说明「单笔人工优惠/单笔批量人工优惠每次超过配置金额后的第一笔提现,都需要人工审核」;单笔批量人工优惠同样计入,每次超过都触发','空','[[n:p_promo]]'],
+ ['其他免审条件','复选 13 项','充提差额大于0的会员才免审核、历史累计亏损会员才免审核、近3天有自动解除稽核的会员必须审核、已完成首充会员才免审、代理提现必须审核(多次)、代理提现必须审核(一次)、游戏撤单后首笔提现必须审核、领取佣金必须审核(多次)、领取佣金必须审核(一次)、会员首次提现若使用CPF方式则免审、修改资金密码后提现必须审核、会员真人场馆游戏注单金额≥(勾选 + 金额,占位 1.00)、会员真人场馆游戏盈利≥(同左);各项规则同现网','勾选状态与两项金额原样带入','[[m:p_other]]'],
+ ['成功率配置','单选 按接单量成功率 / 按历史成功率','标题条「自动代付渠道下架规则(若按成功率判断,成功率未达到设置需达到的成功率时,该自动代付渠道自动下架)」;成功率 = 成功笔数 ÷(成功笔数 + 失败笔数)× 100%,只算该渠道自动代付已出结果的单;按接单量:每出 N 笔结果(N = 接单量)按这 N 笔算一次,算完从 0 重新数;按历史:每 10 分钟按该渠道全部已出结果的单算一次;见模块「自动下架」;成功率配置标签后 ⓘ 说明两种算法','按接单量成功率','[[n:p_delist]]'],
+ ['接单量','数字','接单量 = 成功笔数 + 失败笔数;填 N:每出 N 笔结果算一次;不填或 0:等同按历史成功率,每 10 分钟按全部已出结果的单算一次(见模块「自动下架」);红字「不输入或者0,表示不限制接单量」;标签后 ⓘ 说明「若未输入或输入值为0,代付渠道成功率将每10分钟计算一次,与实际接单数量无关;」','空','[[n:p_delist]]'],
+ ['成功率低于 X %, 则自动下架','数字','0 ~ 100;红字「不输入或者0,表示不限制成功率」;「%, 则自动下架」后 ⓘ 说明「每10分钟更新一次渠道的成功率,若对应渠道成功率低于配置的成功率则渠道会自动下架」','空','[[n:p_delist]]'],
+ ['自动代付渠道','每个启用大类一组,每组 5 行','每行:下架方式(不自动下架 / 按成功率)+ 代付渠道(只列代付方式为该大类的启用渠道,同组不重复,可清空);表头「下架方式」后 ⓘ 说明「渠道的成功率低于配置百分比时,渠道将自动下架」','按上线时前台提现通道排序填入,下架方式都为不自动下架','[[n:p_slots]]']]},
+psTrig:{h:['触发条件','系统反馈'],r:[
+ ['首次提款限制选「需要达到有效投注」','右侧出现倍数输入框与「倍」'],
+ ['同一组两行选同一渠道,确定','提示「同一大类的自动代付渠道不能重复」'],
+ ['金额范围最低大于最高','提示「最低代付金额不能大于最高代付金额」'],
+ ['自动代付开启,某启用大类 5 行都为空,确定','弹确认「自动代付已开启,以下大类没有配置自动代付渠道:X。这些大类的订单将全部进入人工审核,确认保存?」'],
+ ['格子里的渠道被禁用','下拉显示「X(已禁用,出款时跳过)」,保留在格子里'],
+ ['保存成功','提示「保存成功」,对之后进入出款流程的订单生效']]},
+migT:{h:['#','现网数据','迁到','迁移规则'],r:[
+ ['2','提款方式配置','PIX 大类下的提款方式','状态、排序沿用;解锁条件「不限制」'],
+ ['3','—','PIX 大类','状态启用;分层全选;金额自定义开启;手续费不配;单笔限额最低 = 生效限额表各行单次最低的最小值,最高 = 各行单次最高的最大值,有任一行为 0(不限制)时最高填 0'],
+ ['4','提现通道配置的快捷金额','PIX 大类按钮金额','统一填 20, 50, 100, 1000, 5000, 10000, 30000, 50000;现网各通道快捷金额不迁移'],
+ ['5','提现通道配置 pix 那条的提现文案','PIX 大类提现文案','取「提现方式」正好为 pix 的那一行(pix_pay4z、pix_winwinpay 等不算);商户没有这一行时为空;其他通道不迁移'],
+ ['6','充提返现设置的提款返现','各大类提款返现','不迁移:所有大类返现比例、每日最高优惠不填,提现稽核倍数 0、标签「无」'],
+ ['7','提现条件配置','「代付设置」','自动代付开关与金额范围、免审会员层级、注册时长、其他审核条件(13 项勾选与两项金额)原样带入;首次提款必须审核勾选 → 「会员首次提现必须审核」,未勾选 → 「需要达到有效投注」倍数空;代付失败自动驳回关闭;三项金额限制为空;免二审金额不迁移'],
+ ['8','自动代付渠道(现网按会员所选通道出款)','「代付设置」自动代付渠道','按上线时前台提现通道排序,把对应的启用代付渠道依次填进格子,每组最多 5 条;下架方式都选「不自动下架」;下架规则为空'],
+ ['9','提现等级配置(两套数据、生效方式、配置开关)','「提现管理」弹窗提现限额','原样带入'],
+ ['10','其他提现配置','「提现管理」弹窗','相同提现资料可同时绑定会员数量原值;开启玩家首次提款信息绑定原样置灰'],
+ ['11','—','「提现管理」弹窗新增项','稽核方式不区分会员层级,充值 / 优惠稽核倍数 1 / 1;提现密码、短信验证、实名、提示音、高额提示音、APP显示稽核记录关闭;最低出款、代付最大额度、免手续费笔数、提示音金额为空;手续费向下取整'],
+ ['12','—','关闭入口','入口开启'],
+ ['13','—','PIX 以外的大类','状态、分层、金额自定义、手续费、单笔限额、按钮金额用总控下发时的默认值,不从现网迁移;提款方式由总控下发;提现文案为空;返现见第 6 行;自动代付渠道见第 8 行']]},
+qaScope:{h:['项目','说明'],r:[
+ ['本期做','提现管理页面主体、提现设置、「提现管理」弹窗、「代付设置」弹窗、关闭入口;上线数据迁移(代付通道的迁移见「代付渠道管理」需求)'],
+ ['本期不做','「代付渠道管理」页面(见「代付渠道管理」需求);商户财务配置内其他页面的改版;提现大类的新增(由总控预设下发);前台提款页改版(由前台按本页配置适配);本页的按钮权限(随商户财务配置整体统一梳理,本期沿用现网菜单权限)'],
+ ['适用范围','所有商户站点的商户后台;配置以商户为单位,保存后对该商户全部会员生效;金额按商户结算货币,两位小数']]},
+qaUser:{h:['项目','说明'],r:[
+ ['商户财务 / 运营管理员','需要商户财务配置 → 提现管理菜单权限;配置自动代付渠道、调整按钮金额 / 手续费 / 返现、设提现限额'],
+ ['出款审核人员','需要待审核出款订单权限;手动代付时只看到当前订单能用的渠道;收到大额提款提示音'],
+ ['会员(前台)','选提现大类、提款方式、金额后提交,按本页配置校验'],
+ ['主要场景','接入新代付 → 添加渠道、测试通过后启用、放进自动代付渠道;渠道掉单多 → 格子选「按成功率」自动下架;做提款返现 → 大类填返现比例与每日最高、标签选赠送;临时停提 → 关闭入口']]},
+qaData:{h:['项目','说明'],r:[
+ ['埋点','不新增前台埋点'],
+ ['新增存储','提现大类全部配置;提款方式解锁条件;「提现管理」「代付设置」两个弹窗全部字段;自动代付渠道格子及下架状态;渠道成功率统计']]},
+ovOther:{h:['菜单','本期改什么','规则见','验收','原型'],r:[
+ ['商户财务管理 → 待审核出款订单','「代付」弹窗只列:启用、代付方式与订单大类一致、代付额度包含订单金额、分层包含会员层级的渠道(代付额度、分层在「代付渠道管理」新增 / 编辑渠道里配);代付最大额度不影响手动代付;自动下架的渠道手动代付仍可选','「代付设置与出款」→ 手动代付可选渠道、自动下架','A58、A65、A68','可看:操作列点带标识的 ¥(代付)图标,4 笔演示订单列出的渠道不同'],
+ ['商户财务管理 → 待审核出款订单','新增 4 个审核原因,原有的不变:<br>①「单日提现金额超限」,来源:「代付设置」新增免审条件「会员单日累计提现金额免审限制」,会员当天累计提现超过设定值;<br>②「单笔人工存入限制」,来源:新增免审条件「单笔人工存入限制」,会员有单笔人工存入超过设定值后的第一笔提现;<br>③「单笔人工优惠/单笔批量人工优惠限制」,来源:新增免审条件「单笔人工优惠/单笔批量人工优惠限制」,规则同②;<br>①~③ 审核类型「免审不通过」。<br>④「代付异常」,来源:新增的自动代付渠道与「代付失败自动驳回」,自动代付失败且「代付失败自动驳回」关闭,或 5 行自动代付渠道都没有可用渠道;审核类型「自动代付条件不符」。<br>超出代付最大额度沿用现网「金额不符合自动代付范围」','「代付设置与出款」→ 字段说明、出款流程:自动代付选渠道','A58、A62、A64、A67','可看:审核原因下拉最上面 4 个带「本期新增」标识'],
+ ['商户财务管理 → 待审核出款订单','「代付设置」新增开关「代付失败自动驳回」开启时,自动代付失败的订单直接驳回、金额退回会员','「代付设置与出款」→ 出款流程','A63','—'],
+ ['商户财务管理 → 待审核出款订单','提示音:「提现管理」弹窗新增「是否开启提示音」「提示音金额」,开启后有金额 ≥ 提示音金额的订单进入待审核时播放;「是否开启高额提示音」同理','「提现管理」弹窗页签 → 字段说明','A74','—'],
+ ['商户财务配置 → 充提返现设置','去掉「提款返现」页签;「充值返现」页签不变','「提现管理页面」→ 改版处置','A73','—'],
+ ['三方充值、人工存入 / 人工优惠','三方充值生成稽核、人工存入 / 人工优惠选默认倍数时,读「提现管理」弹窗新增的充值稽核倍数、优惠稽核倍数(提现稽核方式选「区分会员层级」时按会员所在层级取)','「提现管理」弹窗页签 → 字段说明','A72、A78','—'],
+ ['会员管理 → 会员层级','新增层级:大类分层(「提现管理」大类「编辑」)、免审会员层级(「代付设置」)都不自动勾选;「提现管理」弹窗的提现限额层级表、按层级的稽核倍数表各加一行,默认 0。删除层级:各处去掉该层级','「验收与开发测试」→ 验收标准','A75、A76','—']]},
+qaDep:{h:['项目','说明'],r:[
+ ['「代付渠道管理」需求','代付渠道(代付方式、额度、分层、状态)的数据来源;接口见「总览 → 与「代付渠道管理」需求的接口」'],
+ ['总控提现大类','大类、提款方式名称 / CODE / 图标由总控下发'],
+ ['前台提款页','按本页配置适配:大类、提款方式、解锁条件、按钮金额、金额自定义、手续费与到账金额、提现文案、角标、提现密码、实名、短信验证、稽核记录、关闭入口'],
+ ['现网其他菜单','待审核出款订单、充提返现设置、三方充值、人工存入 / 人工优惠、会员层级:本期改动见「总览 → 牵扯到的现网其他菜单」'],
+ ['风险与注意','迁移后自动代付改由格子决定,上线前要核对每个启用大类的格子都有渠道;快捷金额、返现不迁移,上线当天按钮金额统一、提款没有返现,需提前告知商户;PIX 以外的大类用总控下发的默认值,上线前核对状态、限额、按钮金额;分层不勾选 = 都不可用,已做二次确认;删除渠道前要先从格子移除']]},
+qaAcc:{h:['编号','前置条件与操作','期望结果'],r:[
+ ['A1','打开商户财务配置菜单','「提现管理」入口仍在'],
+ ['A21','打开提现管理','无页签;右上「关闭入口」「代付设置」「提现管理」;大类按前端排序逐块显示,无「新增大类」'],
+ ['A22','启用的大类点「禁用大类」并确认','状态变禁用,按钮变绿色「启用大类」;「代付设置」里不再显示该大类的一组'],
+ ['A23','禁用的大类点「启用大类」并确认','状态变启用,按钮变「禁用大类」;「代付设置」里恢复该组,原配置还在'],
+ ['A24','看 PIX 提款方式列表','7 列含图标;行与商户现网的提款方式一致,不多不少'],
+ ['A25','关闭 CPF 开关(还有其他开启的提款方式)','可以关闭,提示「已关闭」'],
+ ['A26','关闭大类下最后一个开启的提款方式','弹确认「关闭后…没有可用的提款方式…」'],
+ ['A27','编辑提款方式,解锁条件选「已累计充值」','右侧出现金额输入框,不填确定时提示必填'],
+ ['A28','编辑提款方式,解锁条件选其他 5 项之一并确定','列表解锁条件列更新为所选项'],
+ ['A29','点「关闭入口」并确认','按钮变「开启入口」,页面顶部红字「提现入口已关闭…」;会员不能提交提现申请;已提交订单照常处理'],
+ ['A30','点「开启入口」并确认','按钮变回「关闭入口」,红字消失,会员可提交'],
+ ['A31','PIX 大类点「编辑」','打开「提现设置 - PIX」,字段与本文档一致'],
+ ['A32','单笔限额填 500 ~ 100','提示最低不能大于最高'],
+ ['A33','按钮金额填 1000 个','提示最多 999 个'],
+ ['A34','按钮金额有一个超出单笔限额','提示按钮金额需在单笔限额内'],
+ ['A35','金额自定义关闭且按钮金额为空,确定','提示「不允许自定义金额时,按钮金额不能为空」'],
+ ['A36','提现手续费点「添加提现手续费配置」两次,第 1 档终点填 100','第 1 档起点为 0;第 2 档起点自动为 100.01、不可改'],
+ ['A37','手续费某档终点小于等于起点','提示终点需大于起点'],
+ ['A38','标签选「推荐」','出现角标文案,必填,最多 8 字'],
+ ['A39','标签选「赠送」但返现比例不填或为 0','提示「标签为赠送时,提款返现比例需大于 0」'],
+ ['A40','提现设置改前端排序并确定','提示「修改成功」;块头「排序: N」更新,大类块按新顺序排列'],
+ ['A41','提现设置分层一个都不勾选,确定','弹确认「未选择层级,所有会员都看不到该大类…」'],
+ ['A42','打开「提现管理」弹窗','字段顺序与本文档一致;「允许同时存在订单数量」置灰为 1;「开启玩家首次提款信息绑定」置灰不可点'],
+ ['A43','提现稽核方式切到「区分会员层级」','出现按层级的倍数表,每个会员层级一行'],
+ ['A44','提现限额点「按用户层级」(当前生效为等级)','显示层级表,提示条为「当前仅查看层级配置…」,「使用层级配置」可点'],
+ ['A45','点「使用层级配置」并确认,再点弹窗「确定」','「当前使用」变为层级配置;之后会员提现按层级表校验'],
+ ['A46','提现限额表列','与现网一致,含 id 列与「银行卡单次提款最低限额」「银行卡单次提款最高限额」'],
+ ['A47','高额提示音金额小于等于提示音金额,确定','提示「高额提示音金额需大于提示音金额」'],
+ ['A48','「提现管理」弹窗改值后确定','提示「保存成功」,再次打开回显'],
+ ['A49','打开「代付设置」','字段与本文档一致;没有「免除二审」;其他免审条件 13 项'],
+ ['A50','首次提款限制选「需要达到有效投注」','右侧出现倍数输入框与「倍」'],
+ ['A51','自动代付渠道下拉','PIX 一组只列代付方式为 PIX 的启用渠道'],
+ ['A52','同一组两行选同一渠道,确定','提示「同一大类的自动代付渠道不能重复」'],
+ ['A53','自动代付开启,某启用大类 5 行都为空,确定','弹确认,写明该大类订单将全部进入人工审核'],
+ ['A54','会员提交金额低于最低出款 / 不在大类单笔限额 / 不在会员单次限额 / 超出单日次数或总额','不能提交'],
+ ['A55','大类分层未勾选会员所在层级','会员看不到该大类'],
+ ['A56','自动代付关闭,会员提交','订单进待审核,审核原因「自动代付未开启」'],
+ ['A57','订单金额不在自动代付金额范围','进待审核,审核原因「金额不符合自动代付范围」'],
+ ['A58','订单金额大于代付最大额度','进待审核,审核原因「金额不符合自动代付范围」;手动代付弹窗照常列渠道'],
+ ['A59','免审通过;第 1、2 格渠道都可用;两个没有固定渠道的会员先后各提一笔','第一个会员分到第 1 格渠道,第二个分到第 2 格渠道;之后两人各自固定用分到的渠道'],
+ ['A60','会员固定的渠道被禁用(或额度不含订单金额),再提一笔','改用下一条可用渠道,并改为固定这一条'],
+ ['A61','免审通过,会员层级不在某格渠道分层里','不会分到这条渠道'],
+ ['A62','5 格都没有可用渠道','进待审核,审核原因「代付异常」'],
+ ['A63','自动代付失败,代付失败自动驳回开启','订单驳回,金额退回会员'],
+ ['A64','自动代付失败,代付失败自动驳回关闭','进待审核,审核原因「代付异常」'],
+ ['A65','某格下架方式「按成功率」,渠道成功率低于设定值','自动代付跳过该渠道;手动代付仍可选该渠道;「代付设置」里不显示下架标记'],
+ ['A66','悬停「成功率低于 X %, 则自动下架」和表头「下架方式」后的 ⓘ','分别显示「每10分钟更新一次渠道的成功率,若对应渠道成功率低于配置的成功率则渠道会自动下架」「渠道的成功率低于配置百分比时,渠道将自动下架」'],
+ ['A67','单日累计提现、单笔人工存入、单笔人工优惠任一超出设定','进待审核,审核类型「免审不通过」,审核原因分别为「单日提现金额超限」「单笔人工存入限制」「单笔人工优惠/单笔批量人工优惠限制」'],
+ ['A68','手动代付弹窗','只列启用、代付方式与订单大类一致、额度包含订单金额、分层包含会员层级的渠道'],
+ ['A69','大类手续费 0 ~ 100 比例 1%,100.01 ~ 1000 固额 2;向上取整;免手续费笔数 1;会员当天第 2 笔提 50.5','手续费 1(0.505 向上取整);到账 49.5;当天第 1 笔不收'],
+ ['A70','PIX 大类返现比例 10%、每日最高 5,会员当天提 30、40 成功','第一笔返 3,第二笔返 2(累计到 5 封顶)'],
+ ['A71','上线迁移后','PIX 自动代付渠道按前台通道排序填入、都为「不自动下架」'],
+ ['A72','上线迁移后','提现限额两套数据、生效方式、配置开关与现网一致;代付设置的免审条件与现网一致;稽核倍数 1 / 1;各大类返现比例、每日最高优惠为空,标签无'],
+ ['A73','打开「充提返现设置」','只有「充值返现」页签,没有「提款返现」页签;充值返现与现网一致'],
+ ['A74','「提现管理」弹窗开启提示音,提示音金额 1000;有一笔金额 1000 的订单进入待审核','待审核出款订单播放提示音'],
+ ['A75','会员层级新增一个层级','大类分层、免审会员层级都没有勾选新层级;提现限额层级表、按层级的稽核倍数表各多一行,值为 0'],
+ ['A76','删除一个会员层级','大类分层、免审会员层级、提现限额层级表、按层级的稽核倍数表都不再有该层级'],
+ ['A78','「提现管理」弹窗充值稽核倍数改为 2(不区分会员层级),会员完成一笔三方充值','该笔充值生成的稽核按 2 倍计算'],
+ ['A79','某格渠道已自动下架,把这一格改为「不自动下架」(或把「成功率低于 X %」调到该渠道成功率以下)并确定','保存后该渠道马上重新参与自动代付'],
+ ['A80','PIX 大类返现比例 10%、每日最高优惠不填,会员当天提 30、40 成功','第一笔返 3,第二笔返 4(不设上限)'],
+ ['A81','大类「编辑」返现比例、每日最高优惠都不填,点「确定」;每日最高优惠填 0 点「确定」','都不填:保存成功,该大类提款不发返现;填 0:提示「请输入 0.01 ~ 1000000.00,不填表示不设上限」'],
+ ['A82','成功率配置「按接单量」、接单量 10、成功率低于 50%;某格「按成功率」,该渠道自动代付连续 9 笔失败,第 10 笔也失败','前 9 笔时不判断、不下架;第 10 笔出结果后马上按这 10 笔算(0%),该格下架'],
+ ['A83','成功率配置「按接单量」、接单量不填,成功率低于 50%;该渠道累计已出结果 4 笔成功、6 笔失败','10 分钟内算出成功率 40%,该格下架'],
+ ['A84','某渠道已发起 3 笔自动代付还在等结果,已出结果 1 笔成功;成功率低于 50%','成功率按 1 笔算为 100%,不下架;等结果的 3 笔不计入'],
+ ['A85','上线迁移,商户现网提现通道配置没有「提现方式」为 pix 的那一行','PIX 大类提现文案为空'],
+ ['A86','上线迁移后看 PIX 以外的大类','状态、分层、金额自定义、手续费、单笔限额、按钮金额为总控下发的默认值;提现文案、返现为空;自动代付渠道按「上线数据迁移」第 8 行填入']]},
+qaSelf:{h:['检查项','结论'],r:[
+ ['权限','本页的按钮权限随商户财务配置整体统一梳理;本期沿用现网菜单权限,能进页面即可操作'],
+ ['操作留痕','本期不新增操作记录展示'],
+ ['边界状态','分层不选、大类无可用提款方式、格子全空、格子里的渠道被禁用、成功率下架(含没满 N 笔、没有已出结果的单),均已写规则'],
+ ['口径与单位','金额按商户结算货币两位小数;比例 %;手续费取整方式可配;0 / 空表示不限制的字段逐项写明'],
+ ['批量操作','无'],
+ ['多语言 / 多环境','后台中文;前台提示由前台按现有多语言适配;所有商户站点适用'],
+ ['特殊模式','大类禁用、入口关闭、自动代付关闭、代付失败自动驳回开 / 关均已覆盖'],
+ ['生效范围','确定后对之后提交或进入出款流程的订单生效,已生成订单不变'],
+ ['性能','本期不设单独的性能要求,迁移、自动代付按现网同类功能的标准']]},
+_F:[
+ 'F6【P0】提现管理页面按大类分块:禁用 / 启用大类、编辑、排序、状态 [[n:w_cat]]',
+ 'F7【P0】提款方式列表与编辑:按大类显示总控下发的提款方式;图标列、CPF 可关闭、解锁条件 6 项 [[m:w_list]]',
+ 'F8【P0】提现设置(大类编辑):单笔限额、按钮金额、金额自定义、前端排序、分层、手续费阶梯、提现文案、提款返现、标签与角标文案 [[n:s_title]]',
+ 'F9【P0】「提现管理」弹窗:最低出款、代付最大额度、稽核方式与倍数、绑定数量、手续费免除与取整、稽核记录、提现密码、短信验证、提现限额、提示音、实名 [[m:w_mgr]]',
+ 'F10【P0】「代付设置」弹窗:自动代付、代付失败自动驳回、免审条件、自动下架规则、自动代付渠道 [[m:w_pay]]',
+ 'F11【P0】自动代付选渠道:在订单大类那一组的可用渠道之间分配,同一会员固定一条,新会员按格子顺序轮流分配;失败按代付失败自动驳回处理 [[n:p_slots]]',
+ 'F12【P1】自动下架:按成功率下架,自动代付跳过已下架的渠道 [[n:p_delist]]',
+ 'F13【P1】关闭 / 开启入口:二次确认,关闭后会员不能提交提现 [[n:w_close]]',
+ 'F14【P0】会员提交校验:入口、最低出款、大类单笔限额、会员单次与单日限额、绑定数量',
+ 'F15【P0】上线数据迁移:按「上线数据迁移」逐项迁移'],
+_DEV:['<strong>会员提款和后台出款是两套限制。</strong>大类单笔限额、提现限额表、最低出款只在会员提交时校验;代付渠道额度、分层、代付最大额度只在选出款渠道时判断,不能拿渠道额度去拦会员提交。',
+ '<strong>大类单笔限额和会员单次限额两处都要校验。</strong>会员每笔必须同时落在两处区间内。',
+ '<strong>自动代付在可用渠道之间分配,不是固定取第 1 格。</strong>同一会员固定走同一条渠道;没有固定渠道或固定的不可用时,按格子顺序轮流取下一条可用的并改为固定。「可用」要同时判断:格子有值、渠道启用、未下架、额度包含订单金额、分层包含会员层级。代付最大额度只拦自动代付,不拦手动代付。',
+ '<strong>代付方式就是提现大类。</strong>渠道的代付方式、自动代付渠道分组、手动代付弹窗过滤都按订单所属大类对应,不再用现网的支付方式管理。',
+ '<strong>禁用和删除不同。</strong>禁用渠道保留在格子里、出款时跳过;删除前必须先从格子移除;自动下架只影响该格子,不改渠道状态,手动代付仍能选。',
+ '<strong>手续费阶梯起点自动带出。</strong>后一档起点 = 前一档终点 + 0.01;金额不在任何档内不收;先算再按取整方式取整;免手续费笔数按会员当天提现的先后算。',
+ '<strong>提现限额沿用现网的二选一。</strong>切换查看的表不等于切换生效方式,只有点「使用 X 配置」并确认才切换;配置开关关闭时整张表都不参与校验。',
+ '<strong>其他免审条件 13 项的规则沿用现网。</strong>只是位置和名称变了,判断逻辑和审核原因不能变。',
+ '<strong>迁移后的自动代付渠道必须有值。</strong>上线前逐个检查启用大类的格子;按前台通道排序取启用的代付渠道,最多 5 条。',
+ '<strong>分层都是「不勾选 = 都不可用」。</strong>大类分层、渠道分层都一样;新增层级时各处都不自动勾选。',
+ '<strong>成功率只算自动代付、已出结果的单。</strong>填了接单量时满 N 笔马上算并清零;不填或按历史时每 10 分钟按累计算。',
+ '<strong>迁移按商户回滚重跑。</strong>一个商户要么全部迁完、要么整体回滚;全部商户迁移完成并核对通过后再切换上线,失败不自动关闭提现入口。']
+};
+document.querySelectorAll('[data-tbl]').forEach(function(w){var d=DOCT[w.dataset.tbl];if(!d)return;
+  w.innerHTML='<table class="dh-table-simple"><thead><tr>'+d.h.map(function(x){return '<th>'+x+'</th>'}).join('')+'</tr></thead><tbody>'+d.r.map(function(r){return '<tr>'+r.map(function(c){return '<td>'+T(c)+'</td>'}).join('')+'</tr>'}).join('')+'</tbody></table>'});
+$('fList').innerHTML=DOCT._F.map(function(x){return '<li>'+T(x)+'</li>'}).join('');
+$('devList').innerHTML=DOCT._DEV.map(function(x){return '<li>'+x+'</li>'}).join('');
+
+renderMenu();renderWd();
+})();
+
+</script>
+<script>
+(function(){var TIPS={
+ m_ord:['侧边栏 · 待审核出款订单','原：「代付」弹窗按现网规则列出代付通道，PIX 订单也会列出 NewGPay，不看订单金额和会员层级；审核原因 15 个。\n现：「代付」弹窗只列当前订单能用的渠道；审核原因新增 4 个。页面其他部分与现网一致。'],
+ o_reason:['待审核出款订单 · 审核原因','原：15 个（首次提现必须审核、会员层级不免审 … 自动代付未开启、金额不符合自动代付范围）。\n现：新增 4 个，原有的不变：\n·「单日提现金额超限」：来自「代付设置」新增免审条件「会员单日累计提现金额免审限制」，当天累计提现超过设定值；\n·「单笔人工存入限制」：来自新增免审条件「单笔人工存入限制」，有单笔人工存入超过设定值后的第一笔提现；\n·「单笔人工优惠/单笔批量人工优惠限制」：来自同名新增免审条件，规则同上；\n以上 3 个审核类型「免审不通过」。\n·「代付异常」：来自新增的自动代付渠道，自动代付失败且「代付失败自动驳回」关闭，或没有可用渠道；审核类型「自动代付条件不符」。\n超出代付最大额度沿用「金额不符合自动代付范围」。'],
+ o_pay:['待审核出款订单 ·「代付」弹窗的代付渠道','原：按现网规则列出代付通道，PIX 订单也会列出 NewGPay，不看订单金额和会员层级。\n现：只列启用、代付方式与订单大类一致、代付额度包含订单金额、分层包含会员层级的渠道（代付额度、分层在「代付渠道管理」新增 / 编辑渠道里配）；「代付设置」的代付最大额度不影响手动代付；自动下架的渠道仍可选。'],
+ m_wd:['侧边栏 · 提现管理','原：5 个页签（提现通道配置、提款方式配置、提现条件配置、提现等级配置、其他提现配置）。\n现：去掉页签，页面主体按提现大类显示提款方式；其余配置放进「代付设置」「提现管理」两个弹窗；新增「关闭入口」。'],
+ w_close:['提现管理 · 关闭入口','原：没有关闭全站提现入口的开关。\n现：「关闭入口」二次确认后会员不能提交提现申请，已提交的订单照常处理；按钮变「开启入口」。'],
+ w_pay:['提现管理 · 代付设置','原：「提现条件配置」页签。\n现：改为「代付设置」弹窗：原有的自动代付、免审层级、注册时长、其他审核条件移进来；新增代付失败自动驳回、三项金额免审限制、自动下架规则、自动代付渠道；「免除二审」去掉。'],
+ w_mgr:['提现管理 · 提现管理按钮','原：「提现等级配置」「其他提现配置」两个页签，各自「保存」「重置」。\n现：合到「提现管理」弹窗，底部「确定」；另新增最低出款、代付最大额度、稽核倍数、手续费、提现密码、短信验证、提示音、实名等。'],
+ w_cat:['提现管理 · 提现大类','原：没有大类这一层，前台按提现通道展示。\n现：按总控下发的提现大类逐块显示（按前端排序），块头有禁用 / 启用大类、编辑、排序、状态；商户不能新增大类。'],
+ w_catdis:['提现管理 · 禁用 / 启用大类','原：没有。\n现：二次确认后切换大类状态；禁用后会员提款页不显示该大类，「代付设置」里也不显示它的一组。'],
+ w_catedit:['提现管理 · 大类「编辑」','原：没有。\n现：打开「提现设置」弹窗，按大类配置限额、按钮金额、手续费、提现文案、返现与角标。'],
+ w_list:['提现管理 · 提款方式列表','原：在「提款方式配置」页签。\n现：放在所属大类下面，一个大类一张表。'],
+ w_icon:['提款方式 · 图标列','原：没有图标列。\n现：显示前台用的图标，总控下发。'],
+ w_st:['提款方式 · 状态','原：CPF 不能关闭。\n现：CPF 也能关闭；关掉大类下最后一个开启的提款方式时弹确认。'],
+ w_unlock:['提款方式 · 解锁条件','原：只有「不限制」。\n现：不限制 / 首充 / 充值2次 / 充值3次 / CPF首提成功 / 已累计充值（另填金额）。'],
+ e_unlock:['提款方式编辑 · 解锁条件','原：只有「不限制」，CPF 的解锁条件不能改。\n现：6 个选项都能选；选「已累计充值」时要填金额。'],
+ s_title:['提现设置弹窗','原：没有，相关配置按通道分在「提现通道配置」和「充提返现设置」。\n现：每个大类一份提现设置。'],
+ s_limit:['提现设置 · 单笔限额','原：没有按大类的限额，只有提现限额表里按等级 / 层级的单次最低 / 最高。\n现：该大类每笔的上下限，最高填 0 表示不限；会员提交时和单次限额两处都校验。'],
+ s_btn:['提现设置 · 按钮金额','原：「提现通道配置」每个通道各配快捷金额，最多 999 个。\n现：按大类配一组，最多 999 个（同现网），都在单笔限额内、不重复。'],
+ s_custom:['提现设置 · 是否允许金额自定义','原：没有，前台都能自己输金额。\n现：开关；关闭后会员只能点按钮金额。'],
+ s_sort:['提现设置 · 前端排序','原：「提现通道配置」按通道排序。\n现：按大类排序，前台和本页都从小到大排。'],
+ s_tier:['提现设置 · 分层','原：没有，所有会员都看到全部通道。\n现：勾选的层级会员才能看到该大类。'],
+ s_fee:['提现设置 · 提现手续费','原：没有提现手续费。\n现：按金额分档，每档比例(%) 或固额；后一档起点自动 = 上一档终点 + 0.01；不加档不收。'],
+ s_text:['提现设置 · 提现文案','原：「提现通道配置」每个通道一段提现文案。\n现：每个大类一段；上线时 PIX 取现网 pix 那条。'],
+ s_rate:['提现设置 · 提款返现比例','原：「充提返现设置 → 提款返现」按提款通道配返现百分比，必填。\n现：按大类配，非必填，0 ~ 100，不填或填 0 不返现；上线时不迁移，不填。'],
+ s_max:['提现设置 · 每日最高优惠','原：「充提返现设置 → 提款返现」按通道配，必填。\n现：按大类配，非必填，0.01 ~ 1000000.00，不填表示不设上限；上线时不填。'],
+ s_audit:['提现设置 · 提现稽核倍数','原：「充提返现设置 → 提款返现」按通道配。\n现：按大类配，0 或正整数；上线时为 0。'],
+ s_label:['提现设置 · 标签','原：「提现通道配置」每个通道「是否推荐」。\n现：单选 无 / 赠送 / 推荐；赠送显示「+N%」（N 取返现比例），推荐显示角标文案；一个按钮最多 1 个角标，赠送优先。'],
+ s_badge:['提现设置 · 角标文案','原：「提现通道配置」每个通道的角标文案，开启推荐后填，限 8 字。\n现：按大类配，标签选推荐时必填，限 8 字。'],
+ g_min:['「提现管理」弹窗 · 最低出款','原：没有。\n现：会员提现金额低于此值不能提交；不填或 0 不限制。'],
+ g_paymax:['「提现管理」弹窗 · 代付最大额度','原：没有。\n现：自动代付的单笔上限，订单金额大于此值不走自动代付、转人工审核；手动代付不受限；不填或 0 不限制。'],
+ g_auditway:['「提现管理」弹窗 · 提现稽核方式','原：商户后台没有稽核倍数配置，三方充值固定 1 倍，人工存入默认带 1 / 1。\n现：不区分会员层级（一套倍数）/ 区分会员层级（每个层级一套）；上线时为不区分。'],
+ g_rech:['「提现管理」弹窗 · 充值稽核倍数','原：没有配置处，固定 1 倍。\n现：可配；上线时填 1。'],
+ g_promo:['「提现管理」弹窗 · 优惠稽核倍数','原：没有配置处，人工存入默认带 1。\n现：可配；上线时填 1。'],
+ g_bind:['「提现管理」弹窗 · 相同提现资料可同时绑定会员数量','原：在「其他提现配置」页签，仅对 CPF / PHONE / EMAIL 生效。\n现：移到本弹窗，对大类下全部提款方式生效；0 不限制。'],
+ g_first:['「提现管理」弹窗 · 开启玩家首次提款信息绑定','原：在「其他提现配置」页签，置灰不能操作。\n现：移到本弹窗，仍置灰展示，不做相关功能。'],
+ g_concur:['「提现管理」弹窗 · 允许同时存在订单数量','原：没有这项展示。\n现：置灰显示，固定 1，不能改。'],
+ g_free:['「提现管理」弹窗 · 每日免手续费笔数','原：没有手续费。\n现：会员当天前 N 笔提现不收手续费；0 或不填不免除。'],
+ g_round:['「提现管理」弹窗 · 手续费计费方式','原：没有手续费。\n现：向上取整 / 向下取整；上线时向下取整。'],
+ g_app:['「提现管理」弹窗 · APP是否显示稽核记录','原：没有这项配置。\n现：开启后前台提款记录显示稽核记录页签；上线时关闭。'],
+ g_pwd:['「提现管理」弹窗 · 是否开启提现密码','原：没有全站提现密码开关。\n现：开启后会员提现要输资金密码；上线时关闭。'],
+ g_sms:['「提现管理」弹窗 · 找回资金密码短信验证','原：没有这项配置。\n现：开启后会员在取款页找回资金密码要短信验证；上线时关闭。'],
+ g_limit:['「提现管理」弹窗 · 提现限额','原：「提现等级配置」页签：按用户等级 / 按用户层级二选一、配置开关、限额表（含 id 列，表头图标逐列修改）。\n现：移到本弹窗，逻辑和列不变，表内直接输入。'],
+ g_snd:['「提现管理」弹窗 · 提示音金额','原：没有提示音。\n现：出款金额 ≥ 该值时，待审核出款订单播放提示音。'],
+ g_sndon:['「提现管理」弹窗 · 是否开启提示音','原：没有。\n现：开关；上线时关闭。'],
+ g_hi:['「提现管理」弹窗 · 高额提示音','原：没有。\n现：开关 + 金额，金额须大于提示音金额；上线时关闭。'],
+ g_real:['「提现管理」弹窗 · 是否需要实名','原：提现没有实名配置。\n现：开启后会员提现前要完成实名；上线时关闭。'],
+ p_auto:['代付设置 · 自动代付','原：在「提现条件配置」页签。\n现：移到「代付设置」，规则不变；开启后按自动代付渠道格子选渠道。'],
+ p_range:['代付设置 · 自动代付金额范围','原：在「提现条件配置」页签，「不输入或输入0~0时，表示不限制金额范围」。\n现：移到「代付设置」，规则不变。'],
+ p_reject:['代付设置 · 代付失败自动驳回','原：没有，自动代付失败的订单都转人工。\n现：开启后自动代付失败直接驳回、金额退回会员；关闭时转人工审核；上线时关闭。'],
+ p_first:['代付设置 · 首次提款限制','原：复选框「会员首次提款必须进入审核」。\n现：二选一：需要达到有效投注（填倍数）/ 会员首次提现必须审核；现网勾选的迁为后者，未勾选的迁为前者且倍数为空（不限制）。'],
+ p_tier:['代付设置 · 免审会员层级','原：在「提现条件配置」页签。\n现：移到「代付设置」，加图标提示「默认都不勾选，若需要让哪个层级内的会员免审，则勾选该层级即可」。'],
+ p_reg:['代付设置 · 免审会员注册时长','原：在「提现条件配置」页签。\n现：移到「代付设置」，选项不变。'],
+ p_day:['代付设置 · 会员单日累计提现金额免审限制','原：没有。\n现：当天累计提现 ≤ 该值才免审；不填或填 0 时不按此项判断（其他免审条件照常判断）。'],
+ p_dep:['代付设置 · 单笔人工存入限制','原：没有。\n现：会员有单笔人工存入超过该值后，下一笔提现须人工审核，每次超过都触发。'],
+ p_promo:['代付设置 · 单笔人工优惠限制','原：没有。\n现：单笔人工优惠或批量人工优惠超过该值后，下一笔提现须人工审核。'],
+ p_other:['代付设置 · 其他免审条件','原：「提现条件配置」的「其他审核条件」13 项。\n现：改名「其他免审条件」，13 项与规则不变（含修改资金密码后提现必须审核、真人场馆注单金额≥、真人场馆盈利≥）。'],
+ p_delist:['代付设置 · 自动代付渠道下架规则','原：没有。\n现：成功率配置（按接单量 / 按历史）、接单量、成功率低于 X % 自动下架；只对下架方式选「按成功率」的格子生效。\n成功率 = 成功笔数 ÷（成功笔数 + 失败笔数），只算自动代付已出结果的单；接单量填 N：每出 N 笔结果算一次，算完从 0 重新数；接单量不填或按历史：每 10 分钟按全部已出结果的单算一次。'],
+ p_slots:['代付设置 · 自动代付渠道','原：没有这项配置，会员选哪个提现通道，自动代付就走该通道对应的代付通道。\n现：每个启用大类 5 格，每格选下架方式和代付渠道；自动代付在可用渠道之间分配，同一会员固定一条，新会员按格子顺序轮流分配；上线时按前台提现通道排序填入。'],
+ rebate:['相关菜单 · 提款返现','原：「充提返现设置 → 提款返现」按提款通道配返现比例、每日最高优惠、提现稽核倍数、赠送状态。\n现：改在提现大类「编辑」里按大类配；「充提返现设置」的「提款返现」页签去掉，「充值返现」不变；现网数据不迁移，上线时各大类返现比例、每日最高优惠不填。']
+};
+var box=document.getElementById('chgTip'),cur=null,pinned=false,ht=null;
+function esc(t){return t.replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c];});}
+function place(){if(!cur)return;var r=cur.getBoundingClientRect(),w=box.offsetWidth,h=box.offsetHeight,vw=document.documentElement.clientWidth,vh=innerHeight;if(r.bottom<0||r.top>vh||!r.width){hide();return;}var x=Math.min(Math.max(16,r.left),vw-w-16),y=r.bottom+6;if(y+h>vh-8)y=Math.max(8,r.top-h-6);box.style.left=x+'px';box.style.top=y+'px';}
+function show(el){var d=TIPS[el.getAttribute('data-ct')];if(!d)return;clearTimeout(ht);cur=el;var lab=el.textContent.trim();
+box.querySelector('.tt').innerHTML='<i class="'+(lab.indexOf('新增')>-1?'n':'')+'">'+esc(lab.indexOf('新增')>-1?'本期新增':'本期修改')+'</i>'+esc(d[0]);
+box.querySelector('.bd').innerHTML=d[1].split('\n').map(function(l){var m=l.match(/^(原|现)：/);return '<p>'+(m?'<b>'+m[0]+'</b>'+esc(l.slice(2)):esc(l))+'</p>';}).join('');
+box.style.display='block';place();}
+function hide(){box.style.display='none';cur=null;pinned=false;}
+function tipOf(t){return t&&t.closest?t.closest('[data-ct]'):null;}
+document.addEventListener('mouseover',function(e){var el=tipOf(e.target);if(el&&!pinned)show(el);else if(!el&&!pinned&&cur&&!(e.target.closest&&e.target.closest('#chgTip'))){clearTimeout(ht);ht=setTimeout(function(){if(!pinned)hide();},150);}});
+document.addEventListener('click',function(e){var el=tipOf(e.target);
+if(el){e.preventDefault();e.stopPropagation();show(el);pinned=box.style.display==='block';return;}
+if(e.target.closest&&e.target.closest('#chgTip')&&!e.target.closest('.x'))return;hide();},true);
+document.addEventListener('focusin',function(e){var el=tipOf(e.target);if(el)show(el);});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')hide();});
+addEventListener('scroll',place,true);addEventListener('resize',place);
+window.__TIPKEYS=Object.keys(TIPS);})();
+
+</script>
+</body></html>
