@@ -725,6 +725,21 @@ table.dt td.rmk{max-width:380px;overflow:hidden;text-overflow:ellipsis;white-spa
         <tr><td>列表分页</td><td>每页 20 / 50 / 100 条,默认 20 条</td></tr>
       </tbody></table></div>
     </div>
+    <div class="req-block"><h3>后台样式规格</h3>
+      <div class="tbl-wrap"><table class="dh-table-simple"><thead><tr><th>项目</th><th>规格</th></tr></thead><tbody>
+        <tr><td>主色</td><td>#0960BD:主按钮、开关开启、单选 / 复选选中、编辑图标、当前页码边框</td></tr>
+        <tr><td>按钮</td><td>高 32px、圆角 6px、字号 14px</td></tr>
+        <tr><td>输入框 / 下拉</td><td>高 32px、圆角 6px、边框 #D9D9D9;复选框圆角 4px</td></tr>
+        <tr><td>表格</td><td>表头底色 #FAFAFA、字重 600、内边距 12px × 8px;偶数行底色 #FAFAFA;表格顶部圆角 8px</td></tr>
+        <tr><td>开关</td><td>列表里 57 × 22px,带「开启 / 关闭」文字</td></tr>
+        <tr><td>操作图标</td><td>编辑蓝色、删除浅红色 #FF7875,两个图标之间竖线分隔</td></tr>
+        <tr><td>弹窗</td><td>圆角 8px;标题 16px、字重 600;标签右对齐,末尾全角冒号「：」;每行间距 24px</td></tr>
+        <tr><td>弹窗宽度 / 标签列</td><td>新人福利设置 810 / 150px;修改新人福利 1000 / 160px;每日任务设置 1000 / 150px;新增 / 修改每日任务 1100 / 150px;活跃度宝箱设置 800 / 160px;新增 / 编辑活跃度宝箱 1000 / 160px;新增活跃度 800 / 160px;温馨提示 416px</td></tr>
+        <tr><td>弹窗底部</td><td>表单弹窗只有「确定」一个按钮,居中;不保存点右上角 × 关闭。温馨提示为「取消」「确定」</td></tr>
+        <tr><td>提示文字</td><td>控件下方或右侧、页面红字提示:红色 #FF0000、14px</td></tr>
+        <tr><td>分页</td><td>每页 20 / 50 / 100 条,默认 20 条</td></tr>
+      </tbody></table></div>
+    </div>
   </div>
 
   <!-- 1 新人任务 -->
@@ -1190,7 +1205,7 @@ document.addEventListener('click',function(e){if(e.target.closest&&e.target.clos
 function sw(on,attr,txt){return '<button type="button" class="sw'+(txt?' txt':'')+(on?' on':'')+'" '+(attr||'')+'>'+(txt?(on?'开启':'关闭'):'')+'</button>';}
 function cb(lab,on,attr){return '<span class="cb'+(on?' on':'')+'" '+(attr||'')+'><span class="bx"></span>'+lab+'</span>';}
 function rdg(name,opts,val){return '<span class="rdg" data-rg="'+name+'">'+opts.map(function(o){return '<span class="rd'+(o===val?' on':'')+'" data-v="'+esc(o)+'"><span class="o"></span>'+esc(o)+'</span>';}).join('')+'</span>';}
-function fi(label,ctrl,req,extra){return '<div class="fi'+(extra||'')+'"><label>'+(req?'<span class="req">*</span>':'')+label+'</label><div class="fc">'+ctrl+'</div></div>';}
+function fi(label,ctrl,req,extra){return '<div class="fi'+(extra||'')+'"><label>'+(req?'<span class="req">*</span>':'')+label+(/[：:]$/.test(label)||label.indexOf('<')>-1&&/[：:]<\/?\w*[^>]*>$/.test(label)?'':'：')+'</label><div class="fc">'+ctrl+'</div></div>';}
 function inp(v,ph,attr){return '<input type="text" value="'+esc(v==null?'':v)+'" placeholder="'+esc(ph||'')+'" '+(attr||'')+'>';}
 function ii(t){return '<i class="info-i" data-i="'+esc(t)+'">i</i>';}
 function rv(box,name){var r=$('[data-rg="'+name+'"] .rd.on',box);return r?r.getAttribute('data-v'):'';}
@@ -1207,7 +1222,7 @@ document.addEventListener('mouseover',function(e){var x=e.target.closest&&e.targ
 function modal(id,title,body,foot,w){var m=$('#'+id),b=$('.modal-box',m);b.style.setProperty('--mw',(w||760)+'px');$('.t',m).textContent=title;$('.modal-bd',m).innerHTML=body;$('.modal-ft',m).innerHTML=foot||'<button type="button" class="btn pri" data-ok>确定</button>';m.classList.add('open');$('.modal-bd',m).scrollTop=0;return m;}
 function closeM(id){$('#'+id).classList.remove('open');}
 $$('.modal-mask').forEach(function(m){$('.x',m).addEventListener('click',function(){m.classList.remove('open');});m.addEventListener('click',function(e){if(e.target===m)m.classList.remove('open');});});
-function confirmBox(msg,ok){var m=modal('mm2','温馨提示','<div class="cfm-txt"><span class="q">!</span><div>'+msg+'</div></div>','<button type="button" class="btn" data-cc>取消</button><button type="button" class="btn pri" data-ok>确定</button>',420);
+function confirmBox(msg,ok){var m=modal('mm2','温馨提示','<div class="cfm-txt"><span class="q">!</span><div>'+msg+'</div></div>','<button type="button" class="btn" data-cc>取消</button><button type="button" class="btn pri" data-ok>确定</button>',416);
  $('[data-cc]',m).onclick=function(){closeM('mm2');};$('[data-ok]',m).onclick=function(){closeM('mm2');ok();};}
 
 /* ---------- 菜单 ---------- */
@@ -1264,7 +1279,7 @@ var NOTE_DEL='注：删除任务后，已派发且未领取的奖励会直接作
 function rn(t){return '<div style="color:#f00;margin-top:6px">'+t+'</div>';}
 function rTc(){$('#tcSwBox').innerHTML=sw(S.tcOn,'id="tcSw" data-noauto',1);$('#tcSw').onclick=function(){var on=S.tcOn;confirmBox(on?'确定要关闭任务中心吗？'+rn('注：关闭后前台不显示「Tarefa」页签，新人任务、每日任务、活跃度宝箱全部暂停（不统计任务进度、不能领奖、不能开宝箱）；已派发且未领取的奖励将被隐藏，过期自动作废，重新开启后未领取且未过期作废的奖励可继续领取。'):'确定要开启任务中心吗？'+rn('注：开启后，新人任务、每日任务、活跃度宝箱仍按各自的开关在前台显示。'),function(){S.tcOn=!on;rTc();toast('操作成功',true);renderH5();renderSim();});};}
 function byId(a,id){id=+id;for(var i=0;i<a.length;i++)if(a[i].id===id)return a[i];}
-function nbSetting(){var m=modal('mm1','新人福利设置','<div class="mfrm" style="--lw:170px">'+commonBlock('nb')+'</div>');
+function nbSetting(){var m=modal('mm1','新人福利设置','<div class="mfrm" style="--lw:150px">'+commonBlock('nb')+'</div>',null,810);
  $('[data-ok]',m).onclick=function(){S.nbSet.claim=rv(m,'claim');S.nbSet.dur=rv(m,'dur');S.nbSet.audit=+($('[data-audit]',m).value||0);closeM('mm1');toast('保存成功',true);renderH5();};}
 function actBlock(on,act,days){return fi('是否开启奖励活跃度',sw(on,'data-acton'))+'<div data-actf style="'+(on?'':'display:none')+'">'+fi('奖励活跃度',inp(act||'','请输入活跃度数量','data-act'),true)+fi('活跃度有效天数',inp(days||'','请输入有效天数,1-31天','data-days'),true)+'</div>';}
 document.addEventListener('schange',function(e){if(e.target.hasAttribute('data-acton')){var f=e.target.closest('.fi').nextElementSibling;f.style.display=e.target.classList.contains('on')?'':'none';}});
@@ -1274,7 +1289,7 @@ function apkLadder(){var rows=[[10,0.5,1,0.6],[100,1,5,2],[1000,5,88,10]];
 function apkRow(r){r=r||['','','',''];return '<tr><td>'+inp(r[0],'请输入','data-thrin')+'</td><td>'+inp(r[1],'最小奖励金额')+'</td><td>'+inp(r[2],'最大奖励金额')+'</td><td>'+inp(r[3],'期望奖金')+'</td><td><button type="button" class="pm" data-apkadd>+</button> <button type="button" class="pm" data-apkdel>-</button></td></tr>';}
 function nbEdit(t){
  var apk=t.k==='apk';
- var h='<div class="mfrm" style="--lw:170px">'+fi('任务条件',inp(t.name,'','disabled'),true)+fi('是否开启',sw(t.on,'data-on'),true);
+ var h='<div class="mfrm" style="--lw:160px">'+fi('任务条件',inp(t.name,'','disabled'),true)+fi('是否开启',sw(t.on,'data-on'),true);
  h+=fi('奖励类型',apk?rdg('rtype',['固定金额','随机金额'],t.type):rdg('rtype',['固定金额'],'固定金额'),true);
  h+='<div data-fixed style="'+(t.type==='随机金额'?'display:none':'')+'">'+fi('奖励金额',inp(t.amt==null?'':Number(t.amt).toFixed(2),'请输入奖励金额','data-amt'),true)+'</div>';
  if(apk){
@@ -1298,7 +1313,7 @@ function nbEdit(t){
  }
  if(apk||t.k==='pwa')h+='<div class="hint red" style="margin:0 0 8px">推广渠道管理 → 安装引导的「安装pwa/App赠送」同时开启时，会员会分别拿到两处奖励。</div>';
  h+='</div>';
- var m=modal('mm1','修改新人福利',h,null,820);
+ var m=modal('mm1','修改新人福利',h,null,1000);
  var box=$('.modal-bd',m);
  box.addEventListener('rchange',function(e){var n=e.target.getAttribute('data-rg');
   if(n==='rtype'){var r=rv(box,'rtype')==='随机金额';$('[data-fixed]',box).style.display=r?'none':'';var rd=$('[data-rand]',box);if(rd)rd.style.display=r?'':'none';}
@@ -1354,7 +1369,7 @@ function rDl(){
   confirmBox('确定要'+nm+'所选的 '+todo.length.toLocaleString()+' 条任务吗？'+(skip?'<br><span style="color:var(--text-secondary)">另有 '+skip+' 条已是'+nm+'状态，不处理。</span>':'')+rn({del:NOTE_DEL,on:NOTE_ON,off:NOTE_OFF}[act]),function(){
    if(act==='del')S.dl=S.dl.filter(function(t){return todo.indexOf(t)<0;});else todo.forEach(function(t){t.on=act==='on';t.time=NOW;});
    S.dlSel={};S.dlAll=false;rDl();toast('操作成功',true);renderH5();});};});
- $('#dlSetBtn').onclick=function(){var m=modal('mm1','每日任务设置','<div class="mfrm" style="--lw:170px">'+commonBlock('dl')+'</div>');$('[data-ok]',m).onclick=function(){closeM('mm1');toast('保存成功',true);};};
+ $('#dlSetBtn').onclick=function(){var m=modal('mm1','每日任务设置','<div class="mfrm" style="--lw:150px">'+commonBlock('dl')+'</div>',null,1000);$('[data-ok]',m).onclick=function(){closeM('mm1');toast('保存成功',true);};};
  $('#dlAdd').onclick=function(){dlEdit(null);};
  $$('[data-ded]').forEach(function(b){b.onclick=function(){dlEdit(byId(S.dl,b.getAttribute('data-ded')));};});
  $$('[data-ddel]').forEach(function(b){b.onclick=function(){var t=byId(S.dl,b.getAttribute('data-ddel'));confirmBox('确定要删除此任务吗？'+rn(NOTE_DEL),function(){S.dl=S.dl.filter(function(x){return x!==t;});rDl();toast('操作成功',true);renderH5();});};});
@@ -1370,7 +1385,7 @@ function dlEdit(t){
   '<div id="deBet"'+(c.g==='bet'?'':' style="display:none"')+'>'+fi('有效投注限定平台',rdg('dPlat',['全部','指定平台'],'全部'))+
    fi('排除游戏','<div class="hint gray" style="margin:0 0 6px">在设置累计有效投注游戏时，可同时设定排除的游戏，被排除的游戏将不计入累计有效投注。</div><span class="inl"><select><option>游戏类型</option><option>电子</option><option>棋牌</option><option>捕鱼</option><option>视讯</option><option>体育</option><option>彩票游戏</option></select><select><option>游戏平台</option><option>PG电子</option></select><select><option>选择游戏</option><option>Fortune Tiger</option></select><button type="button" class="pm" id="exAdd">+</button></span><table class="excl"><thead><tr><th>游戏类型</th><th>平台名称</th><th>游戏名称</th><th>操作</th></tr></thead><tbody id="exBody"><tr><td colspan="4" style="color:var(--text-secondary)">暂无</td></tr></tbody></table>')+'</div>'+
   '<div id="deInv"'+(c.g==='inv'?'':' style="display:none"')+'>'+fi('有效人数条件',isNew?rdg('dInv',['完成注册登录','完成首充'],t.inv):'<span class="rdg">'+['完成注册登录','完成首充'].map(function(o){return '<span class="rd dis'+(o===t.inv?' on':'')+'"><span class="o"></span>'+o+'</span>';}).join('')+'</span>',true)+'</div></div>';
- var m=modal('mm1',isNew?'新增每日任务':'修改每日任务',h,null,1000);var box=$('.modal-bd',m);
+ var m=modal('mm1',isNew?'新增每日任务':'修改每日任务',h,null,1100);var box=$('.modal-bd',m);
  $('#deCond').onchange=function(){var cc=cond(this.value);$('#deCol').textContent=cc.col;$$('[data-tt]',box).forEach(function(i){i.placeholder=cc.col;});$('#deBet').style.display=cc.g==='bet'?'':'none';$('#deInv').style.display=cc.g==='inv'?'':'none';};
  box.addEventListener('rchange',function(e){if(e.target.getAttribute('data-rg')==='dtype'){var r=rv(box,'dtype')==='随机金额';$$('#deLad .rf').forEach(function(x){x.style.display=r?'none':'';});$$('#deLad .rr').forEach(function(x){x.style.display=r?'':'none';});}});
  box.addEventListener('schange',function(e){if(e.target.hasAttribute('data-tact')){var tr=e.target.closest('tr');$$('.ta',tr).forEach(function(x){x.style.visibility=e.target.classList.contains('on')?'':'hidden';});}});
@@ -1409,17 +1424,17 @@ function rCh(){
  $$('[data-ced]').forEach(function(b){b.onclick=function(){chEdit(byId(S.ch,b.getAttribute('data-ced')));};});
  $$('[data-cdel]').forEach(function(b){b.onclick=function(){var c=byId(S.ch,b.getAttribute('data-cdel'));confirmBox('确认删除此宝箱吗？',function(){S.ch=S.ch.filter(function(x){return x!==c;});rCh();toast('操作成功',true);renderH5();});};});
 }
-function chSetting(){var h='<div class="mfrm" style="--lw:170px">'+fi('重置方式',rdg('reset',['每日','每周'],S.chSet.reset),true)+
+function chSetting(){var h='<div class="mfrm" style="--lw:160px">'+fi('重置方式',rdg('reset',['每日','每周'],S.chSet.reset),true)+
  fi('重复循环开宝箱',rdg('loop',['不允许','允许'],S.chSet.loop)+'<div class="hint gray" style="line-height:1.8">1、不允许：<br>每日重置：每天只能参与一次。<br>每周重置：每周只能参与一次。<br>2、允许：<br>每日重置：每天领取所有宝箱奖励后可以重复从第一个宝箱重新参与。<br>每周重置：每周领取所有宝箱奖励后可以重复从第一个宝箱重新参与。</div>',true)+
  fi('稽核倍数',inp(S.chSet.audit,'请输入稽核倍数','data-audit'),true)+fi('稽核限定平台',rdg('auditPlat',['不限制','仅限以下平台'],'不限制'),true)+'</div>';
- var m=modal('mm1','活跃度宝箱设置',h);$('[data-ok]',m).onclick=function(){S.chSet.reset=rv(m,'reset');S.chSet.loop=rv(m,'loop');S.chSet.audit=+($('[data-audit]',m).value||0);closeM('mm1');toast('保存成功',true);renderH5();};}
+ var m=modal('mm1','活跃度宝箱设置',h,null,800);$('[data-ok]',m).onclick=function(){S.chSet.reset=rv(m,'reset');S.chSet.loop=rv(m,'loop');S.chSet.audit=+($('[data-audit]',m).value||0);closeM('mm1');toast('保存成功',true);renderH5();};}
 function chEdit(c){var isNew=!c;c=c||{name:'',need:'',on:true,show:true,type:'固定金额',amt:'',icon:0};var r=c.type==='随机金额';
- var h='<div class="mfrm" style="--lw:170px">'+fi('宝箱名称',inp(c.name,'请输入宝箱名称','data-nm')+'<div class="hint gray">只在后台显示，前台不显示</div>',true)+fi('所需活跃度',inp(c.need,'请输入所需活跃度','data-need'),true)+
+ var h='<div class="mfrm" style="--lw:160px">'+fi('宝箱名称',inp(c.name,'请输入宝箱名称','data-nm')+'<div class="hint gray">只在后台显示，前台不显示</div>',true)+fi('所需活跃度',inp(c.need,'请输入所需活跃度','data-need'),true)+
  fi('是否开启',sw(c.on,'data-on'),true)+fi('APP展示奖励金额',sw(c.show,'data-show')+'<div class="hint gray">开启时前台宝箱上方显示奖励金额</div>',true)+fi('奖励类型',rdg('ctype',['固定金额','随机金额'],c.type),true)+
  '<div data-fx'+(r?' style="display:none"':'')+'>'+fi('奖励金额',inp(c.amt,'请输入奖励金额','data-amt'),true)+'</div>'+
  '<div data-rd'+(r?'':' style="display:none"')+'>'+fi('奖励金额最小值',inp(c.min||'','请输入','data-min'),true)+fi('奖励金额最大值',inp(c.max||'','请输入','data-max'),true)+fi('期望金额',inp(c.exp||'','请输入','data-exp'),true)+'</div>'+
  fi('宝箱图标','<div class="icon-pick">'+CHEST_IMG.map(function(s,i){return '<span data-ic="'+i+'"'+(i===c.icon?' class="on"':'')+'><img src="'+s+'" alt=""></span>';}).join('')+'</div>',true)+'</div>';
- var m=modal('mm1',isNew?'新增活跃度宝箱':'编辑活跃度宝箱',h);var box=$('.modal-bd',m);
+ var m=modal('mm1',isNew?'新增活跃度宝箱':'编辑活跃度宝箱',h,null,1000);var box=$('.modal-bd',m);
  box.addEventListener('rchange',function(){var rr=rv(box,'ctype')==='随机金额';$('[data-fx]',box).style.display=rr?'none':'';$('[data-rd]',box).style.display=rr?'':'none';});
  box.addEventListener('click',function(e){var s=e.target.closest('[data-ic]');if(s){$$('[data-ic]',box).forEach(function(x){x.classList.toggle('on',x===s);});}});
  $('[data-ok]',m).onclick=function(){var nm=$('[data-nm]',box).value.trim(),need=parseInt($('[data-need]',box).value);if(!nm){toast('宝箱名称不能为空');return;}if(!(need>0)){toast('所需活跃度不能为0或空');return;}
@@ -1441,7 +1456,7 @@ function rLg(){
  '</tbody></table></div>'+pager(list.length);
  $('#lgQ').onclick=function(){lgF.uid=$('#lgU').value.trim();lgF.tp=$('#lgT').value;lgQd=true;rLg();};$('#lgR').onclick=function(){lgF={uid:'',tp:''};rLg();};
  $('#lgExp').onclick=function(){if(!lgQd){toast('请先查询数据');return;}toast('已按当前筛选条件导出 '+list.length+' 条');};
- $('#lgAdd').onclick=function(){var m=modal('mm1','新增活跃度','<div class="mfrm" style="--lw:150px">'+fi('导入方式',rdg('imp',['手动输入','批量导入'],'手动输入'),true)+'<div data-man>'+fi('会员ID','<textarea data-ids placeholder="多个会员ID用英文逗号&quot;,&quot;隔开"></textarea>',true)+'</div><div data-bat style="display:none">'+fi('选择文件','<span class="inl"><button type="button" class="btn" data-up>上传文件</button><span class="hint gray" data-fn>未选择文件</span><a class="lnk2">下载模版</a></span><div class="hint gray">仅支持 .xls、.xlsx 格式的 Excel 文件；模版列：会员ID、新增活跃度、活跃度有效天数、后台备注</div>',true)+'</div><div data-man2>'+fi('新增活跃度',inp('','请输入活跃度数量','data-n'),true)+fi('活跃度有效天数',inp('','请输入有效天数，1~31天','data-d'),true)+fi('后台备注','<textarea data-m placeholder="请输入"></textarea>')+'</div></div>',null,640);
+ $('#lgAdd').onclick=function(){var m=modal('mm1','新增活跃度','<div class="mfrm" style="--lw:160px">'+fi('导入方式',rdg('imp',['手动输入','批量导入'],'手动输入'),true)+'<div data-man>'+fi('会员ID','<textarea data-ids placeholder="多个会员ID用英文逗号&quot;,&quot;隔开"></textarea>',true)+'</div><div data-bat style="display:none">'+fi('选择文件','<span class="inl"><button type="button" class="btn" data-up>上传文件</button><span class="hint gray" data-fn>未选择文件</span><a class="lnk2">下载模版</a></span><div class="hint gray">仅支持 .xls、.xlsx 格式的 Excel 文件；模版列：会员ID、新增活跃度、活跃度有效天数、后台备注</div>',true)+'</div><div data-man2>'+fi('新增活跃度',inp('','请输入活跃度数量','data-n'),true)+fi('活跃度有效天数',inp('','请输入有效天数，1~31天','data-d'),true)+fi('后台备注','<textarea data-m placeholder="请输入"></textarea>')+'</div></div>',null,800);
   var box=$('.modal-bd',m);box.addEventListener('rchange',function(){var b=rv(box,'imp')==='批量导入';$('[data-man]',box).style.display=b?'none':'';$('[data-man2]',box).style.display=b?'none':'';$('[data-bat]',box).style.display=b?'':'none';});
   box.addEventListener('click',function(e){if(e.target.closest('[data-up]')){$('[data-fn]',box).textContent='会员活跃度数据.xlsx';box.setAttribute('data-file','1');}});
   $('[data-ok]',m).onclick=function(){var ids=$('[data-ids]',box).value.split(',').map(function(s){return s.trim();}).filter(Boolean),n=parseInt($('[data-n]',box).value),d=parseInt($('[data-d]',box).value);
