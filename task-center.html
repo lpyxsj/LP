@@ -765,7 +765,7 @@ table.dt td.rmk{max-width:380px;overflow:hidden;text-overflow:ellipsis;white-spa
         <tr><td>申领终端</td><td>苹果H5 / 安卓H5 / PWA / APK / 苹果包 / 苹果书签 / APK上架包 / 电脑系统,多选</td><td>全选</td><td>不在所选终端点领取时提示不能领</td></tr>
         <tr><td>申领限制</td><td>绑定收款方式 / 完成首充可申领 / 同姓名只能申领1次 / 同登录IP只能申领1次 / 同注册IP只能申领1次 / 仅注册设备号领取,每项带 ⓘ;最近 [1-90] 天内充值次数 ≥ [次数] 次才能申领;最近 [1-90] 天内充值金额 ≥ [0表示不限制] 才能申领</td><td>不勾</td><td>勾选的条件都满足才能领</td></tr>
         <tr><td>稽核限定平台</td><td>不限制 / 仅限以下平台;选后者展开「全部平台」+ 各平台勾选,每个平台显示「已选 N 个游戏」,点开选游戏</td><td>不限制</td><td>只有所选平台的有效投注算打码</td></tr>
-        <tr><td>参与层级</td><td>「全部层级」+ 各会员层级多选;下方注「注：未勾选的层级会员仍可见此任务，但无法参与。」</td><td>全部层级</td><td>未勾选层级的会员仍看得到任务,但不能领取</td></tr>
+        <tr><td>参与层级</td><td>「全部层级」+ 各会员层级多选;下方注「注：未勾选的层级会员看不到任务。」</td><td>全部层级</td><td>未勾选层级的会员看不到该分类的任务(新人福利设置管新人任务,每日任务设置管每日任务)</td></tr>
         <tr><td>规则说明</td><td>系统默认 / 自定义</td><td>系统默认</td><td>前台任务页底部「Descrição da Tarefa」</td></tr>
       </tbody></table></div>
       <div class="dh-callout">系统默认的规则:1. 每个新注册的账号都可以完成以上任务,完成任务后可获得一定金额奖金,难度越高,奖励越多;2. 满足条件即可直接领取,可在{申领终端}任意一端直接领取,过期作废(即未主动领取视为自愿放弃);3. 本活动所赠送的奖金(不含本金)需{N}倍有效投注才能提现,(投注仅限{平台} / 投注不限游戏平台);4. 仅限账号本人进行正常的人为操作,否则将取消或扣除奖励、冻结、甚至拉入黑名单;5. 为避免文字理解差异,平台将保留本活动最终解释权。</div>
@@ -955,10 +955,10 @@ table.dt td.rmk{max-width:380px;overflow:hidden;text-overflow:ellipsis;white-spa
     <button class="proto-jump" data-goto="h5" type="button">在交互原型中查看前台效果</button>
     <div class="req-block"><h3>显示条件</h3>
       <div class="tbl-wrap"><table class="dh-table-simple"><thead><tr><th>触发条件</th><th>系统反馈</th></tr></thead><tbody>
-        <tr><td>已登录、任务中心总开关开启,且满足任一:新人任务有未领取的(在任务时长内);有开启的每日任务(总开关开);宝箱总开关开且有开启的宝箱</td><td>显示「Tarefa」页签</td></tr>
+        <tr><td>已登录、任务中心总开关开启,且满足任一:新人任务有未领取的(在参与层级、任务时长内);有开启的每日任务(总开关开,且在参与层级内);宝箱总开关开且有开启的宝箱</td><td>显示「Tarefa」页签</td></tr>
         <tr><td>任务中心总开关关闭,或三项都不满足</td><td>不显示「Tarefa」页签</td></tr>
         <tr><td>有已完成、可领取的任务</td><td>页签亮红点;领完消失</td></tr>
-        <tr><td>某个分类没有任务(新人任务全部领完 / 过了任务时长、没有开启的每日任务)</td><td>左栏不显示该分类;两个分类都没有时只显示宝箱区</td></tr>
+        <tr><td>某个分类没有任务(新人任务全部领完 / 过了任务时长、没有开启的每日任务)或会员不在该分类的参与层级内</td><td>左栏不显示该分类;两个分类都没有时只显示宝箱区</td></tr>
         <tr><td>宝箱总开关关或没有开启的宝箱</td><td>不显示宝箱区</td></tr>
         <tr><td>未登录</td><td>不显示「Tarefa」页签</td></tr>
       </tbody></table></div>
@@ -1245,7 +1245,7 @@ function commonBlock(kind){
    '<span class="inl">'+cb('最近',false)+inp('','1-90')+'天内充值次数 ≥'+inp('','次数')+'次才能申领'+ii('领奖当日前N天(含当天)完成N次充值即可领取奖励。')+'</span>'+
    '<span class="inl">'+cb('最近',false)+inp('','1-90')+'天内充值金额 ≥'+inp('','0表示不限制')+'才能申领'+ii('领奖当日前N天(含当天)完成累计充值金额即可领取奖励。')+'</span></div>');
  h+=fi('稽核限定平台',rdg('auditPlat',['不限制','仅限以下平台'],'不限制'),true);
- h+=fi('参与层级','<div class="cbg">'+cb('全部层级',true)+LEVELS.map(function(l){return cb(l,true);}).join('')+'</div><div class="hint gray">注：未勾选的层级会员仍可见此任务，但无法参与。</div>',true);
+ h+=fi('参与层级','<div class="cbg">'+cb('全部层级',true)+LEVELS.map(function(l){return cb(l,true);}).join('')+'</div><div class="hint gray">注：未勾选的层级会员看不到任务。</div>',true);
  h+=fi('规则说明',rdg('rule',['系统默认','自定义'],'系统默认')+'<div class="rule-pre" style="margin-top:8px">'+esc(ruleText(kind))+'</div>',true);
  return h;
 }
