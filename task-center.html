@@ -942,7 +942,7 @@ table.dt td.rmk{max-width:380px;overflow:hidden;text-overflow:ellipsis;white-spa
     </div>
     <div class="req-block"><h3>新增活跃度</h3>
       <div class="tbl-wrap"><table class="dh-table-simple"><thead><tr><th>字段</th><th>说明</th><th>默认值</th><th>配置效果</th></tr></thead><tbody>
-        <tr><td>导入方式</td><td>手动输入 / 批量导入</td><td>手动输入</td><td>批量导入时只显示「选择文件」:上传文件、下载模版,仅支持 .xls、.xlsx;模版列为 会员ID、新增活跃度、活跃度有效天数、后台备注,按文件逐行新增;没选文件提示「请先上传文件」</td></tr>
+        <tr><td>导入方式</td><td>手动输入 / 批量导入</td><td>手动输入</td><td>批量导入时只显示「选择文件」:上传文件、下载模版,仅支持 .xls、.xlsx;模版文件名「会员活跃度数据.xlsx」,一个工作表:第 1 行表头 会员ID、新增活跃度、活跃度有效天数、后台备注,第 2 ~ 6 行为示例数据(如 会员ID 137878、新增活跃度 10、活跃度有效天数 2、后台备注「备注文案」);按文件逐行新增;没选文件提示「请先上传文件」</td></tr>
         <tr><td>会员ID</td><td>多个会员ID用英文逗号「,」隔开</td><td>空</td><td>手动输入时显示;不填提示「请输入至少一个会员ID」,格式不对提示「会员ID格式不对，请重新输入」</td></tr>
         <tr><td>新增活跃度</td><td>正整数</td><td>空</td><td>每个会员加这么多</td></tr>
         <tr><td>活跃度有效天数</td><td>1 ~ 31 天</td><td>空</td><td>到期自动扣减,记「过期」</td></tr>
@@ -1456,7 +1456,7 @@ function rLg(){
  '</tbody></table></div>'+pager(list.length);
  $('#lgQ').onclick=function(){lgF.uid=$('#lgU').value.trim();lgF.tp=$('#lgT').value;lgQd=true;rLg();};$('#lgR').onclick=function(){lgF={uid:'',tp:''};rLg();};
  $('#lgExp').onclick=function(){if(!lgQd){toast('请先查询数据');return;}toast('已按当前筛选条件导出 '+list.length+' 条');};
- $('#lgAdd').onclick=function(){var m=modal('mm1','新增活跃度','<div class="mfrm" style="--lw:160px">'+fi('导入方式',rdg('imp',['手动输入','批量导入'],'手动输入'),true)+'<div data-man>'+fi('会员ID','<textarea data-ids placeholder="多个会员ID用英文逗号&quot;,&quot;隔开"></textarea>',true)+'</div><div data-bat style="display:none">'+fi('选择文件','<span class="inl"><button type="button" class="btn" data-up>上传文件</button><span class="hint gray" data-fn>未选择文件</span><a class="lnk2">下载模版</a></span><div class="hint gray">仅支持 .xls、.xlsx 格式的 Excel 文件；模版列：会员ID、新增活跃度、活跃度有效天数、后台备注</div>',true)+'</div><div data-man2>'+fi('新增活跃度',inp('','请输入活跃度数量','data-n'),true)+fi('活跃度有效天数',inp('','请输入有效天数，1~31天','data-d'),true)+fi('后台备注','<textarea data-m placeholder="请输入"></textarea>')+'</div></div>',null,800);
+ $('#lgAdd').onclick=function(){var m=modal('mm1','新增活跃度','<div class="mfrm" style="--lw:160px">'+fi('导入方式',rdg('imp',['手动输入','批量导入'],'手动输入'),true)+'<div data-man>'+fi('会员ID','<textarea data-ids placeholder="多个会员ID用英文逗号&quot;,&quot;隔开"></textarea>',true)+'</div><div data-bat style="display:none">'+fi('选择文件','<span class="inl"><button type="button" class="btn" data-up>上传文件</button><span class="hint gray" data-fn></span><a class="lnk2">下载模版</a></span><div class="hint gray">仅支持 .xls、.xlsx 格式的 Excel 文件</div>',true)+'</div><div data-man2>'+fi('新增活跃度',inp('','请输入活跃度数量','data-n'),true)+fi('活跃度有效天数',inp('','请输入有效天数，1~31天','data-d'),true)+fi('后台备注','<textarea data-m placeholder="请输入"></textarea>')+'</div></div>',null,800);
   var box=$('.modal-bd',m);box.addEventListener('rchange',function(){var b=rv(box,'imp')==='批量导入';$('[data-man]',box).style.display=b?'none':'';$('[data-man2]',box).style.display=b?'none':'';$('[data-bat]',box).style.display=b?'':'none';});
   box.addEventListener('click',function(e){if(e.target.closest('[data-up]')){$('[data-fn]',box).textContent='会员活跃度数据.xlsx';box.setAttribute('data-file','1');}});
   $('[data-ok]',m).onclick=function(){var ids=$('[data-ids]',box).value.split(',').map(function(s){return s.trim();}).filter(Boolean),n=parseInt($('[data-n]',box).value),d=parseInt($('[data-d]',box).value);
