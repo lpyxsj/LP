@@ -712,7 +712,7 @@ table.dt td.rmk{max-width:380px;overflow:hidden;text-overflow:ellipsis;white-spa
           <div class="flow-step">奖金到账<span class="sub">账变「任务」,按稽核倍数打码</span></div>
         </div>
         <div class="flow-branches">
-          <div class="flow-branch"><span class="cond">不满足申领限制(层级、终端、首充、IP / 设备参与人数等)</span><span class="arr">→</span><span class="result bad">不能领取</span></div>
+          <div class="flow-branch"><span class="cond">不满足申领限制(终端、首充、IP / 设备参与人数等)</span><span class="arr">→</span><span class="result bad">不能领取</span></div>
           <div class="flow-branch"><span class="cond">每日任务到 00:00 / 新人任务过了任务时长 还没领</span><span class="arr">→</span><span class="result bad">奖励作废,卡片不再显示</span></div>
           <div class="flow-branch"><span class="cond">活跃度过了有效天数</span><span class="arr">→</span><span class="result neutral">记一条「过期」,总活跃度减少</span></div>
         </div>
@@ -1086,8 +1086,9 @@ table.dt td.rmk{max-width:380px;overflow:hidden;text-overflow:ellipsis;white-spa
         <tr><td>A17</td><td>活跃度记录 新增活跃度:会员ID「1001,1002」、+20、有效 3 天</td><td>两条「系统添加」,过期时间为 3 天后当天 23:59:59;前台两人总活跃度 +20,到期记「过期」并扣减</td></tr>
         <tr><td>A18</td><td>会员没有任何可显示的任务和宝箱</td><td>活动中心不显示「Tarefa」页签</td></tr>
         <tr><td>A19</td><td>优惠统计 活动类型选「活跃度宝箱」</td><td>显示宝箱奖金发放记录,与账变一致</td></tr>
-        <tr><td>A21</td><td>任务中心总开关 开 → 关,再 关 → 开</td><td>关闭时弹「确定要关闭任务中心吗?」+ 红字注;确认后前台活动中心不显示「Tarefa」页签,这期间充值、投注不计入任务进度;重新开启后页签恢复,未过期的未领奖励可继续领</td></tr>
         <tr><td>A20</td><td>每日任务新增时填 3 档并保存;再编辑其中一条</td><td>列表多出 3 条任务,各有任务ID和开关;编辑弹窗只有这一档,没有「+ / -」,任务条件置灰不能改</td></tr>
+        <tr><td>A21</td><td>任务中心总开关 开 → 关,再 关 → 开</td><td>关闭时弹「确定要关闭任务中心吗?」+ 红字注;确认后前台活动中心不显示「Tarefa」页签,这期间充值、投注不计入任务进度;重新开启后页签恢复,未过期的未领奖励可继续领</td></tr>
+        <tr><td>A22</td><td>新人福利设置 参与层级只勾「白银会员」,每日任务设置 全部层级;「黄金会员」层级的会员进活动中心</td><td>「Tarefa」下只有每日任务,看不到新人任务;每日任务设置也去掉「黄金会员」且没有开启的宝箱时,不显示「Tarefa」页签</td></tr>
       </tbody></table></div>
     </div>
     <div class="req-block"><h3>需求完整性自查</h3>
@@ -1104,7 +1105,7 @@ table.dt td.rmk{max-width:380px;overflow:hidden;text-overflow:ellipsis;white-spa
       <li><strong>开关组合</strong>:总开关和单个任务开关都开才统计;关闭期间的充值、投注不补算。</li>
       <li><strong>宝箱顺序</strong>:前台按所需活跃度从小到大,只有下一个未开的宝箱可点;重复循环按设置判断。</li>
       <li><strong>活跃度到期</strong>:每笔活跃度按自己的有效天数到期,扣减时记「过期」。</li>
-      <li><strong>申领限制、终端、层级</strong>:用新人福利设置 / 每日任务设置里的公共配置,对该类所有任务生效。</li>
+      <li><strong>申领限制、终端、层级</strong>:用新人福利设置 / 每日任务设置里的公共配置,对该类所有任务生效;未勾选参与层级的会员看不到该类任务,不是显示后不能领。</li>
       <li><strong>安装APP 弹窗</strong>:开启时优先于安装引导弹窗;0 小时间隔时不能关闭。</li>
       <li><strong>账变与统计</strong>:三种奖金分别记账变小类,优惠统计能按活动类型查到。</li>
     </ol></div></div>
