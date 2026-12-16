@@ -442,10 +442,10 @@ table.dt tbody tr:nth-child(even) td{background:#fafafa}
 .ladder input[type=text]{width:110px;height:30px;border:1px solid var(--border);border-radius:6px;padding:0 8px;font-family:inherit;font-size:13px}
 .ladder input:disabled{background:var(--disabled-bg);color:var(--disabled-text)}
 .ladder .pm{width:26px;height:26px;border:1px solid var(--border);border-radius:50%;background:#fff;cursor:pointer;font-size:15px;line-height:22px;padding:0;color:var(--text-primary)}
-.plat-box{border:1px solid var(--split);border-radius:6px;padding:10px 12px;margin-top:8px;max-width:620px}
-.plat-box .ptab{display:flex;gap:16px;border-bottom:1px solid var(--split);margin-bottom:8px}
-.plat-box .ptab span{padding:4px 0;cursor:pointer}.plat-box .ptab span.on{color:var(--primary);border-bottom:2px solid var(--primary)}
-.plat-box .cbg .cb{min-width:150px}
+.plat-box{border:1px solid var(--split);border-radius:6px;padding:10px 12px;margin-top:8px;width:100%;box-sizing:border-box;max-width:620px}
+.plat-box .prow{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-top:1px solid var(--split)}
+.plat-box .pn{color:var(--text-secondary);font-size:12px;cursor:pointer}
+.plat-box .lk{color:var(--primary)}
 .plat-box .cb small{color:var(--text-secondary);margin-left:2px}
 .rule-pre{white-space:pre-line;background:#fafafa;border:1px solid var(--split);border-radius:6px;padding:8px 10px;font-size:13px;line-height:1.7;color:var(--text-primary);max-width:620px}
 .inl{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
@@ -567,7 +567,7 @@ table.dt td.rmk{max-width:380px;overflow:hidden;text-overflow:ellipsis;white-spa
 </style></head><body>
 <header class="dh-header">
   <h1>任务中心</h1>
-  <div class="dh-meta"><span>模块:<b>福利中心 / 任务中心;前台活动中心「任务」页签</b></span><span>产品经理:<b>Zuno</b></span><span>更新日期:<b class="mono">2026-12-14</b></span></div>
+  <div class="dh-meta"><span>模块:<b>福利中心 / 任务中心;前台活动中心「任务」页签</b></span><span>产品经理:<b>Zuno</b></span><span>更新日期:<b class="mono">2026-12-16</b></span></div>
 </header>
 <nav class="dh-navbar" id="dhNavbar">
   <div class="dh-navbar-inner dh-primary" id="dhPrimary">
@@ -712,7 +712,7 @@ table.dt td.rmk{max-width:380px;overflow:hidden;text-overflow:ellipsis;white-spa
           <div class="flow-step">奖金到账<span class="sub">账变「任务」,按稽核倍数打码</span></div>
         </div>
         <div class="flow-branches">
-          <div class="flow-branch"><span class="cond">不满足申领限制(层级、终端、首充、IP / 设备上限等)</span><span class="arr">→</span><span class="result bad">不能领取</span></div>
+          <div class="flow-branch"><span class="cond">不满足申领限制(层级、终端、首充、IP / 设备参与人数等)</span><span class="arr">→</span><span class="result bad">不能领取</span></div>
           <div class="flow-branch"><span class="cond">每日任务到 00:00 / 新人任务过了任务时长 还没领</span><span class="arr">→</span><span class="result bad">奖励作废,卡片不再显示</span></div>
           <div class="flow-branch"><span class="cond">活跃度过了有效天数</span><span class="arr">→</span><span class="result neutral">记一条「过期」,总活跃度减少</span></div>
         </div>
@@ -722,8 +722,8 @@ table.dt td.rmk{max-width:380px;overflow:hidden;text-overflow:ellipsis;white-spa
     <div class="req-block"><h3>公共规则</h3>
       <div class="tbl-wrap"><table class="dh-table-simple"><thead><tr><th>项目</th><th>规则</th></tr></thead><tbody>
         <tr><td>共用设置</td><td>「新人福利设置」管所有新人任务,「每日任务设置」管所有每日任务,「活跃度宝箱设置」管所有宝箱;不支持单个任务单独设领取条件</td></tr>
-        <tr><td>公共控件</td><td>参与层级、申领终端、申领限制、稽核限定平台、规则说明沿用「活动列表(新)」的控件和叫法;申领限制补上「仅注册设备号领取」「最近 N 天内充值次数 >= N 次才能申领」「最近 N 天内充值金额 >= N 才能申领」</td></tr>
-        <tr><td>规则说明</td><td>系统翻译 / 自定义;系统翻译的规则里,稽核倍数、申领终端、限定平台按实际配置带出</td></tr>
+        <tr><td>公共控件</td><td>参与层级、申领终端、申领限制、稽核限定平台、规则说明沿用「活动列表(新)」的控件和叫法;领取方式、奖励作废、稽核倍数的叫法和选项也按「活动列表(新)」;申领限制补上「仅注册设备号领取」</td></tr>
+        <tr><td>规则说明</td><td>系统默认 / 自定义;系统默认的规则里,稽核倍数、申领终端、限定平台按实际配置带出</td></tr>
         <tr><td>奖金</td><td>领取后直接到会员余额,记账变大类「任务」,按对应设置的稽核倍数打码;稽核限定平台选「仅限以下平台」时只有这些平台的有效投注算打码</td></tr>
         <tr><td>活跃度</td><td>有效天数 N(1 ~ 31 天):获得当天往后数 N 天的 23:59:59 过期(如 12-11 获得、有效 3 天,12-14 23:59:59 过期);到期自动扣减并记「过期」</td></tr>
         <tr><td>任务关闭</td><td>满足条件没领的,任务关掉后不能领;再开启时奖励没过期仍可领</td></tr>
@@ -737,7 +737,7 @@ table.dt td.rmk{max-width:380px;overflow:hidden;text-overflow:ellipsis;white-spa
     <h2>新人任务</h2>
     <div class="dh-mind"><div class="mm"><div class="mm-root">新人任务</div><div class="mm-branches">
       <div class="mm-b"><div class="mm-node">列表</div><div class="mm-leaves"><span class="mm-leaf">固定 9 个任务</span><span class="mm-leaf">是否开启</span><span class="mm-leaf">编辑</span><span class="mm-leaf">绑定CPF 只巴西站点</span></div></div>
-      <div class="mm-b"><div class="mm-node">新人福利设置</div><div class="mm-leaves"><span class="mm-leaf">参与层级</span><span class="mm-leaf">任务时长</span><span class="mm-leaf">IP / 设备上限</span><span class="mm-leaf">申领限制</span><span class="mm-leaf">申领终端</span><span class="mm-leaf">领取时间</span><span class="mm-leaf">稽核</span><span class="mm-leaf">规则说明</span></div></div>
+      <div class="mm-b"><div class="mm-node">新人福利设置</div><div class="mm-leaves"><span class="mm-leaf">参与层级</span><span class="mm-leaf">任务时长</span><span class="mm-leaf">IP / 设备参与人数</span><span class="mm-leaf">申领限制</span><span class="mm-leaf">申领终端</span><span class="mm-leaf">领取时间</span><span class="mm-leaf">稽核</span><span class="mm-leaf">规则说明</span></div></div>
       <div class="mm-b"><div class="mm-node">编辑任务</div><div class="mm-leaves"><span class="mm-leaf">奖励金额</span><span class="mm-leaf">奖励活跃度</span><span class="mm-leaf">安装APP:随机金额阶梯</span><span class="mm-leaf">安装APP:安卓 / 苹果</span><span class="mm-leaf">安装APP:安装弹窗</span></div></div>
       <div class="mm-b"><div class="mm-node">前台</div><div class="mm-leaves"><span class="mm-leaf">「Novato」分类卡片</span><span class="mm-leaf">领取后不再显示</span></div></div>
     </div></div><div class="cap">功能结构图:新人任务</div></div>
@@ -757,18 +757,18 @@ table.dt td.rmk{max-width:380px;overflow:hidden;text-overflow:ellipsis;white-spa
     </div>
     <div class="req-block"><h3>新人福利设置</h3>
       <div class="tbl-wrap"><table class="dh-table-simple"><thead><tr><th>字段</th><th>说明</th><th>默认值</th><th>配置效果</th></tr></thead><tbody>
-        <tr><td>参与层级</td><td>「全部层级」+ 各会员层级多选</td><td>全部层级</td><td>不在所选层级的会员看不到新人任务</td></tr>
         <tr><td>任务时长</td><td>长期 / 限时 N 天(从注册当天开始算)</td><td>长期</td><td>限时到期后未领的作废,新人任务分类不再显示</td></tr>
-        <tr><td>同登录IP参与上限 / 同登录设备参与上限</td><td>数字,0 代表不限制</td><td>0</td><td>同一 IP / 设备领取的会员数达到上限后,其他会员不能领</td></tr>
-        <tr><td>申领限制</td><td>完成首充可申领 / 绑定收款方式 / 同姓名只能申领1次 / 仅注册设备号领取;最近 [1-90] 天内充值次数 >= [N] 次才能申领;最近 [1-90] 天内充值金额 >= [N] 才能申领(填 0 不限制)</td><td>不勾</td><td>勾选的条件都满足才能领</td></tr>
-        <tr><td>领取方式</td><td>手动领取</td><td>手动领取</td><td>会员在任务页点领取</td></tr>
-        <tr><td>申领终端</td><td>苹果H5 / 安卓H5 / PWA / APK / iOS App / 苹果书签 / APK上架包 / 电脑系统,多选</td><td>全选</td><td>不在所选终端点领取时提示不能领</td></tr>
         <tr><td>领取时间</td><td>次日 / 当天实时</td><td>次日</td><td>次日:完成当天显示「Reivindicar no Dia Seguinte」(置灰),第二天可领</td></tr>
-        <tr><td>奖励稽核倍数</td><td>数字;「玩家需要达到稽核倍数的流水,才能提现」</td><td>1</td><td>新人任务奖金的打码倍数</td></tr>
-        <tr><td>稽核限定平台</td><td>不限制 / 仅限以下平台(按游戏类型选平台)</td><td>不限制</td><td>只有所选平台的有效投注算打码</td></tr>
-        <tr><td>规则说明</td><td>系统翻译 / 自定义</td><td>系统翻译</td><td>前台任务页底部「Descrição da Tarefa」</td></tr>
+        <tr><td>领取方式</td><td>自动领取(置灰不可选)/ 手动领取</td><td>手动领取</td><td>会员在任务页点领取</td></tr>
+        <tr><td>稽核倍数</td><td>数字</td><td>1</td><td>新人任务奖金的打码倍数</td></tr>
+        <tr><td>同登录IP参与人数 / 同登录设备参与人数</td><td>数字,0 代表不限制</td><td>0</td><td>同一 IP / 设备领取的会员数达到上限后,其他会员不能领</td></tr>
+        <tr><td>申领终端</td><td>苹果H5 / 安卓H5 / PWA / APK / 苹果包 / 苹果书签 / APK上架包 / 电脑系统,多选</td><td>全选</td><td>不在所选终端点领取时提示不能领</td></tr>
+        <tr><td>申领限制</td><td>绑定收款方式 / 完成首充可申领 / 同姓名只能申领1次 / 同登录IP只能申领1次 / 同注册IP只能申领1次 / 仅注册设备号领取,每项带 ⓘ;最近 [1-90] 天内充值次数 ≥ [次数] 次才能申领;最近 [1-90] 天内充值金额 ≥ [0表示不限制] 才能申领</td><td>不勾</td><td>勾选的条件都满足才能领</td></tr>
+        <tr><td>稽核限定平台</td><td>不限制 / 仅限以下平台;选后者展开「全部平台」+ 各平台勾选,每个平台显示「已选 N 个游戏」,点开选游戏</td><td>不限制</td><td>只有所选平台的有效投注算打码</td></tr>
+        <tr><td>参与层级</td><td>「全部层级」+ 各会员层级多选;下方注「注：未勾选的层级会员仍可见此任务，但无法参与。」</td><td>全部层级</td><td>未勾选层级的会员仍看得到任务,但不能领取</td></tr>
+        <tr><td>规则说明</td><td>系统默认 / 自定义</td><td>系统默认</td><td>前台任务页底部「Descrição da Tarefa」</td></tr>
       </tbody></table></div>
-      <div class="dh-callout">系统翻译的规则:1. 每个新注册的账号都可以完成以上任务,完成任务后可获得一定金额奖金,难度越高,奖励越多;2. 满足条件即可直接领取,可在{申领终端}任意一端直接领取,过期作废(即未主动领取视为自愿放弃);3. 本活动所赠送的奖金(不含本金)需{N}倍有效投注才能提现,(投注仅限{平台} / 投注不限游戏平台);4. 仅限账号本人进行正常的人为操作,否则将取消或扣除奖励、冻结、甚至拉入黑名单;5. 为避免文字理解差异,平台将保留本活动最终解释权。</div>
+      <div class="dh-callout">系统默认的规则:1. 每个新注册的账号都可以完成以上任务,完成任务后可获得一定金额奖金,难度越高,奖励越多;2. 满足条件即可直接领取,可在{申领终端}任意一端直接领取,过期作废(即未主动领取视为自愿放弃);3. 本活动所赠送的奖金(不含本金)需{N}倍有效投注才能提现,(投注仅限{平台} / 投注不限游戏平台);4. 仅限账号本人进行正常的人为操作,否则将取消或扣除奖励、冻结、甚至拉入黑名单;5. 为避免文字理解差异,平台将保留本活动最终解释权。</div>
     </div>
     <div class="req-block"><h3>修改新人福利</h3>
       <div class="tbl-wrap"><table class="dh-table-simple"><thead><tr><th>字段</th><th>说明</th><th>默认值</th><th>配置效果</th></tr></thead><tbody>
@@ -808,7 +808,7 @@ table.dt td.rmk{max-width:380px;overflow:hidden;text-overflow:ellipsis;white-spa
     <h2>每日任务</h2>
     <div class="dh-mind"><div class="mm"><div class="mm-root">每日任务</div><div class="mm-branches">
       <div class="mm-b"><div class="mm-node">列表</div><div class="mm-leaves"><span class="mm-leaf">操作时间 / 任务条件筛选</span><span class="mm-leaf">总开关</span><span class="mm-leaf">批量删除 / 开启 / 关闭</span><span class="mm-leaf">编辑</span></div></div>
-      <div class="mm-b"><div class="mm-node">每日任务设置</div><div class="mm-leaves"><span class="mm-leaf">奖励作废</span><span class="mm-leaf">稽核</span><span class="mm-leaf">参与层级</span><span class="mm-leaf">申领终端</span><span class="mm-leaf">IP / 设备上限</span><span class="mm-leaf">申领限制</span><span class="mm-leaf">规则说明</span></div></div>
+      <div class="mm-b"><div class="mm-node">每日任务设置</div><div class="mm-leaves"><span class="mm-leaf">奖励作废</span><span class="mm-leaf">稽核</span><span class="mm-leaf">参与层级</span><span class="mm-leaf">申领终端</span><span class="mm-leaf">IP / 设备参与人数</span><span class="mm-leaf">申领限制</span><span class="mm-leaf">规则说明</span></div></div>
       <div class="mm-b"><div class="mm-node">新增 / 编辑</div><div class="mm-leaves"><span class="mm-leaf">9 种任务条件</span><span class="mm-leaf">固定 / 随机金额</span><span class="mm-leaf">多档阶梯 + 活跃度</span><span class="mm-leaf">限定平台 / 排除游戏</span><span class="mm-leaf">邀请好友有效人数条件</span></div></div>
       <div class="mm-b"><div class="mm-node">前台</div><div class="mm-leaves"><span class="mm-leaf">「Tarefa Diária」分类</span><span class="mm-leaf">一档一张卡片</span><span class="mm-leaf">00:00 重置</span></div></div>
     </div></div><div class="cap">功能结构图:每日任务</div></div>
@@ -826,12 +826,12 @@ table.dt td.rmk{max-width:380px;overflow:hidden;text-overflow:ellipsis;white-spa
     </div>
     <div class="req-block"><h3>每日任务设置</h3>
       <div class="tbl-wrap"><table class="dh-table-simple"><thead><tr><th>字段</th><th>说明</th><th>默认值</th><th>配置效果</th></tr></thead><tbody>
-        <tr><td>领取方式</td><td>手动领取</td><td>手动领取</td><td>—</td></tr>
-        <tr><td>奖励作废</td><td>过期自动作废;说明「过期自动作废:满足奖励要求后,活动重置或活动结束后未领取的奖励将作废。」</td><td>过期自动作废</td><td>—</td></tr>
-        <tr><td>奖励稽核倍数</td><td>数字,0 代表不限制</td><td>1</td><td>每日任务奖金的打码倍数</td></tr>
-        <tr><td>参与层级 / 申领终端 / 同登录IP参与上限 / 同登录设备参与上限 / 申领限制 / 稽核限定平台 / 规则说明</td><td>同新人福利设置</td><td>同新人福利设置</td><td>管所有每日任务</td></tr>
+        <tr><td>领取方式</td><td>自动领取(置灰不可选)/ 手动领取</td><td>手动领取</td><td>—</td></tr>
+        <tr><td>奖励作废</td><td>过期自动派发 / 过期作废 / 奖励保留天数自动派发 / 奖励保留天数作废,只有过期作废可选</td><td>过期作废</td><td>当天 00:00 重置时没领的奖励作废</td></tr>
+        <tr><td>稽核倍数</td><td>数字</td><td>1</td><td>每日任务奖金的打码倍数</td></tr>
+        <tr><td>参与层级 / 申领终端 / 同登录IP参与人数 / 同登录设备参与人数 / 申领限制 / 稽核限定平台 / 规则说明</td><td>同新人福利设置</td><td>同新人福利设置</td><td>管所有每日任务</td></tr>
       </tbody></table></div>
-      <div class="dh-callout">系统翻译的规则第 1 条为「每日完成以上任务后可获得对应奖励,完成任务越多,收获越多」,第 2 ~ 5 条同新人任务。</div>
+      <div class="dh-callout">系统默认的规则第 1 条为「每日完成以上任务后可获得对应奖励,完成任务越多,收获越多」,第 2 ~ 5 条同新人任务。</div>
     </div>
     <div class="req-block"><h3>新增 / 编辑每日任务</h3>
       <div class="tbl-wrap"><table class="dh-table-simple"><thead><tr><th>字段</th><th>说明</th><th>默认值</th><th>配置效果</th></tr></thead><tbody>
@@ -955,7 +955,7 @@ table.dt td.rmk{max-width:380px;overflow:hidden;text-overflow:ellipsis;white-spa
     <button class="proto-jump" data-goto="h5" type="button">在交互原型中查看前台效果</button>
     <div class="req-block"><h3>显示条件</h3>
       <div class="tbl-wrap"><table class="dh-table-simple"><thead><tr><th>触发条件</th><th>系统反馈</th></tr></thead><tbody>
-        <tr><td>已登录、任务中心总开关开启,且满足任一:新人任务有未领取的(在参与层级、任务时长内);有开启的每日任务(总开关开);宝箱总开关开且有开启的宝箱</td><td>显示「Tarefa」页签</td></tr>
+        <tr><td>已登录、任务中心总开关开启,且满足任一:新人任务有未领取的(在任务时长内);有开启的每日任务(总开关开);宝箱总开关开且有开启的宝箱</td><td>显示「Tarefa」页签</td></tr>
         <tr><td>任务中心总开关关闭,或三项都不满足</td><td>不显示「Tarefa」页签</td></tr>
         <tr><td>有已完成、可领取的任务</td><td>页签亮红点;领完消失</td></tr>
         <tr><td>某个分类没有任务(新人任务全部领完 / 过了任务时长、没有开启的每日任务)</td><td>左栏不显示该分类;两个分类都没有时只显示宝箱区</td></tr>
@@ -1060,9 +1060,9 @@ table.dt td.rmk{max-width:380px;overflow:hidden;text-overflow:ellipsis;white-spa
       <div class="tbl-wrap"><table class="dh-table-simple"><thead><tr><th>项目</th><th>说明</th></tr></thead><tbody>
         <tr><td>安装引导</td><td>安装APP 任务弹窗开启时优先于安装引导弹窗;两处同时开启赠送会分别发奖,编辑页有提示</td></tr>
         <tr><td>马甲包</td><td>安装APP 的「选择马甲包」读现网马甲包管理的包</td></tr>
-        <tr><td>公共控件</td><td>参与层级、申领终端、申领限制、稽核限定平台用活动列表(新)的组件,申领限制补 3 个选项</td></tr>
+        <tr><td>公共控件</td><td>参与层级、申领终端、申领限制、稽核限定平台、规则说明、领取方式、奖励作废、稽核倍数用活动列表(新)的组件和叫法,申领限制补「仅注册设备号领取」</td></tr>
         <tr><td>稽核</td><td>任务奖金按各自设置的稽核倍数、限定平台进入会员稽核</td></tr>
-        <tr><td>风险</td><td>同 IP / 设备上限、申领限制、同姓名只能申领1次 用来防刷;上限填 0 为不限制,运营需按需配置</td></tr>
+        <tr><td>风险</td><td>同 IP / 设备参与人数、申领限制、同姓名只能申领1次 用来防刷;上限填 0 为不限制,运营需按需配置</td></tr>
       </tbody></table></div>
     </div>
     <div class="req-block"><h3>验收标准</h3>
@@ -1225,33 +1225,33 @@ $('#itabs').addEventListener('click',function(e){var b=e.target.closest('button'
 function render(){({nb:rNb,dl:rDl,ch:rCh,lg:rLg})[IT]();}
 
 /* 公共配置块 */
-var LEVELS=['VIP0','VIP1','VIP2','VIP3','VIP4','VIP5'],TERMS=['苹果H5','安卓H5','PWA','APK','iOS App','苹果书签','APK上架包','电脑系统'];
-var PLAT={'电子':['PG电子','PP电子','JILI电子','CQ9电子','FC电子','TADA电子'],'体育':['SABA体育','熊猫体育']};
-function platBox(){return '<div class="plat-box" data-platbox><div class="ptab"><span class="on" data-pt="电子">电子 ('+PLAT['电子'].length+')</span><span data-pt="体育">体育 ('+PLAT['体育'].length+')</span></div><div class="cbg">'+cb('全部平台',false,'data-allp')+'</div><div class="cbg" data-plist>'+PLAT['电子'].map(function(p){return cb(p+' <small>已选 0 个游戏</small>');}).join('')+'</div></div>';}
-document.addEventListener('click',function(e){var p=e.target.closest&&e.target.closest('[data-pt]');if(!p)return;var box=p.closest('[data-platbox]');$$('[data-pt]',box).forEach(function(x){x.classList.toggle('on',x===p);});$('[data-plist]',box).innerHTML=PLAT[p.getAttribute('data-pt')].map(function(n){return cb(n+' <small>已选 0 个游戏</small>');}).join('');});
+var LEVELS=['默认层级','白银会员','黄金会员','黑名单','无优惠','套利会员'],TERMS=['苹果H5','安卓H5','PWA','APK','苹果包','苹果书签','APK上架包','电脑系统'];
+var PLAT=['CQ9电子','JDB电子','MG电子','PG电子','PP电子','FC电子','TaDa 电子','Playson 电子'];
+function platBox(){return '<div class="plat-box" data-platbox><div class="cbg">'+cb('全部平台 <small class="lk">已选 0 个游戏</small>',false)+'</div>'+PLAT.map(function(p){return '<div class="prow">'+cb(p,false)+'<span class="pn">已选 0 个游戏 ›</span></div>';}).join('')+'</div>';}
 document.addEventListener('rchange',function(e){var g=e.target;var n=g.getAttribute('data-rg');if(n==='auditPlat'||n==='dPlat'){var w=g.closest('.fc');var box=$('[data-platbox]',w);var on=rv(w,n)==='仅限以下平台'||rv(w,n)==='指定平台';if(on&&!box)w.insertAdjacentHTML('beforeend',platBox());if(!on&&box)box.remove();}});
-var CLAIM_TIPS={'完成首充可申领':'账号需完成首次充值, 才能领取奖励','绑定收款方式':'账号需绑定收款方式, 才能领取奖励','同姓名只能申领1次':'不同账号绑定的收款姓名相同，某个账号领取奖励后，其他账号无法领取','仅注册设备号领取':'领取奖励的设备和注册会员的设备是同一个设备，才能领取'};
+var CLAIM_TIPS={'绑定收款方式':'账号需绑定收款方式，才能领取奖励','完成首充可申领':'账号需完成首次充值，才能领取奖励','同姓名只能申领1次':'若不同账号绑定的收款姓名相同，某个账号领取奖励后，其他账号在同一活动中无法领取','同登录IP只能申领1次':'若不同账号登录时的IP相同，某个账号领取奖励后，其他账号在同一活动中无法领取','同注册IP只能申领1次':'若不同账号注册时的IP相同，某个账号领取奖励后，其他账号在同一活动中无法领取','仅注册设备号领取':'领取奖励的设备和注册会员的设备是同一个设备，才能领取'};
+function rdgD(name,opts,val,dis){return rdg(name,opts,val).replace(/<span class="rd( on)?" data-v="([^"]*)"/g,function(m,on,v){return dis.indexOf(v)>=0?'<span class="rd'+(on||'')+' dis" data-v="'+v+'"':m;});}
 function commonBlock(kind){
  var h='';
- h+=fi('参与层级','<div class="cbg">'+cb('全部层级',true)+LEVELS.map(function(l){return cb(l,true);}).join('')+'</div>',true);
  if(kind==='nb')h+=fi('任务时长',rdg('dur',['长期','限时'],S.nbSet.dur)+' <span class="inl">'+inp('','请输入天数','style="width:120px"')+'天（从注册当天开始计算）</span>',true);
- h+=fi('同登录IP参与上限',inp('0','0代表不限制'));
- h+=fi('同登录设备参与上限',inp('0','0代表不限制'));
- h+=fi('申领限制','<div class="cbg" style="flex-direction:column;gap:6px">'+Object.keys(CLAIM_TIPS).map(function(k){return '<span>'+cb(k,false)+ii(CLAIM_TIPS[k])+'</span>';}).join('')+
-   '<span class="inl">'+cb('最近',false)+inp('','1-90')+'天内充值次数>='+inp('','1-999999')+'次才能申领'+ii('领奖当日前N天(含当天)完成N次充值即可领取奖励.')+'</span>'+
-   '<span class="inl">'+cb('最近',false)+inp('','1-90')+'天内充值金额>='+inp('','填0表示不限制')+'才能申领'+ii('领奖当日前N天(含当天)完成累计充值金额即可领取奖励.')+'</span></div>');
- h+=fi('领取方式',rdg('way',['手动领取'],'手动领取'),true);
- if(kind==='dl')h+=fi('奖励作废',rdg('void',['过期自动作废'],'过期自动作废')+'<div class="hint gray">过期自动作废:满足奖励要求后，活动重置或活动结束后未领取的奖励将作废。</div>',true);
- h+=fi('申领终端','<div class="cbg">'+TERMS.map(function(t){return cb(t,true);}).join('')+'</div>',true);
  if(kind==='nb')h+=fi('领取时间',rdg('claim',['次日','当天实时'],S.nbSet.claim),true);
- h+=fi('奖励稽核倍数',inp(kind==='nb'?S.nbSet.audit:1,'0代表不限制','data-audit')+'<div class="hint gray">玩家需要达到稽核倍数的流水，才能提现</div>',true);
+ h+=fi('领取方式',rdgD('way',['自动领取','手动领取'],'手动领取',['自动领取']),true);
+ if(kind==='dl')h+=fi('奖励作废',rdgD('void',['过期自动派发','过期作废','奖励保留天数自动派发','奖励保留天数作废'],'过期作废',['过期自动派发','奖励保留天数自动派发','奖励保留天数作废']),true);
+ h+=fi('稽核倍数',inp(kind==='nb'?S.nbSet.audit:1,'','data-audit'),true);
+ h+=fi('同登录IP参与人数',inp('0','0代表不限制'));
+ h+=fi('同登录设备参与人数',inp('0','0代表不限制'));
+ h+=fi('申领终端','<div class="cbg">'+TERMS.map(function(t){return cb(t,true);}).join('')+'</div>',true);
+ h+=fi('申领限制','<div class="cbg" style="flex-direction:column;gap:6px"><div class="cbg">'+Object.keys(CLAIM_TIPS).map(function(k){return '<span>'+cb(k,false)+ii(CLAIM_TIPS[k])+'</span>';}).join('')+'</div>'+
+   '<span class="inl">'+cb('最近',false)+inp('','1-90')+'天内充值次数 ≥'+inp('','次数')+'次才能申领'+ii('领奖当日前N天(含当天)完成N次充值即可领取奖励。')+'</span>'+
+   '<span class="inl">'+cb('最近',false)+inp('','1-90')+'天内充值金额 ≥'+inp('','0表示不限制')+'才能申领'+ii('领奖当日前N天(含当天)完成累计充值金额即可领取奖励。')+'</span></div>');
  h+=fi('稽核限定平台',rdg('auditPlat',['不限制','仅限以下平台'],'不限制'),true);
- h+=fi('规则说明',rdg('rule',['系统翻译','自定义'],'系统翻译')+'<div class="rule-pre" style="margin-top:8px">'+esc(ruleText(kind))+'</div>',true);
+ h+=fi('参与层级','<div class="cbg">'+cb('全部层级',true)+LEVELS.map(function(l){return cb(l,true);}).join('')+'</div><div class="hint gray">注：未勾选的层级会员仍可见此任务，但无法参与。</div>',true);
+ h+=fi('规则说明',rdg('rule',['系统默认','自定义'],'系统默认')+'<div class="rule-pre" style="margin-top:8px">'+esc(ruleText(kind))+'</div>',true);
  return h;
 }
 function ruleText(kind){var a=kind==='nb'?S.nbSet.audit:1;
  return (kind==='nb'?'1. 每个新注册的账号都可以完成以上任务，完成任务后可获得一定金额奖金，难度越高，奖励越多;':'1. 每日完成以上任务后可获得对应奖励，完成任务越多，收获越多;')+
- '\n2. 满足条件即可直接领取，可在苹果H5、安卓H5、PWA、APK、iOS App、苹果书签、APK上架包、电脑系统任意一端直接领取，过期作废（即未主动领取视为自愿放弃);\n3. 本活动所赠送的奖金（不含本金）需'+a+'倍有效投注才能提现，(投注不限游戏平台);\n4. 仅限账号本人进行正常的人为操作，否则将取消或扣除奖励、冻结、甚至拉入黑名单;\n5. 为避免文字理解差异，平台将保留本活动最终解释权。';}
+ '\n2. 满足条件即可直接领取，可在苹果H5、安卓H5、PWA、APK、苹果包、苹果书签、APK上架包、电脑系统任意一端直接领取，过期作废（即未主动领取视为自愿放弃);\n3. 本活动所赠送的奖金（不含本金）需'+a+'倍有效投注才能提现，(投注不限游戏平台);\n4. 仅限账号本人进行正常的人为操作，否则将取消或扣除奖励、冻结、甚至拉入黑名单;\n5. 为避免文字理解差异，平台将保留本活动最终解释权。';}
 
 /* ===== 新人任务 ===== */
 function rNb(){
