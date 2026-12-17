@@ -666,6 +666,8 @@ table.dt td.rmk{max-width:380px;overflow:hidden;text-overflow:ellipsis;white-spa
         <tr><td>会员管理 → 账变记录<span class="tg m" data-ct="a_acc">本期修改</span></td><td>现网账变类型「任务」下新增账变名称 新人任务奖励 / 每日任务奖励 / 活跃度宝箱奖励</td></tr>
         <tr><td>报表查询 → 全局报表（new）<span class="tg m" data-ct="a_rpt">本期修改</span></td><td>优惠分项新增 新人任务 / 每日任务 / 活跃度宝箱 三列,计入「优惠金额」;其他报表按现网口径计入,见「账变、统计与权限」</td></tr>
         <tr><td>前台活动中心 →「Histórico」页签<span class="tg m" data-ct="f_hist">本期修改</span></td><td>页面不改,增加任务领取记录</td></tr>
+        <tr><td>前台账户明细<span class="tg m" data-ct="f_bill">本期修改</span></td><td>增加类型「Tarefas」及 3 个名称</td></tr>
+        <tr><td>报表查询 → 全局报表3 / 公司盈亏汇总 / 优惠比例 / 每日用户数据 / 多日用户数据 / 全局报表（old）<span class="tg m" data-ct="r_g3">本期修改</span></td><td>列不改,任务奖金计入对应的优惠 / 任务金额,见「账变、统计与权限」</td></tr>
         <tr><td>福利中心 → 优惠统计<span class="tg m" data-ct="a_promo">本期修改</span></td><td>活动类型下拉增加 新人任务 / 每日任务 / 活跃度宝箱</td></tr>
         <tr><td>角色权限<span class="tg n" data-ct="a_perm">本期新增</span></td><td>任务中心的页面、页签、按钮权限补进权限树</td></tr>
       </tbody></table></div>
@@ -1022,7 +1024,8 @@ table.dt td.rmk{max-width:380px;overflow:hidden;text-overflow:ellipsis;white-spa
     <h2>账变、统计与权限</h2>
     <div class="dh-mind"><div class="mm"><div class="mm-root">关联改动</div><div class="mm-branches">
       <div class="mm-b"><div class="mm-node">账变记录</div><div class="mm-leaves"><span class="mm-leaf">类型「任务」+3 个名称<span class="tg m" data-ct="a_acc">本期修改</span></span></div></div>
-      <div class="mm-b"><div class="mm-node">报表</div><div class="mm-leaves"><span class="mm-leaf">全局报表（new）+3 列<span class="tg m" data-ct="a_rpt">本期修改</span></span><span class="mm-leaf">其他报表按现网口径</span></div></div>
+      <div class="mm-b"><div class="mm-node">报表</div><div class="mm-leaves"><span class="mm-leaf">全局报表（new）+3 列<span class="tg m" data-ct="a_rpt">本期修改</span></span><span class="mm-leaf">其他 6 张报表计入任务奖金<span class="tg m" data-ct="r_g3">本期修改</span></span></div></div>
+      <div class="mm-b"><div class="mm-node">前台</div><div class="mm-leaves"><span class="mm-leaf">账户明细 Tarefas<span class="tg m" data-ct="f_bill">本期修改</span></span></div></div>
       <div class="mm-b"><div class="mm-node">优惠统计</div><div class="mm-leaves"><span class="mm-leaf">活动类型 +3 项<span class="tg m" data-ct="a_promo">本期修改</span></span></div></div>
       <div class="mm-b"><div class="mm-node">权限</div><div class="mm-leaves"><span class="mm-leaf">任务中心页面、页签、按钮<span class="tg n" data-ct="a_perm">本期新增</span></span></div></div>
     </div></div><div class="cap">功能结构图:关联改动</div></div>
@@ -1032,17 +1035,17 @@ table.dt td.rmk{max-width:380px;overflow:hidden;text-overflow:ellipsis;white-spa
         <tr><td>任务</td><td>每日任务奖励</td><td>会员领取每日任务奖金</td></tr>
         <tr><td>任务</td><td>活跃度宝箱奖励</td><td>会员开宝箱得到奖金</td></tr>
       </tbody></table></div>
-      <div class="dh-prose"><p>账变类型「任务」现网已有,本期在其下新增这三个账变名称,该类型下现网已有的账变名称不动。前台账户明细同步显示:类型「Tarefas」,名称 Tarefas para iniciantes / Tarefas diárias / Baú de Atividades。</p></div>
+      <div class="dh-prose"><p>账变类型「任务」现网已有,本期在其下新增这三个账变名称,该类型下现网已有的账变名称不动。前台账户明细<span class="tg m" data-ct="f_bill">本期修改</span>同步显示:类型「Tarefas」,名称 Tarefas para iniciantes / Tarefas diárias / Baú de Atividades。</p></div>
     </div>
     <div class="req-block"><h3>报表</h3>
       <div class="tbl-wrap"><table class="dh-table-simple"><thead><tr><th>报表</th><th>任务奖金怎么算</th></tr></thead><tbody>
         <tr><td>全局报表（new）<span class="tg m" data-ct="a_rpt">本期修改</span></td><td>计入「优惠金额」;优惠分项新增 3 列:新人任务、每日任务、活跃度宝箱</td></tr>
-        <tr><td>全局报表3</td><td>计入「总优惠」「活动金额」(现网口径已包含全部任务,不改)</td></tr>
-        <tr><td>公司盈亏汇总</td><td>计入现网「任务金额」列,参与公司盈亏计算(不改)</td></tr>
-        <tr><td>优惠比例</td><td>计入「优惠金额」,不加分项</td></tr>
-        <tr><td>每日用户数据</td><td>计入「当日优惠」</td></tr>
-        <tr><td>多日用户数据</td><td>计入「累计优惠」「历史优惠」</td></tr>
-        <tr><td>全局报表（old）</td><td>计入「每日优惠」</td></tr>
+        <tr><td>全局报表3<span class="tg m" data-ct="r_g3x">本期修改</span></td><td>计入「总优惠」「活动金额」(列和口径说明不改)</td></tr>
+        <tr><td>公司盈亏汇总<span class="tg m" data-ct="r_cp">本期修改</span></td><td>计入现网「任务金额」列,参与公司盈亏计算(列不改)</td></tr>
+        <tr><td>优惠比例<span class="tg m" data-ct="r_br">本期修改</span></td><td>计入「优惠金额」,不加分项</td></tr>
+        <tr><td>每日用户数据<span class="tg m" data-ct="r_pd">本期修改</span></td><td>计入「当日优惠」</td></tr>
+        <tr><td>多日用户数据<span class="tg m" data-ct="r_md">本期修改</span></td><td>计入「累计优惠」「历史优惠」</td></tr>
+        <tr><td>全局报表（old）<span class="tg m" data-ct="r_old">本期修改</span></td><td>计入「每日优惠」</td></tr>
         <tr><td>活动统计</td><td>不加</td></tr>
       </tbody></table></div>
       <div class="dh-prose"><p>任务奖金按领取成功(入账)时间统计,未领取、已作废的不计入。</p></div>
@@ -1605,7 +1608,15 @@ render();rTc();renderH5();fab();
  a_acc:['会员管理 · 账变记录','原：账变类型「任务」下的账变名称为 成就任务 / 会员任务 / 每周任务 / 任务奖励领取 / 新手任务。\n现：在账变类型「任务」下新增 新人任务奖励 / 每日任务奖励 / 活跃度宝箱奖励，原有名称不动；前台账户明细同步显示。'],
  a_rpt:['报表查询 · 全局报表（new）','原：「优惠金额」的分项没有任务相关的列。\n现：分项新增 新人任务、每日任务、活跃度宝箱 三列，计入「优惠金额」。'],
  f_hist:['前台活动中心 · Histórico','原：领取记录列 Tempo / Nome do Evento / Bônus / Fonte，没有任务记录。\n现：每领取一笔任务奖金记一条，Nome do Evento「Tarefa」，Fonte 按任务类型显示；同时得到活跃度的，Fonte 第二行显示活跃度数量。'],
- a_promo:['福利中心 · 优惠统计','原：活动类型下拉没有任务相关的选项。\n现：活动类型增加 新人任务、每日任务、活跃度宝箱，按现网方式统计发放明细和合计。'],
+ a_promo:['福利中心 · 优惠统计','原：活动类型下拉没有任务相关的选项。\n现：活动类型增加 新人任务、每日任务、活跃度宝箱，按现网方式统计发放明细和合计；任务记录的「活动名称」显示「任务系统」，「活动ID」为空。'],
+ r_g3:['报表查询 · 全局报表3 等 6 张报表','原：全局报表3「活动金额」说明已写包含全部任务，公司盈亏汇总已有「任务金额」列；现网没有任务奖金，这些列不含任务中心的奖金。\n现：任务中心三类奖金按领取成功时间计入：全局报表3「总优惠」「活动金额」、公司盈亏汇总「任务金额」、优惠比例「优惠金额」、每日用户数据「当日优惠」、多日用户数据「累计优惠」「历史优惠」、全局报表（old）「每日优惠」；列不改。'],
+ r_g3x:['报表查询 · 全局报表3','原：「活动金额」说明已写包含全部任务；现网没有任务中心的奖金。\n现：任务中心奖金计入「总优惠」「活动金额」；列和说明不改。'],
+ r_cp:['报表查询 · 公司盈亏汇总','原：有「任务金额」列，现网没有任务中心的奖金。\n现：新人任务、每日任务、活跃度宝箱奖金合计计入「任务金额」，参与公司盈亏计算；列不改。'],
+ r_br:['报表查询 · 优惠比例','原：「优惠金额」不含任务中心的奖金。\n现：任务中心奖金计入「优惠金额」，不加分项列。'],
+ r_pd:['报表查询 · 每日用户数据','原：「当日优惠」不含任务中心的奖金。\n现：任务中心奖金计入「当日优惠」。'],
+ r_md:['报表查询 · 多日用户数据','原：「累计优惠」「历史优惠」不含任务中心的奖金。\n现：任务中心奖金计入「累计优惠」「历史优惠」。'],
+ r_old:['报表查询 · 全局报表（old）','原：「每日优惠」不含任务中心的奖金。\n现：任务中心奖金计入「每日优惠」。'],
+ f_bill:['前台 · 账户明细','原：没有任务类型的记录。\n现：领取任务奖金后显示类型「Tarefas」，名称 Tarefas para iniciantes / Tarefas diárias / Baú de Atividades。'],
  t_master:['任务中心 · 任务中心总开关','原：无。\n现：任务中心页顶部新增「任务中心总开关」，新商户默认关闭；切换时弹「温馨提示」确认。开启时新人任务、每日任务、活跃度宝箱按各自开关显示；关闭时前台不显示「Tarefa」页签，任务进度不统计、不能领奖、不能开宝箱，已完成未领的奖励隐藏、到期照常作废，重新开启后没过期的仍可领取。'],
  a_perm:['角色权限 · 任务中心','原：无。权限树里没有任务相关的页面。\n现：补上任务中心页面、四个页签和各按钮的权限点（见「账变、统计与权限」）。']
 };
