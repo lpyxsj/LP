@@ -202,7 +202,7 @@ h1,h2,h3{font-family:var(--f-serif);font-weight:600;margin:0;}
 </style></head><body>
 <header class="dh-header"><div class="dh-header-inner">
   <h1>商户后台权限树重新整理</h1>
-  <div class="dh-meta"><span>模块：<b>系统管理 · 角色管理 · 权限树</b></span><span>产品经理：<b>Zuno</b></span><span>更新日期：<b>2026-12-12</b></span></div>
+  <div class="dh-meta"><span>模块：<b>系统管理 · 角色管理 · 权限树</b></span><span>产品经理：<b>Zuno</b></span><span>更新日期：<b>2026-12-17</b></span></div>
 </div></header>
 <nav class="dh-navbar"><div class="dh-navbar-inner dh-primary">
   <button class="dh-primary-btn active" data-primary="map">新旧权限对照 <small>每个权限怎么换</small></button>
@@ -330,13 +330,12 @@ h1,h2,h3{font-family:var(--f-serif);font-weight:600;margin:0;}
 <tr><td><span class="chg c-ask">现网保留</span></td><td>4 个现网权限</td><td>需要特定条件才出现：VIP管理返水配置的 4 个（站点返水方式为按 VIP 等级时才显示）</td><td>原样保留在所属页面下</td><td>不变</td></tr>
 <tr><td><span class="chg c-frz">本期不动</span></td><td>42 个现网权限</td><td>商户游戏管理、商户财务配置两个一级菜单下的全部现网权限。这两个菜单先不动，等功能同步后再单独梳理权限</td><td>原位保留，标「本期不动」；替换权限树时这两个菜单原位保留，菜单、页面和下面的 42 个现网权限保持现网原样：不删除、不改名、不调整顺序，权限代码和效果不变</td><td>不变</td></tr>
       </tbody></table></div>
-      <div class="dh-callout">总的原则：替换后，每个已有角色能看到的页面、能做的操作和替换前一样。</div>
+      <div class="dh-callout">总的原则：替换后，每个已有角色能看到的页面、能做的操作和替换前一样。权限树替换和角色迁移整批进行：中途失败时，权限树和所有已有角色整批回到替换前，不停在一半。</div>
     </div>
     <div class="req-block"><h2>并入的几种情况</h2>
       <div class="tbl-wrap"><table class="dh-table-simple"><thead><tr><th style="width:26%">情况</th><th style="width:34%">现网</th><th>新树</th></tr></thead><tbody>
         <tr><td><b>页面级的查询 / 浏览</b></td><td>账变记录-查询、会员列表-浏览 / 查询、三方充值记录-浏览、全局报表-查看、代理首页 / 直属查询 / 团队查询-查询</td><td>并进页面节点：有页面权限就能查询、能看列表</td></tr>
         <tr><td><b>页签的浏览和页签重复</b></td><td>公共资源配置-浏览</td><td>并进「公共资源配置」页签节点</td></tr>
-        <tr><td><b>两个权限管同一个操作</b></td><td>提现等级配置的按用户等级、按用户层级</td><td>并成「切换配置方式」</td></tr>
         <tr><td><b>表格内操作随保存</b></td><td>返水配置管理的添加、删除</td><td>并进「保存」</td></tr>
         <tr><td><b>弹窗里的第二层查看</b></td><td>会员输赢报表的详情查看</td><td>并进「详情」</td></tr>
         <tr><td><b>页面里的敏感字段</b></td><td>会员列表的查看手机号；会员详情的手机号码、邮箱地址、修改手机号、修改邮箱、提现账号-修改、修改提现账号</td><td>并进全局敏感资料权限的查看 / 编辑对应项</td></tr>
@@ -395,6 +394,7 @@ h1,h2,h3{font-family:var(--f-serif);font-weight:600;margin:0;}
         <tr><td>6</td><td><b>全局敏感资料权限</b></td><td>14 个权限点和名称不变，效果和替换前一样</td></tr>
         <tr><td>7</td><td><b>用户反馈的详情和处理</b></td><td>只有「详情」权限的角色：打开「反馈详情」弹窗只能看，处理状态置灰不能改、处理备注输入框不显示、没有「保存」，保存接口也不成功。有「处理」权限的角色：和现在一样可以保存，处理记录多一条。原来只有「详情」的已有角色，迁移后同时有「详情」「处理」</td></tr>
         <tr><td>8</td><td><b>先不动的两个一级菜单</b></td><td>商户游戏管理、商户财务配置：创建 / 编辑角色弹窗里这两个菜单和下面的权限与替换前一样，已有角色在这两个菜单下的权限和效果不变</td></tr>
+        <tr><td>9</td><td><b>替换或迁移失败</b></td><td>中途失败时，权限树和所有已有角色都和替换前一样，没有一部分已换、一部分没换的情况</td></tr>
       </tbody></table></div>
     </div>
     <div class="req-block"><h2>开发测试重点</h2><div class="dh-prose"><ul>
