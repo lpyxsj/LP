@@ -662,7 +662,7 @@ table.dt td.rmk{max-width:380px;overflow:hidden;text-overflow:ellipsis;white-spa
     <h2>总览</h2>
     <div class="req-block"><h3>版本记录</h3>
       <div class="tbl-wrap"><table class="dh-table-simple"><thead><tr><th style="width:70px">版本</th><th style="width:110px">日期</th><th>改动</th></tr></thead><tbody>
-        <tr><td>v1.1</td><td>2026-12-17</td><td>1. 账变:沿用现网账变类型「任务」,新增 3 个账变名称。<br>2. 报表:补全局报表(new)优惠分项 3 列,以及其他报表怎么计入(见「账变、统计与权限」)。<br>3. 前台「Histórico」:写明任务领取记录怎么显示(见「前台效果」)。<br>4. 前台账户明细:沿用现网类型「Missões」,新增 3 个名称;底部「Total de Descontos Recebidos」计入任务奖金。<br>5. 领取方式只留「手动领取」,奖励作废只留「过期自动作废」。<br>6. 验收补 A23 ~ A25。<br>7. 前台规则说明改为葡语原文(系统默认时),标题改为「Regras do evento」。</td></tr>
+        <tr><td>v1.1</td><td>2026-12-17</td><td>1. 账变:沿用现网账变类型「任务」,新增 3 个账变名称。<br>2. 报表:补全局报表(new)优惠分项 3 列,以及其他报表怎么计入(见「账变、统计与权限」)。<br>3. 前台「Histórico」:写明任务领取记录怎么显示(见「前台效果」)。<br>4. 前台账户明细:沿用现网类型「Missões」,新增 3 个名称;底部「Total de Descontos Recebidos」计入任务奖金。<br>5. 领取方式只留「手动领取」,奖励作废只留「过期自动作废」。<br>6. 验收补 A23 ~ A25。<br>7. 前台规则说明改为葡语原文(系统默认时),标题改为「Regras do evento」。<br>8. 新人任务列表补默认值:奖励金额 0.01,没改过的任务操作时间显示任务生成时间。</td></tr>
         <tr><td>v1.0</td><td>2026-12-16</td><td>首版</td></tr>
       </tbody></table></div>
       <div class="dh-callout">页面中带 <span class="vt" title="v1.1 改动，见总览「版本记录」">v1.1</span> 小标的地方是 v1.1 改动(交互原型的后台弹窗、前台「Histórico」也标了)。</div>
@@ -775,11 +775,11 @@ table.dt td.rmk{max-width:380px;overflow:hidden;text-overflow:ellipsis;white-spa
       <div class="tbl-wrap"><table class="dh-table-simple"><thead><tr><th>字段</th><th>说明</th><th>默认值</th><th>配置效果</th></tr></thead><tbody>
         <tr><td>序号 / 任务ID</td><td>系统生成</td><td>—</td><td>—</td></tr>
         <tr><td>任务条件</td><td>按任务ID 顺序:注册账号、绑定CPF、绑定手机、安装PWA、安装APP、设置资产密码、绑定邮箱、首次充值、首次提现</td><td>—</td><td>绑定CPF 只在巴西站点显示</td></tr>
-        <tr><td>奖励金额</td><td>固定金额显示金额;安装APP 选随机金额时显示「最小-最大」</td><td>—</td><td>前台卡片「Bônus」</td></tr>
+        <tr><td>奖励金额<span class="vt" title="v1.1 改动，见总览「版本记录」">v1.1</span></td><td>固定金额显示金额;安装APP 选随机金额时显示「最小-最大」</td><td>0.01</td><td>前台卡片「Bônus」</td></tr>
         <tr><td>奖励活跃度 / 活跃度有效天数</td><td>没开奖励活跃度显示「-」</td><td>—</td><td>前台卡片「Atividade」</td></tr>
         <tr><td>排序</td><td>前台卡片顺序,从小到大;相同时按任务ID</td><td>0</td><td>前台未领取的排前面,同状态按排序</td></tr>
         <tr><td>是否开启</td><td>开关;点了弹「温馨提示」确认:关闭「确定要关闭此任务吗?」+ 红字「注：关闭任务后，已派发且未领取的奖励将被隐藏，过期自动作废，重新开启未领取且未过期作废的奖励可继续领取。」;开启「确定要开启此任务吗?」+ 红字「注：开启任务后，未领取且未过期作废的奖励可继续领取。」;确认后提示「修改成功」</td><td>关闭</td><td>开启的任务前台才显示</td></tr>
-        <tr><td>操作人 / 操作时间</td><td>最后一次修改;没改过时操作人为空</td><td>—</td><td>—</td></tr>
+        <tr><td>操作人 / 操作时间<span class="vt" title="v1.1 改动，见总览「版本记录」">v1.1</span></td><td>最后一次修改;没改过时操作人为空,操作时间显示任务生成时间</td><td>—</td><td>—</td></tr>
         <tr><td>操作</td><td>编辑</td><td>—</td><td>打开「修改新人福利」</td></tr>
       </tbody></table></div>
     </div>
