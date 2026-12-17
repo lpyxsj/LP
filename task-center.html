@@ -662,7 +662,7 @@ table.dt td.rmk{max-width:380px;overflow:hidden;text-overflow:ellipsis;white-spa
     <h2>总览</h2>
     <div class="req-block"><h3>版本记录</h3>
       <div class="tbl-wrap"><table class="dh-table-simple"><thead><tr><th style="width:70px">版本</th><th style="width:110px">日期</th><th>改动</th></tr></thead><tbody>
-        <tr><td>v1.1</td><td>2026-12-17</td><td>1. 账变:沿用现网账变类型「任务」,新增 3 个账变名称(原写「新增大类」)。<br>2. 报表:补全局报表（new）优惠分项 3 列,以及其他报表怎么计入(见「账变、统计与权限」)。<br>3. 前台「Histórico」:写明任务领取记录怎么显示(见「前台效果」)。<br>4. 前台账户明细:沿用现网类型「Missões」,新增 3 个名称;底部「Total de Descontos Recebidos」计入任务奖金。<br>5. 领取方式只留「手动领取」,奖励作废只留「过期自动作废」。<br>6. 验收补 A23 ~ A25。</td></tr>
+        <tr><td>v1.1</td><td>2026-12-17</td><td>1. 账变:沿用现网账变类型「任务」,新增 3 个账变名称(原写「新增大类」)。<br>2. 报表:补全局报表（new）优惠分项 3 列,以及其他报表怎么计入(见「账变、统计与权限」)。<br>3. 前台「Histórico」:写明任务领取记录怎么显示(见「前台效果」)。<br>4. 前台账户明细:沿用现网类型「Missões」,新增 3 个名称;底部「Total de Descontos Recebidos」计入任务奖金。<br>5. 领取方式只留「手动领取」,奖励作废只留「过期自动作废」。<br>6. 验收补 A23 ~ A25。<br>7. 前台规则说明改为葡语原文(系统默认时)。</td></tr>
         <tr><td>v1.0</td><td>2026-12-16</td><td>首版</td></tr>
       </tbody></table></div>
       <div class="dh-callout">页面中带 <span class="vt" title="v1.1 改动，见总览「版本记录」">v1.1</span> 小标的地方是 v1.1 改动(交互原型的后台弹窗、前台「Histórico」也标了)。</div>
@@ -996,7 +996,7 @@ table.dt td.rmk{max-width:380px;overflow:hidden;text-overflow:ellipsis;white-spa
         <tr><td>宝箱区</td><td>左上奖杯图标 + 总活跃度 +「Atividade total」+ ⓘ(点开「Regras do baú do tesouro」);右上「Detalhes do nível de atividade」;一排宝箱(4 个一屏,可横向滑动,自动定位到第一个未开的),每个宝箱上方奖金(固定金额 / 「R$最小-最大」/ APP展示奖励金额关闭时「R$ ???」)、图标上印序号、下方进度点和「⚡ -所需活跃度」</td></tr>
         <tr><td>左栏</td><td>分类「Novato」「Tarefa Diária」(选中高亮);分隔线下「Resgatar」(一键领取所有可领的奖励,成功提示同单个领取;没有可领时置灰)、「Histórico」(跳到活动中心「Histórico」领取记录页签)</td></tr>
         <tr><td>任务卡片</td><td>标题:新人任务写任务名(Registrar Conta、Tarefa APP、Instalar PWA、Vincular Telefone、Vincular Email、Vincular CPF、Definir Senha de Ativos、Primeiro Depósito、Primeiro Saque);每日任务写「条件 ≥ 目标值」,投注、盈亏、邀请好友类带「Detalhes」;「Bônus」金额;开了活跃度时「Atividade ⚡ N」;右侧按钮</td></tr>
-        <tr><td>底部</td><td>「Descrição da Tarefa」+ 当前分类的规则说明</td></tr>
+        <tr><td>底部<span class="vt" title="v1.1 改动，见总览「版本记录」">v1.1</span></td><td>「Descrição da Tarefa」+ 当前分类的规则说明。规则说明选「系统默认」时前台显示葡语原文(见交互原型),{申领终端} 按勾选的终端用「、」连接(iOSH5、AndroidH5、PWA、APK、iOSApp、iOSBookmark、APKRelease、DesktopOS),{稽核倍数} 按设置带出;选「自定义」时显示商户填写的内容</td></tr>
       </tbody></table></div>
     </div>
     <div class="req-block"><h3>领取记录「Histórico」<span class="tg m" data-ct="f_hist">本期修改</span><span class="vt" title="v1.1 改动，见总览「版本记录」">v1.1</span></h3>
@@ -1317,6 +1317,10 @@ function ruleText(kind){var a=kind==='nb'?S.nbSet.audit:1;
  return (kind==='nb'?'1. 每个新注册的账号都可以完成以上任务，完成任务后可获得一定金额奖金，难度越高，奖励越多;':'1. 每日完成以上任务后可获得对应奖励，完成任务越多，收获越多;')+
  '\n2. 满足条件即可直接领取，可在苹果H5、安卓H5、PWA、APK、苹果包、苹果书签、APK上架包、电脑系统任意一端直接领取，过期作废（即未主动领取视为自愿放弃);\n3. 本活动所赠送的奖金（不含本金）需'+a+'倍有效投注才能提现，(投注不限游戏平台);\n4. 仅限账号本人进行正常的人为操作，否则将取消或扣除奖励、冻结、甚至拉入黑名单;\n5. 为避免文字理解差异，平台将保留本活动最终解释权。';}
 
+function ruleTextPt(kind){var a=kind==='nb'?S.nbSet.audit:1,ap='iOSH5、AndroidH5、PWA、APK、iOSApp、iOSBookmark、APKRelease';
+ return (kind==='nb'?'1. Cada nova conta registrada pode concluir as tarefas acima, e ao completar as tarefas, o usuário receberá uma recompensa em dinheiro. Quanto maior a dificuldade, maior a recompensa;\n2. Você pode resgatar diretamente assim que atender aos requisitos, e pode fazer isso em qualquer plataforma de '+ap+'. O prêmio expira se não for resgatado (ou seja, não resgatar proativamente será considerado como desistência voluntária);':'1. Você receberá recompensas correspondentes após concluir as tarefas diárias acima; quanto mais tarefas você concluir, mais recompensas receberá.\n2. Você pode reivindicar a recompensa diretamente se atender aos requisitos, e pode reivindicá-la diretamente de qualquer uma das extremidades do '+ap+'. Ela expirará se não for reivindicada até o prazo final (ou seja, a não reivindicação é considerada uma renúncia voluntária).')+
+ '\n3. O bônus (excluindo o principal) concedido por esta atividade requer '+a+' vez o valor em apostas valida para serem retiradas, (A aposta não está limitada a qualquer plataforma ou jogo);\n4. Somente o proprietário da conta pode realizar operações manuais normais, caso contrário, o bônus será cancelado ou deduzido, congelado ou até mesmo colocado na lista negra;\n5. Para evitar diferenças na compreensão do texto, a plataforma se reserva o direito final de interpretação desta atividade.';}
+
 /* ===== 新人任务 ===== */
 function rNb(){
  var rows=S.nb.slice().sort(function(a,b){return a.sort-b.sort||a.id-b.id;});
@@ -1549,7 +1553,7 @@ function renderH5(){
   if(S.h5cat==='nb')h+=nbl.map(function(t){var st=nbState(t);return card(t.pt,'',amtTxt(t),t.actOn?t.act:0,st,'nb:'+t.k);}).join('');
   else h+=dls.map(function(c){var cd=cond(c.t.c),r=c.t.type==='随机金额';var tgt=c.t.c==='InviteFriend'?c.x.t:br(c.x.t);return card(cd.pt+' ≥ '+tgt,cd.g!=='dep'?c.t.id:'',r?'R$ '+br(c.x.min)+'-'+br(c.x.max):'R$ '+br(c.x.a),c.x.act,c.st,'dl:'+c.key);}).join('');
   h+='</div></div>';
-  h+='<div class="tdesc"><h4>Descrição da Tarefa</h4><ol>'+ruleText(S.h5cat).split('\n').map(function(l){return '<li>'+esc(l.replace(/^\d\.\s*/,''))+'</li>';}).join('')+'</ol></div>';
+  h+='<div class="tdesc"><h4>Descrição da Tarefa</h4><ol>'+ruleTextPt(S.h5cat).split('\n').map(function(l){return '<li>'+esc(l.replace(/^\d\.\s*/,''))+'</li>';}).join('')+'</ol></div>';
  }
  b.innerHTML=h||'<div class="empty5">Sem Mais</div>';
  var row=$('#h5Row');if(row){var n=$('.chest:not(.opened)',row);if(n)row.scrollLeft=Math.max(0,n.offsetLeft-4);}
