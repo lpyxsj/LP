@@ -524,6 +524,8 @@ table.dt tbody tr:nth-child(even) td{background:#fafafa}
 .tdesc ol{margin:0;padding-left:16px}
 .empty5{color:#8B867C;text-align:center;padding:40px 0;font-size:12px}
 .hist-ph{padding:30px 14px;color:#a0a0a0;text-align:center;line-height:1.8}
+.hs5{padding:10px 10px 90px}.hs5-top{display:flex;justify-content:space-between;align-items:center;font-size:12px;margin-bottom:8px}.hs5-top b{color:var(--h5-primary,#F7FB44)}.hs5-dt{border:1px solid #444;border-radius:4px;padding:2px 8px}
+.hs5-row{display:grid;grid-template-columns:1fr 1fr .8fr 1.4fr;gap:4px;font-size:11px;padding:8px 4px;border-bottom:1px solid #2a2a2a;text-align:center;align-items:center}.hs5-h{background:#2a2a2a;color:#bbb;border-radius:4px}.hs5-row .am{color:#F7FB44}
 /* 手机内弹窗 */
 .ph-mask{position:absolute;inset:0;background:rgba(0,0,0,.6);z-index:20;display:none;align-items:center;justify-content:center;padding:0 18px}
 .ph-mask.open{display:flex}
@@ -562,7 +564,7 @@ table.dt td.rmk{max-width:380px;overflow:hidden;text-overflow:ellipsis;white-spa
 </style></head><body>
 <header class="dh-header">
   <h1>任务中心</h1>
-  <div class="dh-meta"><span>模块:<b>福利中心 / 任务中心;前台活动中心「任务」页签</b></span><span>产品经理:<b>Zuno</b></span><span>更新日期:<b class="mono">2026-12-16</b></span></div>
+  <div class="dh-meta"><span>模块:<b>福利中心 / 任务中心;前台活动中心「任务」页签</b></span><span>产品经理:<b>Zuno</b></span><span>更新日期:<b class="mono">2026-12-17</b></span></div>
 </header>
 <nav class="dh-navbar" id="dhNavbar">
   <div class="dh-navbar-inner dh-primary" id="dhPrimary">
@@ -661,7 +663,9 @@ table.dt td.rmk{max-width:380px;overflow:hidden;text-overflow:ellipsis;white-spa
       <div class="tbl-wrap"><table class="dh-table-simple"><thead><tr><th>位置</th><th>改动</th></tr></thead><tbody>
         <tr><td>福利中心 → 任务中心<span class="tg n" data-ct="m_task">本期新增</span></td><td>新菜单,放在「VIP管理」之后;四个页签:新人任务、每日任务、活跃度宝箱、活跃度记录</td></tr>
         <tr><td>前台活动中心 →「Tarefa」页签<span class="tg n" data-ct="f_tab">本期新增</span></td><td>放在 Eventos 之后(第 2 个);宝箱区 + 左侧分类与一键领取 / 领取记录 + 右侧任务卡片 + 任务说明</td></tr>
-        <tr><td>会员管理 → 账变记录<span class="tg n" data-ct="a_acc">本期新增</span></td><td>账变新增大类「任务」,小类 新人任务奖励 / 每日任务奖励 / 活跃度宝箱奖励</td></tr>
+        <tr><td>会员管理 → 账变记录<span class="tg m" data-ct="a_acc">本期修改</span></td><td>现网账变类型「任务」下新增账变名称 新人任务奖励 / 每日任务奖励 / 活跃度宝箱奖励</td></tr>
+        <tr><td>报表查询 → 全局报表（new）<span class="tg m" data-ct="a_rpt">本期修改</span></td><td>优惠分项新增 新人任务 / 每日任务 / 活跃度宝箱 三列,计入「优惠金额」;其他报表按现网口径计入,见「账变、统计与权限」</td></tr>
+        <tr><td>前台活动中心 →「Histórico」页签<span class="tg m" data-ct="f_hist">本期修改</span></td><td>页面不改,增加任务领取记录</td></tr>
         <tr><td>福利中心 → 优惠统计<span class="tg m" data-ct="a_promo">本期修改</span></td><td>活动类型下拉增加 新人任务 / 每日任务 / 活跃度宝箱</td></tr>
         <tr><td>角色权限<span class="tg n" data-ct="a_perm">本期新增</span></td><td>任务中心的页面、页签、按钮权限补进权限树</td></tr>
       </tbody></table></div>
@@ -769,7 +773,7 @@ table.dt td.rmk{max-width:380px;overflow:hidden;text-overflow:ellipsis;white-spa
       <div class="tbl-wrap"><table class="dh-table-simple"><thead><tr><th>字段</th><th>说明</th><th>默认值</th><th>配置效果</th></tr></thead><tbody>
         <tr><td>任务时长</td><td>长期 / 限时 N 天(从注册当天开始算)</td><td>长期</td><td>限时到期后未领的作废,新人任务分类不再显示</td></tr>
         <tr><td>领取时间</td><td>次日 / 当天实时</td><td>次日</td><td>次日:完成当天显示「Reivindicar no Dia Seguinte」(置灰),第二天可领</td></tr>
-        <tr><td>领取方式</td><td>自动领取(置灰不可选)/ 手动领取</td><td>手动领取</td><td>会员在任务页点领取</td></tr>
+        <tr><td>领取方式</td><td>单选,只有「手动领取」</td><td>手动领取</td><td>会员在任务页点领取</td></tr>
         <tr><td>稽核倍数</td><td>数字</td><td>1</td><td>新人任务奖金的打码倍数</td></tr>
         <tr><td>同登录IP参与人数 / 同登录设备参与人数</td><td>数字,0 代表不限制</td><td>0</td><td>同一 IP / 设备领取的会员数达到上限后,其他会员不能领</td></tr>
         <tr><td>申领终端</td><td>苹果H5 / 安卓H5 / PWA / APK / 苹果包 / 苹果书签 / APK上架包 / 电脑系统,多选</td><td>全选</td><td>不在所选终端点领取时提示不能领</td></tr>
@@ -836,8 +840,8 @@ table.dt td.rmk{max-width:380px;overflow:hidden;text-overflow:ellipsis;white-spa
     </div>
     <div class="req-block"><h3>每日任务设置</h3>
       <div class="tbl-wrap"><table class="dh-table-simple"><thead><tr><th>字段</th><th>说明</th><th>默认值</th><th>配置效果</th></tr></thead><tbody>
-        <tr><td>领取方式</td><td>自动领取(置灰不可选)/ 手动领取</td><td>手动领取</td><td>—</td></tr>
-        <tr><td>奖励作废</td><td>过期自动派发 / 过期作废 / 奖励保留天数自动派发 / 奖励保留天数作废,只有过期作废可选</td><td>过期作废</td><td>当天 00:00 重置时没领的奖励作废</td></tr>
+        <tr><td>领取方式</td><td>单选,只有「手动领取」</td><td>手动领取</td><td>—</td></tr>
+        <tr><td>奖励作废</td><td>单选,只有「过期自动作废」;下方说明「过期自动作废:满足奖励要求后，活动重置或活动结束后未领取的奖励将作废。」</td><td>过期自动作废</td><td>当天 00:00 重置时没领的奖励作废</td></tr>
         <tr><td>稽核倍数</td><td>数字</td><td>1</td><td>每日任务奖金的打码倍数</td></tr>
         <tr><td>参与层级 / 申领终端 / 同登录IP参与人数 / 同登录设备参与人数 / 申领限制 / 稽核限定平台 / 规则说明</td><td>同新人福利设置</td><td>同新人福利设置</td><td>管所有每日任务</td></tr>
       </tbody></table></div>
@@ -981,6 +985,17 @@ table.dt td.rmk{max-width:380px;overflow:hidden;text-overflow:ellipsis;white-spa
         <tr><td>底部</td><td>「Descrição da Tarefa」+ 当前分类的规则说明</td></tr>
       </tbody></table></div>
     </div>
+    <div class="req-block"><h3>领取记录「Histórico」<span class="tg m" data-ct="f_hist">本期修改</span></h3>
+      <div class="tbl-wrap"><table class="dh-table-simple"><thead><tr><th>项目</th><th>说明</th></tr></thead><tbody>
+        <tr><td>入口</td><td>任务页左栏「Histórico」,或直接点活动中心「Histórico」页签(现网页签,页面结构不改)</td></tr>
+        <tr><td>筛选与合计</td><td>沿用现网:时间 Hoje / Ontem / Últimos 7 Dias / Últimos 30 Dias(默认 Hoje);右上「Bônus」合计包含任务奖金</td></tr>
+        <tr><td>何时记一条</td><td>每领取成功一笔任务奖金记一条:单个领取、Resgatar 一键领取(每个任务各一条)、开宝箱;未领取、已作废的不显示</td></tr>
+        <tr><td>Tempo</td><td>领取时间</td></tr>
+        <tr><td>Nome do Evento</td><td>统一显示「Tarefa」</td></tr>
+        <tr><td>Bônus</td><td>奖金金额</td></tr>
+        <tr><td>Fonte</td><td>新人任务「Tarefas para iniciantes」;每日任务「Tarefas diárias」;活跃度宝箱「Baú de Atividades」。领取时同时得到活跃度的,第二行显示「Pontos de atividade de presente X{N}」(N 为活跃度数量)</td></tr>
+      </tbody></table></div>
+    </div>
     <div class="req-block"><h3>卡片按钮</h3>
       <div class="tbl-wrap"><table class="dh-table-simple"><thead><tr><th>触发条件</th><th>系统反馈</th></tr></thead><tbody>
         <tr><td>未完成</td><td>「Ir para →」绿色描边,点了跳到完成任务的页面</td></tr>
@@ -1006,20 +1021,34 @@ table.dt td.rmk{max-width:380px;overflow:hidden;text-overflow:ellipsis;white-spa
   <div class="dh-panel" data-panel="acc">
     <h2>账变、统计与权限</h2>
     <div class="dh-mind"><div class="mm"><div class="mm-root">关联改动</div><div class="mm-branches">
-      <div class="mm-b"><div class="mm-node">账变记录</div><div class="mm-leaves"><span class="mm-leaf">大类「任务」<span class="tg n" data-ct="a_acc">本期新增</span></span><span class="mm-leaf">3 个小类</span></div></div>
+      <div class="mm-b"><div class="mm-node">账变记录</div><div class="mm-leaves"><span class="mm-leaf">类型「任务」+3 个名称<span class="tg m" data-ct="a_acc">本期修改</span></span></div></div>
+      <div class="mm-b"><div class="mm-node">报表</div><div class="mm-leaves"><span class="mm-leaf">全局报表（new）+3 列<span class="tg m" data-ct="a_rpt">本期修改</span></span><span class="mm-leaf">其他报表按现网口径</span></div></div>
       <div class="mm-b"><div class="mm-node">优惠统计</div><div class="mm-leaves"><span class="mm-leaf">活动类型 +3 项<span class="tg m" data-ct="a_promo">本期修改</span></span></div></div>
       <div class="mm-b"><div class="mm-node">权限</div><div class="mm-leaves"><span class="mm-leaf">任务中心页面、页签、按钮<span class="tg n" data-ct="a_perm">本期新增</span></span></div></div>
     </div></div><div class="cap">功能结构图:关联改动</div></div>
     <div class="req-block"><h3>账变记录</h3>
-      <div class="tbl-wrap"><table class="dh-table-simple"><thead><tr><th>大类</th><th>小类</th><th>何时记</th></tr></thead><tbody>
+      <div class="tbl-wrap"><table class="dh-table-simple"><thead><tr><th>账变类型</th><th>账变名称</th><th>何时记</th></tr></thead><tbody>
         <tr><td>任务</td><td>新人任务奖励</td><td>会员领取新人任务奖金</td></tr>
         <tr><td>任务</td><td>每日任务奖励</td><td>会员领取每日任务奖金</td></tr>
         <tr><td>任务</td><td>活跃度宝箱奖励</td><td>会员开宝箱得到奖金</td></tr>
       </tbody></table></div>
-      <div class="dh-prose"><p>前台会员的账户明细同样显示大类「任务」和这三个小类。</p></div>
+      <div class="dh-prose"><p>账变类型「任务」现网已有,本期在其下新增这三个账变名称,该类型下现网已有的账变名称不动。前台账户明细同步显示:类型「Tarefas」,名称 Tarefas para iniciantes / Tarefas diárias / Baú de Atividades。</p></div>
+    </div>
+    <div class="req-block"><h3>报表</h3>
+      <div class="tbl-wrap"><table class="dh-table-simple"><thead><tr><th>报表</th><th>任务奖金怎么算</th></tr></thead><tbody>
+        <tr><td>全局报表（new）<span class="tg m" data-ct="a_rpt">本期修改</span></td><td>计入「优惠金额」;优惠分项新增 3 列:新人任务、每日任务、活跃度宝箱</td></tr>
+        <tr><td>全局报表3</td><td>计入「总优惠」「活动金额」(现网口径已包含全部任务,不改)</td></tr>
+        <tr><td>公司盈亏汇总</td><td>计入现网「任务金额」列,参与公司盈亏计算(不改)</td></tr>
+        <tr><td>优惠比例</td><td>计入「优惠金额」,不加分项</td></tr>
+        <tr><td>每日用户数据</td><td>计入「当日优惠」</td></tr>
+        <tr><td>多日用户数据</td><td>计入「累计优惠」「历史优惠」</td></tr>
+        <tr><td>全局报表（old）</td><td>计入「每日优惠」</td></tr>
+        <tr><td>活动统计</td><td>不加</td></tr>
+      </tbody></table></div>
+      <div class="dh-prose"><p>任务奖金按领取成功(入账)时间统计,未领取、已作废的不计入。</p></div>
     </div>
     <div class="req-block"><h3>优惠统计</h3>
-      <div class="dh-prose"><p>活动类型下拉增加 <strong>新人任务、每日任务、活跃度宝箱</strong>;选中后按现网方式统计这类奖金的发放明细和合计。</p></div>
+      <div class="dh-prose"><p>活动类型下拉增加 <strong>新人任务、每日任务、活跃度宝箱</strong>;选中后按现网方式统计这类奖金的发放明细和合计。任务记录的「活动名称」显示「任务系统」,「活动ID」为空。</p></div>
     </div>
     <div class="req-block"><h3>权限</h3>
       <div class="tbl-wrap"><table class="dh-table-simple"><thead><tr><th>页签</th><th>权限点</th></tr></thead><tbody>
@@ -1037,7 +1066,7 @@ table.dt td.rmk{max-width:380px;overflow:hidden;text-overflow:ellipsis;white-spa
     <h2>验收与开发测试</h2>
     <div class="req-block"><h3>范围</h3>
       <div class="tbl-wrap"><table class="dh-table-simple"><thead><tr><th>项目</th><th>说明</th></tr></thead><tbody>
-        <tr><td>本期做</td><td>商户后台 福利中心 → 任务中心(新人任务、每日任务、活跃度宝箱、活跃度记录);前台活动中心「Tarefa」页签;账变大类「任务」;优惠统计活动类型;权限树</td></tr>
+        <tr><td>本期做</td><td>商户后台 福利中心 → 任务中心(新人任务、每日任务、活跃度宝箱、活跃度记录);前台活动中心「Tarefa」页签;前台「Histórico」显示任务领取记录;账变类型「任务」下新增 3 个账变名称;全局报表（new）优惠分项 +3 列;优惠统计活动类型;权限树</td></tr>
         <tr><td>本期不做</td><td>每周任务;马甲包管理、安装引导(含「安装pwa/App赠送」)不改</td></tr>
         <tr><td>适用范围</td><td>所有商户;绑定CPF 任务只在巴西站点显示</td></tr>
       </tbody></table></div>
@@ -1057,11 +1086,11 @@ table.dt td.rmk{max-width:380px;overflow:hidden;text-overflow:ellipsis;white-spa
       <li>F5【P0】活跃度宝箱:最多 10 个;总开关;重置方式、重复循环、稽核;前台从低往高开。</li>
       <li>F6【P0】活跃度记录:筛选、统计、明细、导出、新增活跃度(手动 / 批量)。</li>
       <li>F7【P0】前台「Tarefa」页签:显示条件、红点、宝箱区、左栏、卡片 4 种状态、一键领取、领取记录跳转、3 个弹窗、任务说明。</li>
-      <li>F8【P0】账变大类「任务」3 个小类;优惠统计活动类型 +3 项。</li>
+      <li>F8【P0】账变类型「任务」下新增 3 个账变名称;报表按「账变、统计与权限」计入;优惠统计活动类型 +3 项;前台「Histórico」显示任务领取记录。</li>
     </ol></div></div>
     <div class="req-block"><h3>数据与埋点</h3>
       <div class="tbl-wrap"><table class="dh-table-simple"><thead><tr><th>项目</th><th>说明</th></tr></thead><tbody>
-        <tr><td>奖金发放</td><td>账变「任务」三个小类;优惠统计按活动类型查</td></tr>
+        <tr><td>奖金发放</td><td>账变类型「任务」三个账变名称;报表按「账变、统计与权限」;优惠统计按活动类型查;前台「Histórico」每笔一条</td></tr>
         <tr><td>活跃度</td><td>活跃度记录:获取、消耗、过期、系统添加,每条带变动前后</td></tr>
         <tr><td>任务进度</td><td>每日任务按会员、按天记录进度和每档领取状态;新人任务按会员记录完成和领取状态</td></tr>
       </tbody></table></div>
@@ -1117,7 +1146,7 @@ table.dt td.rmk{max-width:380px;overflow:hidden;text-overflow:ellipsis;white-spa
       <li><strong>活跃度到期</strong>:每笔活跃度按自己的有效天数到期,扣减时记「过期」。</li>
       <li><strong>申领限制、终端、层级</strong>:用新人福利设置 / 每日任务设置里的公共配置,对该类所有任务生效;未勾选参与层级的会员看不到该类任务,不是显示后不能领。</li>
       <li><strong>安装APP 弹窗</strong>:开启时优先于安装引导弹窗;0 小时间隔时不能关闭。</li>
-      <li><strong>账变与统计</strong>:三种奖金分别记账变小类,优惠统计能按活动类型查到。</li>
+      <li><strong>账变与统计</strong>:三种奖金分别记账变类型「任务」下的账变名称;各报表按「账变、统计与权限」计入;优惠统计能按活动类型查到;前台「Histórico」每笔一条。</li>
     </ol></div></div>
   </div>
 </section>
@@ -1241,13 +1270,12 @@ var PLAT=['CQ9电子','JDB电子','MG电子','PG电子','PP电子','FC电子','T
 function platBox(){return '<div class="plat-box" data-platbox><div class="cbg">'+cb('全部平台 <small class="lk">已选 0 个游戏</small>',false)+'</div>'+PLAT.map(function(p){return '<div class="prow">'+cb(p,false)+'<span class="pn">已选 0 个游戏 ›</span></div>';}).join('')+'</div>';}
 document.addEventListener('rchange',function(e){var g=e.target;var n=g.getAttribute('data-rg');if(n==='auditPlat'||n==='dPlat'){var w=g.closest('.fc');var box=$('[data-platbox]',w);var on=rv(w,n)==='仅限以下平台'||rv(w,n)==='指定平台';if(on&&!box)w.insertAdjacentHTML('beforeend',platBox());if(!on&&box)box.remove();}});
 var CLAIM_TIPS={'绑定收款方式':'账号需绑定收款方式，才能领取奖励','完成首充可申领':'账号需完成首次充值，才能领取奖励','同姓名只能申领1次':'若不同账号绑定的收款姓名相同，某个账号领取奖励后，其他账号在同一活动中无法领取','同登录IP只能申领1次':'若不同账号登录时的IP相同，某个账号领取奖励后，其他账号在同一活动中无法领取','同注册IP只能申领1次':'若不同账号注册时的IP相同，某个账号领取奖励后，其他账号在同一活动中无法领取','仅注册设备号领取':'领取奖励的设备和注册会员的设备是同一个设备，才能领取'};
-function rdgD(name,opts,val,dis){return rdg(name,opts,val).replace(/<span class="rd( on)?" data-v="([^"]*)"/g,function(m,on,v){return dis.indexOf(v)>=0?'<span class="rd'+(on||'')+' dis" data-v="'+v+'"':m;});}
 function commonBlock(kind){
  var h='';
  if(kind==='nb')h+=fi('任务时长',rdg('dur',['长期','限时'],S.nbSet.dur)+' <span class="inl">'+inp('','请输入天数','style="width:120px"')+'天（从注册当天开始计算）</span>',true);
  if(kind==='nb')h+=fi('领取时间',rdg('claim',['次日','当天实时'],S.nbSet.claim),true);
- h+=fi('领取方式',rdgD('way',['自动领取','手动领取'],'手动领取',['自动领取']),true);
- if(kind==='dl')h+=fi('奖励作废',rdgD('void',['过期自动派发','过期作废','奖励保留天数自动派发','奖励保留天数作废'],'过期作废',['过期自动派发','奖励保留天数自动派发','奖励保留天数作废']),true);
+ h+=fi('领取方式',rdg('way',['手动领取'],'手动领取'),true);
+ if(kind==='dl')h+=fi('奖励作废',rdg('void',['过期自动作废'],'过期自动作废')+'<div class="hint gray">过期自动作废:满足奖励要求后，活动重置或活动结束后未领取的奖励将作废。</div>',true);
  h+=fi('稽核倍数',inp(kind==='nb'?S.nbSet.audit:1,'','data-audit'),true);
  h+=fi('同登录IP参与人数',inp('0','0代表不限制'));
  h+=fi('同登录设备参与人数',inp('0','0代表不限制'));
@@ -1482,6 +1510,7 @@ function renderH5(){
  var vis=taskVisible();if(!vis&&S.h5tab==='task')S.h5tab='ev';
  $('#phTabs').innerHTML=TABS.filter(function(t){return t[0]!=='task'||vis;}).map(function(t){return '<div class="ph-tab'+(S.h5tab===t[0]?' on':'')+'" data-ht="'+t[0]+'">'+t[1]+(t[0]==='task'&&claimable()?'<i class="dot"></i>':'')+(t[0]==='task'?'<span class="mk-tag new" data-ct="f_tab" tabindex="0">新增</span>':'')+'</div>';}).join('');
  var b=$('#phBody');
+ if(S.h5tab==='hs'){var hl=(S.u.hist||[]),sum=hl.reduce(function(s,r){return s+Number(r.a);},0);b.innerHTML='<div class="hs5"><div class="hs5-top"><span class="hs5-dt">Hoje ▾</span><span>Bônus: <b>'+br(sum)+'</b></span></div><div class="hs5-row hs5-h"><span>Tempo</span><span>Nome do Evento</span><span>Bônus</span><span>Fonte</span></div>'+(hl.length?hl.map(function(r){return '<div class="hs5-row"><span>'+r.t+'</span><span>Tarefa</span><span class="am">'+br(r.a)+'</span><span>'+r.src+(r.act?'<br>Pontos de atividade de presente X'+r.act:'')+'</span></div>';}).join(''):'<div class="hist-ph">Nenhum registro<br><span style="font-size:12px">(原型:在「Tarefa」页领取任务或开宝箱后,这里多一条记录)</span></div>')+'</div>';renderSim();return;}
  if(S.h5tab!=='task'){b.innerHTML='<div class="hist-ph">'+(S.h5tab==='hs'?'「Histórico」领取记录页签<br>现网页面,本期不改;任务奖金的领取记录在这里显示。':'现网「'+TABS.filter(function(t){return t[0]===S.h5tab;})[0][1]+'」页签,本期不改。')+(vis?'':(S.tcOn?'<br><br>当前没有可显示的任务和宝箱,「Tarefa」页签不显示。':'<br><br>任务中心总开关已关闭,「Tarefa」页签不显示。'))+'</div>';renderSim();return;}
  var h='';var chs=chList();
  if(chs.length){var u=U(),next=null;for(var i=0;i<chs.length;i++)if(u.opened.indexOf(chs[i].id)<0){next=chs[i];break;}
@@ -1508,9 +1537,10 @@ $('#phMask').addEventListener('click',function(e){if(e.target===this)this.classL
 function expDate(d){var x=new Date(2026,11,11+d),p=function(n){return (n<10?'0':'')+n;};return x.getFullYear()+'-'+p(x.getMonth()+1)+'-'+p(x.getDate())+' 23:59:59';}
 function rnd(a,b){return Math.round((a+Math.random()*(b-a))*100)/100;}
 function addAct(n,src,days,mk){if(!n)return;S.u.act+=n;S.u.recs.unshift({tp:'Adquirido',src:src,n:n,v:'2026-12-11 10:00 - '+expDate(days).slice(0,16)});var last=S.lg.filter(function(r){return r.uid==='88812345';}).pop();var b=last?last.a:0;S.lg.push({uid:'88812345',src:src==='Novato'?'新人任务':'每日任务',tp:'奖励获取',b:b,n:n,a:b+n,exp:expDate(days),t:NOW,m:mk});}
+var HSN=0;function hsAdd(src,amt,act){S.u.hist=S.u.hist||[];HSN++;S.u.hist.unshift({t:'12/11 10:'+(HSN<10?'0':'')+HSN+':00',src:src,a:amt,act:act||0});}
 function claim(key){var p=key.split(':'),amt=0;
- if(p[0]==='nb'){var t=S.nb.filter(function(x){return x.k===p[1];})[0];amt=t.type==='随机金额'?rnd(t.min,t.max):t.amt;S.u.nbClaim[t.k]=true;if(t.actOn)addAct(t.act,'Novato',t.days,'任务ID：'+t.id+'；任务条件：'+t.name+'；奖励类型：'+t.type+'；奖励金额：'+Number(amt).toFixed(2));}
- else{var id=+p[1].split('_')[0],i=+p[1].split('_')[1],d=byId(S.dl,id),x=d.tiers[i];amt=d.type==='随机金额'?rnd(x.min,x.max):x.a;S.u.dClaim[p[1]]=true;if(x.act)addAct(x.act,'Tarefa Diária',x.days,'任务ID：'+d.id+'；任务条件：'+cond(d.c).zh+'；任务目标：≥'+(d.c==='InviteFriend'?x.t:Number(x.t).toFixed(2))+'；奖励类型：'+d.type+'；奖励金额：'+Number(amt).toFixed(2)+(d.type==='随机金额'?'；期望金额：'+Number(x.exp).toFixed(2):''));}
+ if(p[0]==='nb'){var t=S.nb.filter(function(x){return x.k===p[1];})[0];amt=t.type==='随机金额'?rnd(t.min,t.max):t.amt;S.u.nbClaim[t.k]=true;hsAdd('Tarefas para iniciantes',amt,t.actOn?t.act:0);if(t.actOn)addAct(t.act,'Novato',t.days,'任务ID：'+t.id+'；任务条件：'+t.name+'；奖励类型：'+t.type+'；奖励金额：'+Number(amt).toFixed(2));}
+ else{var id=+p[1].split('_')[0],i=+p[1].split('_')[1],d=byId(S.dl,id),x=d.tiers[i];amt=d.type==='随机金额'?rnd(x.min,x.max):x.a;S.u.dClaim[p[1]]=true;hsAdd('Tarefas diárias',amt,x.act||0);if(x.act)addAct(x.act,'Tarefa Diária',x.days,'任务ID：'+d.id+'；任务条件：'+cond(d.c).zh+'；任务目标：≥'+(d.c==='InviteFriend'?x.t:Number(x.t).toFixed(2))+'；奖励类型：'+d.type+'；奖励金额：'+Number(amt).toFixed(2)+(d.type==='随机金额'?'；期望金额：'+Number(x.exp).toFixed(2):''));}
  return amt;}
 $('#phTabs').addEventListener('click',function(e){var t=e.target.closest('[data-ht]');if(!t||e.target.closest('[data-ct]'))return;S.h5tab=t.getAttribute('data-ht');renderH5();});
 $('#phBody').addEventListener('click',function(e){var x;
@@ -1526,7 +1556,7 @@ $('#phBody').addEventListener('click',function(e){var x;
   else phDlg('Detalhes','<div>Plataformas de apostas válidas:</div><div style="color:#F7FB44;margin-top:4px">Todas as plataformas</div>');return;}
  if((x=e.target.closest('.chest'))){var cid=+x.getAttribute('data-cid'),c=byId(S.ch,cid),chs=chList(),u=U(),nx=null;for(var i=0;i<chs.length;i++)if(u.opened.indexOf(chs[i].id)<0){nx=chs[i];break;}
   if(!nx||nx.id!==cid||u.act<c.need)return;
-  var amt=c.type==='随机金额'?rnd(c.min,c.max):c.amt;u.act-=c.need;u.opened.push(cid);u.recs.unshift({tp:'Usado',src:'Baú de Atividades',n:-c.need,v:'2026-12-11 10:00'});
+  var amt=c.type==='随机金额'?rnd(c.min,c.max):c.amt;u.act-=c.need;u.opened.push(cid);hsAdd('Baú de Atividades',amt,0);u.recs.unshift({tp:'Usado',src:'Baú de Atividades',n:-c.need,v:'2026-12-11 10:00'});
   var last=S.lg.filter(function(r){return r.uid==='88812345';}).pop();var bb=last?last.a:0;S.lg.push({uid:'88812345',src:'活跃度宝箱',tp:'活跃度宝箱消耗',b:bb,n:-c.need,a:bb-c.need,exp:'',t:NOW,m:''});
   if(u.opened.length>=chs.length&&S.chSet.loop==='允许')u.opened=[];
   renderH5();phToast('Parabéns por ter ganho o prêmio R$ '+br(amt)+'.');}
@@ -1572,7 +1602,9 @@ render();rTc();renderH5();fab();
 (function(){var TIPS={
  m_task:['福利中心 · 任务中心','原：无。福利中心下没有任务中心菜单。\n现：新增菜单「任务中心」，放在「VIP管理」之后，四个页签：新人任务、每日任务、活跃度宝箱、活跃度记录；整页为本期新增。'],
  f_tab:['前台活动中心 · Tarefa 页签','原：无。活动中心页签为 Eventos / Rebate / VIP / código / Roleta / Histórico / Pendente。\n现：Eventos 后新增「Tarefa」页签（第 2 个）；已登录且有可显示的新人任务、每日任务或宝箱时显示，有可领取奖励时亮红点。'],
- a_acc:['会员管理 · 账变记录','原：无。账变没有「任务」大类。\n现：新增大类「任务」，小类 新人任务奖励 / 每日任务奖励 / 活跃度宝箱奖励；前台账户明细同步显示。'],
+ a_acc:['会员管理 · 账变记录','原：账变类型「任务」下的账变名称为 成就任务 / 会员任务 / 每周任务 / 任务奖励领取 / 新手任务。\n现：在账变类型「任务」下新增 新人任务奖励 / 每日任务奖励 / 活跃度宝箱奖励，原有名称不动；前台账户明细同步显示。'],
+ a_rpt:['报表查询 · 全局报表（new）','原：「优惠金额」的分项没有任务相关的列。\n现：分项新增 新人任务、每日任务、活跃度宝箱 三列，计入「优惠金额」。'],
+ f_hist:['前台活动中心 · Histórico','原：领取记录列 Tempo / Nome do Evento / Bônus / Fonte，没有任务记录。\n现：每领取一笔任务奖金记一条，Nome do Evento「Tarefa」，Fonte 按任务类型显示；同时得到活跃度的，Fonte 第二行显示活跃度数量。'],
  a_promo:['福利中心 · 优惠统计','原：活动类型下拉没有任务相关的选项。\n现：活动类型增加 新人任务、每日任务、活跃度宝箱，按现网方式统计发放明细和合计。'],
  t_master:['任务中心 · 任务中心总开关','原：无。\n现：任务中心页顶部新增「任务中心总开关」，新商户默认关闭；切换时弹「温馨提示」确认。开启时新人任务、每日任务、活跃度宝箱按各自开关显示；关闭时前台不显示「Tarefa」页签，任务进度不统计、不能领奖、不能开宝箱，已完成未领的奖励隐藏、到期照常作废，重新开启后没过期的仍可领取。'],
  a_perm:['角色权限 · 任务中心','原：无。权限树里没有任务相关的页面。\n现：补上任务中心页面、四个页签和各按钮的权限点（见「账变、统计与权限」）。']
