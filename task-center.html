@@ -639,7 +639,7 @@ table.dt td.rmk{max-width:380px;overflow:hidden;text-overflow:ellipsis;white-spa
         </div>
         <div class="dh-callout" style="margin-top:14px">前台文案为葡语,与站点语言一致;配色用站点主题(深色底、黄色主色)。页面说明见需求文档「前台任务页」。</div>
         <div class="dh-callout" id="phNote" style="margin-top:10px;display:none"></div>
-        <div class="dh-callout" style="margin-top:10px">「Histórico」页签:「Tarefa」以外的是现网其他活动的示例记录(Nome do Evento 为商户后台配置的活动名称,原样显示);在「Tarefa」页领取任务或开宝箱后,这里多一条「Tarefa」记录。</div>
+        <div class="dh-callout" style="margin-top:10px">「Histórico」页签:原型只展示任务记录(现网其他活动记录照常显示,不变);在「Tarefa」页领取任务或开宝箱后,这里多一条「Tarefa」记录。</div>
       </div>
     </div>
   </div>
@@ -1535,7 +1535,7 @@ function renderH5(){
  var vis=taskVisible();if(!vis&&S.h5tab==='task')S.h5tab='ev';
  $('#phTabs').innerHTML=TABS.filter(function(t){return t[0]!=='task'||vis;}).map(function(t){return '<div class="ph-tab'+(S.h5tab===t[0]?' on':'')+'" data-ht="'+t[0]+'">'+t[1]+(t[0]==='task'&&claimable()?'<i class="dot"></i>':'')+(t[0]==='task'?'<span class="mk-tag new" data-ct="f_tab" tabindex="0">新增</span>':'')+'</div>';}).join('');
  var b=$('#phBody');
- if(S.h5tab==='hs'){$('#phNote').style.display='none';var hl=(S.u.hist||[]).concat(HS_SEED),sum=hl.reduce(function(s,r){return s+Number(r.a);},0);b.innerHTML='<div class="hs5"><div class="hs5-top"><span class="hs5-dt">Hoje ▾</span>'+VT11+'<span>Bônus: <b>'+br(sum)+'</b></span></div><div class="hs5-row hs5-h"><span>Tempo</span><span>Nome do Evento</span><span>Bônus</span><span>Fonte</span></div>'+(hl.length?hl.map(function(r){return '<div class="hs5-row"><span>'+r.t+'</span><span>'+(r.n||'Tarefa')+'</span><span class="am">'+Number(r.a).toFixed(2)+'</span><span>'+r.src+(r.act?'<br>Pontos de atividade de presente X'+r.act:'')+'</span></div>';}).join(''):'<div class="hist-ph">Nenhum registro</div>')+'</div>';renderSim();return;}
+ if(S.h5tab==='hs'){$('#phNote').style.display='none';var hl=(S.u.hist||[]).concat(HS_SEED),sum=hl.reduce(function(s,r){return s+Number(r.a);},0);b.innerHTML='<div class="hs5"><div class="hs5-top"><span class="hs5-dt">Hoje ▾</span>'+VT11+'<span>Bônus: <b>'+br(sum)+'</b></span></div><div class="hs5-row hs5-h"><span>Tempo</span><span>Nome do Evento</span><span>Bônus</span><span>Fonte</span></div>'+(hl.length?hl.map(function(r){return '<div class="hs5-row"><span>'+r.t+'</span><span>Tarefa</span><span class="am">'+Number(r.a).toFixed(2)+'</span><span>'+r.src+(r.act?'<br>Pontos de atividade de presente X'+r.act:'')+'</span></div>';}).join(''):'<div class="hist-ph">Nenhum registro</div>')+'</div>';renderSim();return;}
  var nt=$('#phNote');if(S.h5tab!=='task'){var tn=TABS.filter(function(t){return t[0]===S.h5tab;})[0][1];b.innerHTML='<div class="hist-ph">'+tn+'</div>';nt.style.display='';nt.innerHTML='「'+tn+'」是现网页签,本期不改,原型不展开。'+(vis?'':(S.tcOn?'当前没有可显示的任务和宝箱,「Tarefa」页签不显示。':'任务中心总开关已关闭,「Tarefa」页签不显示。'));renderSim();return;}
  nt.style.display='none';
  var h='';var chs=chList();
@@ -1563,7 +1563,7 @@ $('#phMask').addEventListener('click',function(e){if(e.target===this)this.classL
 function expDate(d){var x=new Date(2026,11,11+d),p=function(n){return (n<10?'0':'')+n;};return x.getFullYear()+'-'+p(x.getMonth()+1)+'-'+p(x.getDate())+' 23:59:59';}
 function rnd(a,b){return Math.round((a+Math.random()*(b-a))*100)/100;}
 function addAct(n,src,days,mk){if(!n)return;S.u.act+=n;S.u.recs.unshift({tp:'Adquirido',src:src,n:n,v:'2026-12-11 10:00 - '+expDate(days).slice(0,16)});var last=S.lg.filter(function(r){return r.uid==='88812345';}).pop();var b=last?last.a:0;S.lg.push({uid:'88812345',src:src==='Novato'?'新人任务':'每日任务',tp:'奖励获取',b:b,n:n,a:b+n,exp:expDate(days),t:NOW,m:mk});}
-var HS_SEED=[{t:'12/11 09:00:06',n:'Bônus de recarga diária',a:2,src:'Depósito total 180.00'},{t:'12/11 08:31:34',n:'Bônus manual (acréscimo)',a:5,src:'Bônus manual (acréscimo)'},{t:'12/11 08:00:07',n:'Bônus de depósito único',a:3,src:'Depósito total 120.00'}];
+var HS_SEED=[{t:'12/11 08:15:20',a:0.5,src:'Tarefas diárias',act:5},{t:'12/11 08:10:02',a:1,src:'Baú de Atividades',act:0},{t:'12/11 08:05:11',a:0.1,src:'Tarefas para iniciantes',act:2}];
 var HSN=0;function hsAdd(src,amt,act){S.u.hist=S.u.hist||[];HSN++;S.u.hist.unshift({t:'12/11 10:'+(HSN<10?'0':'')+HSN+':00',src:src,a:amt,act:act||0});}
 function claim(key){var p=key.split(':'),amt=0;
  if(p[0]==='nb'){var t=S.nb.filter(function(x){return x.k===p[1];})[0];amt=t.type==='随机金额'?rnd(t.min,t.max):t.amt;S.u.nbClaim[t.k]=true;hsAdd('Tarefas para iniciantes',amt,t.actOn?t.act:0);if(t.actOn)addAct(t.act,'Novato',t.days,'任务ID：'+t.id+'；任务条件：'+t.name+'；奖励类型：'+t.type+'；奖励金额：'+Number(amt).toFixed(2));}
