@@ -662,7 +662,7 @@ table.dt td.rmk{max-width:380px;overflow:hidden;text-overflow:ellipsis;white-spa
     <h2>总览</h2>
     <div class="req-block"><h3>版本记录</h3>
       <div class="tbl-wrap"><table class="dh-table-simple"><thead><tr><th style="width:70px">版本</th><th style="width:110px">日期</th><th>改动</th></tr></thead><tbody>
-        <tr><td>v1.1</td><td>2026-12-17</td><td>1. 账变:沿用现网账变类型「任务」,新增 3 个账变名称(原写「新增大类」)。<br>2. 报表:补全局报表（new）优惠分项 3 列,以及其他报表怎么计入(见「账变、统计与权限」)。<br>3. 前台「Histórico」:写明任务领取记录怎么显示(见「前台效果」)。<br>4. 前台账户明细:沿用现网类型「Missões」,新增 3 个名称;底部「Total de Descontos Recebidos」计入任务奖金。<br>5. 领取方式只留「手动领取」,奖励作废只留「过期自动作废」。<br>6. 验收补 A23 ~ A25。<br>7. 前台规则说明改为葡语原文(系统默认时)。</td></tr>
+        <tr><td>v1.1</td><td>2026-12-17</td><td>1. 账变:沿用现网账变类型「任务」,新增 3 个账变名称(原写「新增大类」)。<br>2. 报表:补全局报表（new）优惠分项 3 列,以及其他报表怎么计入(见「账变、统计与权限」)。<br>3. 前台「Histórico」:写明任务领取记录怎么显示(见「前台效果」)。<br>4. 前台账户明细:沿用现网类型「Missões」,新增 3 个名称;底部「Total de Descontos Recebidos」计入任务奖金。<br>5. 领取方式只留「手动领取」,奖励作废只留「过期自动作废」。<br>6. 验收补 A23 ~ A25。<br>7. 前台规则说明改为葡语原文(系统默认时),标题改为「Regras do evento」。</td></tr>
         <tr><td>v1.0</td><td>2026-12-16</td><td>首版</td></tr>
       </tbody></table></div>
       <div class="dh-callout">页面中带 <span class="vt" title="v1.1 改动，见总览「版本记录」">v1.1</span> 小标的地方是 v1.1 改动(交互原型的后台弹窗、前台「Histórico」也标了)。</div>
@@ -794,7 +794,7 @@ table.dt td.rmk{max-width:380px;overflow:hidden;text-overflow:ellipsis;white-spa
         <tr><td>申领限制</td><td>绑定收款方式 / 完成首充可申领 / 同姓名只能申领1次 / 同登录IP只能申领1次 / 同注册IP只能申领1次 / 仅注册设备号领取,每项带 ⓘ;最近 [1-90] 天内充值次数 ≥ [次数] 次才能申领;最近 [1-90] 天内充值金额 ≥ [0表示不限制] 才能申领</td><td>不勾</td><td>勾选的条件都满足才能领</td></tr>
         <tr><td>稽核限定平台</td><td>不限制 / 仅限以下平台;选后者展开「全部平台」+ 各平台勾选,每个平台显示「已选 N 个游戏」,点开选游戏</td><td>不限制</td><td>只有所选平台的有效投注算打码</td></tr>
         <tr><td>参与层级</td><td>「全部层级」+ 各会员层级多选;下方注「注：未勾选的层级会员看不到任务。」</td><td>全部层级</td><td>未勾选层级的会员看不到该分类的任务(新人福利设置管新人任务,每日任务设置管每日任务)</td></tr>
-        <tr><td>规则说明</td><td>系统默认 / 自定义</td><td>系统默认</td><td>前台任务页底部「Descrição da Tarefa」</td></tr>
+        <tr><td>规则说明</td><td>系统默认 / 自定义</td><td>系统默认</td><td>前台任务页底部「Regras do evento」</td></tr>
       </tbody></table></div>
       <div class="dh-callout">系统默认的规则:1. 每个新注册的账号都可以完成以上任务,完成任务后可获得一定金额奖金,难度越高,奖励越多;2. 满足条件即可直接领取,可在{申领终端}任意一端直接领取,过期作废(即未主动领取视为自愿放弃);3. 本活动所赠送的奖金(不含本金)需{N}倍有效投注才能提现,(投注仅限{平台} / 投注不限游戏平台);4. 仅限账号本人进行正常的人为操作,否则将取消或扣除奖励、冻结、甚至拉入黑名单;5. 为避免文字理解差异,平台将保留本活动最终解释权。</div>
     </div>
@@ -978,7 +978,7 @@ table.dt td.rmk{max-width:380px;overflow:hidden;text-overflow:ellipsis;white-spa
       <div class="mm-b"><div class="mm-node">宝箱区</div><div class="mm-leaves"><span class="mm-leaf">总活跃度 + ⓘ 宝箱规则</span><span class="mm-leaf">活跃度详情</span><span class="mm-leaf">一排宝箱</span></div></div>
       <div class="mm-b"><div class="mm-node">左栏</div><div class="mm-leaves"><span class="mm-leaf">Novato / Tarefa Diária</span><span class="mm-leaf">Resgatar 一键领取</span><span class="mm-leaf">Histórico 领取记录</span></div></div>
       <div class="mm-b"><div class="mm-node">卡片</div><div class="mm-leaves"><span class="mm-leaf">标题 + Detalhes</span><span class="mm-leaf">Bônus / Atividade</span><span class="mm-leaf">4 种按钮状态</span></div></div>
-      <div class="mm-b"><div class="mm-node">底部</div><div class="mm-leaves"><span class="mm-leaf">Descrição da Tarefa</span></div></div>
+      <div class="mm-b"><div class="mm-node">底部</div><div class="mm-leaves"><span class="mm-leaf">Regras do evento</span></div></div>
     </div></div><div class="cap">功能结构图:前台任务页</div></div>
     <button class="proto-jump" data-goto="h5" type="button">在交互原型中查看前台效果</button>
     <div class="req-block"><h3>显示条件</h3>
@@ -996,7 +996,7 @@ table.dt td.rmk{max-width:380px;overflow:hidden;text-overflow:ellipsis;white-spa
         <tr><td>宝箱区</td><td>左上奖杯图标 + 总活跃度 +「Atividade total」+ ⓘ(点开「Regras do baú do tesouro」);右上「Detalhes do nível de atividade」;一排宝箱(4 个一屏,可横向滑动,自动定位到第一个未开的),每个宝箱上方奖金(固定金额 / 「R$最小-最大」/ APP展示奖励金额关闭时「R$ ???」)、图标上印序号、下方进度点和「⚡ -所需活跃度」</td></tr>
         <tr><td>左栏</td><td>分类「Novato」「Tarefa Diária」(选中高亮);分隔线下「Resgatar」(一键领取所有可领的奖励,成功提示同单个领取;没有可领时置灰)、「Histórico」(跳到活动中心「Histórico」领取记录页签)</td></tr>
         <tr><td>任务卡片</td><td>标题:新人任务写任务名(Registrar Conta、Tarefa APP、Instalar PWA、Vincular Telefone、Vincular Email、Vincular CPF、Definir Senha de Ativos、Primeiro Depósito、Primeiro Saque);每日任务写「条件 ≥ 目标值」,投注、盈亏、邀请好友类带「Detalhes」;「Bônus」金额;开了活跃度时「Atividade ⚡ N」;右侧按钮</td></tr>
-        <tr><td>底部<span class="vt" title="v1.1 改动，见总览「版本记录」">v1.1</span></td><td>「Descrição da Tarefa」+ 当前分类的规则说明。规则说明选「系统默认」时前台显示葡语原文(见交互原型),{申领终端} 按勾选的终端用「、」连接(iOSH5、AndroidH5、PWA、APK、iOSApp、iOSBookmark、APKRelease、DesktopOS),{稽核倍数} 按设置带出;选「自定义」时显示商户填写的内容</td></tr>
+        <tr><td>底部<span class="vt" title="v1.1 改动，见总览「版本记录」">v1.1</span></td><td>「Regras do evento」+ 当前分类的规则说明。规则说明选「系统默认」时前台显示葡语原文(见交互原型),{申领终端} 按勾选的终端用「、」连接(iOSH5、AndroidH5、PWA、APK、iOSApp、iOSBookmark、APKRelease、DesktopOS),{稽核倍数} 按设置带出;选「自定义」时显示商户填写的内容</td></tr>
       </tbody></table></div>
     </div>
     <div class="req-block"><h3>领取记录「Histórico」<span class="tg m" data-ct="f_hist">本期修改</span><span class="vt" title="v1.1 改动，见总览「版本记录」">v1.1</span></h3>
@@ -1553,7 +1553,7 @@ function renderH5(){
   if(S.h5cat==='nb')h+=nbl.map(function(t){var st=nbState(t);return card(t.pt,'',amtTxt(t),t.actOn?t.act:0,st,'nb:'+t.k);}).join('');
   else h+=dls.map(function(c){var cd=cond(c.t.c),r=c.t.type==='随机金额';var tgt=c.t.c==='InviteFriend'?c.x.t:br(c.x.t);return card(cd.pt+' ≥ '+tgt,cd.g!=='dep'?c.t.id:'',r?'R$ '+br(c.x.min)+'-'+br(c.x.max):'R$ '+br(c.x.a),c.x.act,c.st,'dl:'+c.key);}).join('');
   h+='</div></div>';
-  h+='<div class="tdesc"><h4>Descrição da Tarefa</h4><ol>'+ruleTextPt(S.h5cat).split('\n').map(function(l){return '<li>'+esc(l.replace(/^\d\.\s*/,''))+'</li>';}).join('')+'</ol></div>';
+  h+='<div class="tdesc"><h4>Regras do evento</h4><ol>'+ruleTextPt(S.h5cat).split('\n').map(function(l){return '<li>'+esc(l.replace(/^\d\.\s*/,''))+'</li>';}).join('')+'</ol></div>';
  }
  b.innerHTML=h||'<div class="empty5">Sem Mais</div>';
  var row=$('#h5Row');if(row){var n=$('.chest:not(.opened)',row);if(n)row.scrollLeft=Math.max(0,n.offsetLeft-4);}
