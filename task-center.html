@@ -639,7 +639,7 @@ table.dt td.rmk{max-width:380px;overflow:hidden;text-overflow:ellipsis;white-spa
         </div>
         <div class="dh-callout" style="margin-top:14px">前台文案为葡语,与站点语言一致;配色用站点主题(深色底、黄色主色)。页面说明见需求文档「前台任务页」。</div>
         <div class="dh-callout" id="phNote" style="margin-top:10px;display:none"></div>
-        <div class="dh-callout" style="margin-top:10px">「Histórico」页签:原型只展示任务记录(现网其他活动记录照常显示,不变);在「Tarefa」页领取任务或开宝箱后,这里多一条「Tarefa」记录。</div>
+        <div class="dh-callout" style="margin-top:10px">「Histórico」页签:原型只展示任务记录(现网其他活动记录照常显示,不变);在「Tarefa」页领取任务或开宝箱后,这里多一条任务记录。</div>
       </div>
     </div>
   </div>
@@ -1005,9 +1005,9 @@ table.dt td.rmk{max-width:380px;overflow:hidden;text-overflow:ellipsis;white-spa
         <tr><td>筛选与合计</td><td>沿用现网:时间 Hoje / Ontem / Últimos 7 Dias / Últimos 30 Dias(默认 Hoje);右上「Bônus」合计包含任务奖金</td></tr>
         <tr><td>何时记一条</td><td>每领取成功一笔任务奖金记一条:单个领取、Resgatar 一键领取(每个任务各一条)、开宝箱;未领取、已作废的不显示;和现网其他活动记录混在一起,按时间倒序</td></tr>
         <tr><td>Tempo</td><td>领取时间</td></tr>
-        <tr><td>Nome do Evento</td><td>任务记录统一显示「Tarefa」(现网其他活动记录显示商户后台配置的活动名称,不变)</td></tr>
+        <tr><td>Nome do Evento</td><td>用账变名称,和前台账户明细同一笔一致:新人任务「Tarefas para iniciantes」;每日任务「Tarefas diárias」;活跃度宝箱「Baú de Atividades」</td></tr>
         <tr><td>Bônus</td><td>奖金金额,格式同现网记录(如 0.20)</td></tr>
-        <tr><td>Fonte</td><td>新人任务「Tarefas para iniciantes」;每日任务「Tarefas diárias」;活跃度宝箱「Baú de Atividades」。领取时同时得到活跃度的,第二行显示「Pontos de atividade de presente X{N}」(N 为活跃度数量)</td></tr>
+        <tr><td>Fonte</td><td>写具体任务,格式同现网活动记录「条件 + 数值」,只一行:<br>· 新人任务:任务名,如「Registrar Conta」「Primeiro Depósito」<br>· 每日任务:条件 + 会员领取时该条件的实际数值(两位小数;邀请好友为人数)。累计充值「Depósito total 180.00」、单笔充值「Depósito Único 100.00」、累计盈利 / 累计亏损「Ganhos/Perdas 204.00」(亏损为负数)沿用现网叫法;其他条件用任务页上的叫法,如「Total de Apostas Válidas 600.00」「Indique Amigos 3」<br>· 活跃度宝箱:开宝箱消耗的活跃度,如「Pontos de atividade 60」<br>领取时得到的活跃度不在这里显示,在任务页「活跃度详情」查看</td></tr>
       </tbody></table></div>
     </div>
     <div class="req-block"><h3>账户明细「Detalhes da conta」<span class="tg m" data-ct="f_bill">本期修改</span><span class="vt" title="v1.1 改动，见总览「版本记录」">v1.1</span></h3>
@@ -1535,7 +1535,7 @@ function renderH5(){
  var vis=taskVisible();if(!vis&&S.h5tab==='task')S.h5tab='ev';
  $('#phTabs').innerHTML=TABS.filter(function(t){return t[0]!=='task'||vis;}).map(function(t){return '<div class="ph-tab'+(S.h5tab===t[0]?' on':'')+'" data-ht="'+t[0]+'">'+t[1]+(t[0]==='task'&&claimable()?'<i class="dot"></i>':'')+(t[0]==='task'?'<span class="mk-tag new" data-ct="f_tab" tabindex="0">新增</span>':'')+'</div>';}).join('');
  var b=$('#phBody');
- if(S.h5tab==='hs'){$('#phNote').style.display='none';var hl=(S.u.hist||[]).concat(HS_SEED),sum=hl.reduce(function(s,r){return s+Number(r.a);},0);b.innerHTML='<div class="hs5"><div class="hs5-top"><span class="hs5-dt">Hoje ▾</span>'+VT11+'<span>Bônus: <b>'+br(sum)+'</b></span></div><div class="hs5-row hs5-h"><span>Tempo</span><span>Nome do Evento</span><span>Bônus</span><span>Fonte</span></div>'+(hl.length?hl.map(function(r){return '<div class="hs5-row"><span>'+r.t+'</span><span>Tarefa</span><span class="am">'+Number(r.a).toFixed(2)+'</span><span>'+r.src+(r.act?'<br>Pontos de atividade de presente X'+r.act:'')+'</span></div>';}).join(''):'<div class="hist-ph">Nenhum registro</div>')+'</div>';renderSim();return;}
+ if(S.h5tab==='hs'){$('#phNote').style.display='none';var hl=(S.u.hist||[]).concat(HS_SEED),sum=hl.reduce(function(s,r){return s+Number(r.a);},0);b.innerHTML='<div class="hs5"><div class="hs5-top"><span class="hs5-dt">Hoje ▾</span>'+VT11+'<span>Bônus: <b>'+br(sum)+'</b></span></div><div class="hs5-row hs5-h"><span>Tempo</span><span>Nome do Evento</span><span>Bônus</span><span>Fonte</span></div>'+(hl.length?hl.map(function(r){return '<div class="hs5-row"><span>'+r.t+'</span><span>'+r.n+'</span><span class="am">'+Number(r.a).toFixed(2)+'</span><span>'+r.src+'</span></div>';}).join(''):'<div class="hist-ph">Nenhum registro</div>')+'</div>';renderSim();return;}
  var nt=$('#phNote');if(S.h5tab!=='task'){var tn=TABS.filter(function(t){return t[0]===S.h5tab;})[0][1];b.innerHTML='<div class="hist-ph">'+tn+'</div>';nt.style.display='';nt.innerHTML='「'+tn+'」是现网页签,本期不改,原型不展开。'+(vis?'':(S.tcOn?'当前没有可显示的任务和宝箱,「Tarefa」页签不显示。':'任务中心总开关已关闭,「Tarefa」页签不显示。'));renderSim();return;}
  nt.style.display='none';
  var h='';var chs=chList();
@@ -1563,11 +1563,13 @@ $('#phMask').addEventListener('click',function(e){if(e.target===this)this.classL
 function expDate(d){var x=new Date(2026,11,11+d),p=function(n){return (n<10?'0':'')+n;};return x.getFullYear()+'-'+p(x.getMonth()+1)+'-'+p(x.getDate())+' 23:59:59';}
 function rnd(a,b){return Math.round((a+Math.random()*(b-a))*100)/100;}
 function addAct(n,src,days,mk){if(!n)return;S.u.act+=n;S.u.recs.unshift({tp:'Adquirido',src:src,n:n,v:'2026-12-11 10:00 - '+expDate(days).slice(0,16)});var last=S.lg.filter(function(r){return r.uid==='88812345';}).pop();var b=last?last.a:0;S.lg.push({uid:'88812345',src:src==='Novato'?'新人任务':'每日任务',tp:'奖励获取',b:b,n:n,a:b+n,exp:expDate(days),t:NOW,m:mk});}
-var HS_SEED=[{t:'12/11 08:15:20',a:0.5,src:'Tarefas diárias',act:5},{t:'12/11 08:10:02',a:1,src:'Baú de Atividades',act:0},{t:'12/11 08:05:11',a:0.1,src:'Tarefas para iniciantes',act:2}];
-var HSN=0;function hsAdd(src,amt,act){S.u.hist=S.u.hist||[];HSN++;S.u.hist.unshift({t:'12/11 10:'+(HSN<10?'0':'')+HSN+':00',src:src,a:amt,act:act||0});}
+var HS_SEED=[{t:'12/11 08:15:20',n:'Tarefas diárias',a:0.5,src:'Total de Apostas Válidas 600.00'},{t:'12/11 08:10:02',n:'Baú de Atividades',a:1,src:'Pontos de atividade 60'},{t:'12/11 08:05:11',n:'Tarefas para iniciantes',a:0.1,src:'Definir Senha de Ativos'}];
+var HSN=0;function hsAdd(n,src,amt){S.u.hist=S.u.hist||[];HSN++;S.u.hist.unshift({t:'12/11 10:'+(HSN<10?'0':'')+HSN+':00',n:n,src:src,a:amt});}
+var HS_LIVE={TotalRecharge:'Depósito total',SingleRecharge:'Depósito Único',TotalProfit:'Ganhos/Perdas',TotalLoss:'Ganhos/Perdas'};
+function hsFonte(d,x){var c=cond(d.c),v=(U().prog&&U().prog[d.c]!=null)?U().prog[d.c]:x.t;if(d.c==='TotalLoss')v=-Math.abs(v);return (HS_LIVE[d.c]||c.pt)+' '+(d.c==='InviteFriend'?v:Number(v).toFixed(2));}
 function claim(key){var p=key.split(':'),amt=0;
- if(p[0]==='nb'){var t=S.nb.filter(function(x){return x.k===p[1];})[0];amt=t.type==='随机金额'?rnd(t.min,t.max):t.amt;S.u.nbClaim[t.k]=true;hsAdd('Tarefas para iniciantes',amt,t.actOn?t.act:0);if(t.actOn)addAct(t.act,'Novato',t.days,'任务ID：'+t.id+'；任务条件：'+t.name+'；奖励类型：'+t.type+'；奖励金额：'+Number(amt).toFixed(2));}
- else{var id=+p[1].split('_')[0],i=+p[1].split('_')[1],d=byId(S.dl,id),x=d.tiers[i];amt=d.type==='随机金额'?rnd(x.min,x.max):x.a;S.u.dClaim[p[1]]=true;hsAdd('Tarefas diárias',amt,x.act||0);if(x.act)addAct(x.act,'Tarefa Diária',x.days,'任务ID：'+d.id+'；任务条件：'+cond(d.c).zh+'；任务目标：≥'+(d.c==='InviteFriend'?x.t:Number(x.t).toFixed(2))+'；奖励类型：'+d.type+'；奖励金额：'+Number(amt).toFixed(2)+(d.type==='随机金额'?'；期望金额：'+Number(x.exp).toFixed(2):''));}
+ if(p[0]==='nb'){var t=S.nb.filter(function(x){return x.k===p[1];})[0];amt=t.type==='随机金额'?rnd(t.min,t.max):t.amt;S.u.nbClaim[t.k]=true;hsAdd('Tarefas para iniciantes',t.pt,amt);if(t.actOn)addAct(t.act,'Novato',t.days,'任务ID：'+t.id+'；任务条件：'+t.name+'；奖励类型：'+t.type+'；奖励金额：'+Number(amt).toFixed(2));}
+ else{var id=+p[1].split('_')[0],i=+p[1].split('_')[1],d=byId(S.dl,id),x=d.tiers[i];amt=d.type==='随机金额'?rnd(x.min,x.max):x.a;S.u.dClaim[p[1]]=true;hsAdd('Tarefas diárias',hsFonte(d,x),amt);if(x.act)addAct(x.act,'Tarefa Diária',x.days,'任务ID：'+d.id+'；任务条件：'+cond(d.c).zh+'；任务目标：≥'+(d.c==='InviteFriend'?x.t:Number(x.t).toFixed(2))+'；奖励类型：'+d.type+'；奖励金额：'+Number(amt).toFixed(2)+(d.type==='随机金额'?'；期望金额：'+Number(x.exp).toFixed(2):''));}
  return amt;}
 $('#phTabs').addEventListener('click',function(e){var t=e.target.closest('[data-ht]');if(!t||e.target.closest('[data-ct]'))return;S.h5tab=t.getAttribute('data-ht');renderH5();});
 $('#phBody').addEventListener('click',function(e){var x;
@@ -1583,7 +1585,7 @@ $('#phBody').addEventListener('click',function(e){var x;
   else phDlg('Detalhes','<div>Plataformas de apostas válidas:</div><div style="color:#F7FB44;margin-top:4px">Todas as plataformas</div>');return;}
  if((x=e.target.closest('.chest'))){var cid=+x.getAttribute('data-cid'),c=byId(S.ch,cid),chs=chList(),u=U(),nx=null;for(var i=0;i<chs.length;i++)if(u.opened.indexOf(chs[i].id)<0){nx=chs[i];break;}
   if(!nx||nx.id!==cid||u.act<c.need)return;
-  var amt=c.type==='随机金额'?rnd(c.min,c.max):c.amt;u.act-=c.need;u.opened.push(cid);hsAdd('Baú de Atividades',amt,0);u.recs.unshift({tp:'Usado',src:'Baú de Atividades',n:-c.need,v:'2026-12-11 10:00'});
+  var amt=c.type==='随机金额'?rnd(c.min,c.max):c.amt;u.act-=c.need;u.opened.push(cid);hsAdd('Baú de Atividades','Pontos de atividade '+c.need,amt);u.recs.unshift({tp:'Usado',src:'Baú de Atividades',n:-c.need,v:'2026-12-11 10:00'});
   var last=S.lg.filter(function(r){return r.uid==='88812345';}).pop();var bb=last?last.a:0;S.lg.push({uid:'88812345',src:'活跃度宝箱',tp:'活跃度宝箱消耗',b:bb,n:-c.need,a:bb-c.need,exp:'',t:NOW,m:''});
   if(u.opened.length>=chs.length&&S.chSet.loop==='允许')u.opened=[];
   renderH5();phToast('Parabéns por ter ganho o prêmio R$ '+br(amt)+'.');}
@@ -1631,7 +1633,7 @@ render();rTc();renderH5();fab();
  f_tab:['前台活动中心 · Tarefa 页签','原：无。活动中心页签为 Eventos / Rebate / VIP / código / Roleta / Histórico / Pendente。\n现：Eventos 后新增「Tarefa」页签（第 2 个）；已登录且有可显示的新人任务、每日任务或宝箱时显示，有可领取奖励时亮红点。'],
  a_acc:['会员管理 · 账变记录','原：账变类型「任务」下的账变名称为 成就任务 / 会员任务 / 每周任务 / 任务奖励领取 / 新手任务。\n现：在账变类型「任务」下新增 新人任务奖励 / 每日任务奖励 / 活跃度宝箱奖励，原有名称不动；前台账户明细同步显示。'],
  a_rpt:['报表查询 · 全局报表（new）','原：「优惠金额」的分项没有任务相关的列。\n现：分项新增 新人任务、每日任务、活跃度宝箱 三列，计入「优惠金额」。'],
- f_hist:['前台活动中心 · Histórico','原：领取记录列 Tempo / Nome do Evento / Bônus / Fonte，没有任务记录。\n现：每领取一笔任务奖金记一条，Nome do Evento「Tarefa」，Fonte 按任务类型显示；同时得到活跃度的，Fonte 第二行显示活跃度数量。'],
+ f_hist:['前台活动中心 · Histórico','原：领取记录列 Tempo / Nome do Evento / Bônus / Fonte，没有任务记录。\n现：每领取一笔任务奖金记一条，格式同现网记录：Nome do Evento 用账变名称（Tarefas para iniciantes / Tarefas diárias / Baú de Atividades），Fonte 写具体任务（如 Registrar Conta、Depósito total 180.00、Pontos de atividade 60）。'],
  a_promo:['福利中心 · 优惠统计','原：活动类型下拉没有任务相关的选项。\n现：活动类型增加 新人任务、每日任务、活跃度宝箱，按现网方式统计发放明细和合计；任务记录的「活动名称」显示「任务系统」，「活动ID」为空。'],
  r_g3:['报表查询 · 全局报表3 等 6 张报表','原：全局报表3「活动金额」说明已写包含全部任务，公司盈亏汇总已有「任务金额」列；现网没有任务奖金，这些列不含任务中心的奖金。\n现：任务中心三类奖金按领取成功时间计入：全局报表3「总优惠」「活动金额」、公司盈亏汇总「任务金额」、优惠比例「优惠金额」、每日用户数据「当日优惠」、多日用户数据「累计优惠」「历史优惠」、全局报表（old）「每日优惠」；列不改。'],
  r_g3x:['报表查询 · 全局报表3','原：「活动金额」说明已写包含全部任务；现网没有任务中心的奖金。\n现：任务中心奖金计入「总优惠」「活动金额」；列和说明不改。'],
