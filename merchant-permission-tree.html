@@ -202,7 +202,7 @@ h1,h2,h3{font-family:var(--f-serif);font-weight:600;margin:0;}
 </style></head><body>
 <header class="dh-header"><div class="dh-header-inner">
   <h1>商户后台权限树重新整理</h1>
-  <div class="dh-meta"><span>模块：<b>系统管理 · 角色管理 · 权限树</b></span><span>产品经理：<b>Zuno</b></span><span>更新日期：<b>2026-12-17</b></span></div>
+  <div class="dh-meta"><span>模块：<b>系统管理 · 角色管理 · 权限树</b></span><span>产品经理：<b>Zuno</b></span><span>更新日期：<b>2026-12-18</b></span></div>
 </div></header>
 <nav class="dh-navbar"><div class="dh-navbar-inner dh-primary">
   <button class="dh-primary-btn active" data-primary="map">新旧权限对照 <small>每个权限怎么换</small></button>
@@ -408,7 +408,7 @@ h1,h2,h3{font-family:var(--f-serif);font-weight:600;margin:0;}
     <div class="req-block"><h2>测试重点</h2>
     <div class="tbl-wrap"><table class="dh-table-simple"><thead><tr><th style="width:5%">#</th><th style="width:16%">测什么</th><th style="width:36%">怎么测</th><th>预期</th></tr></thead><tbody>
     <tr><td>1</td><td><b>节点齐全</b></td><td>打开后台的创建角色弹窗，和这里的树逐级对照</td><td>一级菜单 12 个，名称、层级、顺序一致，没有多出来的旧节点</td></tr>
-<tr><td>2</td><td><b>页面</b></td><td>新建角色只勾一个页面，用这个角色的账号登录</td><td>侧边栏只出现这个页面，能进、能查询；没勾的页面看不到</td></tr>
+<tr><td>2</td><td><b>页面</b></td><td>新建角色只勾一个页面（它下面的页签和按钮会跟着勾上，和现网一样），其他页面都不勾，用这个角色的账号登录</td><td>侧边栏只出现这个页面，能进、能查询；没勾的页面看不到</td></tr>
 <tr><td>3</td><td><b>页签</b></td><td>勾页面，但不勾其中一个页签</td><td>没勾的页签看不到，其他页签正常</td></tr>
 <tr><td>4</td><td><b>按钮</b></td><td>勾页面，逐个不勾某个按钮，再勾上</td><td>不勾时这个按钮用不了，勾上后能用；其他按钮不受影响</td></tr>
 <tr><td>5</td><td><b>用户反馈的详情和处理</b></td><td>角色只勾反馈列表的「详情」、不勾「处理」，登录后点行内「详情」；再换一个勾了「处理」的角色点「处理」</td><td>只有详情：弹窗只能看，处理状态置灰不能改、处理备注输入框不显示、没有「保存」。有处理：可以选处理状态、填处理备注并保存，处理记录多一条</td></tr>
@@ -491,7 +491,7 @@ function count(){var leaf=$all('#rtTree .rt-node').filter(function(n){return !n.
 function explain(c){var it=IDX[c],n=it.n,t=n.t,name=n.n,what='',how='';
   if(n.z){what=t==='一级菜单'?KEEP:'现网原有的'+(t==='页面'?'页面':'权限')+'，本期不动，保持现网原样。';how='替换权限树后和替换前一样：名称、位置、权限代码、效果都不变。';$('#rtInfo').innerHTML='<h3>'+esc(name)+'</h3><div class="path">'+esc(it.path.join(' / '))+'</div><dl><dt>状态</dt><dd>本期不动</dd><dt>说明</dt><dd>'+esc(what)+'</dd>'+(n.x?'<dt>现网权限代码</dt><dd><code>'+esc(n.x)+'</code></dd>':'')+'<dt>怎么测</dt><dd>'+esc(how)+'</dd></dl>';return;}
   if(t==='一级菜单'){what=name==='全局敏感资料权限'?'敏感资料的查看明文、编辑、导出，对所有页面生效，不在侧边栏显示。':'侧边栏上的一级菜单「'+name+'」，下面是它的页面。';how='展开后逐个页面核对。';}
-  else if(t==='页面'){what=/弹窗/.test(name)?'从各页面点会员 ID 打开的个人资料弹窗，下面是弹窗里的操作和入口。':'能在侧边栏看到「'+name+'」，并进入页面、查询、看列表。';how=/弹窗/.test(name)?'逐个勾 / 不勾下面的权限，看弹窗里对应的操作能不能用。':'新建角色只勾这个页面，用这个角色的账号登录：侧边栏出现这个页面，能进、能查询。';}
+  else if(t==='页面'){what=/弹窗/.test(name)?'从各页面点会员 ID 打开的个人资料弹窗，下面是弹窗里的操作和入口。':'能在侧边栏看到「'+name+'」，并进入页面、查询、看列表。';how=/弹窗/.test(name)?'逐个勾 / 不勾下面的权限，看弹窗里对应的操作能不能用。':'新建角色只勾这个页面（它下面的页签和按钮会跟着勾上，和现网一样），其他页面都不勾，用这个角色的账号登录：侧边栏出现这个页面，能进、能查询。';}
   else if(t==='页签'||t==='子页签'){if(n.p){what='能看到「'+n.p+'」页签里的「'+name.slice(n.p.length+1)+'」子页签。';how='勾「'+n.p+'」但不勾这个子页签，登录后这个子页签看不到；勾上后能看到。';}else{what='能看到「'+name+'」这个页签。';how='勾页面但不勾这个页签，登录后这个页签看不到；勾上后能看到。';}}
   else if(t==='分组'){what='敏感资料的「'+name+'」权限分组。';how='逐项勾 / 不勾，看对应资料的'+name+'效果。';}
   else if(t==='敏感资料'){what='所有页面上「'+name+'」的'+n.k+(n.k==='查看'?'明文':'')+'。';how='不勾时：'+(n.k==='查看'?'这项资料打码显示':n.k==='编辑'?'不能修改这项资料':'导出的文件里不带这项资料')+'；勾上后相反。效果和升级前一样。';}
