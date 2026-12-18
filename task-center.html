@@ -1042,7 +1042,7 @@ table.dt td.rmk{max-width:380px;overflow:hidden;text-overflow:ellipsis;white-spa
       </tbody></table></div>
     </div>
     <div class="req-block"><h3>规则说明文案模板<span class="vt" title="v1.1 补充，见总览「版本记录」第 10 条">v1.1 补充</span></h3>
-      <div class="dh-prose"><ul><li>做法同现网「活动列表(新)」:选「系统默认」时,保存只存设置,不存规则文字。后台设置弹窗里显示中文预览;前台按会员当前语言取下面对应的模板,把变量换成当前设置的值,逐条编号显示。改了设置,前台规则跟着变。</li><li>选「自定义」时,保存商户在输入框里填写的内容;前台所有语言都原样显示,不翻译。</li><li>新人任务、每日任务各有自己的规则说明;活跃度宝箱规则固定用模板,没有自定义。</li><li>第 3 ~ 5 条新人任务、每日任务相同;第 3 条按稽核限定平台二选一。</li></ul></div>
+      <div class="dh-prose"><ul><li>做法同现网「活动列表(新)」:选「系统默认」时,保存只存设置,不存规则文字。后台设置弹窗里显示中文预览;前台按会员当前语言取下面对应的模板,把变量换成当前设置的值,逐条编号显示。改了设置,前台规则跟着变。</li><li>选「自定义」时,保存商户在输入框里填写的内容;前台所有语言都原样显示,不翻译。</li><li>新人任务、每日任务各有自己的规则说明;活跃度宝箱规则固定用模板,没有自定义。</li><li>文案按页面整段给出;设了稽核限定平台时,第 3 条按各页面下方那一行替换。</li></ul></div>
       <h4 style="margin:16px 0 8px">变量</h4>
       <div class="tbl-wrap"><table class="dh-table-simple"><thead><tr><th>变量</th><th>取值</th></tr></thead><tbody>
         <tr><td>{申领终端}</td><td>申领终端里勾选的终端,按设置里的顺序用「、」连接;名称按下方「终端名称」</td></tr>
@@ -1077,50 +1077,66 @@ table.dt td.rmk{max-width:380px;overflow:hidden;text-overflow:ellipsis;white-spa
         <tr><td>每日</td><td>Daily</td><td>Diária</td></tr>
         <tr><td>每周</td><td>Weekly</td><td>Semanal</td></tr>
       </tbody></table></div>
-      <h4 style="margin:16px 0 8px">中文模板(后台预览、前台中文)</h4>
-      <div class="tbl-wrap"><table class="dh-table-simple"><thead><tr><th>位置</th><th>文案</th></tr></thead><tbody>
-        <tr><td>新人任务 第 1 条</td><td>1. 每个新注册的账号都可以完成以上任务，完成任务后可获得一定金额奖金，难度越高，奖励越多；</td></tr>
-        <tr><td>新人任务 第 2 条</td><td>2. 满足条件即可直接领取，可在{申领终端}任意一端直接领取，过期作废（即未主动领取视为自愿放弃）；</td></tr>
-        <tr><td>每日任务 第 1 条</td><td>1. 每日完成以上任务后可获得对应奖励，完成任务越多，收获越多；</td></tr>
-        <tr><td>每日任务 第 2 条</td><td>2. 满足条件即可直接领取，可在{申领终端}任意一端直接领取，过期作废（即未主动领取视为自愿放弃）；</td></tr>
-        <tr><td>第 3 条(稽核限定平台「不限制」)</td><td>3. 本活动所赠送的奖金（不含本金）需{稽核倍数}倍有效投注才能提现，（投注不限游戏平台）；</td></tr>
-        <tr><td>第 3 条(稽核限定平台「仅限以下平台」)</td><td>3. 本活动所赠送的奖金（不含本金）需{稽核倍数}倍有效投注才能提现，（投注仅限{限定平台}）；</td></tr>
-        <tr><td>第 4 条</td><td>4. 仅限账号本人进行正常的人为操作，否则将取消或扣除奖励、冻结、甚至拉入黑名单；</td></tr>
-        <tr><td>第 5 条</td><td>5. 为避免文字理解差异，平台将保留本活动最终解释权。</td></tr>
-        <tr><td>宝箱规则 标题</td><td>宝箱规则</td></tr>
-        <tr><td>宝箱规则 第 1 条</td><td>1. 宝箱奖励{重置周期}重置，消耗对应活跃度即可开启宝箱并领取奖励；</td></tr>
-        <tr><td>宝箱规则 第 2 条</td><td>2. 彩金（不含本金）需 {稽核倍数} 倍有效投注才能提现；</td></tr>
-        <tr><td>宝箱规则 第 3 条</td><td>3. 会员活跃度实时更新，可在活跃度详情中查看。</td></tr>
+      <h4 style="margin:16px 0 8px">各页面整段文案</h4>
+      <div class="dh-callout">每个页面三种语言各一整段,前台按会员语言显示对应一段。</div>
+      <h4 style="margin:16px 0 8px">新人任务(前台「Novato」底部「Regras do evento」)</h4>
+      <div class="tbl-wrap"><table class="dh-table-simple"><thead><tr><th style="width:70px">语言</th><th>整段文案</th></tr></thead><tbody>
+        <tr><td>中文</td><td style="white-space:pre-line">1. 每个新注册的账号都可以完成以上任务，完成任务后可获得一定金额奖金，难度越高，奖励越多；
+2. 满足条件即可直接领取，可在{申领终端}任意一端直接领取，过期作废（即未主动领取视为自愿放弃）；
+3. 本活动所赠送的奖金（不含本金）需{稽核倍数}倍有效投注才能提现，（投注不限游戏平台）；
+4. 仅限账号本人进行正常的人为操作，否则将取消或扣除奖励、冻结、甚至拉入黑名单；
+5. 为避免文字理解差异，平台将保留本活动最终解释权。</td></tr>
+        <tr><td>英文</td><td style="white-space:pre-line">1. Each newly registered account can complete the above tasks and earn a certain amount of bonus upon completion. The higher the difficulty, the greater the reward;
+2. You can claim the reward directly once the conditions are met, and it can be claimed on either side of {申领终端}. It will expire if not claimed (i.e., if not claimed proactively, it is considered voluntarily forfeited);
+3. The bonus (excluding principal) of this event requires {稽核倍数} times of valid bets for withdrawal, (betting is not limited to game platform);
+4. Only the account owner can perform normal manual operations, otherwise the bonus will be cancelled or deducted, frozen, or even blacklisted;
+5. In order to avoid differences in text understanding, the platform will reserve the final right of interpretation of this activity.</td></tr>
+        <tr><td>葡语</td><td style="white-space:pre-line">1. Cada nova conta registrada pode concluir as tarefas acima, e ao completar as tarefas, o usuário receberá uma recompensa em dinheiro. Quanto maior a dificuldade, maior a recompensa;
+2. Você pode resgatar diretamente assim que atender aos requisitos, e pode fazer isso em qualquer plataforma de {申领终端}. O prêmio expira se não for resgatado (ou seja, não resgatar proativamente será considerado como desistência voluntária);
+3. O bônus (excluindo o principal) concedido por esta atividade requer {稽核倍数} vez o valor em apostas valida para serem retiradas, (A aposta não está limitada a qualquer plataforma ou jogo);
+4. Somente o proprietário da conta pode realizar operações manuais normais, caso contrário, o bônus será cancelado ou deduzido, congelado ou até mesmo colocado na lista negra;
+5. Para evitar diferenças na compreensão do texto, a plataforma se reserva o direito final de interpretação desta atividade.</td></tr>
+        <tr><td colspan="2"><b>稽核限定平台选「仅限以下平台」时,第 3 条换成:</b></td></tr>
+        <tr><td>中文</td><td>3. 本活动所赠送的奖金（不含本金）需{稽核倍数}倍有效投注才能提现，（投注仅限{限定平台}）；</td></tr>
+        <tr><td>英文</td><td>3. The bonus (excluding principal) of this event requires {稽核倍数} times of valid bets for withdrawal, (betting is limited to {限定平台});</td></tr>
+        <tr><td>葡语</td><td>3. O bônus (excluindo o principal) concedido por esta atividade requer {稽核倍数} vez o valor em apostas valida para serem retiradas, (A aposta está limitada a {限定平台});</td></tr>
       </tbody></table></div>
-      <h4 style="margin:16px 0 8px">英文模板</h4>
-      <div class="tbl-wrap"><table class="dh-table-simple"><thead><tr><th>位置</th><th>文案</th></tr></thead><tbody>
-        <tr><td>新人任务 第 1 条</td><td>1. Each newly registered account can complete the above tasks and earn a certain amount of bonus upon completion. The higher the difficulty, the greater the reward;</td></tr>
-        <tr><td>新人任务 第 2 条</td><td>2. You can claim the reward directly once the conditions are met, and it can be claimed on either side of {申领终端}. It will expire if not claimed (i.e., if not claimed proactively, it is considered voluntarily forfeited);</td></tr>
-        <tr><td>每日任务 第 1 条</td><td>1. You will receive corresponding rewards after completing the above tasks each day; the more tasks you complete, the more rewards you will receive.</td></tr>
-        <tr><td>每日任务 第 2 条</td><td>2. You can claim the reward directly if you meet the requirements, and you can claim it directly from either end of the {申领终端}. It will expire if not claimed by the deadline (i.e., failure to claim it is considered a voluntary waiver);</td></tr>
-        <tr><td>第 3 条(稽核限定平台「不限制」)</td><td>3. The bonus (excluding principal) of this event requires {稽核倍数} times of valid bets for withdrawal, (betting is not limited to game platform);</td></tr>
-        <tr><td>第 3 条(稽核限定平台「仅限以下平台」)</td><td>3. The bonus (excluding principal) of this event requires {稽核倍数} times of valid bets for withdrawal, (betting is limited to {限定平台});</td></tr>
-        <tr><td>第 4 条</td><td>4. Only the account owner can perform normal manual operations, otherwise the bonus will be cancelled or deducted, frozen, or even blacklisted;</td></tr>
-        <tr><td>第 5 条</td><td>5. In order to avoid differences in text understanding, the platform will reserve the final right of interpretation of this activity.</td></tr>
-        <tr><td>宝箱规则 标题</td><td>Treasure Chest Rules</td></tr>
-        <tr><td>宝箱规则 第 1 条</td><td>1. Treasure chest rewards reset by {重置周期}. You can open a treasure chest and claim rewards by consuming the corresponding activity points.</td></tr>
-        <tr><td>宝箱规则 第 2 条</td><td>2. Bonuses (excluding principal) require a valid bet of {稽核倍数} times before withdrawal.</td></tr>
-        <tr><td>宝箱规则 第 3 条</td><td>3. Member activity levels are updated in real-time and can be viewed in the activity details.</td></tr>
+      <h4 style="margin:16px 0 8px">每日任务(前台「Tarefa Diária」底部「Regras do evento」)</h4>
+      <div class="tbl-wrap"><table class="dh-table-simple"><thead><tr><th style="width:70px">语言</th><th>整段文案</th></tr></thead><tbody>
+        <tr><td>中文</td><td style="white-space:pre-line">1. 每日完成以上任务后可获得对应奖励，完成任务越多，收获越多；
+2. 满足条件即可直接领取，可在{申领终端}任意一端直接领取，过期作废（即未主动领取视为自愿放弃）；
+3. 本活动所赠送的奖金（不含本金）需{稽核倍数}倍有效投注才能提现，（投注不限游戏平台）；
+4. 仅限账号本人进行正常的人为操作，否则将取消或扣除奖励、冻结、甚至拉入黑名单；
+5. 为避免文字理解差异，平台将保留本活动最终解释权。</td></tr>
+        <tr><td>英文</td><td style="white-space:pre-line">1. You will receive corresponding rewards after completing the above tasks each day; the more tasks you complete, the more rewards you will receive.
+2. You can claim the reward directly if you meet the requirements, and you can claim it directly from either end of the {申领终端}. It will expire if not claimed by the deadline (i.e., failure to claim it is considered a voluntary waiver);
+3. The bonus (excluding principal) of this event requires {稽核倍数} times of valid bets for withdrawal, (betting is not limited to game platform);
+4. Only the account owner can perform normal manual operations, otherwise the bonus will be cancelled or deducted, frozen, or even blacklisted;
+5. In order to avoid differences in text understanding, the platform will reserve the final right of interpretation of this activity.</td></tr>
+        <tr><td>葡语</td><td style="white-space:pre-line">1. Você receberá recompensas correspondentes após concluir as tarefas diárias acima; quanto mais tarefas você concluir, mais recompensas receberá.
+2. Você pode reivindicar a recompensa diretamente se atender aos requisitos, e pode reivindicá-la diretamente de qualquer uma das extremidades do {申领终端}. Ela expirará se não for reivindicada até o prazo final (ou seja, a não reivindicação é considerada uma renúncia voluntária).
+3. O bônus (excluindo o principal) concedido por esta atividade requer {稽核倍数} vez o valor em apostas valida para serem retiradas, (A aposta não está limitada a qualquer plataforma ou jogo);
+4. Somente o proprietário da conta pode realizar operações manuais normais, caso contrário, o bônus será cancelado ou deduzido, congelado ou até mesmo colocado na lista negra;
+5. Para evitar diferenças na compreensão do texto, a plataforma se reserva o direito final de interpretação desta atividade.</td></tr>
+        <tr><td colspan="2"><b>稽核限定平台选「仅限以下平台」时,第 3 条换成:</b></td></tr>
+        <tr><td>中文</td><td>3. 本活动所赠送的奖金（不含本金）需{稽核倍数}倍有效投注才能提现，（投注仅限{限定平台}）；</td></tr>
+        <tr><td>英文</td><td>3. The bonus (excluding principal) of this event requires {稽核倍数} times of valid bets for withdrawal, (betting is limited to {限定平台});</td></tr>
+        <tr><td>葡语</td><td>3. O bônus (excluindo o principal) concedido por esta atividade requer {稽核倍数} vez o valor em apostas valida para serem retiradas, (A aposta está limitada a {限定平台});</td></tr>
       </tbody></table></div>
-      <h4 style="margin:16px 0 8px">葡语模板</h4>
-      <div class="tbl-wrap"><table class="dh-table-simple"><thead><tr><th>位置</th><th>文案</th></tr></thead><tbody>
-        <tr><td>新人任务 第 1 条</td><td>1. Cada nova conta registrada pode concluir as tarefas acima, e ao completar as tarefas, o usuário receberá uma recompensa em dinheiro. Quanto maior a dificuldade, maior a recompensa;</td></tr>
-        <tr><td>新人任务 第 2 条</td><td>2. Você pode resgatar diretamente assim que atender aos requisitos, e pode fazer isso em qualquer plataforma de {申领终端}. O prêmio expira se não for resgatado (ou seja, não resgatar proativamente será considerado como desistência voluntária);</td></tr>
-        <tr><td>每日任务 第 1 条</td><td>1. Você receberá recompensas correspondentes após concluir as tarefas diárias acima; quanto mais tarefas você concluir, mais recompensas receberá.</td></tr>
-        <tr><td>每日任务 第 2 条</td><td>2. Você pode reivindicar a recompensa diretamente se atender aos requisitos, e pode reivindicá-la diretamente de qualquer uma das extremidades do {申领终端}. Ela expirará se não for reivindicada até o prazo final (ou seja, a não reivindicação é considerada uma renúncia voluntária).</td></tr>
-        <tr><td>第 3 条(稽核限定平台「不限制」)</td><td>3. O bônus (excluindo o principal) concedido por esta atividade requer {稽核倍数} vez o valor em apostas valida para serem retiradas, (A aposta não está limitada a qualquer plataforma ou jogo);</td></tr>
-        <tr><td>第 3 条(稽核限定平台「仅限以下平台」)</td><td>3. O bônus (excluindo o principal) concedido por esta atividade requer {稽核倍数} vez o valor em apostas valida para serem retiradas, (A aposta está limitada a {限定平台});</td></tr>
-        <tr><td>第 4 条</td><td>4. Somente o proprietário da conta pode realizar operações manuais normais, caso contrário, o bônus será cancelado ou deduzido, congelado ou até mesmo colocado na lista negra;</td></tr>
-        <tr><td>第 5 条</td><td>5. Para evitar diferenças na compreensão do texto, a plataforma se reserva o direito final de interpretação desta atividade.</td></tr>
-        <tr><td>宝箱规则 标题</td><td>Regras do baú do tesouro</td></tr>
-        <tr><td>宝箱规则 第 1 条</td><td>1. As recompensas do baú do tesouro são reiniciadas em {重置周期}. Você pode abrir um baú do tesouro e resgatar recompensas consumindo os pontos de atividade correspondentes.</td></tr>
-        <tr><td>宝箱规则 第 2 条</td><td>2. Os bônus (exceto o valor principal) exigem uma aposta válida de {稽核倍数} vezes antes do saque.</td></tr>
-        <tr><td>宝箱规则 第 3 条</td><td>3. Os níveis de atividade dos membros são atualizados em tempo real e podem ser visualizados nos detalhes da atividade.</td></tr>
+      <h4 style="margin:16px 0 8px">宝箱规则弹窗(前台点活跃度旁的 i)</h4>
+      <div class="tbl-wrap"><table class="dh-table-simple"><thead><tr><th style="width:70px">语言</th><th>整段文案</th></tr></thead><tbody>
+        <tr><td>中文</td><td style="white-space:pre-line">弹窗标题:宝箱规则
+1. 宝箱奖励{重置周期}重置，消耗对应活跃度即可开启宝箱并领取奖励；
+2. 彩金（不含本金）需 {稽核倍数} 倍有效投注才能提现；
+3. 会员活跃度实时更新，可在活跃度详情中查看。</td></tr>
+        <tr><td>英文</td><td style="white-space:pre-line">弹窗标题:Treasure Chest Rules
+1. Treasure chest rewards reset by {重置周期}. You can open a treasure chest and claim rewards by consuming the corresponding activity points.
+2. Bonuses (excluding principal) require a valid bet of {稽核倍数} times before withdrawal.
+3. Member activity levels are updated in real-time and can be viewed in the activity details.</td></tr>
+        <tr><td>葡语</td><td style="white-space:pre-line">弹窗标题:Regras do baú do tesouro
+1. As recompensas do baú do tesouro são reiniciadas em {重置周期}. Você pode abrir um baú do tesouro e resgatar recompensas consumindo os pontos de atividade correspondentes.
+2. Os bônus (exceto o valor principal) exigem uma aposta válida de {稽核倍数} vezes antes do saque.
+3. Os níveis de atividade dos membros são atualizados em tempo real e podem ser visualizados nos detalhes da atividade.</td></tr>
       </tbody></table></div>
     </div>
   </div>
