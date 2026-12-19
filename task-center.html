@@ -890,7 +890,10 @@ table.dt td.rmk{max-width:380px;overflow:hidden;text-overflow:ellipsis;white-spa
         <tr><td>显示金额</td><td>最小 ~ 最大，两位小数；最小必须小于最大，否则提示「显示金额最小值必须小于最大值」</td><td>只用于前台卡片显示的金额区间，不影响实际领取金额</td><td>本期新增</td></tr>
         <tr><td>奖励配置</td><td>充值 / 盈亏 / 有效投注 / 无限制，默认充值；旁边 ⓘ「选择盈亏后，在盈亏金额中，输入正数表示盈利，输入负数表示亏损。」</td><td>按会员在「选择时间」内的充值金额 / 盈亏金额 / 有效投注金额对应阶梯；无限制：不看会员数据，只能配一档</td><td>与现网同步：活动列表(新)「会员答谢」的奖励配置（无限制只能配一档为本期新增）</td></tr>
         <tr><td>选择时间</td><td>当天 / 昨天 / 历史 / 本周（不包含今日）/ 上周 / 本月（不包含今日）/ 上月 / 近7天（不包含今日）/ 近30天（不包含今日），默认当天；无限制时不显示</td><td>统计会员充值 / 盈亏 / 有效投注的时间范围，按会员领取时往前算</td><td>本期新增</td></tr>
-        <tr><td>奖励阶梯</td><td>每档：门槛金额（表头随奖励配置显示 充值金额 / 盈亏金额 / 投注金额；无限制时显示「--」不用填）、最小奖励金额、最大奖励金额、期望奖金，两位小数；「+」加一档、「-」删一档，至少一档；无限制时只保留第一档、「+」不能点</td><td>会员数据达到哪一档的门槛金额，就在该档最小 ~ 最大之间随机，同时达到多档取最高一档；没达到第一档门槛金额时没有奖励；无限制时所有会员都按这一档随机。校验：门槛金额不能重复、要从低到高；最小奖励金额不能大于最大奖励金额；期望奖金要在最小 ~ 最大之间</td><td>与现网同步：活动列表(新)「会员答谢」的奖励阶梯（无限制显示「--」、最小不能大于最大同现网；无限制只能一档、期望奖金为本期新增）</td></tr>
+        <tr><td>奖励阶梯</td><td>表格，每行一档；「+」加一档、「-」删一档，至少一档（第一档没有「-」）；无限制时只保留第一档、「+」不能点</td><td>会员数据达到哪一档的门槛金额，就在该档最小 ~ 最大之间随机，同时达到多档取最高一档；没达到第一档门槛金额时没有奖励；无限制时所有会员都按这一档随机</td><td>与现网同步：活动列表(新)「会员答谢」的奖励阶梯（无限制只能一档为本期新增）</td></tr>
+        <tr><td>门槛金额（第一列）</td><td>表头随奖励配置显示 充值金额 / 盈亏金额 / 投注金额；两位小数，盈亏可填负数；无限制时显示「--」不用填；从上到下要从低到高，否则提示「充值金额需要从低到高」（盈亏、投注同理）；不能重复，否则提示「充值金额不能重复」</td><td>会员在「选择时间」内的充值 / 盈亏 / 有效投注达到这个金额，才能拿这一档奖励</td><td>与现网同步：活动列表(新)「会员答谢」（无限制显示「--」同现网）</td></tr>
+        <tr><td>最小奖励金额 / 最大奖励金额</td><td>大于 0，两位小数；最小不能大于最大，可以相等，否则提示「最小奖励金额不能大于最大奖励金额」</td><td>领取时在最小 ~ 最大之间随机；相等时就是固定金额</td><td>与现网同步：活动列表(新)「会员答谢」（最小不能大于最大同现网）</td></tr>
+        <tr><td>期望奖金</td><td>两位小数，须在最小 ~ 最大之间；低于最小提示「期望金额不能低于奖励金额最小值」，高于最大提示「期望金额不能大于奖励金额最大值」</td><td>多次领取的平均金额接近期望奖金；列表「奖励金额」列和前台卡片显示的是「显示金额」区间，不显示期望奖金</td><td>本期新增</td></tr>
         <tr><td>任务类型</td><td>分组标题，旁边 ⓘ「任务类型分为安卓和IOS两种，开启表示开放，关闭表示不开放，保存时至少需要开启一个」；安卓、苹果都关时保存提示「任务类型至少需要开启一个」</td><td>关掉的一端不发这个任务</td><td>本期新增</td></tr>
         <tr><td>安卓</td><td>开关，默认开启</td><td>开启：安卓会员可以做这个任务，安装弹窗里给安卓下载地址；关闭：安卓会员不发这个任务</td><td>本期新增</td></tr>
         <tr><td>APK包地址</td><td>输入框（占位「请输入APK包地址」）；安卓开启时必填，为空保存提示「APK包地址不能为空」；可手填，也可用下面「上传APK」带入</td><td>安装弹窗里安卓的下载地址</td><td>本期新增</td></tr>
@@ -1351,6 +1354,7 @@ table.dt td.rmk{max-width:380px;overflow:hidden;text-overflow:ellipsis;white-spa
       <h4 style="margin:16px 0 8px">任务页（宝箱区）</h4>
       <div class="tbl-wrap"><table class="dh-table-simple"><thead><tr><th style="width:150px">字段</th><th>显示什么</th><th>作用</th><th style="width:200px">与现网</th></tr></thead><tbody>
         <tr><td>Tarefa 页签</td><td>活动中心第 2 个页签；有可领取的任务时右上红点</td><td>显示条件见 5.2；领完红点消失</td><td>本期新增</td></tr>
+        <tr><td>其他页签：Eventos / Rebate / VIP / código / Roleta / Histórico / Pendente</td><td>现网活动中心页签，顺序不变；Tarefa 插在 Eventos 后面</td><td>点了切到对应现网页面（原型里只显示占位说明）</td><td>沿用现网</td></tr>
         <tr><td>总活跃度 + Atividade total</td><td>奖杯图标 + 数字</td><td>会员当前可用的活跃度（未过期的合计）</td><td>本期新增</td></tr>
         <tr><td>ⓘ</td><td>点了弹「Regras do baú do tesouro」</td><td>看宝箱规则（4.9 模板）</td><td>本期新增</td></tr>
         <tr><td>Detalhes do nível de atividade</td><td>链接，点了弹活跃度详情</td><td>看活跃度获取、使用、过期记录</td><td>本期新增</td></tr>
@@ -1650,7 +1654,7 @@ var it=$('#infoTip');
 document.addEventListener('mouseover',function(e){var x=e.target.closest&&e.target.closest('.info-i[data-i]');if(!x){it.style.display='none';return;}it.textContent=x.getAttribute('data-i');it.style.display='block';var r=x.getBoundingClientRect();it.style.left=Math.min(r.left,innerWidth-430)+'px';it.style.top=(r.bottom+6)+'px';});
 
 /* ---------- 弹窗 ---------- */
-function modal(id,title,body,foot,w){var m=$('#'+id),b=$('.modal-box',m);b.style.setProperty('--mw',(w||760)+'px');$('.t',m).textContent=title;$('.modal-bd',m).innerHTML=body;$('.modal-ft',m).innerHTML=foot||'<button type="button" class="btn pri" data-ok>确定</button>';m.classList.add('open');$('.modal-bd',m).scrollTop=0;return m;}
+function modal(id,title,body,foot,w){var m=$('#'+id),b=$('.modal-box',m);b.style.setProperty('--mw',(w||760)+'px');$('.t',m).textContent=title;var ob=$('.modal-bd',m),nb=ob.cloneNode(false);ob.parentNode.replaceChild(nb,ob);nb.innerHTML=body;$('.modal-ft',m).innerHTML=foot||'<button type="button" class="btn pri" data-ok>确定</button>';m.classList.add('open');$('.modal-bd',m).scrollTop=0;return m;}
 function closeM(id){$('#'+id).classList.remove('open');}
 $$('.modal-mask').forEach(function(m){$('.x',m).addEventListener('click',function(){m.classList.remove('open');});m.addEventListener('click',function(e){if(e.target===m)m.classList.remove('open');});});
 function confirmBox(msg,ok){var m=modal('mm2','温馨提示','<div class="cfm-txt"><span class="q">!</span><div>'+msg+'</div></div>','<button type="button" class="btn" data-cc>取消</button><button type="button" class="btn pri" data-ok>确定</button>',416);
