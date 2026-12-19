@@ -418,12 +418,12 @@ table.dt tbody tr:nth-child(even) td{background:#fafafa}
 
 <header class="dh-header">
   <h1>代付渠道管理</h1>
-  <div class="dh-meta"><span>模块:<b>商户财务配置 / 代付渠道管理</b></span><span>产品经理:<b>Zuno</b></span><span>更新日期:<b class="mono">2026-12-11</b></span></div>
+  <div class="dh-meta"><span>模块:<b>商户财务配置 / 代付渠道管理</b></span><span>产品经理:<b>Zuno</b></span><span>更新日期:<b class="mono">2026-12-19</b></span></div>
 </header>
 <nav class="dh-navbar" id="dhNavbar">
   <div class="dh-navbar-inner dh-primary" id="dhPrimary">
     <button class="dh-primary-btn active" data-primary="proto" type="button">交互原型 <small>后台复刻,可点击操作</small></button>
-    <button class="dh-primary-btn" data-primary="docs" type="button">需求文档 <small>字段、规则、迁移、验收</small></button>
+    <button class="dh-primary-btn" data-primary="docs" type="button">需求文档 <small>字段、规则、上线要求、验收</small></button>
   </div>
 </nav>
 
@@ -460,7 +460,7 @@ table.dt tbody tr:nth-child(even) td{background:#fafafa}
   <nav class="dh-tabs" id="dhTabs">
     <button class="dh-tab active" data-tab="overview" type="button"><span class="n">0</span>总览</button>
     <button class="dh-tab" data-tab="pay" type="button"><span class="n">1</span>代付渠道管理</button>
-    <button class="dh-tab" data-tab="mig" type="button"><span class="n">2</span>上线数据迁移</button>
+    <button class="dh-tab" data-tab="mig" type="button"><span class="n">2</span>上线要求</button>
     <button class="dh-tab" data-tab="qa" type="button"><span class="n">3</span>验收与开发测试</button>
   </nav>
 
@@ -468,10 +468,10 @@ table.dt tbody tr:nth-child(even) td{background:#fafafa}
   <div class="dh-panel active" data-panel="overview">
     <h2>总览</h2>
     <div class="req-block"><h3>背景</h3><div class="dh-prose">
-      <p><strong>页面来源</strong>:「代付渠道管理」为新增菜单(现网「代付商户管理」里的代付通道上线时迁入,「代付商户管理」菜单仍在)。「提现管理」改版是另一需求,两边的接口见本页下方。</p>
+      <p><strong>页面来源</strong>:「代付渠道管理」为新增菜单(现网「代付商户管理」里的代付通道上线后在本页都有对应的代付渠道,「代付商户管理」菜单仍在)。「提现管理」改版是另一需求,两边的接口见本页下方。</p>
       <p>现网前台提款页让会员先选「提现通道」(LUMO、pix、pix_pay4z 等),快捷金额、返现、推荐角标、提现文案都按通道配;会员选哪个通道,自动代付就走该通道对应的代付通道。后台出款配置分在「代付商户管理」和「提现管理」5 个页签里,提款返现另在「充提返现设置」按通道配。</p>
       <p>前台提款页改为<strong>「选提现大类 + 提款方式」</strong>后,会员不再选通道,按通道配的那一层不再适用。</p>
-      <p><strong>目标</strong>:新增「代付渠道管理」,出款渠道由后台决定;新增渠道额度与分层、查询代付余额;上线当天自动代付结果和现网一致,现网代付通道自动迁移成代付渠道。</p>
+      <p><strong>目标</strong>:新增「代付渠道管理」,出款渠道由后台决定;新增渠道额度与分层、查询代付余额;上线当天自动代付结果和现网一致,现网代付通道在本页都有对应的代付渠道,不用重配。</p>
     </div></div>
     <div class="req-block"><h3>标记说明</h3>
       <div class="tbl-wrap"><table class="dh-table-simple"><thead><tr><th>标记</th><th>含义</th></tr></thead><tbody>
@@ -510,7 +510,7 @@ table.dt tbody tr:nth-child(even) td{background:#fafafa}
       <div class="mm-b"><div class="mm-node">列表</div><div class="mm-leaves"><span class="mm-leaf">11 列</span><span class="mm-leaf">状态开关</span><span class="mm-leaf">删除</span></div></div>
       <div class="mm-b"><div class="mm-node">弹窗</div><div class="mm-leaves"><span class="mm-leaf">新增 / 编辑代付渠道</span><span class="mm-leaf">禁用确认</span><span class="mm-leaf">删除确认</span></div></div>
     </div></div><div class="cap">功能结构图(点击放大)</div></div>
-    <div class="req-block"><h3>本页说明</h3><div class="dh-callout">新增菜单和页面,以下各项都是本期新增。现网「代付商户管理」菜单名和位置不变(页面改为维护代付平台、代付商户,不在本需求内),其中的代付通道上线时迁到本页,字段去向见下表。</div><div class="tbl-wrap" data-tbl="payDisp"></div></div>
+    <div class="req-block"><h3>本页说明</h3><div class="dh-callout">新增菜单和页面,以下各项都是本期新增。现网「代付商户管理」菜单名和位置不变(页面改为维护代付平台、代付商户,不在本需求内),其中的代付通道上线后在本页都有对应的代付渠道,字段去向见下表。</div><div class="tbl-wrap" data-tbl="payDisp"></div></div>
     <div class="req-block"><h3>搜索区字段说明</h3><div class="tbl-wrap" data-tbl="payFilter"></div></div>
     <div class="req-block"><h3>列表字段</h3><div class="tbl-wrap" data-tbl="payCols"></div>
       <div class="dh-prose"><ul><li>一行 = 一条代付渠道;按渠道ID 倒序,新建的在最前。</li><li>分页:每页 10 / 50 / 80 / 100 条,默认 50 条。</li><li>列表上方红字「请谨慎添加渠道,渠道上线前一定要测试通过」。</li></ul></div></div>
@@ -519,12 +519,11 @@ table.dt tbody tr:nth-child(even) td{background:#fafafa}
     <div class="req-block"><h3>触发条件与反馈</h3><div class="tbl-wrap" data-tbl="payTrig"></div></div>
   </div>
 
-  <!-- 6 迁移 -->
+  <!-- 6 上线要求 -->
   <div class="dh-panel" data-panel="mig">
-    <h2>上线数据迁移</h2>
-    <div class="req-block"><h3>迁移规则</h3><div class="tbl-wrap" data-tbl="migT"></div>
-            <div class="dh-callout">字段去向见「代付渠道管理」→「本页说明」。</div>
-      <div class="dh-callout"><strong>迁移失败</strong>:按商户迁移,一个商户要么全部迁完,要么整体回滚(含「提现管理改版」需求的迁移项);记下失败的商户,修好后单独重跑。全部商户迁移完成,并按本文验收 A71 和「提现管理改版」验收 A71、A72 核对通过后再切换上线;迁移失败不自动关闭提现入口。</div>
+    <h2>上线要求</h2>
+    <div class="req-block"><h3>上线后要达到的结果</h3><div class="dh-callout">现网数据怎么迁由研发定。</div><div class="tbl-wrap" data-tbl="migT"></div>
+      <div class="dh-callout">字段去向见「代付渠道管理」→「本页说明」。</div>
     </div>
   </div>
 
@@ -713,16 +712,16 @@ iface:{h:['接口','提供方','使用方','规则'],r:[
  ['删除渠道前查自动代付渠道','提现管理改版','代付渠道管理','渠道在「代付设置」的自动代付渠道里时不能删,提示「该渠道已配置在自动代付渠道中,请先在代付设置里移除」'],
  ['自动下架','提现管理改版','—','只影响自动代付渠道里的那一格,不改渠道状态,手动代付仍可选;成功率按该渠道自动代付的接单、成功笔数单独计算,不读「提现渠道统计」「三方代付平台成功率」两页的数字'],
  ['代付方式选项','总控下发的提现大类','代付渠道管理','选项为商户当前拥有的提现大类(含已禁用的大类);大类的启用 / 禁用在「提现管理」页面操作'],
- ['上线数据迁移','两份需求','—','代付渠道由「代付渠道管理」需求迁移生成(现网每条代付通道生成一条);「提现管理改版」需求迁移第 8 行再按前台提现通道排序把对应的启用渠道填进格子,在代付渠道迁完之后执行;按商户迁移,一个商户的两部分要么全部迁完,要么整体回滚']]},
+ ['同批上线','两份需求','—','两份需求同批上线;自动代付渠道里的代付渠道来自「代付渠道管理」,上线后两边的渠道要对得上']]},
 ovAll:{h:['位置','新增','修改','删除'],r:[
- ['代付渠道管理','整页新增:新增菜单;现网「代付商户管理」里的代付通道上线时迁入(字段去向见模块 1)[[n:m_pay]]','—','—']]},
+ ['代付渠道管理','整页新增:新增菜单;现网「代付商户管理」里的代付通道上线后在本页都有对应的代付渠道(字段去向见模块 1)[[n:m_pay]]','—','—']]},
 payDisp:{h:['现网「代付商户管理」项','代付渠道管理'],r:[
  ['通道名称','渠道名称'],
  ['代付方式(选支付方式管理里的一行)','代付方式(选提现大类)'],
  ['三方平台','所属代付平台(挂到改版后的「代付商户管理」页对应的代付平台、代付商户)'],
  ['通道说明','渠道说明'],
  ['状态','状态开关'],
- ['三方通道号、排序、币种、单位','不迁移,代付渠道上不再设置;自动代付不按排序选渠道,改由「代付设置」的自动代付渠道决定'],
+ ['三方通道号、排序、币种、单位','代付渠道上不再设置;自动代付不按排序选渠道,改由「代付设置」的自动代付渠道决定'],
  ['最近操作时间、最近操作人、详情(三方代付详情弹窗)','不设']]},
 payFilter:{h:['字段','类型','选项 / 占位','默认值','配置效果'],r:[
  ['代付方式','下拉','全部 + 商户当前拥有的提现大类(如 PIX、NewGPay)','全部','按渠道的代付方式筛选'],
@@ -762,10 +761,12 @@ payTrig:{h:['触发条件','系统反馈'],r:[
  ['新增 / 编辑确定,有必填项未填或格式不对','对应字段下方红字提示,弹窗不关'],
  ['新增 / 编辑确定,分层一个都不勾选','弹确认「未选择层级,这条渠道不给任何会员代付,确认保存?」'],
  ['新增 / 编辑保存成功','提示「添加成功」/「修改成功」,关闭弹窗,刷新列表']]},
-migT:{h:['#','现网数据','迁到','迁移规则'],r:[
- ['1','代付商户管理的代付通道','代付渠道','每条通道生成一条代付渠道:渠道名称、状态沿用;代付方式按通道实际出款的大类挂(如 PIX 通道挂 PIX 大类);代付平台、代付商户挂到改版后的「代付商户管理」页里对应的代付平台、代付商户;额度为空(不限);分层全选;渠道说明取通道说明;三方通道号、排序、币种、单位不迁移']]},
+migT:{h:['#','上线后要达到的结果'],r:[
+ ['1','商户不用重新配置:现网「代付商户管理」里的每条代付通道,在本页都有对应的代付渠道;渠道名称、状态、渠道说明、所属代付平台和代付商户与现网一致,代付方式为通道实际出款的大类(如 PIX 通道对应 PIX 大类);自动代付的结果与现网一致'],
+ ['2','本期新增的配置上线时不限制出款:代付额度不限、分层全选'],
+ ['3','与「提现管理改版」同批上线:「提现管理改版」的自动代付渠道要用到本页的代付渠道']]},
 qaScope:{h:['项目','说明'],r:[
- ['本期做','代付渠道管理(新增菜单和页面);已审核出款订单、总出款记录、提现渠道统计、三方代付平台成功率改读本页的渠道;上线数据迁移(现网代付通道迁到本页)'],
+ ['本期做','代付渠道管理(新增菜单和页面);已审核出款订单、总出款记录、提现渠道统计、三方代付平台成功率改读本页的渠道;上线要求(现网代付通道在本页都有对应的代付渠道,迁移方式由研发定)'],
  ['本期不做','商户财务配置内其他页面的改版(含「代付商户管理」页);「提现管理」改版、「代付设置」里的自动代付渠道与自动下架、待审核出款订单的改动(见「提现管理改版」需求);提现大类的新增(由总控预设下发);本页的按钮权限(随商户财务配置整体统一梳理,本期沿用现网菜单权限)'],
  ['适用范围','所有商户站点的商户后台;配置以商户为单位,保存后对该商户全部会员生效;金额按商户结算货币,两位小数']]},
 qaUser:{h:['项目','说明'],r:[
@@ -805,7 +806,7 @@ qaAcc:{h:['编号','前置条件与操作','期望结果'],r:[
  ['A18','打开一个禁用渠道的开关','直接启用,提示「已启用」'],
  ['A19','删除一个在自动代付渠道里的渠道','提示「该渠道已配置在自动代付渠道中,请先在代付设置里移除」,不删除'],
  ['A20','删除一个不在自动代付渠道里的渠道','弹确认;确认后提示「删除成功」,列表去掉该行;历史出款订单上的渠道名称不变'],
- ['A71','上线迁移后','代付渠道数与现网通道数一致,额度不限、分层全选'],
+ ['A71','上线后','现网每条代付通道都有对应的代付渠道,名称、状态、所属代付平台与现网一致;额度不限、分层全选'],
  ['A75','会员层级新增一个层级','代付渠道分层没有勾选新层级'],
  ['A76','删除一个会员层级','代付渠道分层不再有该层级'],
  ['A77','打开已审核出款订单、总出款记录、提现渠道统计、三方代付平台成功率的代付渠道筛选','下拉列出「代付渠道管理」里的渠道;统计按这些渠道汇总']]},
@@ -825,13 +826,13 @@ _F:[
  'F3【P0】渠道启用 / 禁用:列表开关,禁用弹确认;禁用的渠道出款时跳过 [[n:m_pay]]',
  'F4【P1】删除渠道:在自动代付渠道里的不能删;其他弹确认后删除 [[n:m_pay]]',
  'F5【P1】查询代付余额:全部启用渠道或单行查询,失败显示「查询失败」 [[n:m_pay]]',
- 'F6【P0】上线数据迁移:现网代付通道按「上线数据迁移」迁移成代付渠道 [[n:m_pay]]'],
+ 'F6【P0】上线要求:现网代付通道在本页都有对应的代付渠道,见「上线要求」 [[n:m_pay]]'],
 _DEV:[
  '<strong>会员提款和后台出款是两套限制。</strong>大类单笔限额、提现限额表、最低出款只在会员提交时校验;代付渠道额度、分层、代付最大额度只在选出款渠道时判断,不能拿渠道额度去拦会员提交。',
  '<strong>代付方式就是提现大类。</strong>渠道的代付方式、自动代付渠道分组、手动代付弹窗过滤都按订单所属大类对应,不再用现网的支付方式管理。',
  '<strong>禁用和删除不同。</strong>禁用渠道保留在格子里、出款时跳过;删除前必须先从格子移除;自动下架只影响该格子,不改渠道状态,手动代付仍能选。',
  '<strong>分层都是「不勾选 = 都不可用」。</strong>大类分层、渠道分层都一样;新增层级时各处都不自动勾选。',
- '<strong>迁移按商户回滚重跑。</strong>一个商户要么全部迁完、要么整体回滚;全部商户迁移完成并核对通过后再切换上线,失败不自动关闭提现入口。']
+ '<strong>与「提现管理改版」同批上线。</strong>上线后要达到「上线要求」的结果,迁移方式由研发定。']
 };
 document.querySelectorAll('[data-tbl]').forEach(function(w){var d=DOCT[w.dataset.tbl];if(!d)return;
   w.innerHTML='<table class="dh-table-simple"><thead><tr>'+d.h.map(function(x){return '<th>'+x+'</th>'}).join('')+'</tr></thead><tbody>'+d.r.map(function(r){return '<tr>'+r.map(function(c){return '<td>'+T(c)+'</td>'}).join('')+'</tr>'}).join('')+'</tbody></table>'});
@@ -844,7 +845,7 @@ renderMenu();renderPay();
 </script>
 <script>
 (function(){var TIPS={
- m_pay:['侧边栏 · 代付渠道管理','原：无。现网的代付通道在「代付商户管理」页维护（排序、三方通道号 / 通道名称 / 三方平台、通道说明、币种、单位、状态）。\n现：新增菜单「代付渠道管理」，按渠道维护代付方式（提现大类）、代付平台、代付商户、额度、分层、状态，可删除、查询余额；现网代付通道上线时迁到本页。「代付商户管理」菜单仍在，改为维护代付平台、代付商户。']
+ m_pay:['侧边栏 · 代付渠道管理','原：无。现网的代付通道在「代付商户管理」页维护（排序、三方通道号 / 通道名称 / 三方平台、通道说明、币种、单位、状态）。\n现：新增菜单「代付渠道管理」，按渠道维护代付方式（提现大类）、代付平台、代付商户、额度、分层、状态，可删除、查询余额；现网代付通道上线后在本页都有对应的代付渠道。「代付商户管理」菜单仍在，改为维护代付平台、代付商户。']
 };
 var box=document.getElementById('chgTip'),cur=null,pinned=false,ht=null;
 function esc(t){return t.replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c];});}
