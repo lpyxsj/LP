@@ -568,6 +568,7 @@ table.dt td.rmk{max-width:380px;overflow:hidden;text-overflow:ellipsis;white-spa
 .tc-bar .tc-hint{color:#999;font-size:12px}
 .sim-off{color:#f56c6c;font-weight:600;margin:4px 0}
 
+.msel{position:relative;min-width:240px}.msel-v{border:1px solid #d9d9d9;border-radius:4px;height:32px;line-height:30px;padding:0 10px;cursor:pointer;color:#999;background:#fff;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.msel-v:not(.ph){color:#333}.msel-dd{position:absolute;z-index:20;left:0;right:0;top:34px;background:#fff;border:1px solid #e5e5e5;border-radius:4px;box-shadow:0 4px 12px rgba(0,0,0,.12);padding:8px 10px;flex-direction:column;gap:6px}
 </style></head><body>
 <header class="dh-header">
   <h1>任务中心</h1>
@@ -801,7 +802,7 @@ table.dt td.rmk{max-width:380px;overflow:hidden;text-overflow:ellipsis;white-spa
         <tr><td>领取时间<span class="vt" title="v1.1 补充，见总览「版本记录」第 10、11 条">v1.1 补充</span></td><td>次日领取 / 实时领取(影响留存);选次日领取时再选「选择时间」0点 ~ 23点;旁边 ⓘ「次日领取：奖励于次日"选择时间"之后开放领取；实时领取：满足条件后即时开放，但可能影响留存。」(同现网活动列表(新)「充值活动」)</td><td>次日领取、0点</td><td>次日领取:完成当天显示「Reivindicar no Dia Seguinte」(置灰),第二天到所选时间后可领;实时领取:完成后马上可领</td></tr>
         <tr><td>领取方式<span class="vt" title="v1.1 改动，见总览「版本记录」">v1.1</span></td><td>单选,只有「手动领取」</td><td>手动领取</td><td>会员在任务页点领取</td></tr>
         <tr><td>稽核倍数<span class="vt" title="v1.1 改动，见总览「版本记录」">v1.1</span></td><td>正整数,最小 1</td><td>1</td><td>新人任务奖金的打码倍数</td></tr>
-        <tr><td>同登录IP参与人数 / 同登录设备参与人数<span class="vt" title="v1.1 补充，见总览「版本记录」第 10、11 条">v1.1 补充</span></td><td>整数,最小 0,0 代表不限制;旁边 ⓘ 分别为「相同的登录IP，可以参与任务的人数，按领取顺序排除；0 代表不限制」「相同的登录设备，可以参与任务的人数，按领取顺序排除；0 代表不限制」</td><td>0</td><td>同一 IP / 设备领取的会员数达到上限后,其他会员不能领</td></tr>
+        <tr><td>同登录IP参与人数 / 同登录设备参与人数<span class="vt" title="v1.1 补充，见总览「版本记录」第 10、11 条">v1.1 补充</span></td><td>整数,最小 0,0 代表不限制;同登录IP参与人数旁边 ⓘ「相同的登录IP，可以参与任务的人数，按领取顺序排除；0 代表不限制」；同登录设备参与人数输入框占位「0代表不限制」</td><td>0</td><td>同一 IP / 设备领取的会员数达到上限后,其他会员不能领</td></tr>
         <tr><td>申领终端</td><td>苹果H5 / 安卓H5 / PWA / APK / 苹果包 / 苹果书签 / APK上架包 / 电脑系统,多选;一个都不选保存时提示「请选择申领终端」(同现网)</td><td>全选</td><td>不在所选终端点领取时提示不能领</td></tr>
         <tr><td>申领限制</td><td>绑定收款方式 / 完成首充可申领 / 同姓名只能申领1次 / 同登录IP只能申领1次 / 同注册IP只能申领1次 / 仅注册设备号领取,每项带 ⓘ;最近 [1-90] 天内充值次数 ≥ [次数] 次才能申领;最近 [1-90] 天内充值金额 ≥ [0表示不限制] 才能申领</td><td>不勾</td><td>勾选的条件都满足才能领</td></tr>
         <tr><td>稽核限定平台</td><td>不限制 / 仅限以下平台;选后者展开「全部平台」+ 各平台勾选,每个平台显示「已选 N 个游戏」,点开选游戏</td><td>不限制</td><td>只有所选平台的有效投注算打码</td></tr>
@@ -814,7 +815,7 @@ table.dt td.rmk{max-width:380px;overflow:hidden;text-overflow:ellipsis;white-spa
       <div class="tbl-wrap"><table class="dh-table-simple"><thead><tr><th>字段</th><th>说明</th><th>默认值</th><th>配置效果</th></tr></thead><tbody>
         <tr><td>任务条件</td><td>只读</td><td>—</td><td>—</td></tr>
         <tr><td>是否开启</td><td>开关</td><td>关闭</td><td>同列表开关</td></tr>
-        <tr><td>排序<span class="vt" title="v1.1 补充，见总览「版本记录」第 10、11 条">v1.1 补充</span></td><td>0 或正整数（最多 6 位），默认 0；旁边灰字「0 或正整数，数字越小越靠前；相同时按任务ID 从小到大」；填负数、小数或不填，保存提示「排序请输入 0 或正整数」</td><td>0</td><td>决定后台列表和前台新人任务卡片的顺序：数字小的在前，相同时按任务ID；前台未领取的卡片整体排在前面，同状态内按排序</td></tr>
+        <tr><td>排序<span class="vt" title="v1.1 补充，见总览「版本记录」第 10、11 条">v1.1 补充</span></td><td>0 或正整数，默认 0；旁边灰字「0 或正整数，数字越小越靠前；相同时按任务ID 从小到大」；填负数、小数或不填，保存提示「排序请输入 0 或正整数」</td><td>0</td><td>决定后台列表和前台新人任务卡片的顺序：数字小的在前，相同时按任务ID；前台未领取的卡片整体排在前面，同状态内按排序</td></tr>
         <tr><td>奖励类型</td><td>固定金额(安装APP 另有随机金额)</td><td>固定金额</td><td>—</td></tr>
         <tr><td>奖励金额</td><td>必填,大于 0,两位小数</td><td>0.01</td><td>领取后到账金额</td></tr>
         <tr><td>是否开启奖励活跃度</td><td>开启后填 奖励活跃度(正整数)、活跃度有效天数(1 ~ 31)</td><td>关闭</td><td>领取时同时得活跃度</td></tr>
@@ -866,18 +867,18 @@ table.dt td.rmk{max-width:380px;overflow:hidden;text-overflow:ellipsis;white-spa
         <tr><td>领取方式</td><td>单选，只有「手动领取」</td><td>奖励不会自动到账，会员要在任务页点「Receber」或「Resgatar」领取</td><td>与现网同步：活动列表(新)「领取方式」；现网另有置灰的「自动领取」，本期不显示</td></tr>
         <tr><td>稽核倍数</td><td>正整数，最小 1，最多 9 位，默认 1；不填或填 0 提示「请填写稽核倍数」</td><td>领到的奖金（不含本金）要完成「奖金 × 稽核倍数」的有效投注才能提现；带入规则说明第 3 条</td><td>与现网同步：活动列表(新)「稽核倍数」</td></tr>
         <tr><td>同登录IP参与人数</td><td>整数，最小 0，默认 0；旁边 ⓘ「相同的登录IP，可以参与任务的人数，按领取顺序排除；0 代表不限制」</td><td>同一个登录IP下最多 N 个会员能领新人任务奖励，按领取先后，第 N+1 个起不能领；0 不限制</td><td>与现网同步：活动列表(新)「签到」的同登录IP参与人数（现网 ⓘ「相同的登录ip，可以参与活动人数，按签到顺序排除」）</td></tr>
-        <tr><td>同登录设备参与人数</td><td>整数，最小 0，默认 0；旁边 ⓘ「相同的登录设备，可以参与任务的人数，按领取顺序排除；0 代表不限制」</td><td>同一台登录设备最多 N 个会员能领，规则同「同登录IP参与人数」</td><td>本期新增（规则同「同登录IP参与人数」）</td></tr>
-        <tr><td>申领终端</td><td>苹果H5 / 安卓H5 / PWA / APK / 苹果包 / 苹果书签 / APK上架包 / 电脑系统，多选，默认全选；一个都不选，保存时提示「请选择申领终端」</td><td>会员只能在勾选的终端领取；勾选的终端带入规则说明第 2 条</td><td>与现网同步：活动列表(新)「申领终端」</td></tr>
+        <tr><td>同登录设备参与人数</td><td>整数，最小 0，默认 0（与同登录IP参与人数一致）；输入框占位「0代表不限制」</td><td>同一台登录设备最多 N 个会员能领；0 不限制</td><td>本期新增（现网没有这一项）</td></tr>
+        <tr><td>申领终端</td><td>苹果H5 / 安卓H5 / PWA / APK / 苹果包 / 苹果书签 / APK上架包 / 电脑系统，多选，默认不勾（同现网）；一个都不选，保存时提示「请选择申领终端」</td><td>会员只能在勾选的终端领取；勾选的终端带入规则说明第 2 条</td><td>与现网同步：活动列表(新)「申领终端」</td></tr>
         <tr><td>申领限制</td><td>多选，默认不勾；每项带 ⓘ（文案见 4.2）：绑定收款方式、完成首充可申领、同姓名只能申领1次、同登录IP只能申领1次、同注册IP只能申领1次、仅注册设备号领取、最近 [1-90] 天内充值次数 ≥ [次数] 次才能申领、最近 [1-90] 天内充值金额 ≥ [金额] 才能申领</td><td>勾选的条件要全部满足才能领取；不勾不限制</td><td>与现网同步：活动列表(新)「申领限制」（「仅注册设备号领取」为本期新增）</td></tr>
         <tr><td>稽核限定平台</td><td>不限制 / 仅限以下平台，默认不限制；选后者展开「全部平台」+ 各平台：勾平台 = 选该平台全部游戏，勾「全部平台」= 全部平台的全部游戏；点平台右侧「已选 N 个游戏 ›」展开该平台的游戏（只列启用中的游戏），可输入游戏名称搜索（搜不到显示「无匹配游戏」）后逐个勾选，「已选 N 个游戏」随勾选实时变化</td><td>仅限以下平台：只有在所选平台（游戏）的有效投注才计入这笔奖金的稽核；所选平台带入规则说明第 3 条</td><td>与现网同步：活动列表(新)「稽核限定平台」</td></tr>
-        <tr><td>参与层级</td><td>「全部层级」+ 各会员层级，多选，默认全选；一个都不选，保存时提示「请选择参与层级」；下方注「注：未勾选的层级会员看不到任务。」</td><td>未勾选层级的会员在前台看不到新人任务（不是看得到但不能领）</td><td>与现网同步：活动列表(新)「参与层级」</td></tr>
+        <tr><td>参与层级</td><td>「全部层级」+ 各会员层级，多选，默认不勾（同现网）；一个都不选，保存时提示「请选择参与层级」；下方注「注：未勾选的层级会员看不到任务。」</td><td>未勾选层级的会员在前台看不到新人任务（不是看得到但不能领）</td><td>选择方式与现网同步：活动列表(新)「参与层级」；未勾选的层级看不到任务为本期新增（现网下方注为「注：未勾选的层级会员仍可见此活动，但无法参与。」）</td></tr>
         <tr><td>规则说明</td><td>系统默认 / 自定义，默认系统默认；自定义时填多行输入框（提示「请输入规则说明」）</td><td>系统默认：前台按会员语言显示 4.9 的模板，变量取当前设置；自定义：前台所有语言原样显示填写的内容</td><td>与现网同步：活动列表(新)「规则说明」</td></tr>
       </tbody></table></div>
       <h4 style="margin:16px 0 8px">修改新人福利（单个新人任务）</h4>
       <div class="tbl-wrap"><table class="dh-table-simple"><thead><tr><th style="width:150px">配置项 / 字段</th><th>怎么填 / 显示什么</th><th>作用</th><th style="width:200px">与现网</th></tr></thead><tbody>
         <tr><td>任务条件</td><td>只读</td><td>这个任务的完成条件，见 5.3</td><td>本期新增</td></tr>
         <tr><td>是否开启</td><td>开关，默认关闭</td><td>开启后前台显示这个任务并开始统计；关闭后前台不显示，已完成没领的奖励隐藏、到期作废</td><td>本期新增</td></tr>
-        <tr><td>排序</td><td>0 或正整数（最多 6 位），默认 0；旁边灰字「0 或正整数，数字越小越靠前；相同时按任务ID 从小到大」；填负数、小数或不填，保存提示「排序请输入 0 或正整数」</td><td>决定后台列表和前台新人任务卡片的顺序：数字小的在前，相同时按任务ID；前台未领取的卡片整体排在前面，同状态内按排序</td><td>本期新增</td></tr>
+        <tr><td>排序</td><td>0 或正整数，默认 0；旁边灰字「0 或正整数，数字越小越靠前；相同时按任务ID 从小到大」；填负数、小数或不填，保存提示「排序请输入 0 或正整数」</td><td>决定后台列表和前台新人任务卡片的顺序：数字小的在前，相同时按任务ID；前台未领取的卡片整体排在前面，同状态内按排序</td><td>本期新增</td></tr>
         <tr><td>奖励类型</td><td>固定金额；安装APP 另有随机金额</td><td>固定金额：每次领取到账同一金额；随机金额见下方「安装APP 额外配置」</td><td>本期新增</td></tr>
         <tr><td>奖励金额</td><td>必填，大于 0，两位小数</td><td>领取后到账的金额，前台卡片「Bônus」显示</td><td>本期新增</td></tr>
         <tr><td>是否开启奖励活跃度</td><td>开关，默认关闭；开启后显示下面两项</td><td>开启：领取奖励时同时得到活跃度，用来开宝箱；关闭：只发奖金</td><td>本期新增</td></tr>
@@ -902,10 +903,10 @@ table.dt td.rmk{max-width:380px;overflow:hidden;text-overflow:ellipsis;white-spa
         <tr><td>地址类型</td><td>普通地址 / OneLink地址，默认普通地址</td><td>说明下面「苹果地址」是哪种地址：普通地址为直接下载地址，OneLink地址为跳转链接</td><td>本期新增</td></tr>
         <tr><td>苹果地址</td><td>输入框（占位「请输入苹果地址」）</td><td>安装弹窗里苹果的下载地址</td><td>本期新增</td></tr>
         <tr><td>弹窗</td><td>分组「安装弹窗」下的开关，默认关闭；开启后显示弹窗时间点、主域名范围、玩家范围、弹窗间隔，下方灰字「开启后该弹窗优先于安装引导弹窗」</td><td>开启后，非 APP 会员在所选时间点弹出安装弹窗，优先于安装引导的弹窗</td><td>本期新增</td></tr>
-        <tr><td>弹窗时间点</td><td>用户充值 / 用户提现 / 访问主页，单选，默认访问主页</td><td>会员做了所选操作时弹出</td><td>本期新增</td></tr>
-        <tr><td>主域名范围</td><td>下拉，「全部域名」+ 站点各主域名，默认全部域名</td><td>只有从所选主域名访问的会员才弹</td><td>本期新增</td></tr>
-        <tr><td>玩家范围</td><td>下拉，「全部推广渠道」+ 各推广渠道，默认全部推广渠道</td><td>只有所选推广渠道的会员才弹</td><td>本期新增</td></tr>
-        <tr><td>弹窗间隔</td><td>0小时（强制弹窗，无法关闭）/ 1小时 / 2小时 / 3小时，默认 1小时</td><td>0 小时：弹窗不能关闭；1 / 2 / 3 小时：右上角可关闭，关闭后等满所选间隔，会员下一次碰到所选时间点才再弹</td><td>本期新增</td></tr>
+        <tr><td>弹窗时间点</td><td>用户充值 / 用户提现 / 访问主页，单选，没有默认，开启弹窗时必须选，不选保存时提示「请选择弹窗时间点」</td><td>会员做了所选操作时弹出</td><td>本期新增</td></tr>
+        <tr><td>主域名范围</td><td>多选下拉，选项为站点各主域名，占位「请选择」</td><td>不选＝不限制，从任意主域名访问的会员都弹；选了只对从所选主域名访问的会员弹</td><td>本期新增</td></tr>
+        <tr><td>玩家范围</td><td>多选下拉，选项为各推广渠道，占位「请选择」</td><td>不选＝不限制，所有推广渠道的会员都弹；选了只对所选推广渠道的会员弹</td><td>本期新增</td></tr>
+        <tr><td>弹窗间隔</td><td>0小时（强制弹窗，无法关闭）/ 1小时 / 2小时 / 3小时，单选，没有默认，开启弹窗时必须选，不选保存时提示「请选择弹窗间隔」</td><td>0 小时：弹窗不能关闭；1 / 2 / 3 小时：右上角可关闭，关闭后等满所选间隔，会员下一次碰到所选时间点才再弹</td><td>本期新增</td></tr>
       </tbody></table></div>
     </div>
   </div>
@@ -994,11 +995,11 @@ table.dt td.rmk{max-width:380px;overflow:hidden;text-overflow:ellipsis;white-spa
         <tr><td>奖励作废</td><td>单选，只有「过期作废」；下方说明「过期作废：满足奖励要求后，活动重置或活动结束后未领取的奖励将作废。」</td><td>每日任务每天 00:00 重置，当天完成但没领的奖励在重置时作废，不能带到第二天</td><td>与现网同步：活动列表(新)「奖励作废」；现网另有置灰的「过期自动派发」等三项，本期不显示</td></tr>
         <tr><td>稽核倍数</td><td>正整数，最小 1，最多 9 位，默认 1；不填或填 0 提示「请填写稽核倍数」</td><td>领到的奖金（不含本金）要完成「奖金 × 稽核倍数」的有效投注才能提现；带入规则说明第 3 条</td><td>与现网同步：活动列表(新)「稽核倍数」</td></tr>
         <tr><td>同登录IP参与人数</td><td>整数，最小 0，默认 0；旁边 ⓘ「相同的登录IP，可以参与任务的人数，按领取顺序排除；0 代表不限制」</td><td>同一个登录IP下最多 N 个会员能领每日任务奖励，按领取先后，第 N+1 个起不能领；0 不限制</td><td>与现网同步：活动列表(新)「签到」的同登录IP参与人数（现网 ⓘ「相同的登录ip，可以参与活动人数，按签到顺序排除」）</td></tr>
-        <tr><td>同登录设备参与人数</td><td>整数，最小 0，默认 0；旁边 ⓘ「相同的登录设备，可以参与任务的人数，按领取顺序排除；0 代表不限制」</td><td>同一台登录设备最多 N 个会员能领，规则同「同登录IP参与人数」</td><td>本期新增（规则同「同登录IP参与人数」）</td></tr>
-        <tr><td>申领终端</td><td>苹果H5 / 安卓H5 / PWA / APK / 苹果包 / 苹果书签 / APK上架包 / 电脑系统，多选，默认全选；一个都不选，保存时提示「请选择申领终端」</td><td>会员只能在勾选的终端领取；勾选的终端带入规则说明第 2 条</td><td>与现网同步：活动列表(新)「申领终端」</td></tr>
+        <tr><td>同登录设备参与人数</td><td>整数，最小 0，默认 0（与同登录IP参与人数一致）；输入框占位「0代表不限制」</td><td>同一台登录设备最多 N 个会员能领；0 不限制</td><td>本期新增（现网没有这一项）</td></tr>
+        <tr><td>申领终端</td><td>苹果H5 / 安卓H5 / PWA / APK / 苹果包 / 苹果书签 / APK上架包 / 电脑系统，多选，默认不勾（同现网）；一个都不选，保存时提示「请选择申领终端」</td><td>会员只能在勾选的终端领取；勾选的终端带入规则说明第 2 条</td><td>与现网同步：活动列表(新)「申领终端」</td></tr>
         <tr><td>申领限制</td><td>多选，默认不勾；每项带 ⓘ（文案见 4.2）：绑定收款方式、完成首充可申领、同姓名只能申领1次、同登录IP只能申领1次、同注册IP只能申领1次、仅注册设备号领取、最近 [1-90] 天内充值次数 ≥ [次数] 次才能申领、最近 [1-90] 天内充值金额 ≥ [金额] 才能申领</td><td>勾选的条件要全部满足才能领取；不勾不限制</td><td>与现网同步：活动列表(新)「申领限制」（「仅注册设备号领取」为本期新增）</td></tr>
         <tr><td>稽核限定平台</td><td>不限制 / 仅限以下平台，默认不限制；选后者展开「全部平台」+ 各平台：勾平台 = 选该平台全部游戏，勾「全部平台」= 全部平台的全部游戏；点平台右侧「已选 N 个游戏 ›」展开该平台的游戏（只列启用中的游戏），可输入游戏名称搜索（搜不到显示「无匹配游戏」）后逐个勾选，「已选 N 个游戏」随勾选实时变化</td><td>仅限以下平台：只有在所选平台（游戏）的有效投注才计入这笔奖金的稽核；所选平台带入规则说明第 3 条</td><td>与现网同步：活动列表(新)「稽核限定平台」</td></tr>
-        <tr><td>参与层级</td><td>「全部层级」+ 各会员层级，多选，默认全选；一个都不选，保存时提示「请选择参与层级」；下方注「注：未勾选的层级会员看不到任务。」</td><td>未勾选层级的会员在前台看不到每日任务（不是看得到但不能领）</td><td>与现网同步：活动列表(新)「参与层级」</td></tr>
+        <tr><td>参与层级</td><td>「全部层级」+ 各会员层级，多选，默认不勾（同现网）；一个都不选，保存时提示「请选择参与层级」；下方注「注：未勾选的层级会员看不到任务。」</td><td>未勾选层级的会员在前台看不到每日任务（不是看得到但不能领）</td><td>选择方式与现网同步：活动列表(新)「参与层级」；未勾选的层级看不到任务为本期新增（现网下方注为「注：未勾选的层级会员仍可见此活动，但无法参与。」）</td></tr>
         <tr><td>规则说明</td><td>系统默认 / 自定义，默认系统默认；自定义时填多行输入框（提示「请输入规则说明」）</td><td>系统默认：前台按会员语言显示 4.9 的模板，变量取当前设置；自定义：前台所有语言原样显示填写的内容</td><td>与现网同步：活动列表(新)「规则说明」</td></tr>
       </tbody></table></div>
       <h4 style="margin:16px 0 8px">新增 / 编辑每日任务</h4>
@@ -1682,6 +1683,9 @@ document.addEventListener('rchange',function(e){var g=e.target;if(g.getAttribute
 var LEVELS=['默认层级','白银会员','黄金会员','黑名单','无优惠','套利会员'],TERMS=['苹果H5','安卓H5','PWA','APK','苹果包','苹果书签','APK上架包','电脑系统'];
 var PLAT=['CQ9电子','JDB电子','MG电子','PG电子','PP电子','FC电子','TaDa 电子','Playson 电子'];
 var GAMES=['Fortune Tiger','Fortune Ox','Fortune Rabbit','Mahjong Ways','Wild Bandito','Lucky Neko'];
+function msel(opts){return '<div class="msel" data-msel><div class="msel-v ph" data-mselv>请选择</div><div class="msel-dd cbg" data-mseldd style="display:none">'+opts.map(function(o){return cb(o,false,'data-mselo');}).join('')+'</div></div>';}
+document.addEventListener('click',function(e){var v=e.target.closest&&e.target.closest('[data-mselv]');$$('[data-mseldd]').forEach(function(d){if(!v||d.parentNode!==v.parentNode)d.style.display='none';});if(v){var d=$('[data-mseldd]',v.parentNode);d.style.display=d.style.display==='none'?'':'none';}});
+document.addEventListener('cchange',function(e){var c=e.target,m=c.closest&&c.closest('[data-msel]');if(!m)return;var s=$$('[data-mselo].on',m).map(function(x){return x.textContent.trim();});var v=$('[data-mselv]',m);v.textContent=s.length?s.join('、'):'请选择';v.classList.toggle('ph',!s.length);});
 function platBox(){return '<div class="plat-box" data-platbox><div class="cbg">'+cb('全部平台 <small class="lk" data-allcnt>已选 0 个游戏</small>',false,'data-pall')+'</div>'+PLAT.map(function(p){return '<div class="prow" data-prow>'+cb(p,false,'data-pcb')+'<span class="pn" data-pexp>已选 0 个游戏 ›</span></div><div class="pgames" data-pg style="display:none;padding:6px 0 8px 24px"><input type="text" placeholder="请输入游戏名称" data-gkw style="max-width:220px;margin-bottom:6px"><div class="cbg" data-glist>'+GAMES.map(function(g){return cb(g,false,'data-gcb');}).join('')+'</div><div class="hint gray" data-gnone style="display:none">无匹配游戏</div></div>';}).join('')+'</div>';}
 function platCount(box){var tot=0;$$('[data-prow]',box).forEach(function(r){var pg=r.nextElementSibling,n=$$('[data-gcb].on',pg).length;tot+=n;$('[data-pexp]',r).textContent='已选 '+n+' 个游戏 '+(pg.style.display==='none'?'›':'⌄');$('[data-pcb]',r).classList.toggle('on',n===GAMES.length);});$('[data-allcnt]',box).textContent='已选 '+tot+' 个游戏';$('[data-pall]',box).classList.toggle('on',tot===GAMES.length*PLAT.length);}
 document.addEventListener('cchange',function(e){var c=e.target,box=c.closest&&c.closest('[data-platbox]');if(!box)return;var on=c.classList.contains('on');
@@ -1700,7 +1704,7 @@ function commonBlock(kind){
  if(kind==='dl')h+=fi('奖励作废',rdg('void',['过期作废'],'过期作废')+VT11B+'<div class="hint gray">过期作废：满足奖励要求后，活动重置或活动结束后未领取的奖励将作废。</div>',true);
  h+=fi('稽核倍数',inp(kind==='nb'?S.nbSet.audit:1,'','data-audit'),true);
  h+=fi('同登录IP参与人数',inp('0','0代表不限制')+ii('相同的登录IP，可以参与任务的人数，按领取顺序排除；0 代表不限制'));
- h+=fi('同登录设备参与人数',inp('0','0代表不限制')+ii('相同的登录设备，可以参与任务的人数，按领取顺序排除；0 代表不限制'));
+ h+=fi('同登录设备参与人数',inp('0','0代表不限制'));
  h+=fi('申领终端','<div class="cbg" data-terms>'+TERMS.map(function(t){return cb(t,true);}).join('')+'</div>',true);
  h+=fi('申领限制','<div class="cbg" style="flex-direction:column;gap:6px"><div class="cbg">'+Object.keys(CLAIM_TIPS).map(function(k){return '<span>'+cb(k,false)+ii(CLAIM_TIPS[k])+'</span>';}).join('')+'</div>'+
    '<span class="inl">'+cb('最近',false)+inp('','1-90')+'天内充值次数 ≥'+inp('','次数')+'次才能申领'+ii('领奖当日前N天(含当天)完成N次充值即可领取奖励。')+'</span>'+
@@ -1759,10 +1763,10 @@ function nbEdit(t){
    fi('上传APK','<div class="hint red" style="margin:0 0 6px">上传新的马甲包后，请先保存配置，再进行使用</div><span class="inl"><button type="button" class="btn" data-pkpick>选择马甲包</button><button type="button" class="btn" data-pkup>上传</button><span class="hint gray" data-pkhint>仅支持apk文件(100MB)</span></span>');
   h+=fi('苹果',sw(true,'data-ios'))+fi('地址类型',rdg('iosType',['普通地址','OneLink地址'],'普通地址'))+fi('苹果地址',inp('','请输入苹果地址'));
   h+='<div class="sec-bar">安装弹窗</div>'+fi('弹窗',sw(false,'data-pop'))+'<div data-popf style="display:none">'+
-   fi('弹窗时间点',rdg('popAt',['用户充值','用户提现','访问主页'],'访问主页'),true)+
-   fi('主域名范围','<select><option>全部域名</option><option>www.example-site.com</option></select>')+
-   fi('玩家范围','<select><option>全部推广渠道</option><option>渠道A</option></select>')+
-   fi('弹窗间隔',rdg('popGap',['0小时（强制弹窗，无法关闭）','1小时','2小时','3小时'],'1小时'),true)+
+   fi('弹窗时间点',rdg('popAt',['用户充值','用户提现','访问主页'],''),true)+
+   fi('主域名范围',msel(['www.example-site.com','m.example-site.com']))+
+   fi('玩家范围',msel(['渠道A','渠道B']))+
+   fi('弹窗间隔',rdg('popGap',['0小时（强制弹窗，无法关闭）','1小时','2小时','3小时'],''),true)+
    '<div class="hint gray" style="margin:-10px 0 16px 178px">开启后该弹窗优先于安装引导弹窗</div></div>';
  }
  if(apk||t.k==='pwa')h+='<div class="hint red" style="margin:0 0 8px">推广渠道管理 → 安装引导的「安装pwa/App赠送」同时开启时，会员会分别拿到两处奖励。</div>';
@@ -1778,13 +1782,14 @@ function nbEdit(t){
  $('[data-ok]',m).onclick=function(){
   if(apk&&!$('[data-and]',box).classList.contains('on')&&!$('[data-ios]',box).classList.contains('on')){toast('任务类型至少需要开启一个');return;}
   if(apk&&$('[data-and]',box)&&$('[data-and]',box).classList.contains('on')&&!$('[data-apkurl]',box).value.trim()){toast('APK包地址不能为空');return;}
+  if(apk&&$('[data-pop]',box)&&$('[data-pop]',box).classList.contains('on')){if(!rv(box,'popAt')){toast('请选择弹窗时间点');return;}if(!rv(box,'popGap')){toast('请选择弹窗间隔');return;}}
   if(apk&&rv(box,'rtype')==='随机金额'){var mn=parseFloat($('[data-min]',box).value),mx=parseFloat($('[data-max]',box).value);if(!(mn<mx)){toast('显示金额最小值必须小于最大值');return;}
    var cfg=rv(box,'rcfg'),tn={'充值':'充值','盈亏':'盈亏','有效投注':'投注'}[cfg],prev=null,er='';
    $$('[data-apklad] tbody tr',box).forEach(function(tr){var v=$$('input',tr).map(function(i){return parseFloat(i.value);});if(er)return;
     if(tn&&prev!==null){if(v[0]===prev)er=tn+'金额不能重复';else if(v[0]<prev)er=tn+'金额需要从低到高';}prev=v[0];
     if(!er&&v[1]>v[2])er='最小奖励金额不能大于最大奖励金额';if(!er&&v[3]<v[1])er='期望金额不能低于奖励金额最小值';if(!er&&v[3]>v[2])er='期望金额不能大于奖励金额最大值';});
    if(er){toast(er);return;}}
-  var so=$('[data-sort]',box).value.trim();if(!/^\d{1,6}$/.test(so)){toast('排序请输入 0 或正整数');return;}
+  var so=$('[data-sort]',box).value.trim();if(!/^\d+$/.test(so)){toast('排序请输入 0 或正整数');return;}
   var type=rv(box,'rtype');
   if(type==='固定金额'){var v=parseFloat($('[data-amt]',box).value);if(!(v>0)){toast('请输入奖励金额');return;}t.amt=v;}
   else{t.min=parseFloat($('[data-min]',box).value)||0;t.max=parseFloat($('[data-max]',box).value)||0;}
