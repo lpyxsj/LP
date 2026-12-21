@@ -726,7 +726,7 @@ var CH=[ch(1008,'LUMO代付','PIX','LUMO代付',true),ch(1007,'bix','PIX','bestp
 var ORD=[{id:'10000001',ph:'55900000001 / -',no:'5520914051031710001',way:'PIX',acct:'EMAIL',amt:'20.00',t:'2026-12-08 07:31:33',tier:'默认层级',big:'否',type:'免审不通过',reason:'单日提现金额超限',lock:false},
  {id:'10000002',ph:'55900000002 / -',no:'5520914051031710002',way:'PIX',acct:'CPF',amt:'20000.00',t:'2026-12-08 07:28:58',tier:'小雪层级',big:'是',type:'自动代付条件不符',reason:'金额不符合自动代付范围',lock:false},
  {id:'10000003',ph:'55900000003 / -',no:'5520914051031710003',way:'PIX',acct:'PHONE',amt:'200.00',t:'2026-12-08 06:31:37',tier:'黑名单',big:'否',type:'自动代付条件不符',reason:'代付异常',lock:false},
- {id:'10000004',ph:'55900000004 / -',no:'5520914051031710004',way:'Wallet',acct:'UD Wallet',amt:'50.00',t:'2026-12-08 02:59:17',tier:'默认层级',big:'否',type:'免审不通过',reason:'会员层级不免审',lock:false}];
+ {id:'10000004',ph:'55900000004 / -',no:'5520914051031710004',way:'Wallet',acct:'NewGPay',amt:'50.00',t:'2026-12-08 02:59:17',tier:'默认层级',big:'否',type:'免审不通过',reason:'会员层级不免审',lock:false}];
 var REASON_OLD=['首次提现必须审核','会员层级不免审','注册时长不满足','充提差额不满足','历史累计亏损条件不满足','近3天自动解除稽核','首充条件不满足','领取佣金后审核','领取相关奖励后审核','游戏撤单后首笔提现','修改资金密码后审核','真人注单金额条件','真人盈利金额条件','自动代付未开启','金额不符合自动代付范围'];
 var REASON_NEW=['单日提现金额超限','单笔人工存入限制','单笔人工优惠/单笔批量人工优惠限制','代付异常'];
 var DEMOBAL={'LUMO代付':'1250.36','bix':'4.07','bestpay代付':'4.07','NewGPay代付':'88.20','U2CPAY代付':'fail','WINWINPAY代付':'0.46','PAY4Z代付':'312.00'};
@@ -734,7 +734,7 @@ var CAT={PIX:{on:true,sort:1,min:'20.00',max:'50000.00',btn:'20,50,100,1000,5000
          'Wallet':{on:true,sort:2,min:'10.00',max:'50000.00',btn:'10,30,50,100,300,500,1000,15000',custom:true,tiers:TIERS.slice(),fees:[],text:'',rate:'',dmax:'',audit:'0',label:'无',badge:''}};
 var UNLOCK=['不限制','首充','充值2次','充值3次','CPF首提成功','已累计充值'];
 var METHODS={PIX:[{n:'CPF',code:'CPF',on:true,unlock:'不限制',amt:'',sort:1},{n:'CNPJ',code:'CNPJ',on:false,unlock:'不限制',amt:'',sort:0},{n:'EVP',code:'EVP',on:false,unlock:'不限制',amt:'',sort:0},{n:'PHONE',code:'PHONE',on:true,unlock:'充值2次',amt:'',sort:0},{n:'EMAIL',code:'EMAIL',on:false,unlock:'不限制',amt:'',sort:0}],
- 'Wallet':[{n:'UD Wallet',code:'UDWALLET',on:true,unlock:'不限制',amt:'',sort:0}]};
+ 'Wallet':[{n:'NewGPay',code:'NEWGPAY',on:true,unlock:'不限制',amt:'',sort:0}]};
 var G={min:'',paymax:'',auditWay:0,rech:'1',promo:'1',auditT:TIERS.map(function(){return ['1','1']}),bind:'1',free:'',round:1,app:false,pwd:true,sms:0,limUse:'vip',limView:'vip',limOn:true,snd:'',sndOn:false,hiOn:false,hi:'',real:false};
 var OTHER=['充提差额大于0的会员才免审核','历史累计亏损会员才免审核','近3天有自动解除稽核的会员必须审核','已完成首充会员才免审','代理提现必须审核(多次)','代理提现必须审核(一次)','游戏撤单后首笔提现必须审核','领取佣金必须审核(多次)','领取佣金必须审核(一次)','会员首次提现若使用CPF方式则免审','修改资金密码后提现必须审核','会员真人场馆游戏注单金额≥','会员真人场馆游戏盈利≥'];
 var P={auto:true,rmin:'0.00',rmax:'50.00',reject:false,first:0,firstX:'',tiers:TIERS.slice(0,10),reg:0,day:'',dep:'',promo:'',other:[0,1,3,6],liveBet:'',liveWin:'',rate:0,cnt:'',pct:'',
