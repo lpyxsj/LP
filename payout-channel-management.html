@@ -558,17 +558,17 @@ function B(key,t){return '<span class="mk-tag '+(t==='n'?'new':'mod')+'" data-ct
 
 /* ================= 演示数据 ================= */
 var TIERS=['默认层级','十倍金牛','长期活动dddddddddddddddd','白银会员','人工补单层级','人工存入层级','黄金会员','vega测试层级','铂金会员','钻石会员','黑名单','无优惠','无佣金','套利会员','33','1234','PM测试','小雪层级','anson层级','闪闪闪删除','VIP','子账号日志测试222-1','QA提现验收1010','充值活动回归'];
-var CATS=['PIX','NewGPay'];
+var CATS=['PIX','USDT','Wallet'];
 var PLATS={'LUMO代付':28,'bestpay代付':23,'NewGPay':22,'U2CPAY代付':25,'WINWINPAY代付':24,'PAY4Z代付':21,'YOPAY代付':26};
 var MCHS={'LUMO代付':['LUMO代付商户'],'bestpay代付':['bestpay代付商户'],'NewGPay':['NewGPay商户'],'U2CPAY代付':['U2CPAY代付商户'],'WINWINPAY代付':['WINWINPAY代付商户'],'PAY4Z代付':['PAY4Z代付商户'],'YOPAY代付':['YOPAY代付商户']};
 var CT='2026-12-07 00:00:00 (UTC-3)';
 function ch(id,name,way,plat,on){return {id:id,name:name,way:way,plat:plat,mch:MCHS[plat][0],min:'',max:'',tiers:TIERS.slice(),desc:'',on:on,ct:CT,bal:null}}
-var CH=[ch(1008,'LUMO代付','PIX','LUMO代付',true),ch(1007,'bix','PIX','bestpay代付',true),ch(1006,'bestpay代付','PIX','bestpay代付',true),ch(1005,'NewGPay代付','NewGPay','NewGPay',true),ch(1004,'U2CPAY代付','PIX','U2CPAY代付',true),ch(1003,'WINWINPAY代付','PIX','WINWINPAY代付',true),ch(1002,'PAY4Z代付','PIX','PAY4Z代付',true),ch(1001,'YOPAY代付','PIX','YOPAY代付',false)];
+var CH=[ch(1008,'LUMO代付','PIX','LUMO代付',true),ch(1007,'bix','PIX','bestpay代付',true),ch(1006,'bestpay代付','PIX','bestpay代付',true),ch(1005,'NewGPay代付','Wallet','NewGPay',true),ch(1004,'U2CPAY代付','PIX','U2CPAY代付',true),ch(1003,'WINWINPAY代付','PIX','WINWINPAY代付',true),ch(1002,'PAY4Z代付','PIX','PAY4Z代付',true),ch(1001,'YOPAY代付','PIX','YOPAY代付',false)];
 (function(){function q(n,a,b,t){var c=CH.filter(function(x){return x.name===n})[0];c.min=a;c.max=b;if(t)c.tiers=t}
  q('LUMO代付','10','50000');q('bestpay代付','20','15000');q('bix','20','15000',TIERS.filter(function(t){return t!=='小雪层级'}));q('U2CPAY代付','','',['默认层级','黄金会员']);q('WINWINPAY代付','100','5000');q('PAY4Z代付','','',TIERS.filter(function(t){return t!=='黑名单'}))})();
 var DEMOBAL={'LUMO代付':'1250.36','bix':'4.07','bestpay代付':'4.07','NewGPay代付':'88.20','U2CPAY代付':'fail','WINWINPAY代付':'0.46','PAY4Z代付':'312.00'};
 var P={
-  slots:{PIX:[['不自动下架','LUMO代付'],['不自动下架','bestpay代付'],['不自动下架','PAY4Z代付'],['不自动下架','U2CPAY代付'],['不自动下架','WINWINPAY代付']],'NewGPay':[['不自动下架','NewGPay代付'],['不自动下架',''],['不自动下架',''],['不自动下架',''],['不自动下架','']]}};
+  slots:{PIX:[['不自动下架','LUMO代付'],['不自动下架','bestpay代付'],['不自动下架','PAY4Z代付'],['不自动下架','U2CPAY代付'],['不自动下架','WINWINPAY代付']],'USDT':[['不自动下架',''],['不自动下架',''],['不自动下架',''],['不自动下架',''],['不自动下架','']],'Wallet':[['不自动下架','NewGPay代付'],['不自动下架',''],['不自动下架',''],['不自动下架',''],['不自动下架','']]}};
 var curPage='pay';
 
 /* ================= 文档壳交互 ================= */
@@ -724,7 +724,7 @@ payDisp:{h:['现网「代付商户管理」项','代付渠道管理'],r:[
  ['三方通道号、排序、币种、单位','代付渠道上不再设置;自动代付不按排序选渠道,改由「代付设置」的自动代付渠道决定'],
  ['最近操作时间、最近操作人、详情(三方代付详情弹窗)','不设']]},
 payFilter:{h:['字段','类型','选项 / 占位','默认值','配置效果'],r:[
- ['代付方式','下拉','全部 + 商户当前拥有的提现大类(如 PIX、NewGPay)','全部','按渠道的代付方式筛选'],
+ ['代付方式','下拉','全部 + 商户当前拥有的提现大类(如 PIX、USDT、Wallet)','全部','按渠道的代付方式筛选'],
  ['代付平台','下拉','全部 + 改版后的「代付商户管理」页里的代付平台','全部','按所属代付平台筛选'],
  ['代付商户','下拉','全部 + 代付商户;选了代付平台后只列该平台下的商户','全部','按所属代付商户筛选'],
  ['渠道状态','单选','全部 / 启用 / 禁用','全部','按状态筛选'],
