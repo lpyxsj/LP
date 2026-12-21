@@ -863,7 +863,7 @@ function renderWd(){
     '<span style="margin-left:auto;font-size:12px;color:var(--text-secondary)">提款方式列表'+b('w_list','m')+'</span></div>'+
     '<div class="tblbox"><table class="dt" style="width:100%"><thead><tr><th>提款方式</th><th>CODE</th><th'+(first?' class="mk-new"':'')+'>图标'+b('w_icon','n')+'</th><th'+(first?' class="mk-mod"':'')+'>状态'+b('w_st','m')+'</th><th'+(first?' class="mk-mod"':'')+'>解锁条件'+b('w_unlock','m')+'</th><th>排序</th><th>操作</th></tr></thead><tbody>'+
     (ms.length?ms.slice().sort(function(x,y){return y.sort-x.sort}).map(function(m){var i=ms.indexOf(m);
-      return '<tr><td>'+esc(m.n)+'</td><td>'+esc(m.code)+'</td><td><span class="m-ico">'+esc(m.code.slice(0,3))+'</span></td>'+
+      return '<tr><td>'+esc(m.n)+'</td><td>'+esc(m.code)+'</td><td></td>'+
       '<td><button type="button" class="sw sm'+(m.on?' on':'')+'" data-mt="'+esc(name)+'|'+i+'">'+(m.on?'开启':'关闭')+'</button></td><td>'+m.unlock+(m.unlock==='已累计充值'?' '+esc(m.amt):'')+'</td><td>'+m.sort+'</td>'+
       '<td><button class="ic-btn" type="button" data-me="'+esc(name)+'|'+i+'" title="编辑">✎</button></td></tr>'}).join(''):'<tr><td colspan="7" style="color:var(--text-secondary);padding:20px">暂无提款方式</td></tr>')+'</tbody></table></div>'}
   var h=(entryOpen?'':'<div class="entry-off">提现入口已关闭,会员不能提交提现申请</div>')+
