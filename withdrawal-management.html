@@ -622,7 +622,7 @@ table.dt tbody tr:nth-child(even) td{background:#fafafa}
       <div class="mm-b"><div class="mm-node">自动代付渠道</div><div class="mm-leaves"><span class="mm-leaf">下架规则<span class="tg n" data-ct="p_delist">新增</span></span><span class="mm-leaf">每个大类 5 格<span class="tg n" data-ct="p_slots">新增</span></span></div></div>
     </div></div><div class="cap">功能结构图(点击放大)</div></div>
     <div class="req-block"><h3>字段说明</h3><div class="tbl-wrap" data-tbl="psFields"></div>
-      <div class="dh-prose"><ul><li>「自动代付渠道」只列启用的大类;大类禁用后它的一组不显示,配置保留,重新启用后恢复。</li><li>删掉:「提款金额小于 X 时只需【一审】免除【二审】」。</li></ul></div></div>
+      <div class="dh-prose"><ul><li>「自动代付渠道」只列启用的大类,禁用的大类不显示(如上线时 Wallet 禁用,「代付设置」里只有 PIX 一组;商户启用 Wallet 后出现 Wallet 一组);大类禁用后它的一组不显示,配置保留,重新启用后恢复。</li><li>删掉:「提款金额小于 X 时只需【一审】免除【二审】」。</li></ul></div></div>
     <div class="req-block"><h3>出款流程:自动代付选渠道</h3>
       <div class="dh-flow">
         <div class="flow-branches first">
@@ -1015,7 +1015,7 @@ function openPS(){
    fi('rate','成功率配置'+I('按接单量成功率：按照接单的数量计算渠道的成功率。接单量达到配置次数后会更新成功率并重新统计接单量；按历史成功率：按照当前渠道的历史接单数据计算成功率；'),rdg('pRate',['按接单量成功率','按历史成功率'],P.rate),'mk-new')+
    fi('cnt','接单量'+I('若未输入或输入值为0，代付渠道成功率将每10分钟计算一次，与实际接单数量无关；'),inp('pCnt',P.cnt)+'<div class="hint red">不输入或者0,表示不限制接单量</div>','mk-new')+
    fi('pct','成功率低于','<div class="rng" style="max-width:300px">'+inp('pPct',P.pct)+'<span style="white-space:nowrap">%, 则自动下架</span>'+I('每10分钟更新一次渠道的成功率，若对应渠道成功率低于配置的成功率则渠道会自动下架')+'</div><div class="hint red">不输入或者0,表示不限制成功率</div>','mk-new')+
-   fi('slots','自动代付渠道'+B('p_slots','n'),cats.map(slotGrp).join('')+'<div class="hint">只列启用的大类;自动代付在该组可用渠道之间分配,同一会员固定一条,新会员按第 1 ~ 5 行的顺序轮流分配;下拉只列代付方式为该大类的启用渠道;同一组里其他行已选的渠道置灰、不能再选</div>','mk-new')+'</div>';
+   fi('slots','自动代付渠道'+B('p_slots','n'),cats.map(slotGrp).join('')+'<div class="hint">只列启用的大类,禁用的大类不显示(如 Wallet 禁用时只有 PIX 一组);自动代付在该组可用渠道之间分配,同一会员固定一条,新会员按第 1 ~ 5 行的顺序轮流分配;下拉只列代付方式为该大类的启用渠道;同一组里其他行已选的渠道置灰、不能再选</div>','mk-new')+'</div>';
   var md=modal('mm1','代付设置',b,[{t:'确 定',pri:true,f:save}],810,280,440);
   var bd=md.querySelector('.modal-bd');bindCommon(bd,st);
   bd.querySelector('[data-rg="pFirst"]').onchg=function(i){$('pFirstX').style.display=i===0?'':'none'};
@@ -1255,7 +1255,8 @@ qaAcc:{h:['编号','前置条件与操作','期望结果'],r:[
  ['A84','某渠道已发起 3 笔自动代付还在等结果,已出结果 1 笔成功;成功率低于 50%','成功率按 1 笔算为 100%,不下架;等结果的 3 笔不计入'],
  ['A85','上线后看 PIX 大类提现文案','与现网前台 pix 显示的提现文案一致;现网没有时为空'],
  ['A86','上线后看各大类','每个大类一组按钮金额,现网按通道的快捷金额不保留;返现比例、每日最高优惠为空,标签无'],
- ['A87','上线后看 PIX、Wallet 大类','PIX 启用,提款方式为现网的 CPF、手机号、邮箱且都开启,CNPJ、EVP 排在下面且关闭;Wallet 禁用,其提款方式关闭']]},
+ ['A87','上线后看 PIX、Wallet 大类','PIX 启用,提款方式为现网的 CPF、手机号、邮箱且都开启,CNPJ、EVP 排在下面且关闭;Wallet 禁用,其提款方式关闭'],
+ ['A88','上线后打开「代付设置」,再启用 Wallet 大类后打开','上线时自动代付渠道只有 PIX 一组;启用 Wallet 后出现 Wallet 一组(5 行,下拉只列代付方式为 Wallet 的启用渠道)']]},
 qaSelf:{h:['检查项','结论'],r:[
  ['权限','本页的按钮权限随商户财务配置整体统一梳理;本期沿用现网菜单权限,能进页面即可操作'],
  ['操作留痕','本期不新增操作记录展示'],
