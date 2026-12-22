@@ -304,6 +304,8 @@ table.dt td.mk-mod{background:#fffbf3}
 .sw.sm::before{width:16px;height:16px}
 .sw.sm.on{padding:0 22px 0 6px}.sw.sm.on::before{left:calc(100% - 18px)}
 .sw.dis{opacity:.45;cursor:not-allowed}
+.ios-dis{opacity:.45;pointer-events:none}
+.modal-box input[data-iosurl]:disabled{background:#f5f5f5;color:rgba(0,0,0,.25);cursor:not-allowed}
 .btn.org{background:#fa8c16;border-color:#fa8c16;color:#fff}
 .btn.grn{background:#52c41a;border-color:#52c41a;color:#fff}
 .btn.sm2{height:26px;padding:0 10px;font-size:13px}
@@ -689,7 +691,7 @@ table.dt td.rmk{max-width:380px;overflow:hidden;text-overflow:ellipsis;white-spa
     <h2>总览</h2>
     <div class="req-block"><h3>版本记录</h3>
       <div class="tbl-wrap"><table class="dh-table-simple"><thead><tr><th style="width:70px">版本</th><th style="width:110px">日期</th><th>改动</th></tr></thead><tbody>
-        <tr><td>v1.1</td><td>2026-12-22</td><td>1. 账变:沿用现网账变类型「任务」,新增 3 个账变名称。<br>2. 报表:补全局报表(new)优惠分项 3 列,以及其他报表怎么计入(见「账变、统计与权限」)。<br>3. 前台「Histórico」:写明任务领取记录怎么显示(见「前台效果」)。<br>4. 前台账户明细:沿用现网类型「Missões」,新增 3 个名称;底部「Total de Descontos Recebidos」计入任务奖金。<br>5. 领取方式只留「手动领取」,奖励作废只留「过期自动作废」。<br>6. 验收补 A23 ~ A25。<br>7. 前台规则说明改为葡语原文(系统默认时),标题改为「Regras do evento」。<br>8. 新人任务列表补默认值:奖励金额 0.01,没改过的任务操作时间显示任务生成时间。<br>9. 测试提问后补充:稽核倍数为正整数、最小 1;每日任务目标值填正数(亏损类填 50 表示亏损 50);每日任务、宝箱奖励金额大于 0、两位小数;宝箱所需活跃度相同时按宝箱ID排;宝箱每周重置为每周一 00:00;安装APP 弹窗间隔 1 / 2 / 3 小时可关闭及再弹时间;每日任务「Ir para」跳转;首次提现不含后台人工提出;随机金额验收参考;设了稽核限定平台时前台规则第 3 条的写法;验收补 A26 ~ A30。<br>10. (2026-12-18 补充)规则说明:补中文、英文、葡语三种语言的模板和变量说明(见「前台任务页」→「规则说明文案模板」),选「自定义」时前台所有语言原样显示商户填写的内容;交互原型补「自定义」输入框和前台显示;验收补 A31、A32。<br>11. (2026-12-19 补充)配置项与字段说明:后台每个配置项、列表筛选 / 列 / 统计和前台任务页字段,逐项写明怎么填 / 显示什么、起什么作用、是否与现网同步(见各页签「配置项与字段说明」、前台任务页「字段说明」);按现网同步:领取时间改为「次日领取(可选 0点 ~ 23点)/ 实时领取(影响留存)」,奖励作废叫「过期作废」,申领终端、参与层级至少选 1 个,随机金额最小值不能大于最大值,奖励配置「盈亏」ⓘ 用现网文案,同登录IP参与人数加 ⓘ;安装APP 奖励配置「无限制」门槛金额显示「--」、只能配一档;原型补齐平台与游戏选择、选择马甲包 / 上传、排除游戏照现网勾选平台 / 游戏、Ir para 按任务跳转、列表时间筛选与分页、领取记录时间下拉等交互;修改新人福利加「排序」;验收补 A33 ~ A36。<br>12. （2026-12-22 补充）安装APP：「苹果」默认关闭，开启时苹果地址必填；弹窗时间点、弹窗间隔没有默认、开启弹窗时必选，主域名范围、玩家范围改为多选、不选＝不限制；同登录设备参与人数不带 ⓘ，输入框占位「0代表不限制」；申领终端、参与层级默认全选；验收补 A37。<br>13. （2026-12-22 补充）前台安装弹窗直接用现网「安装引导」的弹窗，补各部分说明；补「任务跳转去向」，写明每个任务点「Ir para」跳到哪个现网页面，邀请好友改为跳现网邀请好友页，绑定CPF、绑定手机、绑定邮箱都跳提现账号管理页，绑定手机、绑定邮箱的完成条件同步；验收补 A38、A39，A26 同步。</td></tr>
+        <tr><td>v1.1</td><td>2026-12-22</td><td>1. 账变:沿用现网账变类型「任务」,新增 3 个账变名称。<br>2. 报表:补全局报表(new)优惠分项 3 列,以及其他报表怎么计入(见「账变、统计与权限」)。<br>3. 前台「Histórico」:写明任务领取记录怎么显示(见「前台效果」)。<br>4. 前台账户明细:沿用现网类型「Missões」,新增 3 个名称;底部「Total de Descontos Recebidos」计入任务奖金。<br>5. 领取方式只留「手动领取」,奖励作废只留「过期自动作废」。<br>6. 验收补 A23 ~ A25。<br>7. 前台规则说明改为葡语原文(系统默认时),标题改为「Regras do evento」。<br>8. 新人任务列表补默认值:奖励金额 0.01,没改过的任务操作时间显示任务生成时间。<br>9. 测试提问后补充:稽核倍数为正整数、最小 1;每日任务目标值填正数(亏损类填 50 表示亏损 50);每日任务、宝箱奖励金额大于 0、两位小数;宝箱所需活跃度相同时按宝箱ID排;宝箱每周重置为每周一 00:00;安装APP 弹窗间隔 1 / 2 / 3 小时可关闭及再弹时间;每日任务「Ir para」跳转;首次提现不含后台人工提出;随机金额验收参考;设了稽核限定平台时前台规则第 3 条的写法;验收补 A26 ~ A30。<br>10. (2026-12-18 补充)规则说明:补中文、英文、葡语三种语言的模板和变量说明(见「前台任务页」→「规则说明文案模板」),选「自定义」时前台所有语言原样显示商户填写的内容;交互原型补「自定义」输入框和前台显示;验收补 A31、A32。<br>11. (2026-12-19 补充)配置项与字段说明:后台每个配置项、列表筛选 / 列 / 统计和前台任务页字段,逐项写明怎么填 / 显示什么、起什么作用、是否与现网同步(见各页签「配置项与字段说明」、前台任务页「字段说明」);按现网同步:领取时间改为「次日领取(可选 0点 ~ 23点)/ 实时领取(影响留存)」,奖励作废叫「过期作废」,申领终端、参与层级至少选 1 个,随机金额最小值不能大于最大值,奖励配置「盈亏」ⓘ 用现网文案,同登录IP参与人数加 ⓘ;安装APP 奖励配置「无限制」门槛金额显示「--」、只能配一档;原型补齐平台与游戏选择、选择马甲包 / 上传、排除游戏照现网勾选平台 / 游戏、Ir para 按任务跳转、列表时间筛选与分页、领取记录时间下拉等交互;修改新人福利加「排序」;验收补 A33 ~ A36。<br>12. （2026-12-22 补充）安装APP：「苹果」默认关闭（第 14 条改为固定关闭、不能开启）；弹窗时间点、弹窗间隔没有默认、开启弹窗时必选，主域名范围、玩家范围改为多选、不选＝不限制；同登录设备参与人数不带 ⓘ，输入框占位「0代表不限制」；申领终端、参与层级默认全选；验收补 A37。<br>13. （2026-12-22 补充）前台安装弹窗直接用现网「安装引导」的弹窗，补各部分说明；补「任务跳转去向」，写明每个任务点「Ir para」跳到哪个现网页面，邀请好友改为跳现网邀请好友页，绑定CPF、绑定手机、绑定邮箱都跳提现账号管理页，绑定手机、绑定邮箱的完成条件同步；验收补 A38、A39，A26 同步。<br>14. （2026-12-22 补充）安装APP：「苹果」固定关闭、不能开启；安装弹窗只弹给没完成任务的会员，下载登录 APP 后 H5 不再弹；每个会员只能完成一次、领一次奖励；验收补 A40、A41，A6、A37 同步。</td></tr>
         <tr><td>v1.0</td><td>2026-12-16</td><td>首版</td></tr>
       </tbody></table></div>
       <div class="dh-callout">页面中带 <span class="vt" title="v1.1 改动，见总览「版本记录」">v1.1</span> 小标的地方是 v1.1 改动(交互原型的后台弹窗、前台「Histórico」也标了)。带 <span class="vt" title="v1.1 补充，见总览「版本记录」第 10、11 条">v1.1 补充</span> 小标的是 2026-12-18、12-19 补充的内容(版本记录第 10、11 条)。</div>
@@ -801,7 +803,7 @@ table.dt td.rmk{max-width:380px;overflow:hidden;text-overflow:ellipsis;white-spa
     <div class="dh-mind"><div class="mm"><div class="mm-root">新人任务</div><div class="mm-branches">
       <div class="mm-b"><div class="mm-node">列表</div><div class="mm-leaves"><span class="mm-leaf">固定 9 个任务</span><span class="mm-leaf">是否开启</span><span class="mm-leaf">编辑</span><span class="mm-leaf">绑定CPF 只巴西站点</span></div></div>
       <div class="mm-b"><div class="mm-node">新人福利设置</div><div class="mm-leaves"><span class="mm-leaf">参与层级</span><span class="mm-leaf">任务时长</span><span class="mm-leaf">IP / 设备参与人数</span><span class="mm-leaf">申领限制</span><span class="mm-leaf">申领终端</span><span class="mm-leaf">领取时间</span><span class="mm-leaf">稽核</span><span class="mm-leaf">规则说明</span></div></div>
-      <div class="mm-b"><div class="mm-node">编辑任务</div><div class="mm-leaves"><span class="mm-leaf">奖励金额</span><span class="mm-leaf">奖励活跃度</span><span class="mm-leaf">安装APP:随机金额阶梯</span><span class="mm-leaf">安装APP:安卓 / 苹果</span><span class="mm-leaf">安装APP:安装弹窗</span></div></div>
+      <div class="mm-b"><div class="mm-node">编辑任务</div><div class="mm-leaves"><span class="mm-leaf">奖励金额</span><span class="mm-leaf">奖励活跃度</span><span class="mm-leaf">安装APP:随机金额阶梯</span><span class="mm-leaf">安装APP:安卓(苹果不启用)</span><span class="mm-leaf">安装APP:安装弹窗</span></div></div>
       <div class="mm-b"><div class="mm-node">前台</div><div class="mm-leaves"><span class="mm-leaf">「Novato」分类卡片</span><span class="mm-leaf">领取后不再显示</span></div></div>
     </div></div><div class="cap">功能结构图:新人任务</div></div>
     <button class="proto-jump" data-goto="nb" type="button">在交互原型中查看「新人任务」</button>
@@ -845,17 +847,17 @@ table.dt td.rmk{max-width:380px;overflow:hidden;text-overflow:ellipsis;white-spa
       <h3 style="margin-top:18px">安装APP 额外配置</h3>
       <div class="tbl-wrap"><table class="dh-table-simple"><thead><tr><th>字段</th><th>说明</th><th>默认值</th><th>配置效果</th></tr></thead><tbody>
         <tr><td>奖励类型 = 随机金额<span class="vt" title="v1.1 补充，见总览「版本记录」第 10、11 条">v1.1 补充</span></td><td>显示金额 [最小] ~ [最大];奖励配置 充值 / 盈亏 / 有效投注 / 无限制,旁边 ⓘ「选择盈亏后，在盈亏金额中，输入正数表示盈利，输入负数表示亏损。」;选择时间 当天 / 昨天 / 历史 / 本周(不包含今日)/ 上周 / 本月(不包含今日)/ 上月 / 近7天(不包含今日)/ 近30天(不包含今日),无限制时不显示;阶梯每行 门槛金额、最小奖励金额、最大奖励金额、期望奖金,可增删;无限制时门槛金额显示「--」、只保留第一档、「+」不能点</td><td>充值、当天、1 行</td><td>前台显示「显示金额」的区间;领取时按会员在所选时间内的数据达到哪一档就在该档最小 ~ 最大之间随机,同时达到多档取最高一档;没达到第一档门槛金额时没有奖励;无限制时所有会员按这一档随机;按期望金额控制:多次领取的平均金额接近期望金额;最小奖励金额不能大于最大奖励金额,期望金额须在最小 ~ 最大之间</td></tr>
-        <tr><td>任务类型</td><td>安卓、苹果两个开关,保存时至少开一个</td><td>安卓开启、苹果关闭</td><td>关掉的一端不发这个任务</td></tr>
+        <tr><td>任务类型<span class="vt" title="v1.1 补充，见总览「版本记录」第 14 条">v1.1 补充</span></td><td>安卓、苹果两个开关；苹果固定关闭、不能开启，所以安卓关掉时不能保存</td><td>安卓开启、苹果关闭</td><td>苹果会员看不到这个任务</td></tr>
         <tr><td>安卓</td><td>APK包地址;上传APK(选择马甲包 / 上传,仅支持 apk 文件,100MB 以内);「上传新的马甲包后,请先保存配置,再进行使用」</td><td>空</td><td>安装弹窗里安卓的下载地址</td></tr>
-        <tr><td>苹果<span class="vt" title="v1.1 补充，见总览「版本记录」第 12 条">v1.1 补充</span></td><td>地址类型 普通地址 / OneLink地址;苹果地址(苹果开启时必填,为空保存提示「苹果地址不能为空」)</td><td>普通地址</td><td>安装弹窗里苹果的下载地址</td></tr>
-        <tr><td>弹窗</td><td>开关;弹窗时间点 用户充值 / 用户提现 / 访问主页;主域名范围(站点域名);玩家范围(推广渠道);弹窗间隔 0小时(强制弹窗,无法关闭)/ 1 / 2 / 3 小时;开启弹窗时,弹窗时间点、弹窗间隔必选;主域名范围、玩家范围不选＝不限制</td><td>关闭</td><td>非 APP 会员在所选时间点弹出下载安装弹窗;开启时优先于安装引导的弹窗;间隔 1 / 2 / 3 小时时弹窗右上角有关闭按钮,关闭后等满所选间隔,会员下一次碰到所选时间点才再弹<span class="vt" title="v1.1 改动，见总览「版本记录」">v1.1</span></td></tr>
+        <tr><td>苹果<span class="vt" title="v1.1 补充，见总览「版本记录」第 14 条">v1.1 补充</span></td><td>开关、地址类型、苹果地址都置灰，不能操作</td><td>关闭</td><td>本期不启用</td></tr>
+        <tr><td>弹窗<span class="vt" title="v1.1 补充，见总览「版本记录」第 14 条">v1.1 补充</span></td><td>开关；弹窗时间点 用户充值 / 用户提现 / 访问主页；主域名范围；玩家范围（推广渠道）；弹窗间隔 0小时（强制弹窗，无法关闭）/ 1 / 2 / 3 小时；开启弹窗时，弹窗时间点、弹窗间隔必选；主域名范围、玩家范围不选＝不限制</td><td>关闭</td><td>没完成安装APP 任务的会员，在 H5 碰到所选时间点就弹安装弹窗，优先于安装引导的弹窗；下载并登录 APP 完成任务后，H5 不再弹，奖励领没领都一样；间隔 1 / 2 / 3 小时时弹窗右上角有关闭按钮，关闭后等满所选间隔，会员下一次碰到所选时间点才再弹</td></tr>
       </tbody></table></div>
       <div class="dh-callout warn">安装APP、安装PWA 任务开启,同时推广渠道管理 → 安装引导的「安装pwa/App赠送」也开启时,两处会分别发奖。编辑这两个任务时弹窗里有红字提示。</div>
     </div>
     <div class="req-block"><h3>完成条件</h3>
       <div class="tbl-wrap"><table class="dh-table-simple"><thead><tr><th>任务</th><th>完成条件</th><th>前台「Ir para」跳到<span class="vt" title="v1.1 补充，见总览「版本记录」第 13 条">v1.1 补充</span></th></tr></thead><tbody>
         <tr><td>注册账号</td><td>注册成功</td><td>不跳转，注册成功即完成</td></tr>
-        <tr><td>安装APP</td><td>下载 APP 并以 APK、苹果APP 或 APK上架包登录</td><td>安装弹窗（见「安装弹窗」）</td></tr>
+        <tr><td>安装APP<span class="vt" title="v1.1 补充，见总览「版本记录」第 14 条">v1.1 补充</span></td><td>下载 APP 并以 APK、苹果APP 或 APK上架包登录，登录过其中任意一种就算完成；每个会员只能完成一次、领一次奖励，换手机或换系统再装也不再发</td><td>安装弹窗（见「安装弹窗」）</td></tr>
         <tr><td>安装PWA</td><td>保存到桌面安装成功并以 PWA 登录</td><td>现网安装引导的 PWA 安装流程：安卓打开现网下载页安装，苹果用 Safari 打开现网下载页保存到桌面；浏览器不支持时弹现网的换浏览器提示</td></tr>
         <tr><td>绑定手机</td><td>手机号注册成功,或在提现账号管理里绑定手机号</td><td>提现账号管理页「Gestão de conta de saque」，填手机号保存；提现密码的处理同绑定CPF</td></tr>
         <tr><td>绑定邮箱</td><td>注册时填了邮箱,或在提现账号管理里绑定邮箱</td><td>提现账号管理页「Gestão de conta de saque」，填邮箱保存（邮箱在现网是选填）；提现密码的处理同绑定CPF</td></tr>
@@ -917,14 +919,14 @@ table.dt td.rmk{max-width:380px;overflow:hidden;text-overflow:ellipsis;white-spa
         <tr><td>门槛金额（第一列）</td><td>表头随奖励配置显示 充值金额 / 盈亏金额 / 投注金额；两位小数，盈亏可填负数；无限制时显示「--」不用填；从上到下要从低到高，否则提示「充值金额需要从低到高」（盈亏、投注同理）；不能重复，否则提示「充值金额不能重复」</td><td>会员在「选择时间」内的充值 / 盈亏 / 有效投注达到这个金额，才能拿这一档奖励</td><td>与现网同步：活动列表(新)「会员答谢」（无限制显示「--」同现网）</td></tr>
         <tr><td>最小奖励金额 / 最大奖励金额</td><td>大于 0，两位小数；最小不能大于最大，可以相等，否则提示「最小奖励金额不能大于最大奖励金额」</td><td>领取时在最小 ~ 最大之间随机；相等时就是固定金额</td><td>与现网同步：活动列表(新)「会员答谢」（最小不能大于最大同现网）</td></tr>
         <tr><td>期望奖金</td><td>两位小数，须在最小 ~ 最大之间；低于最小提示「期望金额不能低于奖励金额最小值」，高于最大提示「期望金额不能大于奖励金额最大值」</td><td>多次领取的平均金额接近期望奖金；列表「奖励金额」列和前台卡片显示的是「显示金额」区间，不显示期望奖金</td><td>本期新增</td></tr>
-        <tr><td>任务类型</td><td>分组标题，旁边 ⓘ「任务类型分为安卓和IOS两种，开启表示开放，关闭表示不开放，保存时至少需要开启一个」；安卓、苹果都关时保存提示「任务类型至少需要开启一个」</td><td>关掉的一端不发这个任务</td><td>本期新增</td></tr>
+        <tr><td>任务类型<span class="vt" title="v1.1 补充，见总览「版本记录」第 14 条">v1.1 补充</span></td><td>分组标题，旁边 ⓘ「任务类型分为安卓和IOS两种，开启表示开放，关闭表示不开放，保存时至少需要开启一个」；安卓、苹果都关时保存提示「任务类型至少需要开启一个」</td><td>关掉的一端看不到这个任务，也不弹安装弹窗；苹果固定关闭，所以安卓关掉时不能保存</td><td>本期新增</td></tr>
         <tr><td>安卓</td><td>开关，默认开启</td><td>开启：安卓会员可以做这个任务，安装弹窗里给安卓下载地址；关闭：安卓会员不发这个任务</td><td>本期新增</td></tr>
         <tr><td>APK包地址</td><td>输入框（占位「请输入APK包地址」）；安卓开启时必填，为空保存提示「APK包地址不能为空」；可手填，也可用下面「上传APK」带入</td><td>安装弹窗里安卓的下载地址</td><td>本期新增</td></tr>
         <tr><td>上传APK</td><td>红字「上传新的马甲包后，请先保存配置，再进行使用」；「选择马甲包」：弹出「选择马甲包」弹窗，下拉框「马甲包：」列出已打包完成的马甲包（显示名称），默认第一个，点「确定」把该马甲包的下载地址填入 APK包地址；「上传」：选本地 apk 文件（100MB 以内），上传成功提示「上传成功」并把文件地址填入 APK包地址；灰字「仅支持apk文件(100MB)」</td><td>给 APK包地址 带入地址，不用手填</td><td>本期新增</td></tr>
-        <tr><td>苹果</td><td>开关，默认关闭</td><td>开启：苹果会员可以做这个任务，安装弹窗里给苹果下载地址；关闭：苹果会员不发这个任务</td><td>本期新增</td></tr>
-        <tr><td>地址类型</td><td>普通地址 / OneLink地址，默认普通地址</td><td>说明下面「苹果地址」是哪种地址：普通地址为直接下载地址，OneLink地址为跳转链接</td><td>本期新增</td></tr>
-        <tr><td>苹果地址</td><td>输入框（占位「请输入苹果地址」）；苹果开启时必填，为空保存提示「苹果地址不能为空」</td><td>安装弹窗里苹果的下载地址</td><td>本期新增</td></tr>
-        <tr><td>弹窗</td><td>分组「安装弹窗」下的开关，默认关闭；开启后显示弹窗时间点、主域名范围、玩家范围、弹窗间隔，下方灰字「开启后该弹窗优先于安装引导弹窗」</td><td>开启后，非 APP 会员在所选时间点弹出安装弹窗，优先于安装引导的弹窗</td><td>本期新增</td></tr>
+        <tr><td>苹果<span class="vt" title="v1.1 补充，见总览「版本记录」第 14 条">v1.1 补充</span></td><td>开关，固定关闭、置灰，不能点开</td><td>苹果会员看不到这个任务，也不弹安装弹窗</td><td>本期新增</td></tr>
+        <tr><td>地址类型<span class="vt" title="v1.1 补充，见总览「版本记录」第 14 条">v1.1 补充</span></td><td>普通地址 / OneLink地址，固定为普通地址、置灰，不能选</td><td>苹果本期不启用，不生效</td><td>本期新增</td></tr>
+        <tr><td>苹果地址<span class="vt" title="v1.1 补充，见总览「版本记录」第 14 条">v1.1 补充</span></td><td>输入框，固定为空、置灰，不能填</td><td>苹果本期不启用，不生效</td><td>本期新增</td></tr>
+        <tr><td>弹窗<span class="vt" title="v1.1 补充，见总览「版本记录」第 14 条">v1.1 补充</span></td><td>分组「安装弹窗」下的开关，默认关闭；开启后显示弹窗时间点、主域名范围、玩家范围、弹窗间隔，下方灰字「开启后该弹窗优先于安装引导弹窗」</td><td>开启后，没完成安装APP 任务的会员，在 H5 碰到所选时间点就弹安装弹窗，优先于安装引导的弹窗；下载并登录 APP 完成任务后，H5 不再弹，奖励领没领都一样</td><td>本期新增</td></tr>
         <tr><td>弹窗时间点</td><td>用户充值 / 用户提现 / 访问主页，单选，没有默认，开启弹窗时必须选，不选保存时提示「请选择弹窗时间点」</td><td>会员做了所选操作时弹出</td><td>本期新增</td></tr>
         <tr><td>主域名范围</td><td>多选下拉，选项为站点各主域名，占位「请选择」</td><td>不选＝不限制，从任意主域名访问的会员都弹；选了只对从所选主域名访问的会员弹</td><td>本期新增</td></tr>
         <tr><td>玩家范围</td><td>多选下拉，选项为各推广渠道，占位「请选择」</td><td>不选＝不限制，所有推广渠道的会员都弹；选了只对所选推广渠道的会员弹</td><td>本期新增</td></tr>
@@ -1289,7 +1291,7 @@ table.dt td.rmk{max-width:380px;overflow:hidden;text-overflow:ellipsis;white-spa
         <tr><td>Detalhes do nível de atividade</td><td>页签 Adquirido / Usado / Expirada;时间 Hoje / Ontem / Últimos 7 Dias / Últimos 30 Dias(默认 Hoje);右侧「Total de Pontos de Atividade」;记录卡片:来源、Atividade +N、Válido até;没有记录显示「Sem Mais」;底部「Confirmar」</td></tr>
         <tr><td>Detalhes(投注、盈亏类)</td><td>「Plataformas de apostas válidas」+ 限定平台(全部时「Todas as plataformas」)</td></tr>
         <tr><td>Detalhes(邀请好友)</td><td>「Afiliados diretos de hoje」「Condições válidas」(Concluir cadastro/login 或 Concluir primeiro depósito)、「N pessoas (N usuários válidos)」;列表 会员ID、Tempo de login、Tempo da primeira recarga</td></tr>
-        <tr><td>安装弹窗(安装APP)<span class="vt" title="v1.1 补充，见总览「版本记录」第 13 条">v1.1 补充</span></td><td>样式、文案、多语言直接用现网「安装引导」的弹窗，不新做；弹窗时间点、间隔、下载地址、奖励金额取安装APP 任务的配置。两种打开方式：到了后台所选弹窗时间点自动弹出；会员点安装APP 任务卡片的「Ir para」打开（后台弹窗开关关闭时也能打开）。任务类型里关掉的一端不弹。各部分见下方「任务页弹窗」。</td></tr>
+        <tr><td>安装弹窗(安装APP)<span class="vt" title="v1.1 补充，见总览「版本记录」第 13 条">v1.1 补充</span></td><td>样式、文案、多语言直接用现网「安装引导」的弹窗，不新做；弹窗时间点、间隔、下载地址、奖励金额取安装APP 任务的配置。两种打开方式：到了后台所选弹窗时间点自动弹出；会员点安装APP 任务卡片的「Ir para」打开（后台弹窗开关关闭时也能打开）。只对安卓会员弹；会员完成安装APP 任务后，在 H5 不再自动弹。各部分见下方「任务页弹窗」。</td></tr>
       </tbody></table></div>
     </div>
     <div class="req-block"><h3>规则说明文案模板<span class="vt" title="v1.1 补充，见总览「版本记录」第 10、11 条">v1.1 补充</span></h3>
@@ -1432,7 +1434,7 @@ table.dt td.rmk{max-width:380px;overflow:hidden;text-overflow:ellipsis;white-spa
         <tr><td>安装弹窗：×</td><td>右上角关闭按钮；按弹窗时间点弹出时，弹窗间隔 0小时不显示、1 / 2 / 3 小时显示；从任务卡片「Ir para」打开时一直显示</td><td>关闭弹窗</td><td>沿用现网，从任务卡片打开为本期新增</td></tr>
         <tr><td>安装弹窗：Depósito confirmado!</td><td>弹窗时间点为用户充值时显示，下方「O valor de R$ N já está disponível na sua conta.」，N 为会员当前余额</td><td>告诉会员充值已到账</td><td>沿用现网</td></tr>
         <tr><td>安装弹窗：Descobrir uma nova versão</td><td>标题 + 说明「Baixe o aplicativo para uma experiência mais fluida e segura. Instale agora e ganhe um bônus de {金额}! Com o app, você pode receber nossas novidades e promoções mais rápido!」</td><td>{金额} 取安装APP 任务的奖励：固定金额「R$ 奖励金额」，随机金额「R$ 最小 ~ R$ 最大」（取后台「显示金额」）</td><td>文案沿用现网，金额改取安装APP 任务</td></tr>
-        <tr><td>安装弹窗：Instalar</td><td>绿色按钮；安卓点了按钮上显示下载进度（%），再下载 APK包地址的安装包；苹果点了打开苹果地址</td><td>下载安装 APP</td><td>样式和安卓下载沿用现网，下载地址改取安装APP 任务</td></tr>
+        <tr><td>安装弹窗：Instalar<span class="vt" title="v1.1 补充，见总览「版本记录」第 14 条">v1.1 补充</span></td><td>绿色按钮；点了按钮上显示下载进度（%），再下载 APK包地址的安装包</td><td>下载安装 APP</td><td>样式和下载沿用现网，下载地址改取安装APP 任务</td></tr>
         <tr><td>安装弹窗：客服图标</td><td>「Instalar」右侧</td><td>点了打开现网消息中心</td><td>沿用现网</td></tr>
         <tr><td>安装弹窗：Instalação de um aplicativo Android</td><td>4 步安装步骤，只在安卓显示</td><td>教会员怎么装 APK</td><td>沿用现网</td></tr>
         <tr><td>安装弹窗：Aviso Amigável</td><td>底部提示，只在安卓显示</td><td>说明安装包安全</td><td>沿用现网</td></tr>
@@ -1514,7 +1516,7 @@ table.dt td.rmk{max-width:380px;overflow:hidden;text-overflow:ellipsis;white-spa
     <div class="req-block"><h3>功能点清单</h3><div class="dh-prose"><ol>
       <li>F1【P0】菜单与权限:福利中心「VIP管理」后新增「任务中心」,四个页签,权限点按「账变、统计与权限」。</li>
       <li>F2【P0】新人任务:9 个固定任务的开关、编辑;新人福利设置;绑定CPF 只巴西站点显示。</li>
-      <li>F3【P0】安装APP 任务:随机金额阶梯、安卓 APK / 苹果地址、安装弹窗(优先于安装引导弹窗)。</li>
+      <li>F3【P0】安装APP 任务:随机金额阶梯、安卓 APK(苹果不启用)、安装弹窗(优先于安装引导弹窗)。</li>
       <li>F4【P0】每日任务:9 种条件、多档阶梯、固定 / 随机金额、活跃度、限定平台与排除游戏、邀请好友有效人数;总开关;批量删除 / 开启 / 关闭;每日任务设置;00:00 重置。</li>
       <li>F5【P0】活跃度宝箱:最多 10 个;总开关;重置方式、重复循环、稽核;前台从低往高开。</li>
       <li>F6【P0】活跃度记录:筛选、统计、明细、导出、新增活跃度(手动 / 批量)。</li>
@@ -1544,7 +1546,7 @@ table.dt td.rmk{max-width:380px;overflow:hidden;text-overflow:ellipsis;white-spa
         <tr><td>A3</td><td>开启「注册账号」(奖金 0.20、活跃度 5 / 3 天),新会员注册后进「Tarefa」</td><td>Novato 下有「Registrar Conta」卡片;领取时间为次日时显示「Reivindicar no Dia Seguinte」,第二天变「Receber」;领取后到账 0.20,活跃度 +5,卡片消失,账变「任务 / 新人任务奖励」</td></tr>
         <tr><td>A4</td><td>新人福利设置 任务时长 限时 7 天;会员注册第 8 天进任务页</td><td>没领的新人任务不再显示</td></tr>
         <tr><td>A5</td><td>安装APP 随机金额,充值 / 当天,阶梯 10 → 0.5~1、100 → 1~5;会员当天充值 150 后用 APK 登录领取</td><td>到账金额在 1 ~ 5 之间;前台卡片显示「显示金额」区间</td></tr>
-        <tr><td>A6</td><td>安装APP 弹窗开启,时间点 访问主页、间隔 0小时;用 H5 访问主页</td><td>弹出安装弹窗且不能关闭;安装引导弹窗不弹</td></tr>
+        <tr><td>A6</td><td>安装APP 弹窗开启,时间点 访问主页、间隔 0小时;没完成安装APP 任务的安卓会员用 H5 访问主页</td><td>弹出安装弹窗且不能关闭;安装引导弹窗不弹</td></tr>
         <tr><td>A7</td><td>每日任务 累计充值 两档 100 → 1.00、500 → 5.00;会员当天充值 600(含一笔人工存入 100)</td><td>两张卡片都可领;「Resgatar」一次领完到账 6.00;每档只能领一次</td></tr>
         <tr><td>A8</td><td>A7 的会员当天只领了第一档,到 00:00 后</td><td>第二档作废;两张卡片恢复「Ir para」,进度从 0 开始</td></tr>
         <tr><td>A9</td><td>累计有效投注 任务排除某款游戏;会员只玩这款游戏</td><td>进度不增加</td></tr>
@@ -1575,9 +1577,11 @@ table.dt td.rmk{max-width:380px;overflow:hidden;text-overflow:ellipsis;white-spa
         <tr><td>A34<span class="vt" title="v1.1 补充，见总览「版本记录」第 10、11 条">v1.1 补充</span></td><td>新人福利设置 领取时间 次日领取、选择时间 10点;会员今天完成「注册账号」</td><td>今天卡片显示「Reivindicar no Dia Seguinte」置灰;次日 10:00 前仍置灰,10:00 后变为可领取</td></tr>
         <tr><td>A35<span class="vt" title="v1.1 补充，见总览「版本记录」第 10、11 条">v1.1 补充</span></td><td>新人福利设置 申领终端全不勾、参与层级全不勾分别保存;每日任务随机金额最小值、最大值都填 5 保存</td><td>分别提示「请选择申领终端」「请选择参与层级」,不能保存;最小值等于最大值可以保存</td></tr>
         <tr><td>A36<span class="vt" title="v1.1 补充，见总览「版本记录」第 10、11 条">v1.1 补充</span></td><td>修改「注册账号」排序为 5,其他新人任务排序为 0,保存;再把排序填 -1 或 1.5 保存</td><td>后台列表和前台新人任务卡片里「注册账号」排到最后(同为未领取时);填 -1 或 1.5 提示「排序请输入 0 或正整数」,不能保存</td></tr>
-        <tr><td>A37<span class="vt" title="v1.1 补充，见总览「版本记录」第 12 条">v1.1 补充</span></td><td>第一次打开「修改新人福利」安装APP；开启苹果、苹果地址留空保存；填上苹果地址再保存</td><td>苹果开关默认是关闭；地址留空提示「苹果地址不能为空」，不能保存；填上后保存成功</td></tr>
+        <tr><td>A37<span class="vt" title="v1.1 补充，见总览「版本记录」第 14 条">v1.1 补充</span></td><td>打开「修改新人福利」安装APP，点苹果开关、地址类型、苹果地址；再关掉安卓保存</td><td>苹果开关是关闭状态，三项都置灰、点不动；关掉安卓后提示「任务类型至少需要开启一个」，不能保存</td></tr>
         <tr><td>A38<span class="vt" title="v1.1 补充，见总览「版本记录」第 13 条">v1.1 补充</span></td><td>安装APP 奖励类型 随机金额、显示金额 0.50 ~ 88.00，弹窗开启、时间点 用户充值、间隔 1小时；安卓会员用 H5 充值到账后看弹窗，点「Instalar」；关闭弹窗后再点安装APP 任务卡片「Ir para」</td><td>弹出现网样式的安装弹窗，上方有「Depósito confirmado!」，奖励显示「R$ 0,50 ~ R$ 88,00」，右上角有 ×；点「Instalar」走进度后下载 APK包地址的安装包；从任务卡片能再次打开，右上角有 ×</td></tr>
         <tr><td>A39<span class="vt" title="v1.1 补充，见总览「版本记录」第 13 条">v1.1 补充</span></td><td>9 个新人任务都开启，会员都未完成，依次点卡片「Ir para」（注册账号除外）</td><td>逐个跳到 「任务跳转去向」写的页面</td></tr>
+        <tr><td>A40<span class="vt" title="v1.1 补充，见总览「版本记录」第 14 条">v1.1 补充</span></td><td>安装APP 弹窗开启，时间点 访问主页、间隔 0小时；安卓会员没装 APP 时用 H5 访问主页；装好并登录 APP 后，先不领奖励，再用 H5 访问主页</td><td>没装时弹安装弹窗；登录过 APP 后，H5 访问主页不再弹</td></tr>
+        <tr><td>A41<span class="vt" title="v1.1 补充，见总览「版本记录」第 14 条">v1.1 补充</span></td><td>同一会员用 APK 登录并领取安装APP 奖励后，再换一台手机、或用 APK上架包登录</td><td>不再出现安装APP 任务，不能再领；优惠统计里这个会员只有一笔安装APP 奖励</td></tr>
       </tbody></table></div>
     </div>
     <div class="req-block"><h3>需求完整性自查</h3>
@@ -1595,7 +1599,7 @@ table.dt td.rmk{max-width:380px;overflow:hidden;text-overflow:ellipsis;white-spa
       <li><strong>宝箱顺序</strong>:前台按所需活跃度从小到大,只有下一个未开的宝箱可点;重复循环按设置判断。</li>
       <li><strong>活跃度到期</strong>:每笔活跃度按自己的有效天数到期,扣减时记「过期」。</li>
       <li><strong>申领限制、终端、层级</strong>:用新人福利设置 / 每日任务设置里的公共配置,对该类所有任务生效;未勾选参与层级的会员看不到该类任务,不是显示后不能领。</li>
-      <li><strong>安装APP 弹窗</strong>:开启时优先于安装引导弹窗;0 小时间隔时不能关闭;1 / 2 / 3 小时可关闭,关闭后等满间隔、碰到所选时间点才再弹。</li>
+      <li><strong>安装APP 弹窗</strong><span class="vt" title="v1.1 补充，见总览「版本记录」第 14 条">v1.1 补充</span>:弹窗开启、会员没完成安装APP 任务才弹,完成后 H5 不再弹;开启时优先于安装引导弹窗;0 小时间隔时不能关闭;1 / 2 / 3 小时可关闭,关闭后等满间隔、碰到所选时间点才再弹。</li>
       <li><strong>账变与统计</strong>:三种奖金分别记账变类型「任务」下的账变名称;各报表按「账变、统计与权限」计入;优惠统计能按活动类型查到;前台「Histórico」、账户明细每笔一条。</li>
       <li><strong>随机金额</strong>:每次都在该档最小 ~ 最大之间;按期望金额控制的实现方式由开发定,验收参考同一档连续 100 次平均值与期望金额相差不超过 ±10%。</li>
       <li><strong>宝箱每周重置</strong>:每周一 00:00;所需活跃度相同的宝箱按宝箱ID 先后排。</li>
@@ -1812,7 +1816,7 @@ function nbEdit(t){
   h+='<div class="sec-bar">任务类型'+ii('任务类型分为安卓和IOS两种，开启表示开放，关闭表示不开放，保存时至少需要开启一个')+'</div>';
   h+=fi('安卓',sw(t.and!==false,'data-and'))+fi('APK包地址',inp(t.apkUrl==null?'https://dl.example-app.com/app-release.apk':t.apkUrl,'请输入APK包地址','data-apkurl'))+
    fi('上传APK','<div class="hint red" style="margin:0 0 6px">上传新的马甲包后，请先保存配置，再进行使用</div><span class="inl"><button type="button" class="btn" data-pkpick>选择马甲包</button><button type="button" class="btn" data-pkup>上传</button><span class="hint gray" data-pkhint>仅支持apk文件(100MB)</span></span>');
-  h+=fi('苹果',sw(!!t.ios,'data-ios'))+fi('地址类型',rdg('iosType',['普通地址','OneLink地址'],'普通地址'))+fi('苹果地址',inp(t.iosUrl||'','请输入苹果地址','data-iosurl'));
+  h+=fi('苹果',sw(false,'data-ios data-noauto disabled').replace('class="sw','class="sw dis'))+fi('地址类型','<span class="ios-dis">'+rdg('iosType',['普通地址','OneLink地址'],'普通地址')+'</span>')+fi('苹果地址',inp('','请输入苹果地址','data-iosurl disabled'));
   h+='<div class="sec-bar">安装弹窗</div>'+fi('弹窗',sw(!!t.pop,'data-pop'))+'<div data-popf style="'+(t.pop?'':'display:none')+'">'+
    fi('弹窗时间点',rdg('popAt',['用户充值','用户提现','访问主页'],t.popAt||''),true)+
    fi('主域名范围',msel(['www.example-site.com','m.example-site.com']))+
@@ -1833,7 +1837,6 @@ function nbEdit(t){
  $('[data-ok]',m).onclick=function(){
   if(apk&&!$('[data-and]',box).classList.contains('on')&&!$('[data-ios]',box).classList.contains('on')){toast('任务类型至少需要开启一个');return;}
   if(apk&&$('[data-and]',box)&&$('[data-and]',box).classList.contains('on')&&!$('[data-apkurl]',box).value.trim()){toast('APK包地址不能为空');return;}
-  if(apk&&$('[data-ios]',box).classList.contains('on')&&!$('[data-iosurl]',box).value.trim()){toast('苹果地址不能为空');return;}
   if(apk&&$('[data-pop]',box)&&$('[data-pop]',box).classList.contains('on')){if(!rv(box,'popAt')){toast('请选择弹窗时间点');return;}if(!rv(box,'popGap')){toast('请选择弹窗间隔');return;}}
   if(apk&&rv(box,'rtype')==='随机金额'){var mn=parseFloat($('[data-min]',box).value),mx=parseFloat($('[data-max]',box).value);if(!(mn<mx)){toast('显示金额最小值必须小于最大值');return;}
    var cfg=rv(box,'rcfg'),tn={'充值':'充值','盈亏':'盈亏','有效投注':'投注'}[cfg],prev=null,er='';
@@ -1845,7 +1848,7 @@ function nbEdit(t){
   var type=rv(box,'rtype');
   if(type==='固定金额'){var v=parseFloat($('[data-amt]',box).value);if(!(v>0)){toast('请输入奖励金额');return;}t.amt=v;}
   else{t.min=parseFloat($('[data-min]',box).value)||0;t.max=parseFloat($('[data-max]',box).value)||0;}
-  if(apk){t.and=$('[data-and]',box).classList.contains('on');t.apkUrl=$('[data-apkurl]',box).value.trim();t.pop=$('[data-pop]',box).classList.contains('on');t.popAt=rv(box,'popAt');t.popGap=rv(box,'popGap');S.u.popClosed=false;t.ios=$('[data-ios]',box).classList.contains('on');t.iosUrl=$('[data-iosurl]',box).value.trim();}
+  if(apk){t.and=$('[data-and]',box).classList.contains('on');t.apkUrl=$('[data-apkurl]',box).value.trim();t.pop=$('[data-pop]',box).classList.contains('on');t.popAt=rv(box,'popAt');t.popGap=rv(box,'popGap');S.u.popClosed=false;}
   t.sort=+so;t.type=type;t.on=$('[data-on]',box).classList.contains('on');t.actOn=$('[data-acton]',box).classList.contains('on');
   if(t.actOn){t.act=parseInt($('[data-act]',box).value)||0;t.days=parseInt($('[data-days]',box).value)||0;if(!t.act){toast('奖励活跃度不能为0或空');return;}if(!t.days){toast('活跃度有效天数不能为0或空');return;}}
   t.time=NOW;t.opr=OPR;closeM('mm1');rNb();toast('修改成功',true);renderH5();};
@@ -1983,7 +1986,7 @@ function rLg(){
 
 /* ================= 前台 ================= */
 var U=function(){return S.u;};
-function apkSide(t){return S.plat==='苹果'?!!t.ios:t.and!==false;}
+function apkSide(t){return S.plat!=='苹果'&&t.and!==false;}
 function nbList(){return S.nb.filter(function(t){return t.on&&!U().nbClaim[t.k]&&(t.k!=='apk'||apkSide(t));}).sort(function(a,b){return a.sort-b.sort||a.id-b.id;});}
 function nbState(t){var u=U();if(!u.nbDone[t.k])return 'go';if(S.nbSet.claim==='次日领取'&&u.nbDoneDay&&u.nbDoneDay[t.k]===u.day)return 'wait';return 'get';}
 function dlCards(){var out=[];if(!S.dlOn)return out;S.dl.filter(function(t){return t.on;}).forEach(function(t){t.tiers.forEach(function(x,i){var key=t.id+'_'+i,p=U().prog[t.c]||0;var reached=t.c==='InviteFriend'?(U().invValid>=x.t):(p>=x.t);out.push({t:t,x:x,key:key,st:U().dClaim[key]?'done':reached?'get':'go'});});});
@@ -2045,10 +2048,10 @@ function guideOpen(from){var t=S.nb.filter(function(x){return x.k==='apk';})[0],
  $('#phGuide').classList.add('open');simPopBtn();
  var xb=$('#phGuide .gd-x');if(xb)xb.onclick=function(){if(from!=='task')S.u.popClosed=true;guideClose();};
  $('#phGuide .gd-cs').onclick=function(){phToast('打开现网消息中心');};
- $('#phGuide .gd-ins').onclick=function(){if(ios){phToast('打开苹果地址');return;}var b=this,n=0;if(b.disabled)return;b.disabled=true;clearInterval(gdTm);gdTm=setInterval(function(){n+=10;$('i',b).style.width=n+'%';$('span',b).textContent=n+'%';if(n>=100){clearInterval(gdTm);b.disabled=false;$('i',b).style.width='0';$('span',b).textContent='⬇ Instalar';phToast('开始下载 APK包地址的安装包');}},100);};}
+ $('#phGuide .gd-ins').onclick=function(){var b=this,n=0;if(b.disabled)return;b.disabled=true;clearInterval(gdTm);gdTm=setInterval(function(){n+=10;$('i',b).style.width=n+'%';$('span',b).textContent=n+'%';if(n>=100){clearInterval(gdTm);b.disabled=false;$('i',b).style.width='0';$('span',b).textContent='⬇ Instalar';phToast('开始下载 APK包地址的安装包');}},100);};}
 function simPopBtn(){var b=$('#simPop');if(b)b.textContent=$('#phGuide').classList.contains('open')?'收起安装弹窗(仅原型)':'模拟到了弹窗时间点';}
 $('#simPop').onclick=function(){if($('#phGuide').classList.contains('open')){guideClose();return;}var t=S.nb.filter(function(x){return x.k==='apk';})[0];
- if(!S.tcOn||!t.on){phToast('安装APP 任务未开启，不弹');return;}if(!t.pop){phToast('后台「弹窗」未开启，不弹');return;}if(!apkSide(t)){phToast('任务类型「'+S.plat+'」已关闭，不弹');return;}if(S.u.popClosed){phToast('刚关闭过，'+t.popGap+'内不再弹');return;}guideOpen('auto');};
+ if(!S.tcOn||!t.on){phToast('安装APP 任务未开启，不弹');return;}if(!t.pop){phToast('后台「弹窗」未开启，不弹');return;}if(!apkSide(t)){phToast('任务类型「'+S.plat+'」已关闭，不弹');return;}if(U().nbDone.apk){phToast('会员已完成安装APP 任务，不再弹');return;}if(S.u.popClosed){phToast('刚关闭过，'+t.popGap+'内不再弹');return;}guideOpen('auto');};
 $('#simPlat').onchange=function(){S.plat=this.value;guideClose();renderH5();};
 $('#phTabs').addEventListener('click',function(e){var t=e.target.closest('[data-ht]');if(!t||e.target.closest('[data-ct]'))return;S.h5tab=t.getAttribute('data-ht');renderH5();});
 $('#phBody').addEventListener('click',function(e){var x;
@@ -2080,7 +2083,7 @@ function renderSim(){var u=U();setTimeout(function(){if(!S.tcOn){$$('#simBox inp
  $('#simBox').innerHTML='<div style="font-weight:600;margin-top:4px">新人任务已完成</div>'+S.nb.map(function(t){return '<label><input type="checkbox" data-sd="'+t.k+'"'+(u.nbDone[t.k]?' checked':'')+'>'+t.name+(u.nbClaim[t.k]?'(已领取)':'')+'</label>';}).join('')+
  '<div style="font-weight:600;margin-top:10px">今日进度</div>'+CONDS.filter(function(c){return S.dl.some(function(t){return t.c===c.k;});}).map(function(c){return '<label>'+c.zh+(c.g==='inv'?'(人)':'(R$)')+' <input type="number" min="0" style="width:90px" data-sp="'+c.k+'" value="'+(u.prog[c.k]||0)+'"></label>';}).join('')+
  '<label>邀请好友中有效人数 <input type="number" min="0" style="width:90px" id="simInv" value="'+u.invValid+'"></label><div style="margin-top:6px">总活跃度:<b>'+u.act+'</b></div>';
- $$('[data-sd]').forEach(function(i){i.onchange=function(){u.nbDone[i.getAttribute('data-sd')]=i.checked;u.nbDoneDay=u.nbDoneDay||{};u.nbDoneDay[i.getAttribute('data-sd')]=u.day;renderH5();};});
+ $$('[data-sd]').forEach(function(i){i.onchange=function(){u.nbDone[i.getAttribute('data-sd')]=i.checked;if(i.getAttribute('data-sd')==='apk')guideClose();u.nbDoneDay=u.nbDoneDay||{};u.nbDoneDay[i.getAttribute('data-sd')]=u.day;renderH5();};});
  $$('[data-sp]').forEach(function(i){i.onchange=function(){u.prog[i.getAttribute('data-sp')]=+i.value||0;renderH5();};});
  $('#simInv').onchange=function(){u.invValid=+this.value||0;renderH5();};}
 $('#simNext').onclick=function(){var u=U();u.day++;u.popClosed=false;u.prog={};u.invValid=0;u.dClaim={};if(S.chSet.reset==='每日')u.opened=[];renderH5();phToast('已到次日 00:00:每日任务重置');};
