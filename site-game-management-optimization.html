@@ -578,7 +578,7 @@ textarea.bk-input{height:72px;width:100%;resize:none;padding:6px 11px;}
       </div>
     </div>
     <div class="proto-tip zk-only" style="display:block;">游戏配置总控照现网，本期新增：「游戏状态」筛选；原厂 / MY 切换（名称后的前台显示标签、操作列切换、前台显示筛选、工具栏批量切换、还原显示版本），切换先加入待确定，点上方「确定」统一生效，所有站点生效、会覆盖站点自己改过的。游戏图片为占位。</div>
-    <div class="proto-tip mch-only" style="display:block;">商户游戏管理照现网，本期新增原厂 / MY 切换：名称后的前台显示标签、操作列切换、前台显示筛选、工具栏批量切换、还原显示版本；切换先加入待确定，点上方「确定」后只影响本站点。</div>
+    <div class="proto-tip mch-only" style="display:block;">商户游戏管理照现网，本期新增原厂 / MY 切换：名称后的前台显示标签、操作列切换、前台显示筛选、工具栏批量切换、还原显示版本；切换先加入待确定，点上方「确定」后只影响本站点。<b>v14.1</b> 工具栏去掉「对齐平台排序」按钮。</div>
   </div>
 
   <!-- ===== 热门游戏排序 ===== -->
@@ -598,7 +598,7 @@ textarea.bk-input{height:72px;width:100%;resize:none;padding:6px 11px;}
           <div class="bk-toolbar">
             <span class="left">
               <span class="mch-only" style="align-items:center;gap:8px;"><button class="bk-btn primary" id="hMBatchPin" type="button">批量置顶</button><button class="bk-btn" id="hMBatchUnpin" type="button">批量取消置顶</button><span class="muted">已选 <b id="hMSel">0</b> 项</span></span>
-              <span class="hint" id="hPinHint"></span><button class="bk-btn mch-only" data-sync="1" type="button" style="margin-left:8px;">对齐平台排序</button><span style="display:inline-flex;align-items:center;margin-left:8px;"><button class="bk-btn" data-foldall="h" type="button">全部展开</button><span class="mk" data-tip="gfold" tabindex="0">本期新增</span></span>
+              <span class="hint" id="hPinHint"></span><span class="mch-only" style="display:inline-flex;align-items:center;margin-left:8px;"><button class="bk-btn" data-sync="1" type="button">对齐平台排序</button><span class="tag-new" data-tip="v14hot" tabindex="0">v14.1 修改</span></span><span style="display:inline-flex;align-items:center;margin-left:8px;"><button class="bk-btn" data-foldall="h" type="button">全部展开</button><span class="mk" data-tip="gfold" tabindex="0">本期新增</span></span>
             </span>
           </div>
           <div class="sel-hint hide" id="hSelHint" role="status"></div>
@@ -608,7 +608,7 @@ textarea.bk-input{height:72px;width:100%;resize:none;padding:6px 11px;}
       </div>
     </div>
     <div class="proto-tip zk-only" style="display:block;">总控没有这个菜单。</div>
-    <div class="proto-tip mch-only" style="display:block;">商户热门游戏排序照上期上线版本（已关闭的游戏显示「已关闭」）。本期多一点：对应游戏名称后新增「前台显示 / 前台隐藏」标签。</div>
+    <div class="proto-tip mch-only" style="display:block;">商户热门游戏排序照上期上线版本（已关闭的游戏显示「已关闭」）。本期多两点：对应游戏名称后新增「前台显示 / 前台隐藏」标签；<b>v14.1</b> 工具栏「对齐平台排序」照现网只同步平台热门值，不替换场馆置顶、场馆内置顶（总控置顶由厂商管理「对齐场馆排序」下发）。</div>
   </div>
 
   <!-- ===== 前台效果 ===== -->
@@ -982,9 +982,9 @@ textarea.bk-input{height:72px;width:100%;resize:none;padding:6px 11px;}
       <div class="tbl-wrap"><table class="dh-table-simple"><thead><tr><th>页面</th><th>本期</th></tr></thead><tbody>
         <tr><td><b>厂商管理、场馆游戏排序弹窗</b></td><td>点「对齐场馆排序」后，本站点的场馆置顶、场馆内置顶整个换成总控的，原来的不保留，之后可照常调整<span class="tag-new" data-tip="mtpl" tabindex="0">本期修改</span>；「排序(热门游戏数量)」PG电子 / TaDa 电子 按合并场馆算<span class="tag-new" data-tip="mhcnt" tabindex="0">本期修改</span>；工具栏新增「原厂 / MY 切换」「还原显示版本」<span class="tag-new" data-tip="vsw" tabindex="0">本期新增</span>（只影响本站点）；场馆游戏排序弹窗游戏对名称后新增「前台显示 / 前台隐藏」标签；其余照现网</td></tr>
         <tr><td><b>厂商管理 MyPG电子 / MyTaDa电子 行</b><span class="tag-new" data-tip="vmy" tabindex="0">本期修改</span></td><td>照现网保留，作为子行缩进显示在 PG电子 / TaDa 电子 下面（名称前「└」），默认收起，点 PG电子 / TaDa 电子 名称前「▸」展开；H5展示顺序、置顶留空，排序(热门游戏数量)显示「并入 PG电子」，没有场馆游戏排序；编辑、维护 / 开启 / 关闭照现网，只影响本站点；PG电子 / TaDa 电子 行的「排序(热门游戏数量)」按合并场馆算</td></tr>
-        <tr><td><b>热门游戏排序</b></td><td>游戏对名称后新增「前台显示 / 前台隐藏」标签<span class="tag-new" data-tip="hshow" tabindex="0">本期新增</span>；其余照现网（已关闭的游戏仍显示「已关闭」）</td></tr>
-        <tr><td><b>游戏管理</b></td><td>新增游戏名称后「前台显示 / 前台隐藏」标签、操作列「改为原厂 / 改为 MY」，前台显示筛选，工具栏批量切换，工具栏「还原显示版本」<span class="tag-new" data-tip="gsw" tabindex="0">本期新增</span>；切换先加入待确定，页面上方「确定」后只影响本站点；其余照现网</td></tr>
-        <tr><td><b>热门游戏排序「对齐平台排序」</b></td><td>沿用现网：只同步平台热门值，不改本站点的场馆置顶、场馆内置顶、热门置顶与原厂 / MY 显示版本；确认框照现网「确认对齐平台排序？将从总控同步最新热门游戏排序并重置本站自动排序项，置顶项保持不变。」，确定后提示「操作成功」</td></tr>
+        <tr><td><b>热门游戏排序</b></td><td>游戏对名称后新增「前台显示 / 前台隐藏」标签<span class="tag-new" data-tip="hshow" tabindex="0">本期新增</span>；工具栏「对齐平台排序」照现网只同步平台热门值，不替换置顶<span class="tag-new" data-tip="v14hot" tabindex="0">v14.1 修改</span>；其余照现网（已关闭的游戏仍显示「已关闭」）</td></tr>
+        <tr><td><b>游戏管理</b></td><td>新增游戏名称后「前台显示 / 前台隐藏」标签、操作列「改为原厂 / 改为 MY」，前台显示筛选，工具栏批量切换，工具栏「还原显示版本」<span class="tag-new" data-tip="gsw" tabindex="0">本期新增</span>；工具栏去掉「对齐平台排序」<span class="tag-new" data-tip="v14game" tabindex="0">v14.1 删除</span>；切换先加入待确定，页面上方「确定」后只影响本站点；其余照现网</td></tr>
+        <tr><td><b>热门游戏排序「对齐平台排序」</b><span class="tag-new" data-tip="v14hot" tabindex="0">v14.1 修改</span></td><td>沿用现网：只同步平台热门值，不改本站点的场馆置顶、场馆内置顶、热门置顶与原厂 / MY 显示版本；确认框照现网「确认对齐平台排序？将从总控同步最新热门游戏排序并重置本站自动排序项，置顶项保持不变。」，确定后提示「操作成功」</td></tr>
         <tr><td><b>厂商管理「对齐平台排序」</b><span class="tag-new" data-tip="v14sync" tabindex="0">v14.1 修改</span></td><td>改名「对齐场馆排序」，改为一次下发总控置顶，不再同步平台热门值。点后弹确认框（标题「提示」）显示统计结果「确认对齐场馆排序？将同步最新场馆置顶、场馆内置顶：本站点现有场馆置顶 X 个、场馆内置顶 Y 个，将替换为最新的场馆置顶 A 个、场馆内置顶 B 个，原来的不保留；热门游戏排序、热门置顶、原厂 / MY 显示不变。」，X、Y、A、B 为实际个数；确定后本站点场馆置顶、场馆内置顶一次整个换成总控模板，提示「操作成功」；取消不变</td></tr>
         <tr><td><b>游戏管理「对齐平台排序」</b><span class="tag-new" data-tip="v14game" tabindex="0">v14.1 删除</span></td><td>去掉。游戏管理没有置顶，热门值由热门游戏排序的「对齐平台排序」同步</td></tr>
       </tbody></table></div></div>
@@ -1997,6 +1997,7 @@ var FICON={"tile:热门":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABg
  'gbb': ['批量修改有效注单', '原：每款游戏各占一行。\n现：批量配置里一个游戏对只占主行一行，改的是两款共用的值；下载配置模板时可选包含或不包含下拉游戏。'],
  'gfn': ['批量上传可改游戏名称', '原：批量上传只修改有效注单。\n现：模板里的游戏中文名、游戏英文名也可以改，上传后后台列表和前台都显示新名称；不填就显示原来的名称；游戏对共用一个名称。'],
  'v14sync': ['v14.1 修改：对齐场馆排序', '原：厂商管理「对齐平台排序」，只同步平台热门值，不改本站点置顶。\n现：改名「对齐场馆排序」，一次下发总控的场馆置顶、场馆内置顶：确认框显示本站点现有与总控的置顶个数，确定后整个换成总控的，原来的不保留；不同步热门值，热门置顶、原厂 / MY 显示不变。'],
+ 'v14hot': ['v14.1 修改：热门游戏排序对齐平台排序', '原：热门游戏排序「对齐平台排序」只同步平台热门值，不改置顶。\n现：不变，只同步平台热门值；不替换场馆置顶、场馆内置顶（总控置顶由厂商管理「对齐场馆排序」下发）。'],
  'v14game': ['v14.1 删除：游戏管理对齐按钮', '原：游戏管理工具栏有「对齐平台排序」，同步平台热门值。\n现：去掉；热门值由热门游戏排序的「对齐平台排序」同步。'],
  'v13sort': ['v13.0 修改：排序算法', '原：排序时用有效注单加上前1小时有效注单，前1小时有效注单不累加进有效注单。\n现：按有效注单统计周期，排序时用有效注单加上前N小时有效注单，同样不累加；游戏对用共用有效注单加上两款前N小时有效注单之和。'],
  'ghr': ['有效注单统计周期', '原：无。\n现：可设置 1–168 小时（默认 1），列表两列按这个小时数汇总；排序时用有效注单加上前N小时有效注单，不累加进有效注单。'],
