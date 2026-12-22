@@ -550,6 +550,26 @@ table.dt tbody tr:nth-child(even) td{background:#fafafa}
 .rec5 .a{display:flex;justify-content:space-between;font-weight:600;color:#fff}
 .rec5 .a b{color:#3ecf6e}.rec5 .a b.neg{color:#ff6b6b}
 .rec5 .t{color:#8B867C;font-size:11px;margin-top:2px}
+.ph-guide{position:absolute;inset:0;background:rgba(0,0,0,.4);z-index:22;display:none;align-items:flex-end}
+.ph-guide.open{display:flex}
+.gd{width:100%;max-height:92%;display:flex;flex-direction:column;border-radius:24px 24px 0 0;overflow:hidden;background:linear-gradient(100deg,#1F6FB2,#8A4B1C);font-size:12px;color:#8C8C8C}
+.gd-top{position:relative;height:104px;flex:none;padding:14px 16px;display:flex;align-items:flex-start;gap:8px;color:#F7F3E7}
+.gd-top b{line-height:30px}
+.gd-logo{width:30px;height:30px;border-radius:6px;background:#111;color:#FFA800;font-size:9px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.gd-pic{position:absolute;right:52px;bottom:26px;border:1px dashed rgba(255,255,255,.6);border-radius:6px;padding:10px 16px;font-size:11px}
+.gd-x{position:absolute;right:10px;top:10px;width:36px;height:36px;border:0;background:none;color:#fff;font-size:26px;line-height:1;cursor:pointer}
+.gd-bd{background:#fff;border-radius:16px 16px 0 0;margin-top:-14px;padding:16px 16px 14px;overflow-y:auto;position:relative}
+.gd-bd h4{margin:0 0 6px;font-size:18px;color:#212121}.gd-bd p{margin:0;line-height:1.45}.gd-bd em{font-style:normal;font-weight:600;color:#FFA800}
+.gd-dep{display:flex;gap:10px;align-items:center;padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid #eee}
+.gd-dep i{width:40px;height:40px;border-radius:50%;background:#19A13A;color:#fff;font-style:normal;font-size:22px;display:flex;align-items:center;justify-content:center;flex:none}
+.gd-dep b{font-size:18px;color:#212121}
+.gd-app{display:flex;align-items:center;gap:8px;color:#111;padding:12px 0;margin-bottom:12px;border-bottom:1px solid #eee}
+.gd-act{display:flex;gap:8px}.gd-act button{height:46px;border:0;border-radius:8px;cursor:pointer}
+.gd-ins{flex:1;background:#26C95A;color:#fff;font-size:15px;font-weight:700;position:relative;overflow:hidden}
+.gd-ins i{position:absolute;left:0;top:0;bottom:0;width:0;background:rgba(0,0,0,.18)}.gd-ins span{position:relative}
+.gd-cs{width:46px;background:#F3F3F4;font-size:18px}
+.gd-bd h5{margin:14px 0 6px;font-size:12px;color:#212121}.gd-bd ol{margin:0;padding-left:18px;line-height:1.7;color:#555}
+.gd-tip{margin-top:10px;background:#EDF4FF;border-radius:8px;padding:10px 12px;color:#1E3FA8;font-size:11px;line-height:1.5}.gd-tip b{display:block;font-size:12px}
 .ph-toast{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);background:rgba(0,0,0,.85);color:#fff;border-radius:8px;padding:10px 16px;font-size:13px;z-index:30;display:none;max-width:80%;text-align:center}
 .h5-flash{animation:h5flash 1.8s}
 @keyframes h5flash{0%,100%{box-shadow:none}20%,60%{box-shadow:0 0 0 3px #F7FB44}}
@@ -595,7 +615,7 @@ table.dt td.rmk{max-width:380px;overflow:hidden;text-overflow:ellipsis;white-spa
       <span>「任务中心」整个菜单为本期新增,页内不逐项标;角标悬停或点击查看「原 / 现」。</span>
     </div>
     <div class="legend">
-      <span>可操作:四个页签切换;新人任务开关、编辑(安装APP 有额外配置)、新人福利设置;每日任务总开关、勾选与批量操作、新增 / 编辑(换任务条件看字段变化、加减阶梯)、每日任务设置;宝箱总开关、新增 / 编辑 / 删除、宝箱设置;活跃度记录查询、新增活跃度;弹窗里稽核限定平台 / 指定平台可展开平台选游戏(可搜索),安装APP 可「选择马甲包」「上传」、奖励配置切「无限制」,排除游戏照现网勾选平台 / 游戏,新增活跃度可「上传文件」「下载模版」;前台未完成卡片「Ir para」按任务跳转;列表时间筛选、分页可操作;领取记录时间下拉可切换。保存后可点提示里的「去前台查看」。数据为演示数据。</span>
+      <span>可操作:四个页签切换;新人任务开关、编辑(安装APP 有额外配置)、新人福利设置;每日任务总开关、勾选与批量操作、新增 / 编辑(换任务条件看字段变化、加减阶梯)、每日任务设置;宝箱总开关、新增 / 编辑 / 删除、宝箱设置;活跃度记录查询、新增活跃度;弹窗里稽核限定平台 / 指定平台可展开平台选游戏(可搜索),安装APP 可「选择马甲包」「上传」、奖励配置切「无限制」,排除游戏照现网勾选平台 / 游戏,新增活跃度可「上传文件」「下载模版」;前台未完成卡片「Ir para」按任务跳转,安装APP 打开安装弹窗;后台开启安装APP 的弹窗并保存后,前台右侧点「模拟到了弹窗时间点」看自动弹出;列表时间筛选、分页可操作;领取记录时间下拉可切换。保存后可点提示里的「去前台查看」。数据为演示数据。</span>
     </div>
     <div class="proto-scroll">
     <div class="proto-window" id="pw">
@@ -633,6 +653,7 @@ table.dt td.rmk{max-width:380px;overflow:hidden;text-overflow:ellipsis;white-spa
         <div class="ph-body" id="phBody"></div>
         <div class="ph-nav"><span><i></i>Início</span><span class="on"><i></i>Promoção</span><span class="mid"><i></i>Convidar</span><span><i></i>Carteira</span><span><i></i>Perfil</span></div>
         <div class="ph-mask" id="phMask"><div class="ph-dlg"><h5 id="phDlgT"></h5><div class="bd5" id="phDlgB"></div><button class="ok5" type="button" id="phDlgOk">Confirmar</button></div></div>
+        <div class="ph-guide" id="phGuide"></div>
         <div class="ph-toast" id="phToast"></div>
       </div>
       <div class="h5-side">
@@ -640,7 +661,8 @@ table.dt td.rmk{max-width:380px;overflow:hidden;text-overflow:ellipsis;white-spa
           <h3>演示会员状态</h3>
           <div style="font-size:12.5px;color:var(--doc-ink-faint);margin-bottom:6px">勾选模拟会员已完成的事项,前台卡片按钮随之变化;后台改配置后这里的前台同步变化。</div>
           <div id="simBox"></div>
-          <div class="btns"><button type="button" id="simNext">模拟次日(每日任务 00:00 重置)</button><button type="button" id="simReset">恢复初始数据</button></div>
+          <label style="margin-top:8px">会员手机 <select id="simPlat"><option>安卓</option><option>苹果</option></select></label>
+          <div class="btns"><button type="button" id="simPop">模拟到了弹窗时间点</button><button type="button" id="simNext">模拟次日(每日任务 00:00 重置)</button><button type="button" id="simReset">恢复初始数据</button></div>
         </div>
         <div class="dh-callout" style="margin-top:14px">前台文案为葡语,与站点语言一致;配色用站点主题(深色底、黄色主色)。页面说明见需求文档「前台任务页」。</div>
         <div class="dh-callout" id="phNote" style="margin-top:10px;display:none"></div>
@@ -667,7 +689,7 @@ table.dt td.rmk{max-width:380px;overflow:hidden;text-overflow:ellipsis;white-spa
     <h2>总览</h2>
     <div class="req-block"><h3>版本记录</h3>
       <div class="tbl-wrap"><table class="dh-table-simple"><thead><tr><th style="width:70px">版本</th><th style="width:110px">日期</th><th>改动</th></tr></thead><tbody>
-        <tr><td>v1.1</td><td>2026-12-22</td><td>1. 账变:沿用现网账变类型「任务」,新增 3 个账变名称。<br>2. 报表:补全局报表(new)优惠分项 3 列,以及其他报表怎么计入(见「账变、统计与权限」)。<br>3. 前台「Histórico」:写明任务领取记录怎么显示(见「前台效果」)。<br>4. 前台账户明细:沿用现网类型「Missões」,新增 3 个名称;底部「Total de Descontos Recebidos」计入任务奖金。<br>5. 领取方式只留「手动领取」,奖励作废只留「过期自动作废」。<br>6. 验收补 A23 ~ A25。<br>7. 前台规则说明改为葡语原文(系统默认时),标题改为「Regras do evento」。<br>8. 新人任务列表补默认值:奖励金额 0.01,没改过的任务操作时间显示任务生成时间。<br>9. 测试提问后补充:稽核倍数为正整数、最小 1;每日任务目标值填正数(亏损类填 50 表示亏损 50);每日任务、宝箱奖励金额大于 0、两位小数;宝箱所需活跃度相同时按宝箱ID排;宝箱每周重置为每周一 00:00;安装APP 弹窗间隔 1 / 2 / 3 小时可关闭及再弹时间;每日任务「Ir para」跳转;首次提现不含后台人工提出;随机金额验收参考;设了稽核限定平台时前台规则第 3 条的写法;验收补 A26 ~ A30。<br>10. (2026-12-18 补充)规则说明:补中文、英文、葡语三种语言的模板和变量说明(见「前台任务页」→「规则说明文案模板」),选「自定义」时前台所有语言原样显示商户填写的内容;交互原型补「自定义」输入框和前台显示;验收补 A31、A32。<br>11. (2026-12-19 补充)配置项与字段说明:后台每个配置项、列表筛选 / 列 / 统计和前台任务页字段,逐项写明怎么填 / 显示什么、起什么作用、是否与现网同步(见各页签「配置项与字段说明」、前台任务页「字段说明」);按现网同步:领取时间改为「次日领取(可选 0点 ~ 23点)/ 实时领取(影响留存)」,奖励作废叫「过期作废」,申领终端、参与层级至少选 1 个,随机金额最小值不能大于最大值,奖励配置「盈亏」ⓘ 用现网文案,同登录IP参与人数加 ⓘ;安装APP 奖励配置「无限制」门槛金额显示「--」、只能配一档;原型补齐平台与游戏选择、选择马甲包 / 上传、排除游戏照现网勾选平台 / 游戏、Ir para 按任务跳转、列表时间筛选与分页、领取记录时间下拉等交互;修改新人福利加「排序」;验收补 A33 ~ A36。<br>12. （2026-12-22 补充）安装APP：「苹果」默认关闭，开启时苹果地址必填；弹窗时间点、弹窗间隔没有默认、开启弹窗时必选，主域名范围、玩家范围改为多选、不选＝不限制；同登录设备参与人数不带 ⓘ，输入框占位「0代表不限制」；申领终端、参与层级默认全选；验收补 A37。</td></tr>
+        <tr><td>v1.1</td><td>2026-12-22</td><td>1. 账变:沿用现网账变类型「任务」,新增 3 个账变名称。<br>2. 报表:补全局报表(new)优惠分项 3 列,以及其他报表怎么计入(见「账变、统计与权限」)。<br>3. 前台「Histórico」:写明任务领取记录怎么显示(见「前台效果」)。<br>4. 前台账户明细:沿用现网类型「Missões」,新增 3 个名称;底部「Total de Descontos Recebidos」计入任务奖金。<br>5. 领取方式只留「手动领取」,奖励作废只留「过期自动作废」。<br>6. 验收补 A23 ~ A25。<br>7. 前台规则说明改为葡语原文(系统默认时),标题改为「Regras do evento」。<br>8. 新人任务列表补默认值:奖励金额 0.01,没改过的任务操作时间显示任务生成时间。<br>9. 测试提问后补充:稽核倍数为正整数、最小 1;每日任务目标值填正数(亏损类填 50 表示亏损 50);每日任务、宝箱奖励金额大于 0、两位小数;宝箱所需活跃度相同时按宝箱ID排;宝箱每周重置为每周一 00:00;安装APP 弹窗间隔 1 / 2 / 3 小时可关闭及再弹时间;每日任务「Ir para」跳转;首次提现不含后台人工提出;随机金额验收参考;设了稽核限定平台时前台规则第 3 条的写法;验收补 A26 ~ A30。<br>10. (2026-12-18 补充)规则说明:补中文、英文、葡语三种语言的模板和变量说明(见「前台任务页」→「规则说明文案模板」),选「自定义」时前台所有语言原样显示商户填写的内容;交互原型补「自定义」输入框和前台显示;验收补 A31、A32。<br>11. (2026-12-19 补充)配置项与字段说明:后台每个配置项、列表筛选 / 列 / 统计和前台任务页字段,逐项写明怎么填 / 显示什么、起什么作用、是否与现网同步(见各页签「配置项与字段说明」、前台任务页「字段说明」);按现网同步:领取时间改为「次日领取(可选 0点 ~ 23点)/ 实时领取(影响留存)」,奖励作废叫「过期作废」,申领终端、参与层级至少选 1 个,随机金额最小值不能大于最大值,奖励配置「盈亏」ⓘ 用现网文案,同登录IP参与人数加 ⓘ;安装APP 奖励配置「无限制」门槛金额显示「--」、只能配一档;原型补齐平台与游戏选择、选择马甲包 / 上传、排除游戏照现网勾选平台 / 游戏、Ir para 按任务跳转、列表时间筛选与分页、领取记录时间下拉等交互;修改新人福利加「排序」;验收补 A33 ~ A36。<br>12. （2026-12-22 补充）安装APP：「苹果」默认关闭，开启时苹果地址必填；弹窗时间点、弹窗间隔没有默认、开启弹窗时必选，主域名范围、玩家范围改为多选、不选＝不限制；同登录设备参与人数不带 ⓘ，输入框占位「0代表不限制」；申领终端、参与层级默认全选；验收补 A37。<br>13. （2026-12-22 补充）前台安装弹窗直接用现网「安装引导」的弹窗，补各部分说明；补「任务跳转去向」，写明每个任务点「Ir para」跳到哪个现网页面，邀请好友改为跳现网邀请好友页；验收补 A38、A39，A26 同步。</td></tr>
         <tr><td>v1.0</td><td>2026-12-16</td><td>首版</td></tr>
       </tbody></table></div>
       <div class="dh-callout">页面中带 <span class="vt" title="v1.1 改动，见总览「版本记录」">v1.1</span> 小标的地方是 v1.1 改动(交互原型的后台弹窗、前台「Histórico」也标了)。带 <span class="vt" title="v1.1 补充，见总览「版本记录」第 10、11 条">v1.1 补充</span> 小标的是 2026-12-18、12-19 补充的内容(版本记录第 10、11 条)。</div>
@@ -831,16 +853,16 @@ table.dt td.rmk{max-width:380px;overflow:hidden;text-overflow:ellipsis;white-spa
       <div class="dh-callout warn">安装APP、安装PWA 任务开启,同时推广渠道管理 → 安装引导的「安装pwa/App赠送」也开启时,两处会分别发奖。编辑这两个任务时弹窗里有红字提示。</div>
     </div>
     <div class="req-block"><h3>完成条件</h3>
-      <div class="tbl-wrap"><table class="dh-table-simple"><thead><tr><th>任务</th><th>完成条件</th><th>前台「Ir para」跳到</th></tr></thead><tbody>
-        <tr><td>注册账号</td><td>注册成功</td><td>—(注册即完成)</td></tr>
-        <tr><td>安装APP</td><td>下载 APP 并以 APK、苹果APP 或 APK上架包登录</td><td>安装弹窗</td></tr>
-        <tr><td>安装PWA</td><td>保存到桌面安装成功并以 PWA 登录</td><td>现网 PWA 安装引导</td></tr>
-        <tr><td>绑定手机</td><td>手机号注册成功,或在会员资料里绑定手机号</td><td>会员资料</td></tr>
-        <tr><td>绑定邮箱</td><td>注册或在个人资料里绑定会员资料邮箱(不是提现用的邮箱绑定)</td><td>会员资料</td></tr>
-        <tr><td>绑定CPF</td><td>注册时填了 CPF,或点任务去绑定,或申请提现成功时绑定</td><td>绑定 CPF</td></tr>
-        <tr><td>设置资产密码</td><td>点任务去设置,或在个人资料里设置资金密码</td><td>设置资金密码</td></tr>
-        <tr><td>首次充值</td><td>首次充值成功</td><td>充值页</td></tr>
-        <tr><td>首次提现<span class="vt" title="v1.1 改动，见总览「版本记录」">v1.1</span></td><td>首次提现成功(会员前台申请提现并出款成功;后台人工提出不算)</td><td>提现页</td></tr>
+      <div class="tbl-wrap"><table class="dh-table-simple"><thead><tr><th>任务</th><th>完成条件</th><th>前台「Ir para」跳到<span class="vt" title="v1.1 补充，见总览「版本记录」第 13 条">v1.1 补充</span></th></tr></thead><tbody>
+        <tr><td>注册账号</td><td>注册成功</td><td>不跳转，注册成功即完成</td></tr>
+        <tr><td>安装APP</td><td>下载 APP 并以 APK、苹果APP 或 APK上架包登录</td><td>安装弹窗（见「安装弹窗」）</td></tr>
+        <tr><td>安装PWA</td><td>保存到桌面安装成功并以 PWA 登录</td><td>现网安装引导的 PWA 安装流程：安卓打开现网下载页安装，苹果用 Safari 打开现网下载页保存到桌面；浏览器不支持时弹现网的换浏览器提示</td></tr>
+        <tr><td>绑定手机</td><td>手机号注册成功,或在会员资料里绑定手机号</td><td>绑定手机页「Vincular número de telefone」</td></tr>
+        <tr><td>绑定邮箱</td><td>注册或在个人资料里绑定会员资料邮箱(不是提现用的邮箱绑定)</td><td>绑定邮箱页「Vincular e-mail」</td></tr>
+        <tr><td>绑定CPF</td><td>注册时填了 CPF,或点任务去绑定,或申请提现成功时绑定</td><td>收款账户管理页「Gestão de conta de saque」，在这里填 CPF；进入前的提现密码验证同现网</td></tr>
+        <tr><td>设置资产密码</td><td>点任务去设置,或在个人资料里设置资金密码</td><td>设置提现密码页「Configurar Saque Senha」</td></tr>
+        <tr><td>首次充值</td><td>首次充值成功</td><td>「Carteira」页的「Depósito」页签（充值）</td></tr>
+        <tr><td>首次提现<span class="vt" title="v1.1 改动，见总览「版本记录」">v1.1</span></td><td>首次提现成功(会员前台申请提现并出款成功;后台人工提出不算)</td><td>「Carteira」页的「Saque」页签（提现）</td></tr>
       </tbody></table></div>
     </div>
     <div class="req-block"><h3>配置项与字段说明<span class="vt" title="v1.1 补充，见总览「版本记录」第 10、11 条">v1.1 补充</span></h3>
@@ -1233,7 +1255,7 @@ table.dt td.rmk{max-width:380px;overflow:hidden;text-overflow:ellipsis;white-spa
     </div>
     <div class="req-block"><h3>卡片按钮</h3>
       <div class="tbl-wrap"><table class="dh-table-simple"><thead><tr><th>触发条件</th><th>系统反馈</th></tr></thead><tbody>
-        <tr><td>未完成<span class="vt" title="v1.1 改动，见总览「版本记录」">v1.1</span></td><td>「Ir para →」绿色描边,点了跳到完成任务的页面:新人任务见「新人任务 → 完成条件」;每日任务的累计充值、单笔充值跳充值页,累计有效投注、单局有效投注、单局盈利、单局亏损、累计盈利、累计亏损跳首页,邀请好友弹出邀请分享弹窗(专属链接 + 复制、快捷分享、今日直属 N 人(有效 N 人)、「详情」进邀请详情)</td></tr>
+        <tr><td>未完成<span class="vt" title="v1.1 改动，见总览「版本记录」">v1.1</span></td><td>「Ir para →」绿色描边,点了跳到完成任务的页面,每个任务跳到哪见下方「任务跳转去向」</td></tr>
         <tr><td>宝箱重置<span class="vt" title="v1.1 改动，见总览「版本记录」">v1.1</span></td><td>每日重置:每天 00:00;每周重置:每周一 00:00;重置后宝箱恢复未开</td></tr>
         <tr><td>随机金额<span class="vt" title="v1.1 改动，见总览「版本记录」">v1.1</span></td><td>每次领取都落在该档最小 ~ 最大之间;按期望金额控制的实现方式由开发定,验收参考:同一档连续领取 100 次,平均金额与期望金额相差不超过 ±10%</td></tr>
         <tr><td>已完成可领取</td><td>「Receber」黄色;点了奖金到账,提示「Recebido com sucesso」(现网公共提示样式);有活跃度的同时加活跃度</td></tr>
@@ -1244,12 +1266,30 @@ table.dt td.rmk{max-width:380px;overflow:hidden;text-overflow:ellipsis;white-spa
         <tr><td>不满足申领限制、不在申领终端</td><td>不能领取,不到账</td></tr>
       </tbody></table></div>
     </div>
+    <div class="req-block"><h3>任务跳转去向<span class="vt" title="v1.1 补充，见总览「版本记录」第 13 条">v1.1 补充</span></h3>
+      <div class="dh-prose"><p>会员点未完成卡片的「Ir para →」,都跳现网已有的页面,不新做页面。</p></div>
+      <div class="tbl-wrap"><table class="dh-table-simple"><thead><tr><th>分类</th><th>任务</th><th>点「Ir para」跳到</th><th>现网从哪里进</th></tr></thead><tbody>
+        <tr><td>新人任务</td><td>注册账号</td><td>不跳转，注册成功即完成</td><td>—</td></tr>
+        <tr><td>新人任务</td><td>绑定CPF</td><td>收款账户管理页「Gestão de conta de saque」，在这里填 CPF；进入前的提现密码验证同现网</td><td>Perfil → Centro de Segurança → Gestão de conta de saque</td></tr>
+        <tr><td>新人任务</td><td>绑定手机</td><td>绑定手机页「Vincular número de telefone」</td><td>现网已有页面，点任务直接打开</td></tr>
+        <tr><td>新人任务</td><td>安装PWA</td><td>现网安装引导的 PWA 安装流程：安卓打开现网下载页安装，苹果用 Safari 打开现网下载页保存到桌面；浏览器不支持时弹现网的换浏览器提示</td><td>现网安装引导</td></tr>
+        <tr><td>新人任务</td><td>安装APP</td><td>安装弹窗（见「安装弹窗」）</td><td>现网安装引导弹窗</td></tr>
+        <tr><td>新人任务</td><td>设置资产密码</td><td>设置提现密码页「Configurar Saque Senha」</td><td>Perfil → Centro de Segurança → Senha de saque</td></tr>
+        <tr><td>新人任务</td><td>绑定邮箱</td><td>绑定邮箱页「Vincular e-mail」</td><td>现网已有页面，点任务直接打开</td></tr>
+        <tr><td>新人任务</td><td>首次充值</td><td>「Carteira」页的「Depósito」页签（充值）</td><td>底部导航 Carteira → Depósito</td></tr>
+        <tr><td>新人任务</td><td>首次提现</td><td>「Carteira」页的「Saque」页签（提现）</td><td>底部导航 Carteira → Saque</td></tr>
+        <tr><td>每日任务</td><td>累计充值、单笔充值</td><td>「Carteira」页的「Depósito」页签（充值）</td><td>底部导航 Carteira → Depósito</td></tr>
+        <tr><td>每日任务</td><td>累计有效投注、单局有效投注、单局盈利、单局亏损、累计盈利、累计亏损</td><td>首页「Início」游戏大厅</td><td>底部导航 Início</td></tr>
+        <tr><td>每日任务</td><td>邀请好友</td><td>邀请好友页「Indique amigos para receber um bônus」：专属链接 + 复制、快捷分享、直属人数（有效人数）、「Detalhes」</td><td>底部导航 Convidar</td></tr>
+      </tbody></table></div>
+    </div>
     <div class="req-block"><h3>弹窗</h3>
       <div class="tbl-wrap"><table class="dh-table-simple"><thead><tr><th>弹窗</th><th>内容</th></tr></thead><tbody>
         <tr><td>Regras do baú do tesouro<span class="vt" title="v1.1 补充，见总览「版本记录」第 10、11 条">v1.1 补充</span></td><td>按会员语言显示「规则说明文案模板」里的宝箱规则;底部「Confirmar」</td></tr>
         <tr><td>Detalhes do nível de atividade</td><td>页签 Adquirido / Usado / Expirada;时间 Hoje / Ontem / Últimos 7 Dias / Últimos 30 Dias(默认 Hoje);右侧「Total de Pontos de Atividade」;记录卡片:来源、Atividade +N、Válido até;没有记录显示「Sem Mais」;底部「Confirmar」</td></tr>
         <tr><td>Detalhes(投注、盈亏类)</td><td>「Plataformas de apostas válidas」+ 限定平台(全部时「Todas as plataformas」)</td></tr>
         <tr><td>Detalhes(邀请好友)</td><td>「Afiliados diretos de hoje」「Condições válidas」(Concluir cadastro/login 或 Concluir primeiro depósito)、「N pessoas (N usuários válidos)」;列表 会员ID、Tempo de login、Tempo da primeira recarga</td></tr>
+        <tr><td>安装弹窗(安装APP)<span class="vt" title="v1.1 补充，见总览「版本记录」第 13 条">v1.1 补充</span></td><td>样式、文案、多语言直接用现网「安装引导」的弹窗，不新做；弹窗时间点、间隔、下载地址、奖励金额取安装APP 任务的配置。两种打开方式：到了后台所选弹窗时间点自动弹出；会员点安装APP 任务卡片的「Ir para」打开（后台弹窗开关关闭时也能打开）。任务类型里关掉的一端不弹。各部分见下方「任务页弹窗」。</td></tr>
       </tbody></table></div>
     </div>
     <div class="req-block"><h3>规则说明文案模板<span class="vt" title="v1.1 补充，见总览「版本记录」第 10、11 条">v1.1 补充</span></h3>
@@ -1373,7 +1413,7 @@ table.dt td.rmk{max-width:380px;overflow:hidden;text-overflow:ellipsis;white-spa
         <tr><td>Detalhes</td><td>投注、盈亏、邀请好友类卡片标题旁，点了弹详情</td><td>看限定平台或邀请明细</td><td>本期新增</td></tr>
         <tr><td>Bônus</td><td>金额；随机显示「R$ 最小-最大」</td><td>领取能拿到的奖金</td><td>本期新增</td></tr>
         <tr><td>Atividade ⚡ N</td><td>开了活跃度时显示</td><td>领取同时得到的活跃度</td><td>本期新增</td></tr>
-        <tr><td>Ir para →</td><td>未完成时显示，绿色描边</td><td>跳到完成任务的页面（见 5.2「卡片：未完成」）</td><td>本期新增</td></tr>
+        <tr><td>Ir para →</td><td>未完成时显示，绿色描边</td><td>跳到完成任务的页面，每个任务跳到哪见「任务跳转去向」</td><td>本期新增</td></tr>
         <tr><td>Receber</td><td>已完成可领取时显示</td><td>点了到账，提示「Recebido com sucesso」</td><td>本期新增</td></tr>
         <tr><td>Reivindicar no Dia Seguinte</td><td>置灰；领取时间为次日领取、还没到第二天所选时间</td><td>提示会员第二天再来领</td><td>本期新增</td></tr>
         <tr><td>Reivindicado</td><td>置灰；每日任务已领取</td><td>这一档今天已领过</td><td>本期新增</td></tr>
@@ -1388,6 +1428,14 @@ table.dt td.rmk{max-width:380px;overflow:hidden;text-overflow:ellipsis;white-spa
         <tr><td>活跃度详情：记录卡片</td><td>来源、Atividade +N / -N、Válido até（过期时间）；没有记录显示「Sem Mais」</td><td>每一笔活跃度的明细</td><td>本期新增</td></tr>
         <tr><td>Detalhes（投注、盈亏类）</td><td>「Plataformas de apostas válidas」+ 所选平台；全部时「Todas as plataformas」</td><td>这个任务只统计哪些平台的注单</td><td>本期新增</td></tr>
         <tr><td>Detalhes（邀请好友）</td><td>「Afiliados diretos de hoje」、「Condições válidas」（Concluir cadastro/login 或 Concluir primeiro depósito）、「N pessoas (N usuários válidos)」；列表 会员ID、Tempo de login、Tempo da primeira recarga</td><td>看今天邀请了谁、哪些人算有效</td><td>本期新增</td></tr>
+        <tr><td>安装弹窗：顶部图片区</td><td>站点图标、站点名称和现网配图</td><td>弹窗头图</td><td>沿用现网</td></tr>
+        <tr><td>安装弹窗：×</td><td>右上角关闭按钮；按弹窗时间点弹出时，弹窗间隔 0小时不显示、1 / 2 / 3 小时显示；从任务卡片「Ir para」打开时一直显示</td><td>关闭弹窗</td><td>沿用现网，从任务卡片打开为本期新增</td></tr>
+        <tr><td>安装弹窗：Depósito confirmado!</td><td>弹窗时间点为用户充值时显示，下方「O valor de R$ N já está disponível na sua conta.」，N 为会员当前余额</td><td>告诉会员充值已到账</td><td>沿用现网</td></tr>
+        <tr><td>安装弹窗：Descobrir uma nova versão</td><td>标题 + 说明「Baixe o aplicativo para uma experiência mais fluida e segura. Instale agora e ganhe um bônus de {金额}! Com o app, você pode receber nossas novidades e promoções mais rápido!」</td><td>{金额} 取安装APP 任务的奖励：固定金额「R$ 奖励金额」，随机金额「R$ 最小 ~ R$ 最大」（取后台「显示金额」）</td><td>文案沿用现网，金额改取安装APP 任务</td></tr>
+        <tr><td>安装弹窗：Instalar</td><td>绿色按钮；安卓点了按钮上显示下载进度（%），再下载 APK包地址的安装包；苹果点了打开苹果地址</td><td>下载安装 APP</td><td>样式和安卓下载沿用现网，下载地址改取安装APP 任务</td></tr>
+        <tr><td>安装弹窗：客服图标</td><td>「Instalar」右侧</td><td>点了打开现网消息中心</td><td>沿用现网</td></tr>
+        <tr><td>安装弹窗：Instalação de um aplicativo Android</td><td>4 步安装步骤，只在安卓显示</td><td>教会员怎么装 APK</td><td>沿用现网</td></tr>
+        <tr><td>安装弹窗：Aviso Amigável</td><td>底部提示，只在安卓显示</td><td>说明安装包安全</td><td>沿用现网</td></tr>
       </tbody></table></div>
       <h4 style="margin:16px 0 8px">领取记录「Histórico」</h4>
       <div class="tbl-wrap"><table class="dh-table-simple"><thead><tr><th style="width:150px">字段</th><th>显示什么</th><th>作用</th><th style="width:200px">与现网</th></tr></thead><tbody>
@@ -1516,7 +1564,7 @@ table.dt td.rmk{max-width:380px;overflow:hidden;text-overflow:ellipsis;white-spa
         <tr><td>A23</td><td>会员累计充值 180 后领取「累计充值 ≥100」的每日任务奖金,再开一个所需活跃度 60 的宝箱;进活动中心「Histórico」</td><td>多两条记录：Nome do Evento「Tarefas diárias」、Fonte「Depósito total 180.00」;Nome do Evento「Baú de Atividades」、Fonte「Pontos de atividade 60」;都只有一行;右上「Bônus」合计含这两笔;与账户明细里这两笔名称一致</td></tr>
         <tr><td>A24</td><td>同一天领取新人任务、每日任务、宝箱奖金各一笔,查全局报表(new)、公司盈亏汇总</td><td>全局报表(new)新人任务、每日任务、活跃度宝箱三列各为对应金额,并计入「优惠金额」;公司盈亏汇总「任务金额」为三笔合计</td></tr>
         <tr><td>A25</td><td>会员领取一个每日任务奖金后,进「Relatórios」→「Detalhes da conta」,类型选「Missões」</td><td>名称下拉多出 Tarefas para iniciantes / Tarefas diárias / Baú de Atividades,原有 5 个不变;列表多一条「Tarefas diárias」,金额为 + 奖金,「Saldo」为领取后余额;类型选「Todos os tipos」时底部「Total de Descontos Recebidos」比领取前多出这笔奖金</td></tr>
-        <tr><td>A26</td><td>每日任务开 累计充值、累计有效投注、邀请好友 各一档,会员都未完成,依次点卡片「Ir para」</td><td>累计充值跳充值页;累计有效投注跳首页;邀请好友弹出邀请分享弹窗,点「详情」进邀请详情</td></tr>
+        <tr><td>A26</td><td>每日任务开 累计充值、累计有效投注、邀请好友 各一档,会员都未完成,依次点卡片「Ir para」</td><td>累计充值跳 Carteira 的 Depósito 页签;累计有效投注跳首页;邀请好友跳邀请好友页</td></tr>
         <tr><td>A27</td><td>安装APP 弹窗开启,时间点 访问主页、间隔 1小时;用 H5 访问主页,关闭弹窗后 30 分钟内、1 小时后各回一次主页</td><td>弹窗有关闭按钮;30 分钟内回主页不弹;1 小时后回主页再弹</td></tr>
         <tr><td>A28</td><td>宝箱设置 重置方式 每周、重复循环 不允许;会员周三开完所有宝箱</td><td>周三至周日不能再开;下周一 00:00 后宝箱恢复未开,可再开一轮</td></tr>
         <tr><td>A29</td><td>新人任务「首次提现」开启;会员只有一笔后台人工提出,之后在前台申请提现并出款成功</td><td>人工提出后任务仍为「Ir para」;前台提现出款成功后变为可领取</td></tr>
@@ -1528,6 +1576,8 @@ table.dt td.rmk{max-width:380px;overflow:hidden;text-overflow:ellipsis;white-spa
         <tr><td>A35<span class="vt" title="v1.1 补充，见总览「版本记录」第 10、11 条">v1.1 补充</span></td><td>新人福利设置 申领终端全不勾、参与层级全不勾分别保存;每日任务随机金额最小值、最大值都填 5 保存</td><td>分别提示「请选择申领终端」「请选择参与层级」,不能保存;最小值等于最大值可以保存</td></tr>
         <tr><td>A36<span class="vt" title="v1.1 补充，见总览「版本记录」第 10、11 条">v1.1 补充</span></td><td>修改「注册账号」排序为 5,其他新人任务排序为 0,保存;再把排序填 -1 或 1.5 保存</td><td>后台列表和前台新人任务卡片里「注册账号」排到最后(同为未领取时);填 -1 或 1.5 提示「排序请输入 0 或正整数」,不能保存</td></tr>
         <tr><td>A37<span class="vt" title="v1.1 补充，见总览「版本记录」第 12 条">v1.1 补充</span></td><td>第一次打开「修改新人福利」安装APP；开启苹果、苹果地址留空保存；填上苹果地址再保存</td><td>苹果开关默认是关闭；地址留空提示「苹果地址不能为空」，不能保存；填上后保存成功</td></tr>
+        <tr><td>A38<span class="vt" title="v1.1 补充，见总览「版本记录」第 13 条">v1.1 补充</span></td><td>安装APP 奖励类型 随机金额、显示金额 0.50 ~ 88.00，弹窗开启、时间点 用户充值、间隔 1小时；安卓会员用 H5 充值到账后看弹窗，点「Instalar」；关闭弹窗后再点安装APP 任务卡片「Ir para」</td><td>弹出现网样式的安装弹窗，上方有「Depósito confirmado!」，奖励显示「R$ 0,50 ~ R$ 88,00」，右上角有 ×；点「Instalar」走进度后下载 APK包地址的安装包；从任务卡片能再次打开，右上角有 ×</td></tr>
+        <tr><td>A39<span class="vt" title="v1.1 补充，见总览「版本记录」第 13 条">v1.1 补充</span></td><td>9 个新人任务都开启，会员都未完成，依次点卡片「Ir para」（注册账号除外）</td><td>逐个跳到 「任务跳转去向」写的页面</td></tr>
       </tbody></table></div>
     </div>
     <div class="req-block"><h3>需求完整性自查</h3>
@@ -1626,7 +1676,7 @@ function init(){
    {uid:'88867890',src:'系统',tp:'系统添加',b:0,n:20,a:20,exp:'2026-12-14 23:59:59',t:'2026-12-11 09:40:00',m:'客服补发'}],
   u:{act:15,day:0,nbDone:{reg:true,phone:true,fdep:true},nbClaim:{},prog:{TotalRecharge:150,SingleRecharge:150,TotalValidBet:600,InviteFriend:3,SingleProfit:0},invValid:2,dClaim:{},opened:[],
      recs:[{tp:'Adquirido',src:'Tarefa Diária',n:5,v:'2026-12-11 09:12 - 2026-12-14 23:59'},{tp:'Adquirido',src:'Novato',n:10,v:'2026-12-11 09:30 - 2026-12-14 23:59'},{tp:'Usado',src:'Baú de Atividades',n:-10,v:'2026-12-11 09:31'}]},
-  dlSel:{},dlAll:false,h5tab:'task',h5cat:null
+  dlSel:{},dlAll:false,h5tab:'task',h5cat:null,plat:'安卓'
  };
 }
 init();
@@ -1760,14 +1810,14 @@ function nbEdit(t){
  h+=actBlock(t.actOn,t.act,t.days);
  if(apk){
   h+='<div class="sec-bar">任务类型'+ii('任务类型分为安卓和IOS两种，开启表示开放，关闭表示不开放，保存时至少需要开启一个')+'</div>';
-  h+=fi('安卓',sw(true,'data-and'))+fi('APK包地址',inp('https://dl.example-app.com/app-release.apk','请输入APK包地址','data-apkurl'))+
+  h+=fi('安卓',sw(t.and!==false,'data-and'))+fi('APK包地址',inp(t.apkUrl==null?'https://dl.example-app.com/app-release.apk':t.apkUrl,'请输入APK包地址','data-apkurl'))+
    fi('上传APK','<div class="hint red" style="margin:0 0 6px">上传新的马甲包后，请先保存配置，再进行使用</div><span class="inl"><button type="button" class="btn" data-pkpick>选择马甲包</button><button type="button" class="btn" data-pkup>上传</button><span class="hint gray" data-pkhint>仅支持apk文件(100MB)</span></span>');
   h+=fi('苹果',sw(!!t.ios,'data-ios'))+fi('地址类型',rdg('iosType',['普通地址','OneLink地址'],'普通地址'))+fi('苹果地址',inp(t.iosUrl||'','请输入苹果地址','data-iosurl'));
-  h+='<div class="sec-bar">安装弹窗</div>'+fi('弹窗',sw(false,'data-pop'))+'<div data-popf style="display:none">'+
-   fi('弹窗时间点',rdg('popAt',['用户充值','用户提现','访问主页'],''),true)+
+  h+='<div class="sec-bar">安装弹窗</div>'+fi('弹窗',sw(!!t.pop,'data-pop'))+'<div data-popf style="'+(t.pop?'':'display:none')+'">'+
+   fi('弹窗时间点',rdg('popAt',['用户充值','用户提现','访问主页'],t.popAt||''),true)+
    fi('主域名范围',msel(['www.example-site.com','m.example-site.com']))+
    fi('玩家范围',msel(['渠道A','渠道B']))+
-   fi('弹窗间隔',rdg('popGap',['0小时（强制弹窗，无法关闭）','1小时','2小时','3小时'],''),true)+
+   fi('弹窗间隔',rdg('popGap',['0小时（强制弹窗，无法关闭）','1小时','2小时','3小时'],t.popGap||''),true)+
    '<div class="hint gray" style="margin:-10px 0 16px 178px">开启后该弹窗优先于安装引导弹窗</div></div>';
  }
  if(apk||t.k==='pwa')h+='<div class="hint red" style="margin:0 0 8px">推广渠道管理 → 安装引导的「安装pwa/App赠送」同时开启时，会员会分别拿到两处奖励。</div>';
@@ -1795,7 +1845,7 @@ function nbEdit(t){
   var type=rv(box,'rtype');
   if(type==='固定金额'){var v=parseFloat($('[data-amt]',box).value);if(!(v>0)){toast('请输入奖励金额');return;}t.amt=v;}
   else{t.min=parseFloat($('[data-min]',box).value)||0;t.max=parseFloat($('[data-max]',box).value)||0;}
-  if(apk){t.ios=$('[data-ios]',box).classList.contains('on');t.iosUrl=$('[data-iosurl]',box).value.trim();}
+  if(apk){t.and=$('[data-and]',box).classList.contains('on');t.apkUrl=$('[data-apkurl]',box).value.trim();t.pop=$('[data-pop]',box).classList.contains('on');t.popAt=rv(box,'popAt');t.popGap=rv(box,'popGap');S.u.popClosed=false;t.ios=$('[data-ios]',box).classList.contains('on');t.iosUrl=$('[data-iosurl]',box).value.trim();}
   t.sort=+so;t.type=type;t.on=$('[data-on]',box).classList.contains('on');t.actOn=$('[data-acton]',box).classList.contains('on');
   if(t.actOn){t.act=parseInt($('[data-act]',box).value)||0;t.days=parseInt($('[data-days]',box).value)||0;if(!t.act){toast('奖励活跃度不能为0或空');return;}if(!t.days){toast('活跃度有效天数不能为0或空');return;}}
   t.time=NOW;t.opr=OPR;closeM('mm1');rNb();toast('修改成功',true);renderH5();};
@@ -1933,7 +1983,8 @@ function rLg(){
 
 /* ================= 前台 ================= */
 var U=function(){return S.u;};
-function nbList(){return S.nb.filter(function(t){return t.on&&!U().nbClaim[t.k];}).sort(function(a,b){return a.sort-b.sort||a.id-b.id;});}
+function apkSide(t){return S.plat==='苹果'?!!t.ios:t.and!==false;}
+function nbList(){return S.nb.filter(function(t){return t.on&&!U().nbClaim[t.k]&&(t.k!=='apk'||apkSide(t));}).sort(function(a,b){return a.sort-b.sort||a.id-b.id;});}
 function nbState(t){var u=U();if(!u.nbDone[t.k])return 'go';if(S.nbSet.claim==='次日领取'&&u.nbDoneDay&&u.nbDoneDay[t.k]===u.day)return 'wait';return 'get';}
 function dlCards(){var out=[];if(!S.dlOn)return out;S.dl.filter(function(t){return t.on;}).forEach(function(t){t.tiers.forEach(function(x,i){var key=t.id+'_'+i,p=U().prog[t.c]||0;var reached=t.c==='InviteFriend'?(U().invValid>=x.t):(p>=x.t);out.push({t:t,x:x,key:key,st:U().dClaim[key]?'done':reached?'get':'go'});});});
  var ord={get:0,go:1,done:2};out.sort(function(a,b){return ord[a.st]-ord[b.st];});return out;}
@@ -1982,13 +2033,30 @@ function claim(key){var p=key.split(':'),amt=0;
  if(p[0]==='nb'){var t=S.nb.filter(function(x){return x.k===p[1];})[0];amt=t.type==='随机金额'?rnd(t.min,t.max):t.amt;S.u.nbClaim[t.k]=true;hsAdd('Tarefas para iniciantes',t.pt,amt);if(t.actOn)addAct(t.act,'Novato',t.days,'任务ID：'+t.id+'；任务条件：'+t.name+'；奖励类型：'+t.type+'；奖励金额：'+Number(amt).toFixed(2));}
  else{var id=+p[1].split('_')[0],i=+p[1].split('_')[1],d=byId(S.dl,id),x=d.tiers[i];amt=d.type==='随机金额'?rnd(x.min,x.max):x.a;S.u.dClaim[p[1]]=true;hsAdd('Tarefas diárias',hsFonte(d,x),amt);if(x.act)addAct(x.act,'Tarefa Diária',x.days,'任务ID：'+d.id+'；任务条件：'+cond(d.c).zh+'；任务目标：≥'+(d.c==='InviteFriend'?x.t:Number(x.t).toFixed(2))+'；奖励类型：'+d.type+'；奖励金额：'+Number(amt).toFixed(2)+(d.type==='随机金额'?'；期望金额：'+Number(x.exp).toFixed(2):''));}
  return amt;}
+var GO_NB={"cpf":"收款账户管理页「Gestão de conta de saque」","phone":"绑定手机页「Vincular número de telefone」","pwa":"现网 PWA 安装流程","pwd":"设置提现密码页「Configurar Saque Senha」","email":"绑定邮箱页「Vincular e-mail」","fdep":"「Carteira」→「Depósito」","fwd":"「Carteira」→「Saque」"};
+/* 安装弹窗:样式同现网安装引导弹窗 */
+var gdTm=null;
+function guideClose(){clearInterval(gdTm);$('#phGuide').classList.remove('open');simPopBtn();}
+function guideOpen(from){var t=S.nb.filter(function(x){return x.k==='apk';})[0],ios=S.plat==='苹果',x=from==='task'||String(t.popGap||'').charAt(0)!=='0',money=t.type==='随机金额'?'R$ '+br(t.min)+' ~ R$ '+br(t.max):'R$ '+br(t.amt||0);
+ $('#phGuide').innerHTML='<div class="gd"><div class="gd-top"><span class="gd-logo">LOGO</span><b>站点名称</b>'+(x?'<button type="button" class="gd-x" aria-label="关闭">×</button>':'')+'<span class="gd-pic">现网配图</span></div><div class="gd-bd">'+
+ (from!=='task'&&t.popAt==='用户充值'?'<div class="gd-dep"><i>✓</i><div><b>Depósito confirmado!</b><p>O valor de <em>R$ 164,00</em> já está disponível na sua conta.</p></div></div>':'')+
+ '<h4>Descobrir uma nova versão</h4><p>Baixe o aplicativo para uma experiência mais fluida e segura. Instale agora e ganhe um bônus de <em>'+money+'</em>! Com o app, você pode receber nossas <em>novidades e promoções mais rápido!</em></p><div class="gd-app"><span class="gd-logo">LOGO</span><b>站点名称</b></div><div class="gd-act"><button type="button" class="gd-ins"><i></i><span>⬇ Instalar</span></button><button type="button" class="gd-cs" aria-label="Contato">🎧</button></div>'+
+ (ios?'':'<h5>Instalação de um aplicativo Android:</h5><ol><li>Clique no botão acima para baixar o arquivo de instalação.</li><li>Abra o arquivo baixado.</li><li>Permita a instalação de aplicativos de fontes desconhecidas nas configurações do seu dispositivo.</li><li>Conclua a instalação.</li></ol><div class="gd-tip"><b>Aviso Amigável:</b>Este aplicativo passou na certificação de segurança do Google Play, portanto, fique à vontade para instalá-lo.</div>')+'</div></div>';
+ $('#phGuide').classList.add('open');simPopBtn();
+ var xb=$('#phGuide .gd-x');if(xb)xb.onclick=function(){if(from!=='task')S.u.popClosed=true;guideClose();};
+ $('#phGuide .gd-cs').onclick=function(){phToast('打开现网消息中心');};
+ $('#phGuide .gd-ins').onclick=function(){if(ios){phToast('打开苹果地址');return;}var b=this,n=0;if(b.disabled)return;b.disabled=true;clearInterval(gdTm);gdTm=setInterval(function(){n+=10;$('i',b).style.width=n+'%';$('span',b).textContent=n+'%';if(n>=100){clearInterval(gdTm);b.disabled=false;$('i',b).style.width='0';$('span',b).textContent='⬇ Instalar';phToast('开始下载 APK包地址的安装包');}},100);};}
+function simPopBtn(){var b=$('#simPop');if(b)b.textContent=$('#phGuide').classList.contains('open')?'收起安装弹窗(仅原型)':'模拟到了弹窗时间点';}
+$('#simPop').onclick=function(){if($('#phGuide').classList.contains('open')){guideClose();return;}var t=S.nb.filter(function(x){return x.k==='apk';})[0];
+ if(!S.tcOn||!t.on){phToast('安装APP 任务未开启，不弹');return;}if(!t.pop){phToast('后台「弹窗」未开启，不弹');return;}if(!apkSide(t)){phToast('任务类型「'+S.plat+'」已关闭，不弹');return;}if(S.u.popClosed){phToast('刚关闭过，'+t.popGap+'内不再弹');return;}guideOpen('auto');};
+$('#simPlat').onchange=function(){S.plat=this.value;guideClose();renderH5();};
 $('#phTabs').addEventListener('click',function(e){var t=e.target.closest('[data-ht]');if(!t||e.target.closest('[data-ct]'))return;S.h5tab=t.getAttribute('data-ht');renderH5();});
 $('#phBody').addEventListener('click',function(e){var x;
  if((x=e.target.closest('[data-cat]'))){S.h5cat=x.getAttribute('data-cat');renderH5();return;}
  if((x=e.target.closest('[data-get]'))){var a=claim(x.getAttribute('data-get'));renderH5();phToast('Recebido com sucesso  R$ '+br(a));return;}
  if(e.target.closest('#h5All')){var keys=[];nbList().forEach(function(t){if(nbState(t)==='get')keys.push('nb:'+t.k);});dlCards().forEach(function(c){if(c.st==='get')keys.push('dl:'+c.key);});var s=0;keys.forEach(function(k){s+=claim(k);});renderH5();phToast('Recebido com sucesso  R$ '+br(s));return;}
  if(e.target.closest('#h5Hist')){S.h5tab='hs';renderH5();return;}
- var gb=e.target.closest('[data-go]');if(gb){var gk=gb.getAttribute('data-go')||'';if(gk.indexOf('dl:')===0){var gd=byId(S.dl,gk.slice(3).split('_')[0]);if(gd&&gd.c==='InviteFriend'){phToast('打开邀请分享弹窗(专属邀请链接、复制、快捷分享)');return;}phToast(gd&&cond(gd.c).g==='dep'?'跳到充值页':'跳到首页(去投注)');return;}phToast('跳到完成该任务的页面(见「新人任务 → 完成条件」)');return;}
+ var gb=e.target.closest('[data-go]');if(gb){var gk=gb.getAttribute('data-go')||'';if(gk==='nb:apk'){guideOpen('task');return;}var to='';if(gk.indexOf('dl:')===0){var gd=byId(S.dl,gk.slice(3).split('_')[0]),gg=gd?cond(gd.c).g:'';to=gd&&gd.c==='InviteFriend'?'邀请好友页「Indique amigos para receber um bônus」':gg==='dep'?'「Carteira」→「Depósito」':'首页「Início」游戏大厅';}else to=GO_NB[gk.slice(3)]||'';if(to)phToast('跳到 '+to);return;}
  if(e.target.closest('#h5Rule')){phDlg('Regras do baú do tesouro','<ol style="padding-left:16px;margin:0"><li>As recompensas do baú do tesouro são reiniciadas em '+(S.chSet.reset==='每日'?'Diária':'Semanal')+'. Você pode abrir um baú do tesouro e resgatar recompensas consumindo os pontos de atividade correspondentes.</li><li>Os bônus (exceto o valor principal) exigem uma aposta válida de '+S.chSet.audit+' vezes antes do saque.</li><li>Os níveis de atividade dos membros são atualizados em tempo real e podem ser visualizados nos detalhes da atividade.</li></ol>');return;}
  if(e.target.closest('#h5Det')){actDetail('Adquirido','Hoje');return;}
  if((x=e.target.closest('[data-det]'))){var d=byId(S.dl,x.getAttribute('data-det'));
@@ -2015,8 +2083,8 @@ function renderSim(){var u=U();setTimeout(function(){if(!S.tcOn){$$('#simBox inp
  $$('[data-sd]').forEach(function(i){i.onchange=function(){u.nbDone[i.getAttribute('data-sd')]=i.checked;u.nbDoneDay=u.nbDoneDay||{};u.nbDoneDay[i.getAttribute('data-sd')]=u.day;renderH5();};});
  $$('[data-sp]').forEach(function(i){i.onchange=function(){u.prog[i.getAttribute('data-sp')]=+i.value||0;renderH5();};});
  $('#simInv').onchange=function(){u.invValid=+this.value||0;renderH5();};}
-$('#simNext').onclick=function(){var u=U();u.day++;u.prog={};u.invValid=0;u.dClaim={};if(S.chSet.reset==='每日')u.opened=[];renderH5();phToast('已到次日 00:00:每日任务重置');};
-$('#simReset').onclick=function(){init();render();renderH5();};
+$('#simNext').onclick=function(){var u=U();u.day++;u.popClosed=false;u.prog={};u.invValid=0;u.dClaim={};if(S.chSet.reset==='每日')u.opened=[];renderH5();phToast('已到次日 00:00:每日任务重置');};
+$('#simReset').onclick=function(){init();$('#simPlat').value=S.plat;guideClose();render();renderH5();};
 
 /* ---------- 子页、主切换、文档 ---------- */
 var subScroll={admin:0,h5:0},SUB='admin';
