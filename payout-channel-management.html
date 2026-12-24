@@ -418,7 +418,7 @@ table.dt tbody tr:nth-child(even) td{background:#fafafa}
 
 <header class="dh-header">
   <h1>代付渠道管理</h1>
-  <div class="dh-meta"><span>模块:<b>商户财务配置 / 代付渠道管理</b></span><span>产品经理:<b>Zuno</b></span><span>更新日期:<b class="mono">2026-12-23</b></span></div>
+  <div class="dh-meta"><span>模块:<b>商户财务配置 / 代付渠道管理</b></span><span>产品经理:<b>Zuno</b></span><span>更新日期:<b class="mono">2026-12-24</b></span></div>
 </header>
 <nav class="dh-navbar" id="dhNavbar">
   <div class="dh-navbar-inner dh-primary" id="dhPrimary">
@@ -707,7 +707,7 @@ function openCh(c){
 function T(s){return String(s).replace(/\[\[n:(\w+)\]\]/g,'<span class="tg n" data-ct="$1">新增</span>').replace(/\[\[m:(\w+)\]\]/g,'<span class="tg m" data-ct="$1">修改</span>').replace(/\[\[d\]\]/g,'<span class="tg d">删除</span>').replace(/\[\[k\]\]/g,'保留')}
 var DOCT={
 iface:{h:['接口','提供方','使用方','规则'],r:[
- ['代付渠道数据','代付渠道管理','提现管理改版','自动代付选渠道、「代付设置」自动代付渠道下拉、待审核出款订单「代付」弹窗读取渠道的渠道名称、代付方式、代付额度、分层、状态;怎么用见「提现管理改版」需求的「代付设置与出款」'],
+ ['代付渠道数据','代付渠道管理','提现管理改版','自动代付选渠道、「代付设置」自动代付渠道下拉、待审核出款订单「代付」「批量代付」弹窗读取渠道的渠道ID、渠道名称、所属代付平台、代付商户、代付方式、代付额度、分层、状态、创建时间;手动代付提交时按渠道ID取该渠道的代付平台、代付商户发起代付;怎么用见「提现管理改版」需求的「代付设置与出款」'],
  ['渠道禁用','代付渠道管理','提现管理改版','已放在自动代付渠道里的,格子保留,出款时跳过;「代付设置」下拉显示「X(已禁用,出款时跳过)」'],
  ['删除渠道前查自动代付渠道','提现管理改版','代付渠道管理','渠道在「代付设置」的自动代付渠道里时不能删,提示「该渠道已配置在自动代付渠道中,请先在代付设置里移除」'],
  ['自动下架','提现管理改版','—','只影响自动代付渠道里的那一格,不改渠道状态,手动代付仍可选;成功率按该渠道自动代付的接单、成功笔数单独计算,不读「提现渠道统计」「三方代付平台成功率」两页的数字'],
