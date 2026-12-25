@@ -243,7 +243,7 @@ input.ctl::placeholder{color:#bfbfbf}
 <body>
 <header class="dh-header"><div class="dh-header-inner">
   <h1>总控与商户后台 · 站点、商户显示优化</h1>
-  <div class="dh-meta"><span>模块：<b>总控 / 商户后台</b></span><span>版本：<b>v1.1</b></span><span>产品经理：<b>Zuno</b></span><span>更新日期：<b>2026-12-24</b></span></div>
+  <div class="dh-meta"><span>模块：<b>总控 / 商户后台</b></span><span>版本：<b>v1.1</b></span><span>产品经理：<b>Zuno</b></span><span>更新日期：<b>2026-12-25</b></span></div>
 </div></header>
 <nav class="dh-navbar"><div class="dh-navbar-inner dh-primary">
   <button class="dh-primary-btn active" data-primary="proto" type="button">交互原型 <small>逐页改动一览、总控站点列表管理</small></button>
@@ -332,7 +332,7 @@ input.ctl::placeholder{color:#bfbfbf}
 <div class="req-block">
   <h2>背景</h2>
   <div class="dh-prose">
-    <p>总控、商户后台里，同一个对象有「站点」「站点名称」「所属站点」「注册站点」「商户」「商户号」多种叫法；「商户」筛选和列显示的是 888，看不出是哪个商户；总控多个页面带厅主搜索项；商户后台的「地区」多数页面显示「巴西站-测试」，个别页面显示「巴西」。</p>
+    <p>总控、商户后台里，同一个对象有「站点」「站点名称」「所属站点」「注册站点」「商户」「所属商户」「商户名称」「商户号」多种叫法；「商户」筛选和列显示的是 888，看不出是哪个商户；总控多个页面带厅主搜索项；商户后台的「地区」多数页面显示「巴西站-测试」，个别页面显示「巴西」。</p>
     <p><strong>目标</strong>：除厅主外统一叫「商户」，统一用商户号（站点的 code，形如 B3879）表示；总控站点列表管理去掉站点名称、站点别名；总控会员、站点、月结账单各页去掉厅主搜索项；商户后台地区统一显示「巴西」。</p>
   </div>
   <h2 style="margin-top:22px">本期改动</h2>
@@ -341,7 +341,7 @@ input.ctl::placeholder{color:#bfbfbf}
     <tbody>
       <tr><td>总控站点列表管理<span class="tag-new d" data-tip="name" tabindex="0">删除</span></td><td>列表去掉「站点名称」列；新增 / 编辑弹窗去掉「站点名称」「站点别名」。</td></tr>
       <tr><td>总控站点列表管理<span class="tag-new" data-tip="code" tabindex="0">修改</span></td><td>「站点ID」改为「商户号」，值取 code；搜索区「站点名称」换成「商户号」。</td></tr>
-      <tr><td>两个后台<span class="tag-new" data-tip="site2mch" tabindex="0">修改</span></td><td>表示归属的「站点名称 / 所属站点 / 注册站点 / 站点」搜索项、列、弹窗字段改叫「商户」，显示商户号。</td></tr>
+      <tr><td>两个后台<span class="tag-new" data-tip="site2mch" tabindex="0">修改</span></td><td>表示归属的「站点名称 / 所属站点 / 注册站点 / 站点 / 所属商户 / 商户名称」搜索项、列、弹窗字段改叫「商户」，显示商户号。</td></tr>
       <tr><td>两个后台<span class="tag-new" data-tip="mch888" tabindex="0">修改</span></td><td>「商户」筛选和列的显示值由 888 改为商户号。</td></tr>
       <tr><td>总控<span class="tag-new d" data-tip="dealer" tabindex="0">删除</span></td><td>总控会员列表、站点功能配置、站点返水管理、月结账单三页、站点列表管理去掉厅主搜索项；厅主列保留。</td></tr>
       <tr><td>两个后台<span class="tag-new" data-tip="tp" tabindex="0">修改</span></td><td>三方支付平台分配的「商户号」改名「三方商户号」（总控站点三方平台、商户后台支付管理）。</td></tr>
@@ -517,7 +517,7 @@ input.ctl::placeholder{color:#bfbfbf}
   <div class="dh-mind"><div class="mm">
     <div class="mm-root">商户后台</div>
     <div class="mm-branches">
-      <div class="mm-b"><div class="mm-node">站点类字段</div><div class="mm-leaves"><span class="mm-leaf">注册站点、所属站点、站点改叫「商户」<span class="tag-new" data-tip="site2mch" tabindex="0">修改</span></span></div></div>
+      <div class="mm-b"><div class="mm-node">站点类字段</div><div class="mm-leaves"><span class="mm-leaf">注册站点、所属站点、站点、所属商户、商户名称改叫「商户」<span class="tag-new" data-tip="site2mch" tabindex="0">修改</span></span></div></div>
       <div class="mm-b"><div class="mm-node">商户筛选和列</div><div class="mm-leaves"><span class="mm-leaf">显示值 888 改为商户号<span class="tag-new" data-tip="mch888" tabindex="0">修改</span></span><span class="mm-leaf">只有本商户一个选项，默认选中（不变）</span></div></div>
       <div class="mm-b"><div class="mm-node">地区</div><div class="mm-leaves"><span class="mm-leaf">显示「巴西」<span class="tag-new" data-tip="region" tabindex="0">修改</span></span></div></div>
       <div class="mm-b"><div class="mm-node">支付管理</div><div class="mm-leaves"><span class="mm-leaf">「商户号」改名「三方商户号」<span class="tag-new" data-tip="tp" tabindex="0">修改</span></span></div></div>
