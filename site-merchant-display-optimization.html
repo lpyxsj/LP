@@ -1,0 +1,1035 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>总控与商户后台站点、商户显示优化</title>
+<style>
+/* 文档壳(暖纸色) + 现网后台页面复刻 */
+:root{
+  color-scheme:light;
+  --doc-paper:#faf8f4;--doc-paper-raised:#ffffff;--doc-ink:#211f1a;--doc-ink-soft:#5c584e;--doc-ink-faint:#8b8677;
+  --doc-line:#e4ded1;--doc-line-soft:#eee9de;--doc-accent:#a8481f;--doc-accent-soft:#f4e2d3;
+  --doc-teal:#0d6d66;--doc-teal-soft:#dcefec;--doc-p1:#a8481f;--doc-p1-soft:#f4e2d3;
+  --doc-status-done-fg:#0d6d66;--doc-status-done-bg:#dcefec;
+  --shadow-card:0 1px 2px rgba(33,31,26,.06),0 4px 14px rgba(33,31,26,.06);
+  --f-serif:'Source Serif 4',Georgia,'Songti SC',serif;
+  --f-sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  --f-mono:Consolas,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  color-scheme:dark;--doc-paper:#18160f;--doc-paper-raised:#221f17;--doc-ink:#f1ece0;--doc-ink-soft:#c2bba8;--doc-ink-faint:#8f8877;
+  --doc-line:#3b3627;--doc-line-soft:#2c2919;--doc-accent:#e2925e;--doc-accent-soft:#3c2a1a;--doc-teal:#63c2b8;--doc-teal-soft:#183430;
+  --doc-p1:#e2925e;--doc-p1-soft:#3c2a1a;--doc-status-done-fg:#63c2b8;--doc-status-done-bg:#183430;
+  --shadow-card:0 1px 2px rgba(0,0,0,.3),0 4px 14px rgba(0,0,0,.35);}}
+:root[data-theme="dark"]{
+  color-scheme:dark;--doc-paper:#18160f;--doc-paper-raised:#221f17;--doc-ink:#f1ece0;--doc-ink-soft:#c2bba8;--doc-ink-faint:#8f8877;
+  --doc-line:#3b3627;--doc-line-soft:#2c2919;--doc-accent:#e2925e;--doc-accent-soft:#3c2a1a;--doc-teal:#63c2b8;--doc-teal-soft:#183430;
+  --doc-p1:#e2925e;--doc-p1-soft:#3c2a1a;--doc-status-done-fg:#63c2b8;--doc-status-done-bg:#183430;
+  --shadow-card:0 1px 2px rgba(0,0,0,.3),0 4px 14px rgba(0,0,0,.35);}
+*{box-sizing:border-box;}
+body{margin:0;background:var(--doc-paper);color:var(--doc-ink);font-family:var(--f-sans);font-size:14.5px;line-height:1.6;}
+h1,h2,h3{font-family:var(--f-serif);font-weight:600;margin:0;}
+.dh-header{background:var(--doc-paper-raised);border-bottom:1px solid var(--doc-line);}
+.dh-header-inner,.dh-navbar-inner,.dh-wrap{max-width:1600px;margin:0 auto;padding-left:16px;padding-right:16px;}
+.dh-header-inner{padding-block:22px 16px;}
+.dh-header h1{font-size:26px;}
+.dh-meta{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:6px;font-size:12.5px;color:var(--doc-ink-faint);}
+.dh-meta b{color:var(--doc-ink-soft);font-weight:500;}
+.dh-navbar{position:sticky;top:0;z-index:30;background:var(--doc-paper-raised);border-bottom:1px solid var(--doc-line);}
+.dh-primary{display:flex;gap:4px;overflow-x:auto;}
+.dh-primary-btn{appearance:none;border:0;background:none;padding:12px 16px 10px;font:inherit;font-weight:600;color:var(--doc-ink-soft);border-bottom:2px solid transparent;cursor:pointer;white-space:nowrap;}
+.dh-primary-btn small{font-weight:400;color:var(--doc-ink-faint);margin-left:6px;font-size:12px;}
+.dh-primary-btn.active{color:var(--doc-ink);border-bottom-color:var(--doc-accent);}
+.dh-primary-btn:focus-visible,.dh-tab:focus-visible{outline:2px solid var(--doc-teal);outline-offset:2px;}
+.dh-wrap{padding-block:20px 64px;}
+.dh-primary-panel{display:none;}
+.dh-primary-panel.active{display:block;}
+.dh-tabs{position:sticky;top:47px;z-index:20;display:flex;gap:2px;overflow-x:auto;background:var(--doc-paper);border-bottom:1px solid var(--doc-line);margin-bottom:22px;}
+.dh-tab{appearance:none;border:0;background:none;font:inherit;font-size:14px;padding:10px 14px;color:var(--doc-ink-soft);cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;}
+.dh-tab .n{font-family:var(--f-mono);color:var(--doc-accent);margin-right:6px;font-size:12px;}
+.dh-tab.active{color:var(--doc-ink);border-bottom-color:var(--doc-accent);font-weight:600;}
+.dh-panel{display:none;}
+.dh-panel.active{display:block;}
+.dh-prose{max-width:92ch;color:var(--doc-ink-soft);}
+.dh-prose p{margin:0 0 10px;}
+.dh-prose strong{color:var(--doc-ink);}
+.dh-prose ul,.dh-prose ol{margin:0 0 10px;padding-left:1.4em;}
+.dh-prose li{margin-bottom:4px;}
+.req-block{max-width:1200px;margin:0 0 30px;}
+.req-block h2{font-size:22px;margin-bottom:12px;}
+.req-block h2:not(:first-child){margin-top:30px;}
+.req-block h3{font-size:17px;margin:22px 0 10px;}
+.dh-callout{max-width:1200px;border-left:3px solid var(--doc-teal);background:var(--doc-paper-raised);padding:10px 14px;margin:12px 0;font-size:13.5px;color:var(--doc-ink-soft);border-radius:0 6px 6px 0;}
+.tag-new{display:inline-block;font-size:11px;background:var(--doc-accent);color:#fff;border-radius:3px;padding:0 5px;margin-left:6px;vertical-align:1px;font-weight:500;white-space:nowrap;}
+.tag-new.n{background:#19be6b;}
+.tag-new.d{background:#f5222d;}
+.tbl-wrap{overflow-x:auto;max-width:1200px;}
+.dh-table-simple{width:100%;min-width:560px;border-collapse:separate;border-spacing:0;background:var(--doc-paper-raised);border:1px solid var(--doc-line);border-radius:8px;overflow:hidden;font-size:13.5px;box-shadow:var(--shadow-card);}
+.dh-table-simple th,.dh-table-simple td{padding:9px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--doc-line-soft);overflow-wrap:anywhere;}
+.dh-table-simple th{background:var(--doc-line-soft);font-weight:600;color:var(--doc-ink);}
+.dh-table-simple tr:last-child td{border-bottom:0;}
+.dh-table-simple td:first-child{white-space:nowrap;}
+.dh-table-simple td{color:var(--doc-ink-soft);}
+.dh-table-simple td b{color:var(--doc-ink);}
+.dh-table-simple tr.chg td{background:var(--doc-accent-soft);}
+.dh-flow{max-width:1200px;background:var(--doc-paper-raised);border:1px solid var(--doc-line);border-radius:8px;padding:14px;margin:12px 0 16px;box-shadow:var(--shadow-card);cursor:zoom-in;}
+.flow-diagram{display:flex;flex-wrap:wrap;align-items:center;gap:2px;}
+.flow-step{background:var(--doc-paper);border:1px solid var(--doc-line);border-radius:6px;padding:8px 12px;font-size:12.5px;line-height:1.45;text-align:center;max-width:220px;color:var(--doc-ink);}
+.flow-step .sub{display:block;font-size:11px;color:var(--doc-ink-faint);margin-top:2px;}
+.flow-arrow{color:var(--doc-ink-faint);font-size:15px;padding:0 4px;}
+.flow-branches{display:flex;flex-direction:column;gap:7px;margin-top:10px;padding-left:10px;border-left:2px solid var(--doc-line);}
+.flow-branch{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12.5px;color:var(--doc-ink-soft);}
+.flow-branch .arr{color:var(--doc-ink-faint);}
+.flow-branch .result{font-weight:600;padding:2px 10px;border-radius:100px;font-size:12px;}
+.flow-branch .result.good{color:var(--doc-status-done-fg);background:var(--doc-status-done-bg);}
+.flow-branch .result.bad{color:var(--doc-p1);background:var(--doc-p1-soft);}
+.dh-mind{max-width:1200px;background:var(--doc-paper-raised);border:1px solid var(--doc-line);border-radius:8px;padding:16px;margin:12px 0 16px;box-shadow:var(--shadow-card);cursor:zoom-in;overflow-x:auto;}
+.mm{display:flex;align-items:center;}
+.mm-root{flex:none;background:var(--doc-ink);color:var(--doc-paper);padding:10px 16px;border-radius:8px;font-weight:600;font-size:14.5px;position:relative;margin-right:26px;font-family:var(--f-serif);}
+.mm-root::after{content:"";position:absolute;right:-26px;top:50%;width:26px;border-top:1.5px solid var(--doc-ink-faint);}
+.mm-branches{display:flex;flex-direction:column;}
+.mm-b{position:relative;display:flex;align-items:center;padding:6px 0 6px 22px;}
+.mm-b::before{content:"";position:absolute;left:0;top:50%;width:22px;border-top:1.5px solid var(--doc-ink-faint);}
+.mm-b::after{content:"";position:absolute;left:0;top:0;bottom:0;border-left:1.5px solid var(--doc-ink-faint);}
+.mm-b:first-child::after{top:50%;}
+.mm-b:last-child::after{bottom:50%;}
+.mm-b:only-child::after{display:none;}
+.mm-node{flex:none;min-width:96px;border:1.5px solid var(--doc-line);border-radius:6px;padding:5px 10px;background:var(--doc-paper);font-weight:600;font-size:13px;color:var(--doc-ink);position:relative;margin-right:20px;white-space:nowrap;}
+.mm-node::after{content:"";position:absolute;right:-21px;top:50%;width:20px;border-top:1.5px solid var(--doc-line);}
+.mm-leaves{display:flex;flex-direction:column;}
+.mm-leaf{position:relative;display:inline-flex;align-items:center;gap:5px;padding:3px 0 3px 16px;font-size:12.5px;color:var(--doc-ink-soft);white-space:nowrap;}
+.mm-leaf::before{content:"";position:absolute;left:0;top:50%;width:12px;border-top:1px solid var(--doc-line);}
+.mm-leaf::after{content:"";position:absolute;left:0;top:0;bottom:0;border-left:1px solid var(--doc-line);}
+.mm-leaf:first-child::after{top:50%;}
+.mm-leaf:last-child::after{bottom:50%;}
+.mm-leaf:only-child::after{display:none;}
+.dh-illustration{max-width:1200px;background:var(--doc-paper-raised);border:1px solid var(--doc-line);border-radius:8px;padding:14px;margin:12px 0 16px;box-shadow:var(--shadow-card);}
+.illus-grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;}
+.illus-list{display:flex;flex-wrap:wrap;align-items:center;gap:6px 0;}
+.illus-item{background:var(--doc-paper);border:1px solid var(--doc-line);border-radius:6px;padding:6px 10px;font-size:12.5px;color:var(--doc-ink-soft);white-space:nowrap;}
+.illus-item .no{font-family:var(--f-mono);color:var(--doc-ink-faint);margin-right:6px;font-size:11px;}
+.illus-item.new{border-color:var(--doc-accent);color:var(--doc-accent);background:var(--doc-accent-soft);font-weight:600;}
+.illus-item.w2{grid-column:span 2;}
+.illus-sep{width:14px;height:1px;background:var(--doc-line);margin:0 2px;flex:none;}
+.cap{font-size:12px;color:var(--doc-ink-faint);margin-top:10px;}
+.dh-lightbox{position:fixed;inset:0;background:rgba(20,18,12,.72);display:none;align-items:center;justify-content:center;z-index:300;padding:32px;}
+.dh-lightbox.open{display:flex;}
+.dh-lightbox-body>*{max-width:min(94vw,1200px);max-height:calc(100vh - 64px);overflow:auto;cursor:default;font-size:115%;}
+.dh-lightbox-body .flow-step{font-size:15px;max-width:260px;}
+.dh-lightbox-body .flow-branch,.dh-lightbox-body .mm-leaf{font-size:14px;}
+.proto-legend{font-size:13px;color:var(--doc-ink-soft);margin:0 0 8px;}
+.switch{display:inline-flex;border:1px solid var(--doc-line);border-radius:6px;overflow:hidden;margin:4px 0 12px;}
+.switch button{appearance:none;border:0;background:var(--doc-paper-raised);color:var(--doc-ink-soft);font:inherit;padding:6px 16px;cursor:pointer;}
+.switch button.on{background:var(--doc-accent);color:#fff;}
+@media (max-width:560px){.dh-header h1{font-size:22px;}.illus-grid4{grid-template-columns:repeat(2,minmax(0,1fr));}}
+
+.dh-table-simple td:first-child{white-space:normal;min-width:7em;max-width:34em;}
+.switch{vertical-align:top;}
+.kt{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;color:#fff;font-size:12px;font-weight:700;flex:none;font-family:var(--f-mono);}
+.kA{--kc:#2f6fdd}.kB{--kc:#0d8f7f}.kC{--kc:#d4380d}.kD{--kc:#8a4fd3}.kE{--kc:#c98a00}.kF{--kc:#a8481f}
+.kt{background:var(--kc);}
+.ty-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:6px 0 16px;}
+.ty-card{appearance:none;text-align:left;font:inherit;color:inherit;background:var(--doc-paper-raised);border:1.5px solid var(--doc-line);border-left:5px solid var(--kc);border-radius:8px;padding:10px 12px;cursor:pointer;box-shadow:var(--shadow-card);}
+.sy{display:inline-block;font-size:11px;font-weight:600;line-height:18px;padding:0 7px;border-radius:9px;white-space:nowrap;}
+.sy.zk{background:#1f2a44;color:#fff;}
+.sy.sh{background:#0f8a4b;color:#fff;}
+.ty-card .hd1{flex-wrap:wrap;}
+.ty-card.on{border-color:var(--kc);background:var(--doc-accent-soft);}
+.ty-card .hd1{display:flex;align-items:center;gap:8px;font-weight:600;color:var(--doc-ink);}
+.ty-card .hd1 em{margin-left:auto;font-style:normal;font-weight:400;font-size:12px;color:var(--doc-ink-faint);white-space:nowrap;}
+.ty-card .ex{margin-top:8px;display:flex;flex-wrap:wrap;gap:6px;}
+.ty-card .ds{margin-top:6px;font-size:12.5px;color:var(--doc-ink-soft);}
+.df{display:inline-flex;align-items:center;gap:5px;flex-wrap:wrap;border:1px solid var(--doc-line);border-left:3px solid var(--kc,var(--doc-line));border-radius:5px;padding:3px 8px;font-size:12.5px;background:var(--doc-paper);color:var(--doc-ink-soft);}
+.df s{color:var(--doc-ink-faint);}
+.df i{font-style:normal;color:var(--doc-ink-faint);}
+.df b{color:var(--doc-ink);background:#ffe9b8;border-radius:3px;padding:0 4px;font-weight:600;}
+.df em{font-style:normal;font-size:11px;border-radius:3px;padding:0 4px;}
+.df.del{border-left-color:#d4380d;}
+.df.del em{background:#f5222d;color:#fff;}
+.df.keep{border-style:dashed;color:var(--doc-ink-faint);}
+.df.keep em{background:var(--doc-line-soft);color:var(--doc-ink-faint);}
+.flt{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 12px;}
+.flt input{height:32px;border:1px solid var(--doc-line);border-radius:6px;padding:0 10px;font:inherit;background:var(--doc-paper-raised);color:var(--doc-ink);min-width:200px;}
+.flt .cnt{color:var(--doc-ink-faint);font-size:13px;}
+.flt .clr{appearance:none;border:0;background:none;color:var(--doc-teal);font:inherit;cursor:pointer;padding:0;}
+.pg-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
+.pc{background:var(--doc-paper-raised);border:1px solid var(--doc-line);border-radius:8px;padding:12px 14px;box-shadow:var(--shadow-card);min-width:0;}
+.pc .ph{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:8px;}
+.pc .ph .nm{font-weight:600;font-size:15px;color:var(--doc-ink);}
+.pc .ph .pa{font-size:12px;color:var(--doc-ink-faint);}
+.pc .ph .ks{margin-left:auto;display:flex;gap:4px;}
+.pc .rw{display:flex;gap:8px;align-items:flex-start;padding:6px 0;border-top:1px dashed var(--doc-line-soft);}
+.pc .rw .lb{flex:none;width:62px;font-size:12px;color:var(--doc-ink-faint);padding-top:4px;}
+.pc .rw .it{display:flex;flex-wrap:wrap;gap:6px;min-width:0;}
+.pc .nt{font-size:12.5px;color:var(--doc-ink-faint);margin-top:6px;}
+.pc .go{appearance:none;border:0;background:none;color:var(--doc-teal);font:inherit;font-size:12.5px;cursor:pointer;padding:0;margin-top:6px;}
+.sys-h{grid-column:1/-1;font-family:var(--f-serif);font-size:18px;font-weight:600;margin:10px 0 0;color:var(--doc-ink);}
+.sys-h small{font-family:var(--f-sans);font-weight:400;font-size:12.5px;color:var(--doc-ink-faint);margin-left:8px;}
+.how{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:12.5px;color:var(--doc-ink-soft);margin:0 0 12px;align-items:center;}
+.jump{appearance:none;border:1px solid var(--doc-teal);background:var(--doc-teal-soft);color:var(--doc-teal);font:inherit;font-weight:600;border-radius:100px;padding:6px 16px;cursor:pointer;margin:6px 0 14px;}
+@media (max-width:1000px){.ty-grid{grid-template-columns:repeat(2,minmax(0,1fr));}.pg-grid{grid-template-columns:1fr;}}
+@media (max-width:560px){.ty-grid{grid-template-columns:1fr;}}
+.sty-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:1200px;margin:10px 0 14px;}
+.sty-card{background:var(--doc-paper-raised);border:1px solid var(--doc-line);border-radius:8px;padding:12px 14px;box-shadow:var(--shadow-card);}
+.sty-t{font-weight:600;color:var(--doc-ink);margin-bottom:8px;}
+.sty-row{display:flex;align-items:flex-start;gap:8px;margin-bottom:6px;}
+.sty-lab{flex:none;width:38px;font-size:12px;color:var(--doc-ink-faint);padding-top:6px;}
+.sty-lab.now{color:var(--doc-accent);font-weight:600;}
+.sty-chips{display:flex;flex-wrap:wrap;gap:6px;min-width:0;}
+.sty-chips .illus-item{white-space:normal;}
+.illus-item.del{text-decoration:line-through;color:var(--doc-ink-faint);border-style:dashed;}
+.sty-n{font-size:13px;color:var(--doc-ink-soft);margin-top:8px;padding-top:8px;border-top:1px dashed var(--doc-line);}
+@media (max-width:900px){.sty-grid{grid-template-columns:1fr;}}
+
+/* ===== 后台复刻（固定浅色） ===== */
+.proto,.modal-mask,.toast{color-scheme:light;--primary:#1890ff;--danger:#ed6f6f;--border:#d9d9d9;--text:#000000d9;--text2:#00000073;}
+.proto{border:1px solid var(--doc-line);border-radius:6px;overflow:hidden;background:#f0f2f5;color:var(--text);font-size:13px;}
+.hd{min-height:44px;background:#fff;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:6px 14px;color:var(--text2);border-bottom:1px solid #f0f0f0}
+.body{margin:12px;background:#fff;padding:14px 14px 10px;min-width:0}
+.form{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 14px}
+.fi{display:flex;align-items:center;gap:6px;min-width:0}
+.fi label{width:86px;flex:none;text-align:right;white-space:nowrap}
+.fi label.chg{color:#d4380d}
+.ctl{flex:1;min-width:0;height:30px;border:1px solid var(--border);border-radius:2px;display:flex;align-items:center;padding:0 8px;background:#fff;white-space:nowrap;overflow:hidden;color:var(--text);font:inherit;font-size:13px}
+input.ctl{outline:none}
+select.ctl{outline:none;font:inherit;cursor:pointer}
+input.ctl:focus{border-color:var(--primary)}
+input.ctl::placeholder{color:#bfbfbf}
+.ctl.ph{color:#bfbfbf}
+.ctl.sel{justify-content:space-between;cursor:pointer}
+.ctl.sel::after{content:"";width:6px;height:6px;border-right:1px solid #bfbfbf;border-bottom:1px solid #bfbfbf;transform:rotate(45deg);margin:-3px 2px 0 6px;flex:none}
+.ctl.dis{background:#f5f5f5;color:#00000040;cursor:not-allowed}
+.btns{display:flex;gap:8px;align-items:center;margin:10px 0 8px}
+.btn{height:30px;padding:0 15px;border:1px solid var(--border);border-radius:2px;background:#fff;display:inline-flex;align-items:center;font:inherit;font-size:13px;color:var(--text);cursor:pointer}
+.btn.p{background:var(--primary);border-color:var(--primary);color:#fff}
+.link{color:var(--primary);cursor:pointer;background:none;border:0;font:inherit;font-size:13px;padding:0}
+.tw{overflow-x:auto;border:1px solid #f0f0f0}
+.proto table{border-collapse:separate;border-spacing:0;font-size:13px;white-space:nowrap;width:100%}
+.proto th,.proto td{padding:10px 12px;border-bottom:1px solid #f0f0f0;text-align:center;vertical-align:middle;background:#fff}
+.proto th{background:#fafafa;font-weight:500}
+.cp{display:inline-block;width:11px;height:12px;border:1px solid var(--primary);border-radius:2px;margin-left:4px;vertical-align:-1px;cursor:pointer}
+.sw{display:inline-block;width:34px;height:18px;border-radius:9px;background:#bfbfbf;position:relative;cursor:pointer;vertical-align:middle}
+.sw::after{content:"";position:absolute;left:2px;top:2px;width:14px;height:14px;border-radius:50%;background:#fff;transition:left .15s}
+.sw.on{background:var(--primary)}.sw.on::after{left:18px}
+.ops{display:inline-flex;gap:12px}
+.added{background:#fff7e6 !important}
+.removed{background:#fff1f0 !important}
+.pg{display:flex;justify-content:flex-end;gap:8px;align-items:center;padding:10px 0 0;color:var(--text2)}
+.mk{display:inline-block;font-size:10px;line-height:14px;padding:0 3px;margin-right:3px;border-radius:2px;background:#fa8c16;color:#fff;vertical-align:1px;font-weight:500}
+.proto th .mk{margin:0 0 0 4px}
+.mk.n{background:#19be6b}.mk.d{background:#f5222d}
+.empty{padding:28px 0;color:var(--text2);text-align:center}
+.pview{display:none}.pview.on{display:block}
+.dd{position:absolute;z-index:20;background:#fff;box-shadow:0 3px 6px -4px rgba(0,0,0,.12),0 6px 16px rgba(0,0,0,.08);border-radius:2px;padding:4px 0;min-width:160px;font-size:13px}
+.dd .op{padding:5px 12px;cursor:pointer}
+.dd .op:hover{background:#f5f5f5}
+.dd .op.cur{background:#e6f7ff;font-weight:600}
+.body{position:relative}
+.modal-mask{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:200;display:none;align-items:flex-start;justify-content:center;padding:60px 16px;overflow:auto;font-size:13px;color:var(--text)}
+.modal-mask.open{display:flex}
+.modal-box{background:#fff;border-radius:2px;width:560px;max-width:100%;box-shadow:0 6px 16px rgba(0,0,0,.2)}
+.modal-hd{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;border-bottom:1px solid #f0f0f0;font-weight:600;font-size:15px}
+.modal-hd button{border:0;background:none;font-size:18px;color:var(--text2);cursor:pointer}
+.modal-bd{padding:18px 20px 6px}
+.modal-ft{display:flex;justify-content:flex-end;gap:8px;padding:10px 20px 16px}
+.step{color:var(--text2);margin-bottom:14px}
+.step b{color:var(--primary);font-weight:500}
+.mf{display:flex;align-items:center;gap:8px;margin-bottom:14px}
+.mf label{width:110px;flex:none;text-align:right}
+.mf label i{color:#f5222d;font-style:normal;margin-right:3px}
+.mf.removed{padding:6px 0;outline:1px dashed #ff7875}
+.toast{position:fixed;left:50%;top:70px;transform:translateX(-50%);background:#fff;color:var(--text);padding:8px 16px;border-radius:2px;box-shadow:0 3px 12px rgba(0,0,0,.2);z-index:400;font-size:13px;display:none}
+@media (max-width:900px){.form{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.form{grid-template-columns:1fr}.mf{flex-wrap:wrap}.mf label{width:auto;text-align:left}}
+</style></head>
+<body>
+<header class="dh-header"><div class="dh-header-inner">
+  <h1>总控与商户后台 · 站点、商户显示优化</h1>
+  <div class="dh-meta"><span>模块：<b>总控 / 商户后台</b></span><span>版本：<b>v1.1</b></span><span>产品经理：<b>Zuno</b></span><span>更新日期：<b>2026-12-23</b></span></div>
+</div></header>
+<nav class="dh-navbar"><div class="dh-navbar-inner dh-primary">
+  <button class="dh-primary-btn active" data-primary="proto" type="button">交互原型 <small>逐页改动一览、总控站点列表管理</small></button>
+  <button class="dh-primary-btn" data-primary="docs" type="button">需求文档 <small>逐页改动、规则与验收</small></button>
+</div></nav>
+<main class="dh-wrap">
+<section class="dh-primary-panel active" id="pp-proto">
+<div class="switch" id="viewSw">
+  <button class="on" data-view="v0" type="button">逐页改动一览</button>
+  <button data-view="v1" type="button">总控 · 站点列表管理</button>
+  <button data-view="v2" type="button">商户后台 · 修改范例</button>
+</div>
+<div class="switch" id="modeSw" style="margin-left:10px;display:none">
+  <button class="on" data-mode="new" type="button">调整后</button>
+  <button data-mode="old" type="button">现网</button>
+</div>
+
+<div class="pview on" id="v0">
+  <div class="req-block" style="max-width:none;margin-bottom:8px">
+    <h2>本期一共 6 类改动</h2>
+    <div class="dh-prose" style="max-width:none"><p>点一类改动，下面只列出涉及这类改动的页面。E 类是商户后台的统一规则，所有带地区的地方一起改，下面的页面卡片里不逐页列；点 E 卡片看涉及的菜单和字段清单。</p></div>
+    <div class="ty-grid" id="tyGrid"></div>
+    <h2>每个页面改什么</h2>
+    <div class="how">
+      <span>怎么看：</span>
+      <span class="df kA"><s>现网叫法</s><i>→</i><b>本期叫法</b></span>
+      <span class="df kB">字段：<s>现网显示值</s><i>→</i><b>本期显示值</b></span>
+      <span class="df del"><s>字段</s><em>去掉</em></span>
+      <span class="df keep">字段<em>保留</em></span>
+      <span>卡片里没写到的搜索项、列、弹窗字段都不变。</span>
+    </div>
+    <div class="flt">
+      <div class="switch" id="sysSw" style="margin:0">
+        <button class="on" data-sys="" type="button">全部</button>
+        <button data-sys="总控" type="button">总控</button>
+        <button data-sys="商户后台" type="button">商户后台</button>
+      </div>
+      <input id="kw" type="search" placeholder="输入页面名称查找，如 会员列表">
+      <span class="cnt" id="cnt"></span>
+      <button class="clr" id="clr" type="button">清除筛选</button>
+    </div>
+    <div class="pg-grid" id="pgGrid"></div>
+  </div>
+</div>
+
+<div class="pview" id="v1">
+<p class="proto-legend">带「改」「删除」角标的是本期改动，鼠标移入或点击角标看改动前后对比；右上「调整后 / 现网」可切换对比。列表为示例数据。</p>
+
+<div class="proto">
+  <div class="hd"><span>站点厅主管理 / 站点列表管理</span><span>总控后台</span></div>
+  <div class="body">
+    <div class="form" id="f1"></div>
+    <div class="btns"><button class="btn" id="btnReset" type="button">重 置</button><button class="btn p" id="btnQuery" type="button">查 询</button></div>
+    <div class="btns"><button class="btn p" id="btnAdd" type="button">新 增</button></div>
+    <div class="tw"><table id="tbl"></table></div>
+    <div class="pg" id="pg"></div>
+  </div>
+</div>
+</div>
+
+<div class="pview" id="v2">
+<p class="proto-legend"><strong>这是修改范例，不是某一个具体页面。</strong>商户后台凡是带「地区」「商户」筛选或列的页面，都按这个样子改；右上「调整后 / 现网」可切换对比。具体涉及哪些页面，见「逐页改动一览」和需求文档「商户后台」里的菜单字段清单。</p>
+<div class="proto">
+  <div class="hd"><span>修改范例 · 商户后台带地区、商户的页面（非具体页面）</span><span>只画地区、商户两项，其余搜索项和列不变</span></div>
+  <div class="body">
+    <div class="form" id="f2"></div>
+    <div class="dd" id="dd" hidden></div>
+    <div class="btns"><button class="btn" id="btnReset2" type="button">重 置</button><button class="btn p" id="btnQuery2" type="button">查 询</button></div>
+    <div class="tw"><table id="tbl2"></table></div>
+  </div>
+</div>
+</div>
+</section>
+
+<section class="dh-primary-panel" id="pp-docs">
+<div class="dh-tabs" role="tablist">
+  <button class="dh-tab active" data-tab="t0" type="button"><span class="n">0</span>总览</button>
+  <button class="dh-tab" data-tab="t1" type="button"><span class="n">1</span>总控站点列表管理</button>
+  <button class="dh-tab" data-tab="t2" type="button"><span class="n">2</span>总控其他页面</button>
+  <button class="dh-tab" data-tab="t3" type="button"><span class="n">3</span>商户后台</button>
+  <button class="dh-tab" data-tab="t4" type="button"><span class="n">4</span>验收与开发测试</button>
+</div>
+
+<!-- 0 总览 -->
+<div class="dh-panel active" id="t0">
+<div class="req-block">
+  <h2>背景</h2>
+  <div class="dh-prose">
+    <p>总控、商户后台里，同一个对象有「站点」「站点名称」「所属站点」「注册站点」「商户」「商户号」多种叫法；「商户」筛选和列显示的是 888，看不出是哪个商户；总控多个页面带厅主搜索项；商户后台的「地区」多数页面显示「巴西站-测试」，个别页面显示「巴西」。</p>
+    <p><strong>目标</strong>：除厅主外统一叫「商户」，统一用商户号（站点的 code，形如 B3879）表示；总控站点列表管理去掉站点名称、站点别名；总控会员、站点、月结账单各页去掉厅主搜索项；商户后台地区统一显示「巴西」。</p>
+  </div>
+  <h2 style="margin-top:22px">本期改动</h2>
+  <div class="tbl-wrap"><table class="dh-table-simple">
+    <thead><tr><th>位置</th><th>改动</th></tr></thead>
+    <tbody>
+      <tr><td>总控站点列表管理<span class="tag-new d" data-tip="name" tabindex="0">删除</span></td><td>列表去掉「站点名称」列；新增 / 编辑弹窗去掉「站点名称」「站点别名」。</td></tr>
+      <tr><td>总控站点列表管理<span class="tag-new" data-tip="code" tabindex="0">修改</span></td><td>「站点ID」改为「商户号」，值取 code；搜索区「站点名称」换成「商户号」。</td></tr>
+      <tr><td>两个后台<span class="tag-new" data-tip="site2mch" tabindex="0">修改</span></td><td>表示归属的「站点名称 / 所属站点 / 注册站点 / 站点」搜索项、列、弹窗字段改叫「商户」，显示商户号。</td></tr>
+      <tr><td>两个后台<span class="tag-new" data-tip="mch888" tabindex="0">修改</span></td><td>「商户」筛选和列的显示值由 888 改为商户号。</td></tr>
+      <tr><td>总控<span class="tag-new d" data-tip="dealer" tabindex="0">删除</span></td><td>总控会员列表、站点功能配置、站点返水管理、月结账单三页、站点列表管理去掉厅主搜索项；厅主列保留。</td></tr>
+      <tr><td>两个后台<span class="tag-new" data-tip="tp" tabindex="0">修改</span></td><td>三方支付平台分配的「商户号」改名「三方商户号」（总控站点三方平台、商户后台支付管理）。</td></tr>
+      <tr><td>商户后台<span class="tag-new" data-tip="region" tabindex="0">修改</span></td><td>地区显示「巴西」。</td></tr>
+    </tbody>
+  </table></div>
+  <h2 style="margin-top:22px">统一规则</h2>
+  <div class="dh-prose"><ol>
+    <li><strong>商户号 = 站点数据的 code</strong>（形如 B3879、B9870）。</li>
+    <li>表示「属于哪个站点」的搜索项、列、弹窗字段，名称统一为「商户」，值显示商户号。总控站点列表管理的这一列和搜索项叫「商户号」。</li>
+    <li>现在已经叫「商户」的筛选和列，名称不变，显示值由 888 改为商户号。</li>
+    <li>搜索区的「商户」（含总控站点列表管理的「商户号」）统一为下拉，可输入商户号搜索选项；选项显示商户号；现网是输入框的改为下拉。总控列出全部商户，商户后台只有本商户一个选项并默认选中。</li>
+    <li>总控会员列表、站点功能配置、站点返水管理、月结账单三页、站点列表管理去掉厅主搜索项；厅主列保留。</li>
+    <li>改名、改显示值的字段，位置、默认值、是否必填不变；控件除「商户」搜索项统一为下拉外不变。</li>
+    <li>去掉的搜索项，后面的搜索项依次前移补位。</li>
+  </ol></div>
+  <h2 style="margin-top:22px">样式说明</h2>
+  <div class="dh-prose"><p>本期没有新控件、新页面，<strong>样式沿用现网</strong>。下面 6 处是改动后页面的样子：橙色是本期改后的内容，划线是本期去掉的内容。</p></div>
+  <div class="sty-grid">
+    <div class="sty-card"><div class="sty-t">① 改名的字段</div><div class="sty-row"><span class="sty-lab">现网</span><div class="sty-chips"><span class="illus-item">所属站点　[ 请选择 ∨ ]</span></div></div><div class="sty-row"><span class="sty-lab now">本期</span><div class="sty-chips"><span class="illus-item new">商户　[ 请选择 ∨ ]</span></div></div><div class="sty-n">换标签文字和显示值，控件为下拉；宽度、位置不变。</div></div>
+    <div class="sty-card"><div class="sty-t">② 去掉的搜索项</div><div class="sty-row"><span class="sty-lab">现网</span><div class="sty-chips"><span class="illus-item">站点名称</span><span class="illus-item del">所属厅主</span><span class="illus-item">创建时间</span><span class="illus-item">最近操作人</span><span class="illus-item">操作时间</span></div></div><div class="sty-row"><span class="sty-lab now">本期</span><div class="sty-chips"><span class="illus-item new">商户号</span><span class="illus-item">创建时间</span><span class="illus-item">最近操作人</span><span class="illus-item">操作时间</span></div></div><div class="sty-n">后面的搜索项依次前移，不留空位。</div></div>
+    <div class="sty-card"><div class="sty-t">③ 去掉的列</div><div class="sty-row"><span class="sty-lab">现网</span><div class="sty-chips"><span class="illus-item del">站点名称</span><span class="illus-item">站点ID</span><span class="illus-item">所属厅主</span><span class="illus-item">…</span></div></div><div class="sty-row"><span class="sty-lab now">本期</span><div class="sty-chips"><span class="illus-item new">商户号</span><span class="illus-item">所属厅主</span><span class="illus-item">…</span></div></div><div class="sty-n">其余列顺序不变，列宽按现网规则自适应。</div></div>
+    <div class="sty-card"><div class="sty-t">④ 「商户号」列的显示</div><div class="sty-row"><span class="sty-lab">现网</span><div class="sty-chips"><span class="illus-item">1897654321098765001 ⧉</span></div></div><div class="sty-row"><span class="sty-lab now">本期</span><div class="sty-chips"><span class="illus-item new">B3879 ⧉</span></div></div><div class="sty-n">在第一列；文字样式、复制图标沿用原「站点ID」。</div></div>
+    <div class="sty-card"><div class="sty-t">⑤ 新增 / 编辑站点弹窗</div><div class="sty-row"><span class="sty-lab">现网</span><div class="sty-chips"><span class="illus-item">归属厅主账号</span><span class="illus-item del">站点名称</span><span class="illus-item">语言</span><span class="illus-item">币种</span><span class="illus-item">运营时区</span><span class="illus-item">预分发子域名</span><span class="illus-item del">站点别名</span></div></div><div class="sty-row"><span class="sty-lab now">本期</span><div class="sty-chips"><span class="illus-item">归属厅主账号</span><span class="illus-item">语言</span><span class="illus-item">币种</span><span class="illus-item">运营时区</span><span class="illus-item">预分发子域名</span></div></div><div class="sty-n">其余字段上移；弹窗宽度不变，高度随内容缩短。</div></div>
+    <div class="sty-card"><div class="sty-t">⑥ 商户下拉的选项</div><div class="sty-row"><span class="sty-lab">现网</span><div class="sty-chips"><span class="illus-item">888</span></div></div><div class="sty-row"><span class="sty-lab now">本期</span><div class="sty-chips"><span class="illus-item new">B3879</span></div></div><div class="sty-n">选项只显示商户号一行文字，不带名称。</div></div>
+  </div>
+  <div class="dh-callout">原型里的橙色、红色底色、虚线框和「改 / 新增 / 删除」角标只用于标出本期改动，上线页面没有这些底色和角标。</div>
+  <h2 style="margin-top:22px">层级关系</h2>
+  <div class="dh-illustration">
+    <div class="illus-list">
+      <span class="illus-item">厅主</span><span class="illus-sep"></span>
+      <span class="illus-item new">商户（原叫站点）</span><span class="illus-sep"></span>
+      <span class="illus-item new">商户号 = code，如 B3879</span>
+    </div>
+    <p class="cap">示意图：层级关系不变，厅主下面挂商户，一个商户只属于一个厅主；橙色为本期统一后的叫法。</p>
+  </div>
+  <div class="dh-callout">菜单名、页面名不改；功能名称里带「站点」的不改（站点权限、站点管理、站点汇总、站点返水模式、站点结算模式、站点通道名、站点语言、站点币种、站点状态）；现在没有商户选项的页面不新增。</div>
+</div>
+</div>
+
+<!-- 1 站点列表管理 -->
+<div class="dh-panel" id="t1">
+<div class="req-block">
+  <h2>功能结构</h2>
+  <div class="dh-mind"><div class="mm">
+    <div class="mm-root">站点列表管理</div>
+    <div class="mm-branches">
+      <div class="mm-b"><div class="mm-node">搜索区</div><div class="mm-leaves">
+        <span class="mm-leaf">商户号<span class="tag-new" data-tip="sname" tabindex="0">修改</span></span>
+        <span class="mm-leaf">所属厅主<span class="tag-new d" data-tip="sdealer" tabindex="0">删除</span></span>
+        <span class="mm-leaf">创建时间、最近操作人、操作时间（保留）</span>
+      </div></div>
+      <div class="mm-b"><div class="mm-node">列表</div><div class="mm-leaves">
+        <span class="mm-leaf">站点名称<span class="tag-new d" data-tip="name" tabindex="0">删除</span></span>
+        <span class="mm-leaf">商户号（原站点ID）<span class="tag-new" data-tip="code" tabindex="0">修改</span></span>
+        <span class="mm-leaf">所属厅主、站点语言、站点币种、站点状态等（保留）</span>
+        <span class="mm-leaf">操作：编辑、场馆下发、充提下发（保留）</span>
+      </div></div>
+      <div class="mm-b"><div class="mm-node">新增 / 编辑弹窗</div><div class="mm-leaves">
+        <span class="mm-leaf">站点名称<span class="tag-new d" data-tip="mname" tabindex="0">删除</span></span>
+        <span class="mm-leaf">站点别名<span class="tag-new d" data-tip="malias" tabindex="0">删除</span></span>
+        <span class="mm-leaf">归属厅主账号、语言、币种、运营时区、预分发子域名（保留）</span>
+      </div></div>
+    </div>
+  </div></div>
+
+  <h3>搜索区</h3>
+  <div class="tbl-wrap"><table class="dh-table-simple">
+    <thead><tr><th>字段</th><th>处置</th><th>说明</th><th>默认值</th></tr></thead>
+    <tbody>
+      <tr class="chg"><td><b>商户号</b><span class="tag-new" data-tip="sname" tabindex="0">修改</span></td><td>修改（原「站点名称」）</td><td>下拉，占位「请选择」；选项为全部商户的商户号，可输入商户号搜索选项；选一个只查该商户，不选为不限</td><td>不选</td></tr>
+      <tr class="chg"><td><b>所属厅主</b><span class="tag-new d" data-tip="sdealer" tabindex="0">删除</span></td><td>删除</td><td>去掉此搜索项，后面的搜索项前移</td><td>—</td></tr>
+      <tr><td>创建时间</td><td>保留</td><td>时间范围，按站点创建时间筛选</td><td>空</td></tr>
+      <tr><td>最近操作人</td><td>保留</td><td>输入框，按最近一次操作的账号筛选</td><td>空</td></tr>
+      <tr><td>操作时间</td><td>保留</td><td>时间范围，按最近操作时间筛选</td><td>空</td></tr>
+      <tr><td>重置、查询</td><td>保留</td><td>重置后商户号清空，其余搜索项恢复默认</td><td>—</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>列表</h3>
+  <div class="tbl-wrap"><table class="dh-table-simple">
+    <thead><tr><th>列</th><th>处置</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr class="chg"><td><b>站点名称</b><span class="tag-new d" data-tip="name" tabindex="0">删除</span></td><td>删除</td><td>去掉此列</td></tr>
+      <tr class="chg"><td><b>商户号</b><span class="tag-new" data-tip="code" tabindex="0">修改</span></td><td>修改（原「站点ID」）</td><td>显示站点的 code（形如 B3879），带复制按钮；放在第一列</td></tr>
+      <tr><td>所属厅主</td><td>保留</td><td>站点归属的厅主</td></tr>
+      <tr><td>站点语言、站点币种</td><td>保留</td><td>站点的语言、币种</td></tr>
+      <tr><td>站点状态</td><td>保留</td><td>开关，控制站点启用 / 停用</td></tr>
+      <tr><td>创建时间、创建人、最近操作时间、最近操作人</td><td>保留</td><td>—</td></tr>
+      <tr><td>操作</td><td>保留</td><td>编辑、场馆下发、充提下发；弹窗标题或内容里显示站点名称的位置改为显示商户号</td></tr>
+    </tbody>
+  </table></div>
+  <div class="dh-callout">工具栏「新增」、分页沿用现网。</div>
+
+  <h3>新增站点 / 编辑站点弹窗（第 1 步「基础信息」）</h3>
+  <div class="tbl-wrap"><table class="dh-table-simple">
+    <thead><tr><th>字段</th><th>处置</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td>归属厅主账号</td><td>保留</td><td>必填；编辑时置灰</td></tr>
+      <tr class="chg"><td><b>站点名称</b><span class="tag-new d" data-tip="mname" tabindex="0">删除</span></td><td>删除</td><td>弹窗不再显示，保存时不校验</td></tr>
+      <tr><td>语言、币种、运营时区、预分发子域名</td><td>保留</td><td>—</td></tr>
+      <tr class="chg"><td><b>站点别名</b><span class="tag-new d" data-tip="malias" tabindex="0">删除</span></td><td>删除</td><td>弹窗不再显示，保存时不校验</td></tr>
+    </tbody>
+  </table></div>
+  <div class="dh-callout">弹窗其余步骤不变。已有站点的站点名称、站点别名数据保留，页面不再显示。</div>
+
+  <h3>查询流程</h3>
+  <div class="dh-flow">
+    <div class="flow-diagram">
+      <span class="flow-step">下拉选择商户号<span class="sub">可不选</span></span><span class="flow-arrow">→</span>
+      <span class="flow-step">点击查询</span><span class="flow-arrow">→</span>
+      <span class="flow-step">与其他搜索项同时筛选</span>
+    </div>
+    <div class="flow-branches">
+      <div class="flow-branch">选了商户号<span class="arr">→</span><span class="result good">列表只显示该商户</span></div>
+      <div class="flow-branch">没选商户号<span class="arr">→</span><span class="result good">不限制该条件</span></div>
+    </div>
+    <p class="cap">图：按商户号查询站点</p>
+  </div>
+
+  <h3>触发条件与反馈</h3>
+  <div class="tbl-wrap"><table class="dh-table-simple">
+    <thead><tr><th>触发条件</th><th>系统反馈</th></tr></thead>
+    <tbody>
+      <tr><td>展开「商户号」下拉</td><td>列出全部商户的商户号</td></tr>
+      <tr><td>选一个商户号后查询</td><td>列表只显示该商户</td></tr>
+      <tr><td>不选商户号点查询</td><td>不限制该条件</td></tr>
+      <tr><td>点重置</td><td>商户号清空，其余搜索项恢复默认</td></tr>
+      <tr><td>点商户号旁的复制按钮</td><td>复制商户号，提示复制成功</td></tr>
+      <tr><td>新增站点</td><td>弹窗里没有站点名称、站点别名；保存成功后列表新增一行，显示新站点的商户号</td></tr>
+      <tr><td>编辑站点</td><td>弹窗里没有站点名称、站点别名；归属厅主账号置灰</td></tr>
+    </tbody>
+  </table></div>
+</div>
+</div>
+
+<!-- 2 总控其他页面 -->
+<div class="dh-panel" id="t2">
+<div class="req-block">
+  <h2>功能结构</h2>
+  <div class="dh-mind"><div class="mm">
+    <div class="mm-root">总控其他页面</div>
+    <div class="mm-branches">
+      <div class="mm-b"><div class="mm-node">站点类字段</div><div class="mm-leaves"><span class="mm-leaf">改叫「商户」，显示商户号<span class="tag-new" data-tip="site2mch" tabindex="0">修改</span></span></div></div>
+      <div class="mm-b"><div class="mm-node">商户筛选和列</div><div class="mm-leaves"><span class="mm-leaf">显示值 888 改为商户号<span class="tag-new" data-tip="mch888" tabindex="0">修改</span></span></div></div>
+      <div class="mm-b"><div class="mm-node">厅主</div><div class="mm-leaves"><span class="mm-leaf">去掉厅主搜索项<span class="tag-new d" data-tip="dealer" tabindex="0">删除</span></span><span class="mm-leaf">厅主列（保留）</span></div></div>
+      <div class="mm-b"><div class="mm-node">三方支付</div><div class="mm-leaves"><span class="mm-leaf">「商户号」改名「三方商户号」<span class="tag-new" data-tip="tp" tabindex="0">修改</span></span></div></div>
+    </div>
+  </div></div>
+
+  <h3>逐页改动</h3>
+  <div class="dh-prose"><p>总控共 22 个页面有改动，每个页面改哪些搜索项、列、弹窗字段，在「逐页改动一览」里逐页列出。</p></div>
+  <button class="jump" type="button" data-jump="总控">查看总控 22 个页面的改动 →</button>
+  <div class="dh-callout">代付订单列表本期不变。上表没有列出的总控页面不变。各页导出文件的列名、值随页面一起改。</div>
+
+  <h3>触发条件与反馈</h3>
+  <div class="tbl-wrap"><table class="dh-table-simple">
+    <thead><tr><th>触发条件</th><th>系统反馈</th></tr></thead>
+    <tbody>
+      <tr><td>展开任一页面的商户下拉</td><td>选项为各商户的商户号，没有 888、没有站点名称</td></tr>
+      <tr><td>商户下拉选择一个商户后查询</td><td>只显示该商户的数据，结果与现网按该站点筛选一致</td></tr>
+      <tr><td>商户不选后查询</td><td>沿用现网不选时的结果（报表类默认全部商户）</td></tr>
+      <tr><td>在改了列名或显示值的页面导出</td><td>导出文件的列名、值与页面一致</td></tr>
+    </tbody>
+  </table></div>
+</div>
+</div>
+
+<!-- 3 商户后台 -->
+<div class="dh-panel" id="t3">
+<div class="req-block">
+  <h2>功能结构</h2>
+  <div class="dh-mind"><div class="mm">
+    <div class="mm-root">商户后台</div>
+    <div class="mm-branches">
+      <div class="mm-b"><div class="mm-node">站点类字段</div><div class="mm-leaves"><span class="mm-leaf">注册站点、所属站点、站点改叫「商户」<span class="tag-new" data-tip="site2mch" tabindex="0">修改</span></span></div></div>
+      <div class="mm-b"><div class="mm-node">商户筛选和列</div><div class="mm-leaves"><span class="mm-leaf">显示值 888 改为商户号<span class="tag-new" data-tip="mch888" tabindex="0">修改</span></span><span class="mm-leaf">只有本商户一个选项，默认选中（不变）</span></div></div>
+      <div class="mm-b"><div class="mm-node">地区</div><div class="mm-leaves"><span class="mm-leaf">显示「巴西」<span class="tag-new" data-tip="region" tabindex="0">修改</span></span></div></div>
+      <div class="mm-b"><div class="mm-node">支付管理</div><div class="mm-leaves"><span class="mm-leaf">「商户号」改名「三方商户号」<span class="tag-new" data-tip="tp" tabindex="0">修改</span></span></div></div>
+    </div>
+  </div></div>
+
+  <h3>逐页改动</h3>
+  <div class="dh-prose"><p>除地区外，商户后台每个页面改哪些搜索项、列、弹窗字段，在「逐页改动一览」里逐页列出；地区是统一规则，不逐页列。</p></div>
+  <button class="jump" type="button" data-jump="商户后台">查看商户后台逐页改动 →</button>
+  <div class="dh-callout">名称、位置不变的只改显示值；搜索区的「商户」统一为下拉。商户后台只能看到本商户：商户下拉只有本商户一个选项，默认选中。地区下拉默认选中并显示「巴西」。</div>
+
+  <h3 id="regionList">地区统一修改 · 涉及的菜单和字段<span class="tag-new" data-tip="region" tabindex="0">修改</span></h3>
+  <div class="dh-prose"><p>商户后台所有带「地区」的位置统一修改：不再取站点名称，显示「巴西」，与月结账单的地区一致；筛选默认选中。各页用的是同一份站点数据，统一修改即可，下表是涉及的范围。</p></div>
+  <div class="tbl-wrap"><table class="dh-table-simple">
+    <thead><tr><th>一级菜单</th><th>页面</th><th>搜索项「地区」</th><th>列表列「地区」</th><th>弹窗里的「地区」</th></tr></thead>
+    <tbody>
+      <tr><td>平台概况</td><td>全局报表（old）</td><td>有</td><td>—</td><td>—</td></tr>
+      <tr><td>系统管理</td><td>域名管理(新)</td><td>有</td><td>有</td><td>添加域名</td></tr>
+      <tr><td>系统管理</td><td>子账号操作日志(新)</td><td>有</td><td>有</td><td>—</td></tr>
+      <tr><td>系统管理</td><td>马甲包管理</td><td>有</td><td>有</td><td>新增马甲包</td></tr>
+      <tr><td>系统管理</td><td>IP白名单</td><td>有</td><td>有</td><td>—</td></tr>
+      <tr><td>商户游戏管理</td><td>热门游戏排序</td><td>—</td><td>有</td><td>—</td></tr>
+      <tr><td>会员管理</td><td>账变记录</td><td>有</td><td>—</td><td>—</td></tr>
+      <tr><td>会员管理</td><td>用户回访</td><td>有</td><td>—</td><td>—</td></tr>
+      <tr><td>商户财务管理</td><td>人工提存记录</td><td>有（现网叫「所属地区」，改叫「地区」）</td><td>—</td><td>—</td></tr>
+      <tr><td>商户财务管理</td><td>已上分三方充值订单</td><td>有</td><td>有</td><td>—</td></tr>
+      <tr><td>商户财务管理</td><td>未上分三方充值订单</td><td>有</td><td>有</td><td>—</td></tr>
+      <tr><td>商户财务管理</td><td>三方充值记录</td><td>有</td><td>有</td><td>—</td></tr>
+      <tr><td>商户财务管理</td><td>待审核出款订单</td><td>有</td><td>—</td><td>—</td></tr>
+      <tr><td>商户财务管理</td><td>已审核出款订单</td><td>有</td><td>—</td><td>—</td></tr>
+      <tr><td>商户财务管理</td><td>三方支付平台成功率</td><td>有</td><td>—</td><td>—</td></tr>
+      <tr><td>商户财务管理</td><td>三方代付平台成功率</td><td>有</td><td>—</td><td>—</td></tr>
+      <tr><td>报表查询</td><td>平台报表</td><td>有</td><td>有</td><td>—</td></tr>
+      <tr><td>报表查询</td><td>游戏对局记录</td><td>有</td><td>有</td><td>—</td></tr>
+      <tr><td>报表查询</td><td>全局报表（new）</td><td>有</td><td>—</td><td>—</td></tr>
+      <tr><td>报表查询</td><td>体育对局记录</td><td>有</td><td>有</td><td>—</td></tr>
+      <tr><td>报表查询</td><td>每日用户数据</td><td>有</td><td>有</td><td>—</td></tr>
+      <tr><td>报表查询</td><td>多日用户数据</td><td>有</td><td>有</td><td>—</td></tr>
+      <tr><td>报表查询</td><td>会员输赢报表</td><td>有</td><td>有</td><td>—</td></tr>
+      <tr><td>报表查询</td><td>留存率报表</td><td>有</td><td>有</td><td>—</td></tr>
+      <tr><td>报表查询</td><td>导出页面</td><td>有</td><td>—</td><td>—</td></tr>
+      <tr><td>代理中心(无限极差)</td><td>代理返佣比例配置</td><td>有</td><td>—</td><td>—</td></tr>
+      <tr><td>消息管理</td><td>站内信</td><td>有</td><td>—</td><td>—</td></tr>
+      <tr><td>运营相关</td><td>活动统计</td><td>—</td><td>有</td><td>—</td></tr>
+      <tr><td>运营相关</td><td>优惠统计</td><td>有</td><td>—</td><td>—</td></tr>
+      <tr><td>运营相关</td><td>稽核管理</td><td>—</td><td>有</td><td>—</td></tr>
+      <tr><td>运营相关</td><td>关联查询</td><td>有</td><td>—</td><td>—</td></tr>
+      <tr><td>推广渠道管理</td><td>推广渠道管理</td><td>—</td><td>有</td><td>新增渠道</td></tr>
+      <tr><td>推广渠道管理</td><td>推广渠道报表</td><td>有</td><td>有</td><td>—</td></tr>
+      <tr><td>推广渠道管理</td><td>推广效果报表</td><td>有</td><td>—</td><td>—</td></tr>
+      <tr><td>子平台游戏管理</td><td>子平台游戏配置</td><td>有</td><td>有</td><td>—</td></tr>
+      <tr><td>子平台游戏管理</td><td>AI游戏返奖率配置</td><td>有</td><td>有</td><td>—</td></tr>
+      <tr><td>子平台游戏管理</td><td>保护玩家记录</td><td>有</td><td>有</td><td>—</td></tr>
+      <tr><td>月结账单</td><td>月结账单</td><td>有（现网已显示「巴西」）</td><td>有（「地区 / 商户」合并列）</td><td>—</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>触发条件与反馈</h3>
+  <div class="tbl-wrap"><table class="dh-table-simple">
+    <thead><tr><th>触发条件</th><th>系统反馈</th></tr></thead>
+    <tbody>
+      <tr><td>进入带地区、商户筛选的页面</td><td>地区默认「巴西」，商户默认本商户的商户号</td></tr>
+      <tr><td>展开商户下拉</td><td>只有本商户的商户号一个选项</td></tr>
+      <tr><td>点重置</td><td>地区仍为「巴西」，商户仍为本商户的商户号</td></tr>
+      <tr><td>查看列表的地区列、商户列</td><td>地区显示「巴西」，商户显示商户号</td></tr>
+    </tbody>
+  </table></div>
+</div>
+</div>
+
+<!-- 4 验收与开发测试 -->
+<div class="dh-panel" id="t4">
+<div class="req-block">
+  <h2>范围</h2>
+  <div class="tbl-wrap"><table class="dh-table-simple">
+    <thead><tr><th>项目</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td>本期做</td><td>总控站点列表管理去掉站点名称、站点别名，站点ID 改为商户号；两个后台站点类字段改叫「商户」、商户显示商户号；总控去掉厅主搜索项；三方商户号改名；商户后台地区显示「巴西」</td></tr>
+      <tr><td>本期不做</td><td>菜单名、页面名不改；功能名称里带「站点」的不改；各页厅主列不改；没有商户选项的页面不新增；商户后台的商户、地区筛选和列不增不减；前台不涉及</td></tr>
+      <tr><td>适用范围</td><td>总控后台、全部商户的商户后台；上线后对全部已有站点生效</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>用户与场景</h2>
+  <div class="tbl-wrap"><table class="dh-table-simple">
+    <thead><tr><th>角色</th><th>场景</th><th>权限</th></tr></thead>
+    <tbody>
+      <tr><td>总控运营</td><td>在站点列表管理按商户号找站点；在会员、金流、报表、月结账单各页按商户号筛选和核对数据</td><td>沿用各页现有菜单权限</td></tr>
+      <tr><td>商户后台运营、财务、客服</td><td>各页的地区显示巴西、商户显示本商户的商户号</td><td>沿用各页现有菜单权限</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>功能点清单</h2>
+  <div class="dh-prose"><ul>
+    <li><strong>F1【P0】总控站点列表管理去掉站点名称、站点别名</strong>：列表不显示站点名称列；新增 / 编辑弹窗不显示站点名称、站点别名，保存时不校验这两项。</li>
+    <li><strong>F2【P0】「站点ID」改为「商户号」</strong>：列显示 code，点复制按钮复制商户号，提示沿用现网复制成功提示。</li>
+    <li><strong>F3【P0】总控站点列表管理搜索</strong>：「商户号」为下拉，选一个商户号后点查询，只显示该商户；不选为不限；去掉「所属厅主」搜索项。</li>
+    <li><strong>F4【P0】商户显示商户号</strong>：两个后台全部「商户」筛选、列、弹窗字段显示商户号，不再出现 888。</li>
+    <li><strong>F5【P0】站点类字段改叫「商户」</strong>：按「逐页改动一览」的清单改名并显示商户号。</li>
+    <li><strong>F6【P0】去掉厅主搜索项</strong>：总控会员列表、站点功能配置、站点返水管理、月结账单三页、站点列表管理；厅主列保留。</li>
+    <li><strong>F7【P1】三方商户号改名</strong>：总控站点三方平台、商户后台支付管理的「商户号」改为「三方商户号」，值不变。</li>
+    <li><strong>F8【P0】商户后台地区显示「巴西」</strong>：全部地区筛选、地区列、弹窗地区字段统一修改，不再取站点名称。</li>
+  </ul></div>
+
+  <h2>数据与埋点</h2>
+  <div class="tbl-wrap"><table class="dh-table-simple">
+    <thead><tr><th>项目</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td>埋点</td><td>不新增</td></tr>
+      <tr><td>字段</td><td>用到站点数据的 code（商户号）；站点名称、站点别名的已有数据保留，不删除</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>依赖、影响与风险</h2>
+  <div class="tbl-wrap"><table class="dh-table-simple">
+    <thead><tr><th>项目</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td>依赖</td><td>每个站点都有 code</td></tr>
+      <tr><td>影响的页面</td><td>总控 22 个页面，商户后台 48 个页面（其中 2 个页面只涉及地区）</td></tr>
+      <tr><td>导出</td><td>列名、值随页面修改</td></tr>
+      <tr><td>前台影响</td><td>无</td></tr>
+      <tr><td>风险与注意</td><td>「商户号」在三方支付相关页面原本指三方平台分配的商户号，改名「三方商户号」后要避免两者混用；已有的站点名称在页面上不再显示，运营需要按商户号识别站点</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>验收标准</h2>
+  <div class="tbl-wrap"><table class="dh-table-simple">
+    <thead><tr><th>编号</th><th>前置条件与操作</th><th>期望结果</th></tr></thead>
+    <tbody>
+      <tr><td>A1</td><td>打开总控站点列表管理</td><td>列表没有「站点名称」列；第一列为「商户号」，显示 code（形如 B3879），带复制按钮；「所属厅主」列仍在</td></tr>
+      <tr><td>A2</td><td>查看总控站点列表管理搜索区</td><td>依次为商户号、创建时间、最近操作人、操作时间；没有站点名称、所属厅主</td></tr>
+      <tr><td>A3</td><td>展开「商户号」下拉，输入商户号的一部分</td><td>是下拉，选项为全部商户的商户号；输入后只剩包含该内容的选项</td></tr>
+      <tr><td>A4</td><td>选一个商户号后查询</td><td>列表只显示该商户</td></tr>
+      <tr><td>A5</td><td>点重置</td><td>商户号清空，列表恢复全部</td></tr>
+      <tr><td>A6</td><td>点列表商户号旁的复制按钮后粘贴</td><td>粘贴内容为该行商户号</td></tr>
+      <tr><td>A7</td><td>点新增</td><td>第 1 步没有站点名称、站点别名；归属厅主账号、语言、币种、运营时区、预分发子域名仍在</td></tr>
+      <tr><td>A8</td><td>点某一行编辑</td><td>第 1 步没有站点名称、站点别名；归属厅主账号置灰</td></tr>
+      <tr><td>A9</td><td>新增一个站点并保存</td><td>保存成功，列表出现新行并显示商户号</td></tr>
+      <tr><td>A10</td><td>打开总控会员列表</td><td>搜索区没有厅主查询；有「商户」，可按商户号筛选；列表有「厅主名称」「商户」，没有「站点名称」</td></tr>
+      <tr><td>A11</td><td>打开总控站点功能配置、站点返水管理</td><td>搜索区没有厅主账号；站点类搜索项和列叫「商户」，显示商户号；厅主账号列仍在</td></tr>
+      <tr><td>A12</td><td>打开月结账单的账单管理、账单配置、操作记录</td><td>搜索区没有厅主名称；有「商户」；列表「厅主名称」仍在，「站点名称」改为「商户」</td></tr>
+      <tr><td>A13</td><td>打开总控站点三方平台，点添加、修改</td><td>搜索项、列、弹窗里「所属站点 / 站点」为「商户」，原「商户号」为「三方商户号」，值与现网一致</td></tr>
+      <tr><td>A14</td><td>打开总控站点公告管理、会员反馈管理、支付订单列表、站点支付方式、三方通道</td><td>按「逐页改动一览」里这几个页面的卡片，站点类字段叫「商户」，显示商户号</td></tr>
+      <tr><td>A15</td><td>打开总控 8 张报表与子平台游戏配置，展开商户下拉</td><td>选项为各商户的商户号，没有 888；选一个商户查询，只显示该商户数据</td></tr>
+      <tr><td>A16</td><td>商户后台打开有「商户」筛选或列的任一页面</td><td>搜索区的「商户」是下拉；商户显示本商户的商户号，没有 888；下拉只有本商户</td></tr>
+      <tr><td>A17</td><td>商户后台打开会员列表、会员层级、代理首页、直属查询、团队查询、推广渠道管理、仿应用商店、人工提存记录</td><td>原「注册站点 / 所属站点 / 所属商户」为「商户」，是下拉，只有本商户一个选项并默认选中；人工提存记录三个页签的搜索项「所属地区」为「地区」，列表「商户名称」列为「商户」</td></tr>
+      <tr><td>A18</td><td>商户后台打开支付管理，点添加</td><td>列为「三方商户号」「商户」；弹窗里原「商户号」为「三方商户号」</td></tr>
+      <tr><td>A19</td><td>商户后台按「商户后台」Tab 的「地区统一修改 · 涉及的菜单和字段」清单逐页打开</td><td>地区筛选默认选中并显示「巴西」，地区列显示「巴西」，没有「巴西站-测试」</td></tr>
+      <tr><td>A20</td><td>在改了列名或显示值的页面导出</td><td>导出文件的列名、值与页面一致</td></tr>
+      <tr><td>A21</td><td>逐页对比现网没有商户选项的页面</td><td>没有新增商户选项</td></tr>
+      <tr><td>A22</td><td>逐页检查两个后台的菜单名、页面名</td><td>与现网一致，没有改动</td></tr>
+      <tr><td>A23</td><td>商户后台打开域名管理(新)的添加域名、马甲包管理的新增马甲包、推广渠道管理的新增渠道、稽核管理的新增稽核</td><td>弹窗里有地区的显示「巴西」，商户显示本商户的商户号</td></tr>
+      <tr><td>A24</td><td>商户后台打开会员列表的新增会员、会员标签配置的添加会员标签</td><td>弹窗里原「注册站点」为「商户」，显示商户号</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>需求完整性自查</h2>
+  <div class="tbl-wrap"><table class="dh-table-simple">
+    <thead><tr><th>检查项</th><th>结论</th></tr></thead>
+    <tbody>
+      <tr><td>权限</td><td>不新增、不调整权限点</td></tr>
+      <tr><td>操作留痕</td><td>沿用现网；日志里站点类字段的叫法随页面改</td></tr>
+      <tr><td>边界状态与已有数据</td><td>已有站点的站点名称、站点别名数据保留，页面不再显示；已有站点直接显示各自的 code</td></tr>
+      <tr><td>口径与单位</td><td>商户号 = code；不涉及金额、时区</td></tr>
+      <tr><td>批量操作</td><td>不涉及</td></tr>
+      <tr><td>多语言</td><td>后台文案沿用现有语言配置，新名称「商户」「商户号」「三方商户号」按现有方式配置各语言</td></tr>
+      <tr><td>特殊模式</td><td>不涉及</td></tr>
+      <tr><td>生效范围</td><td>上线即对两个后台全部页面、全部已有站点生效</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>开发测试重点说明</h2>
+  <div class="dh-prose"><ol>
+    <li><strong>只改名称和显示值，不改筛选逻辑</strong>：按商户筛选的结果要和现网按站点筛选的结果一致。</li>
+    <li><strong>商户号取 code，不是站点ID</strong>：原站点ID 的长数字不再显示。</li>
+    <li><strong>两种「商户号」要分清</strong>：站点的叫「商户号 / 商户」，三方支付平台分配的叫「三方商户号」，两处值不要互换。</li>
+    <li><strong>厅主只去搜索项</strong>：厅主列、弹窗里的归属厅主账号都保留。</li>
+    <li><strong>功能名称不改</strong>：站点权限、站点管理、站点汇总、站点返水模式、站点结算模式、站点通道名、站点语言、站点币种、站点状态，以及全部菜单名、页面名。</li>
+    <li><strong>没有的不加</strong>：现网没有商户筛选或商户列的页面，本期不新增。</li>
+    <li><strong>去掉搜索项后的排版</strong>：后面的搜索项依次前移，不留空位。</li>
+    <li><strong>地区显示值</strong>：商户后台各页显示「巴西」，包括筛选和列表列；不能再取站点名称，与月结账单的地区保持一致。</li>
+    <li><strong>「商户」搜索项统一为下拉</strong>：两个后台搜索区的「商户」都是下拉，选项显示商户号；现网是输入框的改为下拉，查询结果与原来输入商户号一致。</li>
+  </ol></div>
+</div>
+</div>
+</section>
+</main>
+
+<div class="modal-mask" id="mask"><div class="modal-box">
+  <div class="modal-hd"><span id="mTitle">新增站点</span><button type="button" id="mX" aria-label="关闭">×</button></div>
+  <div class="modal-bd" id="mBody"></div>
+  <div class="modal-ft"><button class="btn" type="button" id="mCancel">取 消</button><button class="btn p" type="button" id="mNext">下一步</button></div>
+</div></div>
+<div class="toast" id="toast"></div>
+<div class="dh-lightbox" id="lb"><div class="dh-lightbox-body" id="lbBody"></div></div>
+
+<script>
+var MODE='new';
+var SITES=[
+  {code:'B3879',id:'1897654321098765001',name:'示例站点一',dealer:'厅主A',lang:'葡萄牙语',cur:'BRL',on:true,ct:'2026-08-12 10:21:05',cu:'admin',ot:'2026-12-10 16:02:44',ou:'admin'},
+  {code:'B9870',id:'1897654321098765002',name:'示例站点二',dealer:'厅主A',lang:'葡萄牙语',cur:'BRL',on:true,ct:'2026-09-03 09:10:37',cu:'admin',ot:'2026-12-01 11:20:18',ou:'admin'},
+  {code:'B9909',id:'1897654321098765003',name:'示例站点三',dealer:'厅主B',lang:'葡萄牙语',cur:'BRL',on:false,ct:'2026-10-18 14:45:52',cu:'admin',ot:'2026-11-22 08:30:09',ou:'admin'},
+  {code:'B3868',id:'1897654321098765004',name:'示例站点四',dealer:'厅主B',lang:'葡萄牙语',cur:'BRL',on:true,ct:'2026-11-05 17:33:26',cu:'admin',ot:'2026-12-15 13:12:40',ou:'admin'}
+];
+var Q={code:'',name:''};
+function $(id){return document.getElementById(id);}
+function mk(cls,tip,txt){return '<span class="mk'+(cls?' '+cls:'')+'" data-tip="'+tip+'" tabindex="0">'+txt+'</span>';}
+function toast(t){var el=$('toast');el.textContent=t;el.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(function(){el.style.display='none';},1800);}
+function renderForm1(){
+  var h='';
+  if(MODE==='new'){
+    h+='<div class="fi"><label class="chg">'+mk('','sname','改')+'商户号</label><select class="ctl" id="qCode"><option value="">请选择</option>'+SITES.map(function(x){return '<option'+(Q.code===x.code?' selected':'')+'>'+x.code+'</option>';}).join('')+'</select></div>';
+  }else{
+    h+='<div class="fi"><label>站点名称</label><input class="ctl" id="qName" placeholder="请输入站点名称" value="'+Q.name+'"></div>';
+    h+='<div class="fi"><label class="chg">'+mk('d','sdealer','删除')+'所属厅主</label><div class="ctl sel ph removed">请选择</div></div>';
+  }
+  h+='<div class="fi"><label>创建时间</label><div class="ctl ph">开始日期　→　结束日期</div></div>';
+  h+='<div class="fi"><label>最近操作人</label><input class="ctl" placeholder="请输入"></div>';
+  h+='<div class="fi"><label>操作时间</label><div class="ctl ph">开始日期　→　结束日期</div></div>';
+  $('f1').innerHTML=h;
+}
+function renderTable1(){
+  var rows=SITES.filter(function(s){
+    if(MODE==='new')return !Q.code||s.code===Q.code;
+    return !Q.name||s.name.indexOf(Q.name)>-1;
+  });
+  var head=MODE==='new'
+    ?'<th class="added">商户号'+mk('','code','改')+'</th>'
+    :'<th class="removed">站点名称'+mk('d','name','删除')+'</th><th>站点ID</th>';
+  head+='<th>所属厅主</th><th>站点语言</th><th>站点币种</th><th>站点状态</th><th>创建时间</th><th>创建人</th><th>最近操作时间</th><th>最近操作人</th><th>操作</th>';
+  var body=rows.map(function(s){
+    var i=SITES.indexOf(s);
+    var first=MODE==='new'
+      ?'<td class="added">'+s.code+'<span class="cp" data-copy="'+s.code+'" title="复制"></span></td>'
+      :'<td class="removed">'+s.name+'</td><td>'+s.id+'<span class="cp" data-copy="'+s.id+'" title="复制"></span></td>';
+    return '<tr>'+first+'<td>'+s.dealer+'</td><td>'+s.lang+'</td><td>'+s.cur+'</td><td><span class="sw'+(s.on?' on':'')+'" data-sw="'+i+'"></span></td><td>'+s.ct+'</td><td>'+s.cu+'</td><td>'+s.ot+'</td><td>'+s.ou+'</td><td><span class="ops"><button class="link" data-edit="'+i+'" type="button">编辑</button><button class="link" data-keep="场馆下发" type="button">场馆下发</button><button class="link" data-keep="充提下发" type="button">充提下发</button></span></td></tr>';
+  }).join('');
+  var n=MODE==='new'?11:12;
+  $('tbl').innerHTML='<thead><tr>'+head+'</tr></thead><tbody>'+(body||'<tr><td colspan="'+n+'"><div class="empty">暂无数据</div></td></tr>')+'</tbody>';
+  $('pg').textContent='共 '+rows.length+' 条';
+}
+function render1(){renderForm1();renderTable1();}
+function openModal(i){
+  var s=i==null?null:SITES[i],ed=!!s;
+  $('mTitle').textContent=ed?'编辑站点':'新增站点';
+  var h='<div class="step"><b>第 1 步 基础信息</b>　后续步骤不变</div>';
+  h+='<div class="mf"><label><i>*</i>归属厅主账号</label><div class="ctl sel'+(ed?' dis':' ph')+'">'+(ed?s.dealer:'请选择')+'</div></div>';
+  if(MODE==='old')h+='<div class="mf removed"><label><i>*</i>'+mk('d','mname','删除')+'站点名称</label><div class="ctl'+(ed?' dis':' ph')+'">'+(ed?s.name:'请输入')+'</div></div>';
+  h+='<div class="mf"><label>语言</label><div class="ctl sel">'+(ed?s.lang:'葡萄牙语')+'</div></div>';
+  h+='<div class="mf"><label>币种</label><div class="ctl sel">'+(ed?s.cur:'BRL')+'</div></div>';
+  h+='<div class="mf"><label>运营时区</label><div class="ctl sel">UTC-3</div></div>';
+  h+='<div class="mf"><label>预分发子域名</label><input class="ctl" placeholder="请输入"></div>';
+  if(MODE==='old')h+='<div class="mf removed"><label>'+mk('d','malias','删除')+'站点别名</label><div class="ctl'+(ed?' dis':' ph')+'">'+(ed?'示例别名':'请输入，全局唯一')+'</div></div>';
+  if(MODE==='new')h+='<div class="step">'+mk('d','mname','删除')+'站点名称　'+mk('d','malias','删除')+'站点别名　本期去掉，弹窗不再显示</div>';
+  $('mBody').innerHTML=h;
+  $('mask').classList.add('open');
+}
+function closeModal(){$('mask').classList.remove('open');}
+$('mX').onclick=closeModal;$('mCancel').onclick=closeModal;
+$('mNext').onclick=function(){closeModal();toast('后续步骤不变，原型不演示');};
+$('mask').addEventListener('click',function(e){if(e.target===$('mask'))closeModal();});
+$('btnAdd').onclick=function(){openModal(null);};
+$('btnQuery').onclick=function(){
+  if(MODE==='new')Q.code=$('qCode').value;else Q.name=$('qName').value.trim();
+  renderTable1();
+};
+$('btnReset').onclick=function(){Q={code:'',name:''};render1();};
+$('tbl').addEventListener('click',function(e){
+  var t=e.target;
+  if(t.dataset.copy){toast('复制成功：'+t.dataset.copy);return;}
+  if(t.dataset.sw){var s=SITES[+t.dataset.sw];s.on=!s.on;renderTable1();return;}
+  if(t.dataset.edit){openModal(+t.dataset.edit);return;}
+  if(t.dataset.keep){toast(t.dataset.keep+'：沿用现网，本期只把显示站点名称的位置改为商户号');}
+});
+$('f1').addEventListener('click',function(e){
+  var c=e.target.closest('.ctl');
+  if(c&&c.tagName!=='INPUT'&&!e.target.closest('[data-tip]'))toast('沿用现网，本期不变');
+});
+
+/* 商户后台：地区与商户 */
+var cur2=null;
+function v2val(k){return k==='region'?(MODE==='new'?'巴西':'巴西站-测试'):(MODE==='new'?'B3879':'888');}
+function render2(){
+  $('f2').innerHTML=
+    '<div class="fi"><label class="chg">'+mk('','region','改')+'地区</label><div class="ctl sel" data-k="region">'+v2val('region')+'</div></div>'+
+    '<div class="fi"><label class="chg">'+mk('','mch888','改')+'商户</label><div class="ctl sel" data-k="mch">'+v2val('mch')+'</div></div>'+
+    '<div class="fi"><label>其余搜索项</label><div class="ctl dis">不变</div></div>';
+  $('tbl2').innerHTML='<thead><tr><th>地区'+mk('','region','改')+'</th><th>商户'+mk('','mch888','改')+'</th><th>其余列</th></tr></thead><tbody>'+
+    '<tr><td>'+v2val('region')+'</td><td>'+v2val('mch')+'</td><td>不变</td></tr></tbody>';
+  $('dd').hidden=true;cur2=null;
+}
+$('f2').addEventListener('click',function(e){
+  if(e.target.closest('[data-tip]'))return;
+  var c=e.target.closest('.ctl[data-k]');if(!c)return;
+  e.stopPropagation();
+  var dd=$('dd');
+  if(cur2===c.dataset.k&&!dd.hidden){dd.hidden=true;cur2=null;return;}
+  cur2=c.dataset.k;
+  dd.innerHTML='<div class="op cur">'+v2val(cur2)+'</div>';
+  var b=c.getBoundingClientRect(),p=dd.parentElement.getBoundingClientRect();
+  dd.style.left=(b.left-p.left)+'px';dd.style.top=(b.bottom-p.top+2)+'px';dd.style.minWidth=b.width+'px';dd.hidden=false;
+});
+$('dd').onclick=function(){$('dd').hidden=true;cur2=null;};
+document.addEventListener('click',function(){$('dd').hidden=true;cur2=null;});
+$('btnQuery2').onclick=function(){toast('查询：只显示本商户的数据');};
+$('btnReset2').onclick=function(){render2();toast('重置后地区、商户仍为默认值');};
+
+document.querySelectorAll('#modeSw button').forEach(function(b){b.onclick=function(){
+  document.querySelectorAll('#modeSw button').forEach(function(x){x.classList.toggle('on',x===b);});
+  MODE=b.dataset.mode;Q={code:'',name:''};closeModal();render1();render2();
+};});
+document.querySelectorAll('#viewSw button').forEach(function(b){b.onclick=function(){
+  document.querySelectorAll('#viewSw button').forEach(function(x){x.classList.toggle('on',x===b);});
+  document.querySelectorAll('.pview').forEach(function(p){p.classList.toggle('on',p.id===b.dataset.view);});
+  document.getElementById('modeSw').style.display=b.dataset.view==='v0'?'none':'inline-flex';
+};});
+render1();render2();
+</script>
+<script>
+document.querySelectorAll('.dh-primary-btn').forEach(function(b){b.onclick=function(){
+  document.querySelectorAll('.dh-primary-btn').forEach(function(x){x.classList.toggle('active',x===b);});
+  document.querySelectorAll('.dh-primary-panel').forEach(function(p){p.classList.toggle('active',p.id==='pp-'+b.dataset.primary);});
+  scrollTo(0,0);
+};});
+document.querySelectorAll('.dh-tab').forEach(function(b){b.onclick=function(){
+  document.querySelectorAll('.dh-tab').forEach(function(x){x.classList.toggle('active',x===b);});
+  document.querySelectorAll('.dh-panel').forEach(function(p){p.classList.toggle('active',p.id===b.dataset.tab);});
+};});
+var lb=document.getElementById('lb'),lbBody=document.getElementById('lbBody');
+document.querySelectorAll('.dh-flow,.dh-mind').forEach(function(el){el.addEventListener('click',function(e){
+  if(e.target.closest('[data-tip]'))return;
+  lbBody.innerHTML='';lbBody.appendChild(el.cloneNode(true));lb.classList.add('open');});});
+lb.addEventListener('click',function(e){if(e.target===lb||e.target===lbBody)lb.classList.remove('open');});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){lb.classList.remove('open');document.getElementById('mask').classList.remove('open');}});
+</script>
+<script>
+(function(){
+var T={
+ F:['站点列表管理专项','去掉站点名称、站点别名；「站点ID」改为「商户号」，显示 code。',[['ren','站点ID','商户号'],['del','站点名称'],['del','站点别名']]],
+ A:['站点类字段改叫「商户」','站点名称、所属站点、注册站点、站点等统一叫「商户」，显示商户号；搜索项统一为下拉。',[['ren','所属站点','商户'],['ren','站点名称','商户']]],
+ B:['商户显示商户号','已经叫「商户」的筛选和列，名称不变，显示值由 888 改为商户号；搜索项统一为下拉。',[['val','商户','888','B3879']]],
+ C:['去掉厅主搜索项','搜索区去掉厅主搜索项；厅主列保留。',[['del','厅主账号'],['keep','厅主账号 列']]],
+ D:['三方商户号改名','三方支付平台分配的「商户号」改名，值不变。',[['ren','商户号','三方商户号']]],
+ E:['地区显示「巴西」','商户后台所有带地区的筛选、列、弹窗字段：不再取站点名称，统一显示「巴西」。各页同一份数据，改一处即可。',[['val','地区','巴西站-测试','巴西']]]
+};
+var ORDER=['F','A','B','C','D','E'];
+var ALLP={E:1};
+function R(o,n,k){return ['ren',o,n,k||'A'];}
+function V(l,o,n,k){return ['val',l,o,n,k];}
+function D(o,k){return ['del',o,null,k];}
+function K(o){return ['keep',o];}
+var MCH=function(){return V('商户','888','商户号','B');};
+var PAGES=[
+ {sys:'总控',menu:'站点厅主管理',name:'站点列表管理',go:'v1',
+  search:[R('站点名称','商户号','F'),D('所属厅主','C')],
+  cols:[D('站点名称','F'),R('站点ID','商户号','F'),K('所属厅主')],
+  pops:[['新增站点 / 编辑站点',[D('站点名称','F'),D('站点别名','F'),K('归属厅主账号')]]],
+  note:'「商户号」列在第一列，带复制按钮；搜索项「商户号」是下拉。'},
+ {sys:'总控',menu:'站点厅主管理',name:'站点公告管理',search:[R('发送站点','发送商户')],cols:[R('发送站点','发送商户')],pops:[['新增站点公告',[R('发送站点','发送商户')]]]},
+ {sys:'总控',menu:'站点会员管理',name:'会员列表',search:[D('厅主查询','C'),R('站点查询','商户')],cols:[R('站点名称','商户'),K('厅主名称')]},
+ {sys:'总控',menu:'站点会员管理',name:'会员反馈管理',search:[R('站点','商户')],cols:[R('站点名称','商户'),K('厅主账号')]},
+ {sys:'总控',menu:'站点功能管理',name:'站点功能配置',search:[R('站点名称','商户'),D('厅主账号','C')],cols:[R('站点名称','商户'),K('厅主账号')]},
+ {sys:'总控',menu:'站点功能管理',name:'站点返水管理',search:[D('厅主账号','C'),R('站点','商户')],cols:[R('站点名称','商户'),K('厅主账号')],pops:[['设置',[R('站点名称','商户'),K('厅主账号')]]]},
+ {sys:'总控',menu:'站点金流管理',name:'支付订单列表',cols:[R('所属站点','商户')]},
+ {sys:'总控',menu:'站点金流管理',name:'站点三方平台',search:[R('所属站点','商户')],cols:[R('商户号','三方商户号','D'),R('站点','商户')],pops:[['添加平台 / 修改平台',[R('所属站点','商户'),R('商户号','三方商户号','D')]]]},
+ {sys:'总控',menu:'站点金流管理',name:'站点支付方式',search:[R('所属站点','商户')],cols:[R('所属站点','商户')]},
+ {sys:'总控',menu:'站点金流管理',name:'三方通道',search:[R('所属站点','商户')],cols:[R('站点名称','商户')],note:'「站点通道名」列不变。'},
+ {sys:'总控',menu:'子平台游戏管理',name:'子平台游戏配置',search:[MCH()],cols:[MCH()]}
+];
+['平台报表','全局报表（new）'].forEach(function(n){PAGES.push({sys:'总控',menu:'总控报表管理',name:n,search:[MCH()]});});
+['游戏对局记录','体育对局记录','每日用户数据','多日用户数据','会员输赢报表'].forEach(function(n){PAGES.push({sys:'总控',menu:'总控报表管理',name:n,search:[MCH()],cols:[MCH()],note:'商户默认仍为全部商户。'});});
+PAGES.push({sys:'总控',menu:'总控报表管理',name:'留存率报表',search:[MCH()],cols:[V('商户范围','888','商户号','B')]});
+['账单管理','账单配置','操作记录'].forEach(function(n){
+  var p={sys:'总控',menu:'月结账单',name:n,search:[D('厅主名称','C'),R('站点名称','商户')],cols:[R('站点名称','商户'),K('厅主名称')]};
+  if(n==='账单管理')p.pops=[['账单详情',[R('标题：站点名称 + 名称','商户 + 商户号')]]];
+  PAGES.push(p);
+});
+/* 商户后台 */
+var MENU=[
+ ['平台概况',['全局报表（old）']],
+ ['系统管理',['域名管理(新)','子账号操作日志(新)','马甲包管理','IP白名单']],
+ ['商户游戏管理',['热门游戏排序']],
+ ['会员管理',['会员列表','账变记录','会员层级','会员标签配置','用户回访']],
+ ['商户财务管理',['人工提存记录','已上分三方充值订单','未上分三方充值订单','三方充值记录','待审核出款订单','已审核出款订单','三方支付平台成功率','三方代付平台成功率','提现渠道统计','充值渠道统计']],
+ ['商户财务配置',['支付管理']],
+ ['报表查询',['平台报表','游戏对局记录','全局报表（new）','体育对局记录','每日用户数据','多日用户数据','会员输赢报表','留存率报表','导出页面']],
+ ['代理中心(无限极差)',['代理首页','直属查询','团队查询','代理返佣比例配置']],
+ ['消息管理',['站内信']],
+ ['运营相关',['活动统计','优惠统计','稽核管理','关联查询']],
+ ['推广渠道管理',['推广渠道管理','推广渠道报表','推广效果报表','仿应用商店']],
+ ['子平台游戏管理',['子平台游戏配置','AI游戏返奖率配置','保护玩家记录']],
+ ['月结账单',['月结账单']]
+];
+var BOTH=['域名管理(新)','子账号操作日志(新)','马甲包管理','IP白名单','已上分三方充值订单','未上分三方充值订单','三方充值记录','平台报表','游戏对局记录','体育对局记录','每日用户数据','多日用户数据','会员输赢报表','关联查询','推广渠道报表','子平台游戏配置','AI游戏返奖率配置','保护玩家记录','月结账单'];
+var MS=BOTH.concat(['全局报表（old）','用户回访','账变记录','待审核出款订单','已审核出款订单','全局报表（new）','留存率报表','导出页面','代理返佣比例配置','站内信','优惠统计','推广效果报表']);
+var MC=BOTH.concat(['热门游戏排序','提现渠道统计','充值渠道统计','活动统计','稽核管理','推广渠道管理']);
+var RS=['全局报表（old）','域名管理(新)','子账号操作日志(新)','马甲包管理','IP白名单','账变记录','用户回访','已上分三方充值订单','未上分三方充值订单','三方充值记录','待审核出款订单','已审核出款订单','三方支付平台成功率','三方代付平台成功率','平台报表','游戏对局记录','全局报表（new）','体育对局记录','每日用户数据','多日用户数据','会员输赢报表','留存率报表','导出页面','代理返佣比例配置','站内信','优惠统计','关联查询','推广渠道报表','推广效果报表','子平台游戏配置','AI游戏返奖率配置','保护玩家记录'];
+var RC=['域名管理(新)','子账号操作日志(新)','马甲包管理','IP白名单','已上分三方充值订单','未上分三方充值订单','三方充值记录','平台报表','游戏对局记录','体育对局记录','每日用户数据','多日用户数据','会员输赢报表','留存率报表','推广渠道报表','子平台游戏配置','AI游戏返奖率配置','保护玩家记录','热门游戏排序','活动统计','稽核管理','推广渠道管理'];
+var SITE={'会员列表':'注册站点','会员层级':'所属站点','代理首页':'所属站点','直属查询':'所属站点','团队查询':'所属站点','推广渠道管理':'所属站点','仿应用商店':'所属站点','人工提存记录':'所属商户'};
+var REG=function(){return V('地区','巴西站-测试','巴西','E');};
+var POPS={
+ '域名管理(新)':[['添加域名',[MCH()]]],
+ '马甲包管理':[['新增马甲包',[MCH()]]],
+ '推广渠道管理':[['新增渠道',[MCH()]]],
+ '稽核管理':[['新增稽核',[MCH()]]],
+ '会员列表':[['新增会员',[R('注册站点','商户')]]],
+ '会员标签配置':[['添加会员标签',[R('注册站点','商户')]]],
+ '支付管理':[['添加',[R('商户号','三方商户号','D')]]]
+};
+MENU.forEach(function(m){m[1].forEach(function(n){
+  var p={sys:'商户后台',menu:m[0],name:n,search:[],cols:[]};
+  if(SITE[n])p.search.push(R(SITE[n],'商户'));
+  if(MS.indexOf(n)>-1)p.search.push(MCH());
+  if(MC.indexOf(n)>-1&&n!=='月结账单')p.cols.push(MCH());
+  if(n==='支付管理'){p.cols.push(R('商户号','三方商户号','D'));p.cols.push(R('站点','商户'));}
+  if(n==='月结账单'){p.cols.push(V('地区 / 商户','888','商户号','B'));p.note='「地区 / 商户」是合并的一列，其中商户显示商户号。';}
+  if(n==='人工提存记录'){p.cols.push(R('商户名称','商户'));p.note='人工存款记录、人工提款记录、优惠赠送记录三个页签相同；搜索项「所属地区」改叫「地区」，显示「巴西」。';}
+  if(POPS[n])p.pops=POPS[n];
+  if(p.search.length||p.cols.length||p.pops)PAGES.push(p);
+});});
+PAGES.forEach(function(p){
+  var ks={};
+  [].concat(p.search||[],p.cols||[],(p.pops||[]).reduce(function(a,x){return a.concat(x[1]);},[])).forEach(function(it){if(it[0]!=='keep'){var k=it[0]==='val'?it[4]:it[3];if(k)ks[k]=1;}});
+  p.ks=ORDER.filter(function(k){return ks[k];});
+});
+function chip(it){
+  if(it[0]==='ren')return '<span class="df k'+(it[3]||'A')+'"><s>'+it[1]+'</s><i>→</i><b>'+it[2]+'</b></span>';
+  if(it[0]==='val')return '<span class="df k'+(it[4]||'B')+'">'+it[1]+'：<s>'+it[2]+'</s><i>→</i><b>'+it[3]+'</b></span>';
+  if(it[0]==='del')return '<span class="df del"><s>'+it[1]+'</s><em>去掉</em></span>';
+  return '<span class="df keep">'+it[1]+'<em>保留</em></span>';
+}
+var F={k:'',sys:'',kw:''};
+function sysOf(k){if(ALLP[k])return ['商户后台'];return ['总控','商户后台'].filter(function(y){return PAGES.some(function(p){return p.sys===y&&p.ks.indexOf(k)>-1;});});}
+function sysTag(y){return '<span class="sy '+(y==='总控'?'zk':'sh')+'">'+y+'</span>';}
+function count(k){return PAGES.filter(function(p){return p.ks.indexOf(k)>-1;}).length;}
+function renderTypes(){
+  document.getElementById('tyGrid').innerHTML=ORDER.map(function(k){var t=T[k];
+    return '<button type="button" class="ty-card k'+k+(F.k===k?' on':'')+(ALLP[k]?' all':'')+'" data-k="'+k+'"><div class="hd1"><span class="kt">'+k+'</span>'+t[0]+sysOf(k).map(sysTag).join('')+'<em>'+(ALLP[k]?'统一修改 · 点开看菜单和字段清单':count(k)+' 个页面')+'</em></div><div class="ex">'+t[2].map(function(e){
+      if(e[0]==='ren')return chip(['ren',e[1],e[2],k]);
+      if(e[0]==='val')return chip(['val',e[1],e[2],e[3],k]);
+      return chip(e);}).join('')+'</div><div class="ds">'+t[1]+'</div></button>';
+  }).join('');
+}
+function row(lb,items){return items&&items.length?'<div class="rw"><span class="lb">'+lb+'</span><div class="it">'+items.map(chip).join('')+'</div></div>':'';}
+function renderPages(){
+  var list=PAGES.filter(function(p){return (!F.k||p.ks.indexOf(F.k)>-1)&&(!F.sys||p.sys===F.sys)&&(!F.kw||p.name.indexOf(F.kw)>-1);});
+  var h='',last='';
+  list.forEach(function(p){
+    if(p.sys!==last){last=p.sys;h+='<div class="sys-h">'+p.sys+'<small>'+list.filter(function(x){return x.sys===p.sys;}).length+' 个页面</small></div>';}
+    h+='<div class="pc"><div class="ph"><span class="nm">'+p.name+'</span>'+sysTag(p.sys)+'<span class="pa">'+p.menu+'</span><span class="ks">'+p.ks.map(function(k){return '<span class="kt k'+k+'" title="'+T[k][0]+'">'+k+'</span>';}).join('')+'</span></div>'+
+      row('搜索区',p.search)+row('列表列',p.cols)+(p.pops||[]).map(function(x){return row('弹窗<br>'+x[0],x[1]);}).join('')+
+      (p.note?'<div class="nt">'+p.note+'</div>':'')+(p.go?'<button class="go" type="button" data-go="'+p.go+'">看这个页面的可点原型 →</button>':'')+'</div>';
+  });
+  document.getElementById('pgGrid').innerHTML=h||'<div class="sys-h">没有符合条件的页面</div>';
+  document.getElementById('cnt').textContent='共 '+list.length+' 个页面'+(F.k?'（'+F.k+' '+T[F.k][0]+'）':'');
+  document.getElementById('clr').style.display=(F.k||F.sys||F.kw)?'':'none';
+}
+function syncSys(){document.querySelectorAll('#sysSw button').forEach(function(x){x.classList.toggle('on',x.dataset.sys===F.sys);});}
+function render(){renderTypes();renderPages();syncSys();}
+document.getElementById('tyGrid').addEventListener('click',function(e){var c=e.target.closest('.ty-card');if(!c)return;if(ALLP[c.dataset.k]){document.querySelector('.dh-primary-btn[data-primary="docs"]').click();document.querySelector('.dh-tab[data-tab="t3"]').click();var h=document.getElementById('regionList');if(h)h.scrollIntoView();return;}F.k=F.k===c.dataset.k?'':c.dataset.k;render();});
+document.querySelectorAll('#sysSw button').forEach(function(b){b.onclick=function(){F.sys=b.dataset.sys;render();};});
+document.getElementById('kw').addEventListener('input',function(e){F.kw=e.target.value.trim();renderPages();});
+document.getElementById('clr').onclick=function(){F={k:'',sys:'',kw:''};document.getElementById('kw').value='';render();};
+function showView(v){var b=document.querySelector('#viewSw [data-view="'+v+'"]');if(b)b.click();}
+document.getElementById('pgGrid').addEventListener('click',function(e){var g=e.target.closest('[data-go]');if(g){showView(g.dataset.go);scrollTo(0,0);}});
+document.querySelectorAll('[data-jump]').forEach(function(b){b.onclick=function(){
+  document.querySelector('.dh-primary-btn[data-primary="proto"]').click();showView('v0');
+  F={k:'',sys:b.dataset.jump,kw:''};document.getElementById('kw').value='';render();scrollTo(0,0);
+};});
+render();
+})();
+</script>
+<style id="tipCss">
+[data-tip]{cursor:help;}
+[data-tip]:hover,[data-tip]:focus{filter:brightness(1.12);text-decoration:underline dotted;outline:none;}
+#chgTip{position:fixed;z-index:9999;max-width:340px;width:calc(100vw - 32px);box-sizing:border-box;background:#1f2433;color:#eef1f7;border-radius:8px;padding:12px 14px;font-size:13px;line-height:1.65;box-shadow:0 8px 28px rgba(0,0,0,.28);display:none;text-align:left;font-weight:400;white-space:normal;}
+#chgTip .tt{font-weight:600;font-size:13px;margin-bottom:6px;display:flex;align-items:center;gap:8px;padding-right:18px;}
+#chgTip .tt i{font-style:normal;font-size:11px;padding:1px 6px;border-radius:3px;background:#ff8a00;color:#fff;font-weight:500;white-space:nowrap;}
+#chgTip .tt i.n{background:#19be6b;}
+#chgTip .tt i.d{background:#f5222d;}
+#chgTip p{margin:0 0 4px;white-space:pre-wrap;}
+#chgTip p b{color:#ffcf70;font-weight:500;}
+#chgTip .x{position:absolute;right:8px;top:6px;cursor:pointer;color:#9aa3b5;font-size:16px;line-height:1;background:none;border:0;padding:2px;}
+</style>
+<div id="chgTip" role="tooltip"><button class="x" type="button" aria-label="关闭">×</button><div class="tt"></div><div class="bd"></div></div>
+<script>(function(){var TIPS={
+ 'code': ['总控站点列表管理 · 「商户号」列', '原：列名「站点ID」，显示一串长数字，带复制按钮。\n现：列名改为「商户号」，显示站点的 code（形如 B3879），带复制按钮，放在第一列。'],
+ 'name': ['总控站点列表管理 · 「站点名称」', '原：列表第一列是「站点名称」。\n现：去掉此列；新增 / 编辑弹窗里的站点名称、站点别名也去掉。已有数据保留，页面不再显示。'],
+ 'sname': ['总控站点列表管理 · 搜索「商户号」', '原：搜索项是「站点名称」，按站点名称查询。\n现：改为「商户号」，下拉，选项为全部商户的商户号，可输入商户号搜索选项；选一个只查该商户，不选为不限。'],
+ 'sdealer': ['总控站点列表管理 · 搜索「所属厅主」', '原：搜索区有「所属厅主」下拉。\n现：去掉此搜索项，后面的搜索项前移；列表的「所属厅主」列保留。'],
+ 'mname': ['新增 / 编辑站点弹窗 · 「站点名称」', '原：第 1 步有「站点名称」，必填，编辑时置灰。\n现：去掉此字段，保存时不校验。'],
+ 'malias': ['新增 / 编辑站点弹窗 · 「站点别名」', '原：第 1 步有「站点别名」，占位「请输入，全局唯一」，编辑时置灰。\n现：去掉此字段，保存时不校验。'],
+ 'site2mch': ['总控 / 商户后台 · 站点类字段', '原：表示归属的搜索项、列、弹窗字段叫「站点名称」「所属站点」「注册站点」「站点」「发送站点」，显示站点名称；人工提存记录叫「所属商户」「商户名称」。\n现：统一改叫「商户」（发送站点改叫发送商户），显示商户号；搜索项统一为下拉，位置、默认值不变。'],
+ 'mch888': ['总控 / 商户后台 · 「商户」显示值', '原：「商户」筛选和列显示 888。\n现：显示商户号（站点的 code，形如 B3879）；搜索项统一为下拉，名称、位置不变。'],
+ 'dealer': ['总控 · 厅主搜索项', '原：会员列表、站点功能配置、站点返水管理、月结账单三页、站点列表管理的搜索区有厅主搜索项。\n现：去掉这些厅主搜索项；厅主列保留。'],
+ 'tp': ['站点三方平台 / 支付管理 · 「三方商户号」', '原：三方支付平台分配的商户号，列名和弹窗字段叫「商户号」。\n现：改名「三方商户号」，值不变；「商户号」只指站点的 code。'],
+ 'region': ['商户后台 · 「地区」显示值', '原：地区下拉 33 个页面取的是站点名称，显示「巴西站-测试」；月结账单显示「巴西」。\n现：不再取站点名称，统一显示「巴西」，与月结账单一致；默认选中；有地区列的列表同样显示「巴西」。']
+};
+var box=document.getElementById('chgTip'),cur=null,pinned=false,ht=null;
+function esc(t){return t.replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c];});}
+function place(){if(!cur)return;var r=cur.getBoundingClientRect(),w=box.offsetWidth,h=box.offsetHeight,vw=document.documentElement.clientWidth,vh=innerHeight;if(r.bottom<0||r.top>vh||!r.width){hide();return;}var x=Math.min(Math.max(16,r.left),vw-w-16),y=r.bottom+6;if(y+h>vh-8)y=Math.max(8,r.top-h-6);box.style.left=x+'px';box.style.top=y+'px';}
+function show(el){var d=TIPS[el.getAttribute('data-tip')];if(!d)return;clearTimeout(ht);cur=el;var lab=el.textContent.trim();
+box.querySelector('.tt').innerHTML='<i class="'+(lab.indexOf('新增')>-1?'n':lab.indexOf('删除')>-1?'d':'')+'">'+esc(lab)+'</i>'+esc(d[0]);
+box.querySelector('.bd').innerHTML=d[1].split('\n').map(function(l){var m=l.match(/^(原|现)：/);return '<p>'+(m?'<b>'+m[0]+'</b>'+esc(l.slice(2)):esc(l))+'</p>';}).join('');
+box.style.display='block';place();}
+function hide(){box.style.display='none';cur=null;pinned=false;}
+function tipOf(t){return t&&t.closest?t.closest('[data-tip]'):null;}
+document.addEventListener('mouseover',function(e){var el=tipOf(e.target);if(el&&!pinned)show(el);else if(!el&&!pinned&&cur&&!(e.target.closest&&e.target.closest('#chgTip'))){clearTimeout(ht);ht=setTimeout(function(){if(!pinned)hide();},150);}});
+document.addEventListener('click',function(e){var el=tipOf(e.target);
+if(el){e.preventDefault();e.stopPropagation();show(el);pinned=box.style.display==='block';return;}
+if(e.target.closest&&e.target.closest('#chgTip')&&!e.target.closest('.x'))return;hide();},true);
+document.addEventListener('focusin',function(e){var el=tipOf(e.target);if(el)show(el);});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')hide();});
+addEventListener('scroll',place,true);addEventListener('resize',place);})();</script>
+</body></html>
