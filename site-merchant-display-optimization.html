@@ -264,7 +264,7 @@ input.ctl::placeholder{color:#bfbfbf}
 <div class="pview on" id="v0">
   <div class="req-block" style="max-width:none;margin-bottom:8px">
     <h2>本期一共 6 类改动</h2>
-    <div class="dh-prose" style="max-width:none"><p>点一类改动，下面只列出涉及这类改动的页面。E 类是商户后台的统一规则，所有带地区的地方一起改，下面的页面卡片里不逐页列；点 E 卡片看涉及的菜单和字段清单。</p></div>
+    <div class="dh-prose" style="max-width:none"><p>点一类改动，下面只列出涉及这类改动的页面。F 类是商户后台的统一规则，所有带地区的地方一起改，下面的页面卡片里不逐页列；点 F 卡片看涉及的菜单和字段清单。</p></div>
     <div class="ty-grid" id="tyGrid"></div>
     <h2>每个页面改什么</h2>
     <div class="how">
@@ -865,6 +865,7 @@ var T={
 };
 var ORDER=['F','A','B','C','D','E'];
 var ALLP={E:1};
+var LB={};ORDER.forEach(function(k,i){LB[k]='ABCDEF'.charAt(i);});
 function R(o,n,k){return ['ren',o,n,k||'A'];}
 function V(l,o,n,k){return ['val',l,o,n,k];}
 function D(o,k){return ['del',o,null,k];}
@@ -955,7 +956,7 @@ function sysTag(y){return '<span class="sy '+(y==='总控'?'zk':'sh')+'">'+y+'</
 function count(k){return PAGES.filter(function(p){return p.ks.indexOf(k)>-1;}).length;}
 function renderTypes(){
   document.getElementById('tyGrid').innerHTML=ORDER.map(function(k){var t=T[k];
-    return '<button type="button" class="ty-card k'+k+(F.k===k?' on':'')+(ALLP[k]?' all':'')+'" data-k="'+k+'"><div class="hd1"><span class="kt">'+k+'</span>'+t[0]+sysOf(k).map(sysTag).join('')+'<em>'+(ALLP[k]?'统一修改 · 点开看菜单和字段清单':count(k)+' 个页面')+'</em></div><div class="ex">'+t[2].map(function(e){
+    return '<button type="button" class="ty-card k'+k+(F.k===k?' on':'')+(ALLP[k]?' all':'')+'" data-k="'+k+'"><div class="hd1"><span class="kt">'+LB[k]+'</span>'+t[0]+sysOf(k).map(sysTag).join('')+'<em>'+(ALLP[k]?'统一修改 · 点开看菜单和字段清单':count(k)+' 个页面')+'</em></div><div class="ex">'+t[2].map(function(e){
       if(e[0]==='ren')return chip(['ren',e[1],e[2],k]);
       if(e[0]==='val')return chip(['val',e[1],e[2],e[3],k]);
       return chip(e);}).join('')+'</div><div class="ds">'+t[1]+'</div></button>';
@@ -967,12 +968,12 @@ function renderPages(){
   var h='',last='';
   list.forEach(function(p){
     if(p.sys!==last){last=p.sys;h+='<div class="sys-h">'+p.sys+'<small>'+list.filter(function(x){return x.sys===p.sys;}).length+' 个页面</small></div>';}
-    h+='<div class="pc"><div class="ph"><span class="nm">'+p.name+'</span>'+sysTag(p.sys)+'<span class="pa">'+p.menu+'</span><span class="ks">'+p.ks.map(function(k){return '<span class="kt k'+k+'" title="'+T[k][0]+'">'+k+'</span>';}).join('')+'</span></div>'+
+    h+='<div class="pc"><div class="ph"><span class="nm">'+p.name+'</span>'+sysTag(p.sys)+'<span class="pa">'+p.menu+'</span><span class="ks">'+p.ks.map(function(k){return '<span class="kt k'+k+'" title="'+T[k][0]+'">'+LB[k]+'</span>';}).join('')+'</span></div>'+
       row('搜索区',p.search)+row('列表列',p.cols)+(p.pops||[]).map(function(x){return row('弹窗<br>'+x[0],x[1]);}).join('')+
       (p.note?'<div class="nt">'+p.note+'</div>':'')+(p.go?'<button class="go" type="button" data-go="'+p.go+'">看这个页面的可点原型 →</button>':'')+'</div>';
   });
   document.getElementById('pgGrid').innerHTML=h||'<div class="sys-h">没有符合条件的页面</div>';
-  document.getElementById('cnt').textContent='共 '+list.length+' 个页面'+(F.k?'（'+F.k+' '+T[F.k][0]+'）':'');
+  document.getElementById('cnt').textContent='共 '+list.length+' 个页面'+(F.k?'（'+LB[F.k]+' '+T[F.k][0]+'）':'');
   document.getElementById('clr').style.display=(F.k||F.sys||F.kw)?'':'none';
 }
 function syncSys(){document.querySelectorAll('#sysSw button').forEach(function(x){x.classList.toggle('on',x.dataset.sys===F.sys);});}
