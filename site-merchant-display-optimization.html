@@ -392,17 +392,17 @@ input.ctl::placeholder{color:#bfbfbf}
   <h2>背景</h2>
   <div class="dh-prose">
     <p>总控、商户后台里，同一个对象有「站点」「站点名称」「所属站点」「注册站点」「商户」「所属商户」「商户名称」「商户号」多种叫法；「商户」筛选和列显示的是 888，看不出是哪个商户；总控多个页面带厅主搜索项；商户后台的「地区」多数页面显示「巴西站-测试」，个别页面显示「巴西」。</p>
-    <p><strong>目标</strong>：除厅主外统一叫「商户」，统一用商户号（站点的 code，形如 B3879）表示；总控站点列表管理去掉站点名称、站点别名；总控会员、站点、月结账单各页去掉厅主搜索项；商户后台地区统一显示「巴西」。</p>
+    <p><strong>目标</strong>：除厅主外统一叫「商户」，统一用商户号（站点的 code，形如 B3879）表示；总控站点列表管理的列表去掉站点名称，「站点ID」改为「商户号」；总控会员、站点、月结账单各页去掉厅主搜索项；商户后台地区统一显示「巴西」。</p>
   </div>
   <h2 style="margin-top:22px">本期改动</h2>
   <div class="tbl-wrap"><table class="dh-table-simple">
     <thead><tr><th>位置</th><th>改动</th></tr></thead>
     <tbody>
-      <tr><td>总控站点列表管理<span class="tag-new d" data-tip="name" tabindex="0">删除</span></td><td>列表去掉「站点名称」列；新增 / 编辑弹窗去掉「站点名称」「站点别名」。</td></tr>
+      <tr><td>总控站点列表管理<span class="tag-new d" data-tip="name" tabindex="0">删除</span></td><td>列表去掉「站点名称」列；新增 / 编辑站点弹窗不改。</td></tr>
       <tr><td>总控站点列表管理<span class="tag-new" data-tip="code" tabindex="0">修改</span></td><td>「站点ID」改为「商户号」，值取 code；搜索区「站点名称」换成「商户号」。</td></tr>
       <tr><td>两个后台<span class="tag-new" data-tip="site2mch" tabindex="0">修改</span></td><td>表示归属的「站点名称 / 所属站点 / 注册站点 / 站点 / 所属商户 / 商户名称」搜索项、列、弹窗字段改叫「商户」，显示商户号。</td></tr>
       <tr><td>两个后台<span class="tag-new" data-tip="mch888" tabindex="0">修改</span></td><td>「商户」筛选和列的显示值由 888 改为商户号。</td></tr>
-      <tr><td>总控<span class="tag-new d" data-tip="dealer" tabindex="0">删除</span></td><td>总控会员列表、站点功能配置、站点返水管理、月结账单三页、站点列表管理去掉厅主搜索项；厅主列保留。</td></tr>
+      <tr><td>总控<span class="tag-new d" data-tip="dealer" tabindex="0">删除</span></td><td>总控会员列表、站点功能配置、站点返水管理、月结账单三页、站点列表管理、会员反馈管理的反馈列表页签去掉厅主搜索项；厅主列保留。</td></tr>
       <tr><td>两个后台<span class="tag-new" data-tip="tp" tabindex="0">修改</span></td><td>三方支付平台分配的「商户号」改名「三方商户号」（总控站点三方平台、商户后台支付管理）。</td></tr>
       <tr><td>商户后台<span class="tag-new" data-tip="region" tabindex="0">修改</span></td><td>地区显示「巴西」。</td></tr>
     </tbody>
@@ -413,19 +413,18 @@ input.ctl::placeholder{color:#bfbfbf}
     <li>表示「属于哪个站点」的搜索项、列、弹窗字段，名称统一为「商户」，值显示商户号。总控站点列表管理的这一列和搜索项叫「商户号」。</li>
     <li>现在已经叫「商户」的筛选和列，名称不变，显示值由 888 改为商户号。</li>
     <li>搜索区的「商户」（含总控站点列表管理的「商户号」）统一为下拉，可输入商户号搜索选项；选项显示商户号；现网是输入框的改为下拉。总控列出全部商户，商户后台只有本商户一个选项并默认选中。</li>
-    <li>总控会员列表、站点功能配置、站点返水管理、月结账单三页、站点列表管理去掉厅主搜索项；厅主列保留。</li>
+    <li>总控会员列表、站点功能配置、站点返水管理、月结账单三页、站点列表管理、会员反馈管理的反馈列表页签去掉厅主搜索项；厅主列保留。</li>
     <li>改名、改显示值的字段，位置、默认值、是否必填不变；控件除「商户」搜索项统一为下拉外不变。</li>
     <li>去掉的搜索项，后面的搜索项依次前移补位。</li>
   </ol></div>
   <h2 style="margin-top:22px">样式说明</h2>
-  <div class="dh-prose"><p>本期没有新控件、新页面，<strong>样式沿用现网</strong>。下面 6 处是改动后页面的样子：橙色是本期改后的内容，划线是本期去掉的内容。</p></div>
+  <div class="dh-prose"><p>本期没有新控件、新页面，<strong>样式沿用现网</strong>。下面 5 处是改动后页面的样子：橙色是本期改后的内容，划线是本期去掉的内容。</p></div>
   <div class="sty-grid">
     <div class="sty-card"><div class="sty-t">① 改名的字段</div><div class="sty-row"><span class="sty-lab">现网</span><div class="sty-chips"><span class="illus-item">所属站点　[ 请选择 ∨ ]</span></div></div><div class="sty-row"><span class="sty-lab now">本期</span><div class="sty-chips"><span class="illus-item new">商户　[ 请选择 ∨ ]</span></div></div><div class="sty-n">换标签文字和显示值，控件为下拉；宽度、位置不变。</div></div>
     <div class="sty-card"><div class="sty-t">② 去掉的搜索项</div><div class="sty-row"><span class="sty-lab">现网</span><div class="sty-chips"><span class="illus-item">站点名称</span><span class="illus-item del">所属厅主</span><span class="illus-item">创建时间</span><span class="illus-item">最近操作人</span><span class="illus-item">操作时间</span></div></div><div class="sty-row"><span class="sty-lab now">本期</span><div class="sty-chips"><span class="illus-item new">商户号</span><span class="illus-item">创建时间</span><span class="illus-item">最近操作人</span><span class="illus-item">操作时间</span></div></div><div class="sty-n">后面的搜索项依次前移，不留空位。</div></div>
     <div class="sty-card"><div class="sty-t">③ 去掉的列</div><div class="sty-row"><span class="sty-lab">现网</span><div class="sty-chips"><span class="illus-item del">站点名称</span><span class="illus-item">站点ID</span><span class="illus-item">所属厅主</span><span class="illus-item">…</span></div></div><div class="sty-row"><span class="sty-lab now">本期</span><div class="sty-chips"><span class="illus-item new">商户号</span><span class="illus-item">所属厅主</span><span class="illus-item">…</span></div></div><div class="sty-n">其余列顺序不变，列宽按现网规则自适应。</div></div>
     <div class="sty-card"><div class="sty-t">④ 「商户号」列的显示</div><div class="sty-row"><span class="sty-lab">现网</span><div class="sty-chips"><span class="illus-item">1897654321098765001 ⧉</span></div></div><div class="sty-row"><span class="sty-lab now">本期</span><div class="sty-chips"><span class="illus-item new">B3879 ⧉</span></div></div><div class="sty-n">在第一列；文字样式、复制图标沿用原「站点ID」。</div></div>
-    <div class="sty-card"><div class="sty-t">⑤ 新增 / 编辑站点弹窗</div><div class="sty-row"><span class="sty-lab">现网</span><div class="sty-chips"><span class="illus-item">归属厅主账号</span><span class="illus-item del">站点名称</span><span class="illus-item">语言</span><span class="illus-item">币种</span><span class="illus-item">运营时区</span><span class="illus-item">预分发子域名</span><span class="illus-item del">站点别名</span></div></div><div class="sty-row"><span class="sty-lab now">本期</span><div class="sty-chips"><span class="illus-item">归属厅主账号</span><span class="illus-item">语言</span><span class="illus-item">币种</span><span class="illus-item">运营时区</span><span class="illus-item">预分发子域名</span></div></div><div class="sty-n">其余字段上移；弹窗宽度不变，高度随内容缩短。</div></div>
-    <div class="sty-card"><div class="sty-t">⑥ 商户下拉的选项</div><div class="sty-row"><span class="sty-lab">现网</span><div class="sty-chips"><span class="illus-item">888</span></div></div><div class="sty-row"><span class="sty-lab now">本期</span><div class="sty-chips"><span class="illus-item new">B3879</span></div></div><div class="sty-n">选项只显示商户号一行文字，不带名称。</div></div>
+    <div class="sty-card"><div class="sty-t">⑤ 商户下拉的选项</div><div class="sty-row"><span class="sty-lab">现网</span><div class="sty-chips"><span class="illus-item">888</span></div></div><div class="sty-row"><span class="sty-lab now">本期</span><div class="sty-chips"><span class="illus-item new">B3879</span></div></div><div class="sty-n">选项只显示商户号一行文字，不带名称。</div></div>
   </div>
   <div class="dh-callout">原型里的橙色、红色底色、虚线框和「改 / 新增 / 删除」角标只用于标出本期改动，上线页面没有这些底色和角标。</div>
   <h2 style="margin-top:22px">层级关系</h2>
@@ -461,9 +460,7 @@ input.ctl::placeholder{color:#bfbfbf}
         <span class="mm-leaf">工具栏、分页（保留）</span>
       </div></div>
       <div class="mm-b"><div class="mm-node">新增 / 编辑弹窗</div><div class="mm-leaves">
-        <span class="mm-leaf">站点名称<span class="tag-new d" data-tip="mname" tabindex="0">删除</span></span>
-        <span class="mm-leaf">站点别名<span class="tag-new d" data-tip="malias" tabindex="0">删除</span></span>
-        <span class="mm-leaf">归属厅主账号、语言、币种、运营时区、预分发子域名（保留）</span>
+        <span class="mm-leaf">站点名称、站点别名等全部字段（保留）</span>
         <span class="mm-leaf">第 2～4 步、样式预览（保留）</span>
       </div></div>
       <div class="mm-b"><div class="mm-node">场馆下发 / 充提下发弹窗</div><div class="mm-leaves">
@@ -512,20 +509,8 @@ input.ctl::placeholder{color:#bfbfbf}
     </tbody>
   </table></div>
 
-  <h3>新增站点 / 编辑站点弹窗（第 1 步「基础信息」）</h3>
-  <div class="tbl-wrap"><table class="dh-table-simple">
-    <thead><tr><th>字段</th><th>现网</th><th>处置</th></tr></thead>
-    <tbody>
-      <tr><td>归属厅主账号</td><td>必填，下拉，占位「请选择厅主」；编辑时置灰</td><td>保留</td></tr>
-      <tr class="chg"><td><b>站点名称</b><span class="tag-new d" data-tip="mname" tabindex="0">删除</span></td><td>必填，输入框，占位「请输入」；编辑时置灰</td><td>删除，保存时不校验</td></tr>
-      <tr><td>语言</td><td>必填，下拉多选</td><td>保留</td></tr>
-      <tr><td>币种</td><td>必填，下拉多选</td><td>保留</td></tr>
-      <tr><td>运营时区</td><td>必填，下拉</td><td>保留</td></tr>
-      <tr><td>预分发子域名</td><td>必填，输入框，占位「管理后台域名，如 admin.example.com」</td><td>保留</td></tr>
-      <tr class="chg"><td><b>站点别名</b><span class="tag-new d" data-tip="malias" tabindex="0">删除</span></td><td>必填，输入框，占位「请输入，全局唯一」；编辑时置灰</td><td>删除，保存时不校验</td></tr>
-    </tbody>
-  </table></div>
-  <div class="dh-callout">字段两列排版，去掉两项后，其余字段按原顺序依次前移补位。弹窗共 4 步（基础信息、视觉UI、金流与游戏、运营模式），第 2～4 步和右侧「样式预览」不变。已有站点的站点名称、站点别名数据保留，页面不再显示。</div>
+  <h3>新增站点 / 编辑站点弹窗</h3>
+  <div class="dh-callout">本期不改，与现网一致：第 1 步「基础信息」的归属厅主账号、站点名称、语言、币种、运营时区、预分发子域名、站点别名都保留，第 2～4 步和右侧「样式预览」不变。</div>
 
   <h3>场馆下发、充提下发弹窗</h3>
   <div class="tbl-wrap"><table class="dh-table-simple">
@@ -559,8 +544,8 @@ input.ctl::placeholder{color:#bfbfbf}
       <tr><td>不选商户号点查询</td><td>不限制该条件</td></tr>
       <tr><td>点重置</td><td>商户号清空，其余搜索项恢复默认</td></tr>
       <tr><td>点商户号旁的复制按钮</td><td>复制商户号，提示复制成功</td></tr>
-      <tr><td>新增站点</td><td>弹窗里没有站点名称、站点别名；保存成功后列表新增一行，显示新站点的商户号</td></tr>
-      <tr><td>编辑站点</td><td>弹窗里没有站点名称、站点别名；归属厅主账号置灰</td></tr>
+      <tr><td>新增站点</td><td>弹窗与现网一致；保存成功后列表新增一行，显示新站点的商户号</td></tr>
+      <tr><td>编辑站点</td><td>与现网一致</td></tr>
       <tr><td>在「商户号」下拉里输入商户号的一部分</td><td>只列出包含该内容的商户号</td></tr>
       <tr><td>点场馆下发、充提下发</td><td>与现网一致</td></tr>
     </tbody>
@@ -607,7 +592,7 @@ input.ctl::placeholder{color:#bfbfbf}
   <div class="dh-mind"><div class="mm">
     <div class="mm-root">商户后台</div>
     <div class="mm-branches">
-      <div class="mm-b"><div class="mm-node">站点类字段</div><div class="mm-leaves"><span class="mm-leaf">注册站点、所属站点、站点、所属商户、商户名称改叫「商户」<span class="tag-new" data-tip="site2mch" tabindex="0">修改</span></span></div></div>
+      <div class="mm-b"><div class="mm-node">站点类字段</div><div class="mm-leaves"><span class="mm-leaf">注册站点、站点、所属商户、商户名称、商户号改叫「商户」；会员层级等 6 页的「所属站点」改叫「地区」<span class="tag-new" data-tip="site2mch" tabindex="0">修改</span></span></div></div>
       <div class="mm-b"><div class="mm-node">商户筛选和列</div><div class="mm-leaves"><span class="mm-leaf">显示值 888 改为商户号<span class="tag-new" data-tip="mch888" tabindex="0">修改</span></span><span class="mm-leaf">只有本商户一个选项，默认选中（不变）</span></div></div>
       <div class="mm-b"><div class="mm-node">地区</div><div class="mm-leaves"><span class="mm-leaf">显示「巴西」<span class="tag-new" data-tip="region" tabindex="0">修改</span></span></div></div>
       <div class="mm-b"><div class="mm-node">支付管理</div><div class="mm-leaves"><span class="mm-leaf">「商户号」改名「三方商户号」<span class="tag-new" data-tip="tp" tabindex="0">修改</span></span></div></div>
@@ -632,6 +617,11 @@ input.ctl::placeholder{color:#bfbfbf}
       <tr><td>商户游戏管理</td><td>热门游戏排序</td><td>—</td><td>有</td><td>—</td></tr>
       <tr><td>会员管理</td><td>账变记录</td><td>有</td><td>—</td><td>—</td></tr>
       <tr><td>会员管理</td><td>用户回访</td><td>有</td><td>—</td><td>—</td></tr>
+      <tr><td>会员管理</td><td>会员层级</td><td>有（现网叫「所属站点」，改叫「地区」）</td><td>—</td><td>—</td></tr>
+      <tr><td>代理中心(无限极差)</td><td>代理首页</td><td>有（现网叫「所属站点」，改叫「地区」）</td><td>—</td><td>—</td></tr>
+      <tr><td>代理中心(无限极差)</td><td>直属查询</td><td>有（现网叫「所属站点」，改叫「地区」）</td><td>—</td><td>—</td></tr>
+      <tr><td>代理中心(无限极差)</td><td>团队查询</td><td>有（现网叫「所属站点」，改叫「地区」）</td><td>—</td><td>—</td></tr>
+      <tr><td>推广渠道管理</td><td>仿应用商店</td><td>有（现网叫「所属站点」，改叫「地区」）</td><td>—</td><td>—</td></tr>
       <tr><td>商户财务管理</td><td>人工提存记录</td><td>有（现网叫「所属地区」，改叫「地区」）</td><td>—</td><td>—</td></tr>
       <tr><td>商户财务管理</td><td>已上分三方充值订单</td><td>有</td><td>有</td><td>—</td></tr>
       <tr><td>商户财务管理</td><td>未上分三方充值订单</td><td>有</td><td>有</td><td>—</td></tr>
@@ -655,7 +645,7 @@ input.ctl::placeholder{color:#bfbfbf}
       <tr><td>运营相关</td><td>优惠统计</td><td>有</td><td>—</td><td>—</td></tr>
       <tr><td>运营相关</td><td>稽核管理</td><td>—</td><td>有</td><td>—</td></tr>
       <tr><td>运营相关</td><td>关联查询</td><td>有</td><td>—</td><td>—</td></tr>
-      <tr><td>推广渠道管理</td><td>推广渠道管理</td><td>—</td><td>有</td><td>新增渠道</td></tr>
+      <tr><td>推广渠道管理</td><td>推广渠道管理</td><td>有（现网叫「所属站点」，改叫「地区」）</td><td>有</td><td>新增渠道</td></tr>
       <tr><td>推广渠道管理</td><td>推广渠道报表</td><td>有</td><td>有</td><td>—</td></tr>
       <tr><td>推广渠道管理</td><td>推广效果报表</td><td>有</td><td>—</td><td>—</td></tr>
       <tr><td>子平台游戏管理</td><td>子平台游戏配置</td><td>有</td><td>有</td><td>—</td></tr>
@@ -685,8 +675,8 @@ input.ctl::placeholder{color:#bfbfbf}
   <div class="tbl-wrap"><table class="dh-table-simple">
     <thead><tr><th>项目</th><th>说明</th></tr></thead>
     <tbody>
-      <tr><td>本期做</td><td>总控站点列表管理去掉站点名称、站点别名，站点ID 改为商户号；两个后台站点类字段改叫「商户」、商户显示商户号；总控去掉厅主搜索项；三方商户号改名；商户后台地区显示「巴西」</td></tr>
-      <tr><td>本期不做</td><td>菜单名、页面名不改；功能名称里带「站点」的不改；各页厅主列不改；没有商户选项的页面不新增；商户后台的商户、地区筛选和列不增不减；前台不涉及</td></tr>
+      <tr><td>本期做</td><td>总控站点列表管理列表去掉站点名称，站点ID 改为商户号；两个后台站点类字段改叫「商户」、商户显示商户号；总控去掉厅主搜索项；三方商户号改名；商户后台地区显示「巴西」</td></tr>
+      <tr><td>本期不做</td><td>改动只限清单里列出的页面和字段，只改名称和显示值；清单以外的页面、字段、弹窗不改，筛选逻辑、接口、已有数据不改；总控站点列表管理的新增 / 编辑站点、场馆下发、充提下发弹窗不改；不修改已有站点的 code，不新增字段；已生成的导出文件不回改；支付管理「支付通道日志」页签的「支付平台/商户号」不改；菜单名、页面名不改；功能名称里带「站点」的不改；各页厅主列不改；没有商户选项的页面不新增；商户后台的商户、地区筛选和列不增不减；前台不涉及</td></tr>
       <tr><td>适用范围</td><td>总控后台、全部商户的商户后台；上线后对全部已有站点生效</td></tr>
     </tbody>
   </table></div>
@@ -702,12 +692,12 @@ input.ctl::placeholder{color:#bfbfbf}
 
   <h2>功能点清单</h2>
   <div class="dh-prose"><ul>
-    <li><strong>F1【P0】总控站点列表管理去掉站点名称、站点别名</strong>：列表不显示站点名称列；新增 / 编辑弹窗不显示站点名称、站点别名，保存时不校验这两项。</li>
+    <li><strong>F1【P0】总控站点列表管理列表去掉站点名称</strong>：列表不显示站点名称列；新增 / 编辑站点弹窗不改。</li>
     <li><strong>F2【P0】「站点ID」改为「商户号」</strong>：列显示 code，点复制按钮复制商户号，提示沿用现网复制成功提示。</li>
     <li><strong>F3【P0】总控站点列表管理搜索</strong>：「商户号」为下拉，选一个商户号后点查询，只显示该商户；不选为不限；去掉「所属厅主」搜索项。</li>
     <li><strong>F4【P0】商户显示商户号</strong>：两个后台全部「商户」筛选、列、弹窗字段显示商户号，不再出现 888。</li>
     <li><strong>F5【P0】站点类字段改叫「商户」</strong>：按「逐页改动一览」的清单改名并显示商户号。</li>
-    <li><strong>F6【P0】去掉厅主搜索项</strong>：总控会员列表、站点功能配置、站点返水管理、月结账单三页、站点列表管理；厅主列保留。</li>
+    <li><strong>F6【P0】去掉厅主搜索项</strong>：总控会员列表、站点功能配置、站点返水管理、月结账单三页、站点列表管理、会员反馈管理的反馈列表页签；厅主列保留。</li>
     <li><strong>F7【P1】三方商户号改名</strong>：总控站点三方平台、商户后台支付管理的「商户号」改为「三方商户号」，值不变。</li>
     <li><strong>F8【P0】商户后台地区显示「巴西」</strong>：全部地区筛选、地区列、弹窗地区字段统一修改，不再取站点名称。</li>
   </ul></div>
@@ -717,7 +707,7 @@ input.ctl::placeholder{color:#bfbfbf}
     <thead><tr><th>项目</th><th>说明</th></tr></thead>
     <tbody>
       <tr><td>埋点</td><td>不新增</td></tr>
-      <tr><td>字段</td><td>用到站点数据的 code（商户号）；站点名称、站点别名的已有数据保留，不删除</td></tr>
+      <tr><td>字段</td><td>用到站点数据的 code（商户号）；站点名称、站点别名照常保存，本期不动</td></tr>
     </tbody>
   </table></div>
 
@@ -743,17 +733,17 @@ input.ctl::placeholder{color:#bfbfbf}
       <tr><td>A4</td><td>选一个商户号后查询</td><td>列表只显示该商户</td></tr>
       <tr><td>A5</td><td>点重置</td><td>商户号清空，列表恢复全部</td></tr>
       <tr><td>A6</td><td>点列表商户号旁的复制按钮后粘贴</td><td>粘贴内容为该行商户号</td></tr>
-      <tr><td>A7</td><td>点新增</td><td>第 1 步没有站点名称、站点别名；归属厅主账号、语言、币种、运营时区、预分发子域名仍在</td></tr>
-      <tr><td>A8</td><td>点某一行编辑</td><td>第 1 步没有站点名称、站点别名；归属厅主账号置灰</td></tr>
+      <tr><td>A7</td><td>点新增</td><td>弹窗与现网一致，站点名称、站点别名仍在</td></tr>
+      <tr><td>A8</td><td>点某一行的编辑、场馆下发、充提下发</td><td>弹窗与现网一致</td></tr>
       <tr><td>A9</td><td>新增一个站点并保存</td><td>保存成功，列表出现新行并显示商户号</td></tr>
       <tr><td>A10</td><td>打开总控会员列表</td><td>搜索区没有厅主查询；有「商户」，可按商户号筛选；列表有「厅主名称」「商户」，没有「站点名称」</td></tr>
       <tr><td>A11</td><td>打开总控站点功能配置、站点返水管理</td><td>搜索区没有厅主账号；站点类搜索项和列叫「商户」，显示商户号；厅主账号列仍在</td></tr>
-      <tr><td>A12</td><td>打开月结账单的账单管理、账单配置、操作记录</td><td>搜索区没有厅主名称；有「商户」；列表「厅主名称」仍在，「站点名称」改为「商户」</td></tr>
+      <tr><td>A12</td><td>打开月结账单的账单管理、账单配置、操作记录</td><td>搜索区没有厅主名称；有「商户」；列表「厅主名称」仍在，「站点名称」改为「商户」；操作记录该列的「全部站点」为「全部商户」</td></tr>
       <tr><td>A13</td><td>打开总控站点三方平台，点添加、修改</td><td>搜索项、列、弹窗里「所属站点 / 站点」为「商户」，原「商户号」为「三方商户号」，值与现网一致</td></tr>
-      <tr><td>A14</td><td>打开总控站点公告管理、会员反馈管理、支付订单列表、站点支付方式、三方通道</td><td>按「逐页改动一览」里这几个页面的卡片，站点类字段叫「商户」，显示商户号</td></tr>
+      <tr><td>A14</td><td>打开总控站点公告管理、会员反馈管理、支付订单列表、站点支付方式、三方通道</td><td>按「逐页改动一览」里这几个页面的卡片，站点类字段叫「商户」，显示商户号；会员反馈管理的反馈列表页签没有「厅主账号」搜索项</td></tr>
       <tr><td>A15</td><td>打开总控 8 张报表与子平台游戏配置，展开商户下拉</td><td>选项为各商户的商户号，没有 888；选一个商户查询，只显示该商户数据</td></tr>
       <tr><td>A16</td><td>商户后台打开有「商户」筛选或列的任一页面</td><td>搜索区的「商户」是下拉；商户显示本商户的商户号，没有 888；下拉只有本商户</td></tr>
-      <tr><td>A17</td><td>商户后台打开会员列表、会员层级、代理首页、直属查询、团队查询、推广渠道管理、仿应用商店、人工提存记录</td><td>原「注册站点 / 所属站点 / 所属商户」为「商户」，是下拉，只有本商户一个选项并默认选中；人工提存记录三个页签的搜索项「所属地区」为「地区」，列表「商户名称」列为「商户」</td></tr>
+      <tr><td>A17</td><td>商户后台打开会员列表、会员层级、代理首页、直属查询、团队查询、推广渠道管理、仿应用商店、账变记录、人工提存记录</td><td>原「注册站点 / 所属商户 / 商户号」为「商户」，是下拉，只有本商户一个选项并默认选中；会员层级、代理首页、直属查询、团队查询、推广渠道管理、仿应用商店原「所属站点」为「地区」，显示「巴西」；人工提存记录三个页签的搜索项「所属地区」为「地区」，列表「商户名称」列为「商户」</td></tr>
       <tr><td>A18</td><td>商户后台打开支付管理，点添加</td><td>列为「三方商户号」「商户」；弹窗里原「商户号」为「三方商户号」</td></tr>
       <tr><td>A19</td><td>商户后台按「商户后台」Tab 的「地区统一修改 · 涉及的菜单和字段」清单逐页打开</td><td>地区筛选默认选中并显示「巴西」，地区列显示「巴西」，没有「巴西站-测试」</td></tr>
       <tr><td>A20</td><td>在改了列名或显示值的页面导出</td><td>导出文件的列名、值与页面一致</td></tr>
@@ -770,7 +760,7 @@ input.ctl::placeholder{color:#bfbfbf}
     <tbody>
       <tr><td>权限</td><td>不新增、不调整权限点</td></tr>
       <tr><td>操作留痕</td><td>沿用现网；日志里站点类字段的叫法随页面改</td></tr>
-      <tr><td>边界状态与已有数据</td><td>已有站点的站点名称、站点别名数据保留，页面不再显示；已有站点直接显示各自的 code</td></tr>
+      <tr><td>边界状态与已有数据</td><td>站点名称、站点别名照常保存，总控站点列表不再显示站点名称列；已有站点直接显示各自的 code；上线前已生成的导出文件保持原样</td></tr>
       <tr><td>口径与单位</td><td>商户号 = code；不涉及金额、时区</td></tr>
       <tr><td>批量操作</td><td>不涉及</td></tr>
       <tr><td>多语言</td><td>后台文案沿用现有语言配置，新名称「商户」「商户号」「三方商户号」按现有方式配置各语言</td></tr>
@@ -782,7 +772,7 @@ input.ctl::placeholder{color:#bfbfbf}
   <h2>开发测试重点说明</h2>
   <div class="dh-prose"><ol>
     <li><strong>只改名称和显示值，不改筛选逻辑</strong>：按商户筛选的结果要和现网按站点筛选的结果一致。</li>
-    <li><strong>商户号取 code，不是站点ID</strong>：原站点ID 的长数字不再显示。</li>
+    <li><strong>商户号取 code，不是站点ID</strong>：原站点ID 的长数字不再显示。直接取站点现有的 code，不批量修改已有 code，不新增字段，账单编号等用到 code 的地方不变。正式环境的 code 是 B 开头；测试环境的 code 是 888 等测试数据，显示该站点现有的 code 即为正确，验收里「没有 888」在测试环境按「显示的是该站点的 code」判定。</li>
     <li><strong>两种「商户号」要分清</strong>：站点的叫「商户号 / 商户」，三方支付平台分配的叫「三方商户号」，两处值不要互换。</li>
     <li><strong>厅主只去搜索项</strong>：厅主列、弹窗里的归属厅主账号都保留。</li>
     <li><strong>功能名称不改</strong>：站点权限、站点管理、站点汇总、站点返水模式、站点结算模式、站点通道名、站点语言、站点币种、站点状态，以及全部菜单名、页面名。</li>
@@ -790,6 +780,8 @@ input.ctl::placeholder{color:#bfbfbf}
     <li><strong>去掉搜索项后的排版</strong>：后面的搜索项依次前移，不留空位。</li>
     <li><strong>地区显示值</strong>：商户后台各页显示「巴西」，包括筛选和列表列；不能再取站点名称，与月结账单的地区保持一致。</li>
     <li><strong>「商户」搜索项统一为下拉</strong>：两个后台搜索区的「商户」都是下拉，选项显示商户号；现网是输入框的改为下拉，查询结果与原来输入商户号一致。</li>
+    <li><strong>总控站点列表管理的弹窗不改</strong>：新增站点、编辑站点、场馆下发、充提下发四个弹窗与现网一致。</li>
+    <li><strong>已生成的导出文件</strong>：上线前已经生成的导出文件保持原样，不回改列名和值。</li>
   </ol></div>
 </div>
 </div>
@@ -863,20 +855,19 @@ function showModal(title,w,body,ft){
 }
 var STEPS=[['基础信息','厅主、币种与域名'],['视觉UI','皮肤、色系与主题'],['金流与游戏','支付网关与游戏池'],['运营模式','风控注册与活动模板']];
 function openModal(i){
-  var s=i==null?null:SITES[i],ed=!!s,o=MODE==='old';
+  var s=i==null?null:SITES[i],ed=!!s;
   function f(lb,ctl,rm,m,ns){return '<div class="mf2'+(rm?' removed':'')+'"><label>'+(ns?'':'<i>*</i>')+(m||'')+lb+'</label>'+ctl+'</div>';}
   function tag(t){return '<div class="ctl" data-keep><span class="tg">'+t+(ed?'':' ×')+'</span></div>';}
   var h='<div class="mwrap"><div class="mleft"><div class="steps">'+STEPS.map(function(x,k){return '<div class="st'+(k?'':' cur')+'"><b>'+(k+1)+'</b><span>'+(k+1)+'. '+x[0]+'<small>'+x[1]+'</small></span></div>';}).join('')+'</div>';
   h+='<div class="msec">基本信息</div><div class="mgrid">';
   h+=f('归属厅主账号','<div class="ctl sel'+(ed?' dis':' ph')+'"'+(ed?'':' data-keep')+'>'+(ed?s.dealer:'请选择厅主')+'</div>');
-  if(o)h+=f('站点名称','<div class="ctl'+(ed?' dis':' ph')+'">'+(ed?s.name:'请输入')+'</div>',1,mk('d','mname','删除'));
+  h+=f('站点名称','<div class="ctl'+(ed?' dis':' ph')+'">'+(ed?s.name:'请输入')+'</div>');
   h+=f('语言',tag(ed?s.lang:'葡萄牙语（巴西）'));
   h+=f('币种',tag(ed?s.cur:'BRL（巴西雷亚尔）'));
   h+=f('运营时区','<div class="ctl sel" data-keep>GMT-3（BRT）</div>');
   h+=f('预分发子域名','<input class="ctl" placeholder="管理后台域名，如 admin.example.com"'+(ed?' value="admin.example.com"':'')+'>');
-  if(o)h+=f('站点别名','<div class="ctl'+(ed?' dis':' ph')+'">'+(ed?'示例别名':'请输入，全局唯一')+'</div>',1,mk('d','malias','删除'));
+  h+=f('站点别名','<div class="ctl'+(ed?' dis':' ph')+'">'+(ed?'示例别名':'请输入，全局唯一')+'</div>');
   h+='</div>';
-  if(!o)h+='<div class="mnote">'+mk('d','mname','删除')+'站点名称　'+mk('d','malias','删除')+'站点别名　本期去掉，弹窗不再显示；其余字段按原顺序依次前移补位。</div>';
   h+='</div><div class="mright"><div class="msec">样式预览</div><div class="pv">前台首页样式预览<br>'+KEEP+'</div></div></div>';
   showModal(ed?'编辑站点':'新增站点',1100,h,'<button class="btn p" type="button" data-act="next">下一步</button>');
 }
@@ -1003,7 +994,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'){lb.classLis
 <script>
 (function(){
 var T={
- F:['站点列表管理菜单','去掉站点名称、站点别名；「站点ID」改为「商户号」，显示 code。',[['ren','站点ID','商户号'],['del','站点名称'],['del','站点别名']]],
+ F:['站点列表管理菜单','列表去掉站点名称；「站点ID」改为「商户号」，显示 code。',[['ren','站点ID','商户号'],['del','站点名称']]],
  A:['站点类字段改叫「商户」','站点名称、所属站点、注册站点、站点等统一叫「商户」，显示商户号；搜索项统一为下拉。',[['ren','所属站点','商户'],['ren','站点名称','商户']]],
  B:['商户显示商户号','已经叫「商户」的筛选和列，名称不变，显示值由 888 改为商户号；搜索项统一为下拉。',[['val','商户','888','B3879']]],
  C:['去掉厅主搜索项','搜索区去掉厅主搜索项；厅主列保留。',[['del','厅主账号'],['keep','厅主账号 列']]],
@@ -1022,18 +1013,17 @@ var PAGES=[
  {sys:'总控',menu:'站点厅主管理',name:'站点列表管理',go:'v1',
   search:[R('站点名称','商户号','F'),D('所属厅主','C')],
   cols:[D('站点名称','F'),R('站点ID','商户号','F'),K('所属厅主')],
-  pops:[['新增站点 / 编辑站点',[D('站点名称','F'),D('站点别名','F'),K('归属厅主账号')]]],
-  note:'「商户号」列在第一列，带复制按钮；搜索项「商户号」是下拉'},
+  note:'「商户号」列在第一列，带复制按钮；搜索项「商户号」是下拉；新增、编辑、场馆下发、充提下发弹窗不改'},
  {sys:'总控',menu:'站点厅主管理',name:'站点公告管理',search:[R('发送站点','发送商户')],cols:[R('发送站点','发送商户')],pops:[['新增站点公告',[R('发送站点','发送商户')]]]},
  {sys:'总控',menu:'站点会员管理',name:'会员列表',search:[D('厅主查询','C'),R('站点查询','商户')],cols:[R('站点名称','商户'),K('厅主名称')]},
- {sys:'总控',menu:'站点会员管理',name:'会员反馈管理',search:[R('站点','商户')],cols:[R('站点名称','商户'),K('厅主账号')]},
+ {sys:'总控',menu:'站点会员管理',name:'会员反馈管理',search:[R('站点','商户'),D('厅主账号','C')],cols:[R('站点名称','商户'),K('厅主账号')],note:'去掉的「厅主账号」搜索项在「反馈列表」页签'},
  {sys:'总控',menu:'站点功能管理',name:'站点功能配置',search:[R('站点名称','商户'),D('厅主账号','C')],cols:[R('站点名称','商户'),K('厅主账号')]},
  {sys:'总控',menu:'站点功能管理',name:'站点返水管理',search:[D('厅主账号','C'),R('站点','商户')],cols:[R('站点名称','商户'),K('厅主账号')],pops:[['设置',[R('站点名称','商户'),K('厅主账号')]]]},
  {sys:'总控',menu:'站点金流管理',name:'支付订单列表',cols:[R('所属站点','商户')]},
  {sys:'总控',menu:'站点金流管理',name:'站点三方平台',search:[R('所属站点','商户')],cols:[R('商户号','三方商户号','D'),R('站点','商户')],pops:[['添加平台 / 修改平台',[R('所属站点','商户'),R('商户号','三方商户号','D')]]]},
  {sys:'总控',menu:'站点金流管理',name:'站点支付方式',search:[R('所属站点','商户')],cols:[R('所属站点','商户')]},
  {sys:'总控',menu:'站点金流管理',name:'三方通道',search:[R('所属站点','商户')],cols:[R('站点名称','商户')],note:'「站点通道名」列不变。'},
- {sys:'总控',menu:'子平台游戏管理',name:'子平台游戏配置',search:[MCH()],cols:[MCH()]}
+ {sys:'总控',menu:'子平台游戏管理',name:'子平台游戏配置',search:[MCH()],cols:[MCH()],note:'商户列里的「全部」不变'}
 ];
 ['平台报表','全局报表（new）'].forEach(function(n){PAGES.push({sys:'总控',menu:'总控报表管理',name:n,search:[MCH()]});});
 ['游戏对局记录','体育对局记录','每日用户数据','多日用户数据','会员输赢报表'].forEach(function(n){PAGES.push({sys:'总控',menu:'总控报表管理',name:n,search:[MCH()],cols:[MCH()],note:'商户默认仍为全部商户。'});});
@@ -1041,6 +1031,7 @@ PAGES.push({sys:'总控',menu:'总控报表管理',name:'留存率报表',search
 ['账单管理','账单配置','操作记录'].forEach(function(n){
   var p={sys:'总控',menu:'月结账单',name:n,search:[D('厅主名称','C'),R('站点名称','商户')],cols:[R('站点名称','商户'),K('厅主名称')]};
   if(n==='账单管理')p.pops=[['账单详情',[R('标题：站点名称 + 名称','商户 + 商户号')]]];
+  if(n==='操作记录')p.note='该列里的「全部站点」改为「全部商户」，「全部厅主」不变';
   PAGES.push(p);
 });
 /* 商户后台 */
@@ -1060,11 +1051,12 @@ var MENU=[
  ['月结账单',['月结账单']]
 ];
 var BOTH=['域名管理(新)','子账号操作日志(新)','马甲包管理','IP白名单','已上分三方充值订单','未上分三方充值订单','三方充值记录','平台报表','游戏对局记录','体育对局记录','每日用户数据','多日用户数据','会员输赢报表','关联查询','推广渠道报表','子平台游戏配置','AI游戏返奖率配置','保护玩家记录','月结账单'];
-var MS=BOTH.concat(['全局报表（old）','用户回访','账变记录','待审核出款订单','已审核出款订单','全局报表（new）','留存率报表','导出页面','代理返佣比例配置','站内信','优惠统计','推广效果报表']);
+var MS=BOTH.concat(['全局报表（old）','用户回访','待审核出款订单','已审核出款订单','全局报表（new）','留存率报表','导出页面','代理返佣比例配置','站内信','优惠统计','推广效果报表']);
 var MC=BOTH.concat(['热门游戏排序','提现渠道统计','充值渠道统计','活动统计','稽核管理','推广渠道管理']);
 var RS=['全局报表（old）','域名管理(新)','子账号操作日志(新)','马甲包管理','IP白名单','账变记录','用户回访','已上分三方充值订单','未上分三方充值订单','三方充值记录','待审核出款订单','已审核出款订单','三方支付平台成功率','三方代付平台成功率','平台报表','游戏对局记录','全局报表（new）','体育对局记录','每日用户数据','多日用户数据','会员输赢报表','留存率报表','导出页面','代理返佣比例配置','站内信','优惠统计','关联查询','推广渠道报表','推广效果报表','子平台游戏配置','AI游戏返奖率配置','保护玩家记录'];
 var RC=['域名管理(新)','子账号操作日志(新)','马甲包管理','IP白名单','已上分三方充值订单','未上分三方充值订单','三方充值记录','平台报表','游戏对局记录','体育对局记录','每日用户数据','多日用户数据','会员输赢报表','留存率报表','推广渠道报表','子平台游戏配置','AI游戏返奖率配置','保护玩家记录','热门游戏排序','活动统计','稽核管理','推广渠道管理'];
-var SITE={'会员列表':'注册站点','会员层级':'所属站点','代理首页':'所属站点','直属查询':'所属站点','团队查询':'所属站点','推广渠道管理':'所属站点','仿应用商店':'所属站点','人工提存记录':'所属商户'};
+var SITE={'会员列表':'注册站点','人工提存记录':'所属商户','账变记录':'商户号'};
+var SREG=['会员层级','代理首页','直属查询','团队查询','推广渠道管理','仿应用商店'];
 var REG=function(){return V('地区','巴西站-测试','巴西','E');};
 var POPS={
  '域名管理(新)':[['添加域名',[MCH()]]],
@@ -1078,9 +1070,10 @@ var POPS={
 MENU.forEach(function(m){m[1].forEach(function(n){
   var p={sys:'商户后台',menu:m[0],name:n,search:[],cols:[]};
   if(SITE[n])p.search.push(R(SITE[n],'商户'));
+  if(SREG.indexOf(n)>-1){p.search.push(R('所属站点','地区','E'));p.search.push(R('商户号','商户'));p.note='搜索区原有「所属站点」「商户号」两个下拉：「所属站点」改叫「地区」，显示「巴西」；「商户号」改叫「商户」，显示商户号';}
   if(MS.indexOf(n)>-1)p.search.push(MCH());
   if(MC.indexOf(n)>-1&&n!=='月结账单')p.cols.push(MCH());
-  if(n==='支付管理'){p.cols.push(R('商户号','三方商户号','D'));p.cols.push(R('站点','商户'));}
+  if(n==='支付管理'){p.cols.push(R('商户号','三方商户号','D'));p.cols.push(R('站点','商户'));p.note='在「三方平台管理」页签；「支付通道日志」页签的「支付平台/商户号」不改';}
   if(n==='月结账单'){p.cols.push(V('地区 / 商户','888','商户号','B'));p.note='「地区 / 商户」是合并的一列，其中商户显示商户号。';}
   if(n==='人工提存记录'){p.cols.push(R('商户名称','商户'));p.note='人工存款记录、人工提款记录、优惠赠送记录三个页签相同；搜索项「所属地区」改叫「地区」，显示「巴西」。';}
   if(POPS[n])p.pops=POPS[n];
@@ -1153,16 +1146,14 @@ render();
 <div id="chgTip" role="tooltip"><button class="x" type="button" aria-label="关闭">×</button><div class="tt"></div><div class="bd"></div></div>
 <script>(function(){var TIPS={
  'code': ['总控站点列表管理 · 「商户号」列', '原：列名「站点ID」，显示一串长数字，带复制按钮。\n现：列名改为「商户号」，显示站点的 code（形如 B3879），带复制按钮，放在第一列。'],
- 'name': ['总控站点列表管理 · 「站点名称」', '原：列表第一列是「站点名称」。\n现：去掉此列；新增 / 编辑弹窗里的站点名称、站点别名也去掉。已有数据保留，页面不再显示。'],
+ 'name': ['总控站点列表管理 · 「站点名称」', '原：列表第一列是「站点名称」。\n现：去掉此列；新增 / 编辑站点弹窗里的站点名称、站点别名不改，照常填写。'],
  'sname': ['总控站点列表管理 · 搜索「商户号」', '原：搜索区第一项是输入框，占位「站点名称」，按站点名称查询。\n现：改为下拉，占位「商户号」；选项为全部商户的商户号，可输入商户号搜索选项；选一个只查该商户，不选为不限。'],
  'sdealer': ['总控站点列表管理 · 搜索「所属厅主」', '原：搜索区有「所属厅主」下拉。\n现：去掉此搜索项，后面的搜索项前移；列表的「所属厅主」列保留。'],
- 'mname': ['新增 / 编辑站点弹窗 · 「站点名称」', '原：第 1 步有「站点名称」，必填，占位「请输入」，编辑时置灰。\n现：去掉此字段，保存时不校验；后面的字段依次前移补位。'],
- 'malias': ['新增 / 编辑站点弹窗 · 「站点别名」', '原：第 1 步有「站点别名」，必填，占位「请输入，全局唯一」，编辑时置灰。\n现：去掉此字段，保存时不校验。'],
  'site2mch': ['总控 / 商户后台 · 站点类字段', '原：表示归属的搜索项、列、弹窗字段叫「站点名称」「所属站点」「注册站点」「站点」「发送站点」，显示站点名称；人工提存记录叫「所属商户」「商户名称」。\n现：统一改叫「商户」（发送站点改叫发送商户），显示商户号；搜索项统一为下拉，位置、默认值不变。'],
  'mch888': ['总控 / 商户后台 · 「商户」显示值', '原：「商户」筛选和列显示 888。\n现：显示商户号（站点的 code，形如 B3879）；搜索项统一为下拉，名称、位置不变。'],
- 'dealer': ['总控 · 厅主搜索项', '原：会员列表、站点功能配置、站点返水管理、月结账单三页、站点列表管理的搜索区有厅主搜索项。\n现：去掉这些厅主搜索项；厅主列保留。'],
+ 'dealer': ['总控 · 厅主搜索项', '原：会员列表、站点功能配置、站点返水管理、月结账单三页、站点列表管理、会员反馈管理的反馈列表页签的搜索区有厅主搜索项。\n现：去掉这些厅主搜索项；厅主列保留。'],
  'tp': ['站点三方平台 / 支付管理 · 「三方商户号」', '原：三方支付平台分配的商户号，列名和弹窗字段叫「商户号」。\n现：改名「三方商户号」，值不变；「商户号」只指站点的 code。'],
- 'region': ['商户后台 · 「地区」显示值', '原：地区下拉 33 个页面取的是站点名称，显示「巴西站-测试」；月结账单显示「巴西」。\n现：不再取站点名称，统一显示「巴西」，与月结账单一致；默认选中；有地区列的列表同样显示「巴西」。']
+ 'region': ['商户后台 · 「地区」显示值', '原：地区取的是站点名称，显示「巴西站-测试」这类站点名称；会员层级等 6 页叫「所属站点」，人工提存记录叫「所属地区」；月结账单显示「巴西」。\n现：统一叫「地区」，不再取站点名称，统一显示「巴西」，与月结账单一致；默认选中；有地区列的列表同样显示「巴西」。'],
 };
 var box=document.getElementById('chgTip'),cur=null,pinned=false,ht=null;
 function esc(t){return t.replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c];});}
