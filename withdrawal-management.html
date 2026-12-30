@@ -437,7 +437,7 @@ table.dt tbody tr:nth-child(even) td{background:#fafafa}
     <span>角标悬停或点击查看「原 / 现」;没有角标的与现网一致;删掉的项见需求文档「提现管理页面」的「改版处置」表。</span>
   </div>
   <div class="legend">
-    <span>可操作:侧边栏切换「待审核出款订单」「提现管理」;禁用 / 启用大类、编辑大类、提款方式开关与编辑、关闭 / 开启入口、「代付设置」「提现管理」弹窗;待审核出款订单的审核原因筛选、「代付」弹窗(操作列 ¥ 图标)。页面主体演示 PIX、Wallet、USDT 三个大类;数据为演示数据,代付渠道在「代付渠道管理」维护(另一需求)。</span>
+    <span>可操作:侧边栏切换「待审核出款订单」「提现管理」;禁用 / 启用大类、编辑大类、提款方式开关与编辑、关闭 / 开启入口、「代付设置」「提现管理」弹窗;待审核出款订单的审核原因筛选、「代付」弹窗(操作列 ¥ 图标)。页面主体演示 PIX、Wallet 两个大类;数据为演示数据,代付渠道在「代付渠道管理」维护(另一需求)。</span>
   </div>
   <div class="proto-scroll">
   <div class="proto-window" id="pw">
@@ -478,7 +478,7 @@ table.dt tbody tr:nth-child(even) td{background:#fafafa}
       <p>前台提款页改为<strong>「选提现大类 + 提款方式」</strong>后,会员不再选通道,按通道配的那一层不再适用。</p>
       <p><strong>目标</strong>:「提现管理」按新结构改版,出款渠道由后台决定;提现大类承接原来按通道配的按钮金额、提现文案、提款返现、标签与角标文案;现网在用的提款功能保留;新增自动代付渠道与自动下架、手续费、稽核倍数等能力;上线当天会员提现与自动代付结果和现网一致。</p>
     </div></div>
-    <div class="dh-callout"><strong>本次更新(2026-12-30)</strong><span class="vt" title="2026-12-30 补充:系统预置的提现大类为 PIX、Wallet、USDT 三个;上线时 PIX 启用,Wallet、USDT 禁用;USDT 大类的提款方式没有解锁条件">12-30 补充</span>:系统预置的提现大类为 PIX、Wallet、USDT 三个,页面按这个顺序逐块显示;上线时 PIX 启用,Wallet、USDT 禁用;USDT 大类的提款方式没有解锁条件(列表没有「解锁条件」列,编辑弹窗没有「解锁条件」)。验收 A87、A94。</div>
+    <div class="dh-callout"><strong>本次更新(2026-12-30)</strong><span class="vt" title="2026-12-30 补充:系统预置的提现大类为 PIX、Wallet 两个;上线时 PIX 启用,Wallet 禁用">12-30 补充</span>:系统预置的提现大类为 PIX、Wallet 两个,页面按这个顺序逐块显示;上线时 PIX 启用,Wallet 禁用。</div>
     <div class="dh-callout"><strong>上次更新(2026-12-24)</strong><span class="vt" title="2026-12-24 补充:待审核出款订单手动代付(「代付」「批量代付」)的渠道列表怎么取、怎么展示、提交后怎么出款,结果弹窗汇总与明细一致">12-24 补充</span>:补充待审核出款订单手动代付(「代付」「批量代付」)的完整规则:渠道列表由后端按 4 条条件筛好返回、按创建时间正序、默认选中第一条、每行显示所属代付平台和实时余额;提交只传订单号和渠道ID,后端按渠道ID取代付平台、代付商户发起代付;结果弹窗汇总与明细一致。规则与取渠道判断流程图见「代付设置与出款」→ 手动代付,验收 A89 ~ A93。</div>
     <div class="req-block"><h3>标记说明</h3>
       <div class="tbl-wrap"><table class="dh-table-simple"><thead><tr><th>标记</th><th>含义</th></tr></thead><tbody>
@@ -486,7 +486,7 @@ table.dt tbody tr:nth-child(even) td{background:#fafafa}
         <tr><td><span class="tg m">修改</span></td><td>现网有,本期改了位置、叫法、选项或规则</td></tr>
         <tr><td><span class="tg d">删除</span></td><td>现网有,本期去掉</td></tr>
         <tr><td><span class="vt" title="2026-12-24 补充:待审核出款订单手动代付(「代付」「批量代付」)的渠道列表怎么取、怎么展示、提交后怎么出款,结果弹窗汇总与明细一致">12-24 补充</span></td><td>2026-12-24 补充的手动代付规则(渠道列表怎么取、怎么展示、提交后怎么出款),悬停看说明</td></tr>
-        <tr><td><span class="vt" title="2026-12-30 补充:系统预置的提现大类为 PIX、Wallet、USDT 三个;上线时 PIX 启用,Wallet、USDT 禁用;USDT 大类的提款方式没有解锁条件">12-30 补充</span></td><td>2026-12-30 补充的提现大类(PIX、Wallet、USDT 三个)与 USDT 提款方式没有解锁条件,悬停看说明</td></tr>
+        <tr><td><span class="vt" title="2026-12-30 补充:系统预置的提现大类为 PIX、Wallet 两个;上线时 PIX 启用,Wallet 禁用">12-30 补充</span></td><td>2026-12-30 补充的提现大类(PIX、Wallet 两个),悬停看说明</td></tr>
         <tr><td>无标记</td><td>与现网一致</td></tr>
       </tbody></table></div>
       <div class="dh-callout">原型与文档里的「新增 / 修改」标记都可以悬停或点击,查看「原:现网怎样 / 现:本期改成怎样」。</div>
@@ -551,10 +551,9 @@ table.dt tbody tr:nth-child(even) td{background:#fafafa}
     <div class="req-block"><h3>页面布局</h3><div class="dh-prose"><ul>
       <li>右上三个按钮:「关闭入口」(橙色)、「代付设置」、「提现管理」。</li>
       <li>下方按大类「前端排序」从小到大逐块显示。块头:大类名称、「禁用大类」/「启用大类」、「编辑」、「排序: N」、「状态: 启用 / 禁用」。</li>
-      <li>没有「新增大类」按钮,大类为系统预置,共 PIX、Wallet、USDT 三个。<span class="vt" title="2026-12-30 补充:系统预置的提现大类为 PIX、Wallet、USDT 三个;上线时 PIX 启用,Wallet、USDT 禁用;USDT 大类的提款方式没有解锁条件">12-30 补充</span></li></ul></div></div>
+      <li>没有「新增大类」按钮,大类为系统预置,共 PIX、Wallet 两个。<span class="vt" title="2026-12-30 补充:系统预置的提现大类为 PIX、Wallet 两个;上线时 PIX 启用,Wallet 禁用">12-30 补充</span></li></ul></div></div>
     <div class="req-block"><h3>提款方式列表与编辑</h3><div class="tbl-wrap" data-tbl="wdCols"></div>
       <div class="dh-prose"><ul><li>每个大类下列出该大类的提款方式,提款方式为系统预置,商户有哪些就显示哪些,本期不新增提款方式。</li>
-      <li>USDT 大类的提款方式不设解锁条件:列表没有「解锁条件」列,编辑弹窗没有「解锁条件」,其余相同。<span class="vt" title="2026-12-30 补充:系统预置的提现大类为 PIX、Wallet、USDT 三个;上线时 PIX 启用,Wallet、USDT 禁用;USDT 大类的提款方式没有解锁条件">12-30 补充</span></li>
       <li>编辑弹窗:提款方式、CODE 置灰;排序 0 ~ 9999 整数;状态开关;解锁条件单选 不限制 / 首充 / 充值2次 / 充值3次 / CPF首提成功 / 已累计充值(标签后 ⓘ 说明各选项含义),选「已累计充值」时右侧出现金额输入框(必填,大于 0)。保存提示「修改成功」。</li></ul></div></div>
     <div class="req-block"><h3>触发条件与反馈</h3><div class="tbl-wrap" data-tbl="wdTrig"></div></div>
   </div>
@@ -628,7 +627,7 @@ table.dt tbody tr:nth-child(even) td{background:#fafafa}
       <div class="mm-b"><div class="mm-node">自动代付渠道</div><div class="mm-leaves"><span class="mm-leaf">下架规则<span class="tg n" data-ct="p_delist">新增</span></span><span class="mm-leaf">每个大类 5 格<span class="tg n" data-ct="p_slots">新增</span></span></div></div>
     </div></div><div class="cap">功能结构图(点击放大)</div></div>
     <div class="req-block"><h3>字段说明</h3><div class="tbl-wrap" data-tbl="psFields"></div>
-      <div class="dh-prose"><ul><li>「自动代付渠道」只列启用的大类,禁用的大类不显示(如上线时 Wallet、USDT 禁用,「代付设置」里只有 PIX 一组;商户启用 Wallet 后出现 Wallet 一组);大类禁用后它的一组不显示,配置保留,重新启用后恢复。</li><li>删掉:「提款金额小于 X 时只需【一审】免除【二审】」。</li></ul></div></div>
+      <div class="dh-prose"><ul><li>「自动代付渠道」只列启用的大类,禁用的大类不显示(如上线时 Wallet 禁用,「代付设置」里只有 PIX 一组;商户启用 Wallet 后出现 Wallet 一组);大类禁用后它的一组不显示,配置保留,重新启用后恢复。</li><li>删掉:「提款金额小于 X 时只需【一审】免除【二审】」。</li></ul></div></div>
     <div class="req-block"><h3>出款流程:自动代付选渠道</h3>
       <div class="dh-flow">
         <div class="flow-branches first">
@@ -713,8 +712,8 @@ table.dt tbody tr:nth-child(even) td{background:#fafafa}
 'use strict';
 function $(id){return document.getElementById(id)}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-function VT2(){return '<span class="vt" title="2026-12-30 补充:系统预置的提现大类为 PIX、Wallet、USDT 三个;上线时 PIX 启用,Wallet、USDT 禁用;USDT 大类的提款方式没有解锁条件">12-30 补充</span>'}
 function VT(){return '<span class="vt" title="2026-12-24 补充:待审核出款订单手动代付(「代付」「批量代付」)的渠道列表怎么取、怎么展示、提交后怎么出款,结果弹窗汇总与明细一致">12-24 补充</span>'}
+function VT2(){return '<span class="vt" title="2026-12-30 补充:系统预置的提现大类为 PIX、Wallet 两个;上线时 PIX 启用,Wallet 禁用">12-30 补充</span>'}
 function B(key,t){return '<span class="mk-tag '+(t==='n'?'new':'mod')+'" data-ct="'+key+'" tabindex="0">'+(t==='n'?'本期新增':'本期修改')+'</span>'}
 
 /* ================= 演示数据 ================= */
@@ -723,7 +722,7 @@ var VIPS=[];for(var i=0;i<=35;i++)VIPS.push('VIP'+i);
 var VIPLIM={VIP0:[100,1000,10,300,10000],VIP1:[100,4888,5,48810,10000],VIP2:[100,5000000,0,5000000,20000],VIP3:[100,100000000,0,100000000,10000],VIP4:[5,30000,10,200000,10000]};
 var LIM={vip:VIPS.map(function(v){return [v].concat(VIPLIM[v]||[100,1000000,0,1000000,10000])}),
   tier:TIERS.map(function(t){return [t].concat(t==='默认层级'?[3,300,100,500,100000]:t==='黄金会员'?[2,180,8,200,100000]:[0,0,0,0,0])})};
-var CATS=['PIX','Wallet','USDT'];
+var CATS=['PIX','Wallet'];
 var PLATS={'LUMO代付':28,'bestpay代付':23,'NewGPay':22,'U2CPAY代付':25,'WINWINPAY代付':24,'PAY4Z代付':21,'YOPAY代付':26};
 var MCHS={'LUMO代付':['LUMO代付商户'],'bestpay代付':['bestpay代付商户'],'NewGPay':['NewGPay商户'],'U2CPAY代付':['U2CPAY代付商户'],'WINWINPAY代付':['WINWINPAY代付商户'],'PAY4Z代付':['PAY4Z代付商户'],'YOPAY代付':['YOPAY代付商户']};
 var CT='2026-12-07 00:00:00 (UTC-3)';
@@ -739,16 +738,14 @@ var REASON_OLD=['首次提现必须审核','会员层级不免审','注册时长
 var REASON_NEW=['单日提现金额超限','单笔人工存入限制','单笔人工优惠/单笔批量人工优惠限制','代付异常'];
 var DEMOBAL={'LUMO代付':'1250.36','bix':'4.07','bestpay代付':'4.07','NewGPay代付':'88.20','U2CPAY代付':'fail','WINWINPAY代付':'0.46','PAY4Z代付':'312.00'};
 var CAT={PIX:{on:true,sort:1,min:'20.00',max:'50000.00',btn:'20,50,100,1000,5000,10000,30000,50000',custom:true,tiers:TIERS.filter(function(t){return t!=='黑名单'&&t!=='无佣金'}),fees:[['1.00','固额','0.00']],text:'',rate:'',dmax:'',audit:'0',label:'无',badge:''},
-         'Wallet':{on:false,sort:2,min:'10.00',max:'50000.00',btn:'10,30,50,100,300,500,1000,15000',custom:true,tiers:TIERS.slice(),fees:[],text:'',rate:'',dmax:'',audit:'0',label:'无',badge:''},
-         'USDT':{on:false,sort:3,min:'0.00',max:'0.00',btn:'',custom:false,tiers:[],fees:[],text:'',rate:'',dmax:'',audit:'0',label:'无',badge:''}};
+         'Wallet':{on:false,sort:2,min:'10.00',max:'50000.00',btn:'10,30,50,100,300,500,1000,15000',custom:true,tiers:TIERS.slice(),fees:[],text:'',rate:'',dmax:'',audit:'0',label:'无',badge:''}};
 var UNLOCK=['不限制','首充','充值2次','充值3次','CPF首提成功','已累计充值'];
 var METHODS={PIX:[{n:'CPF',code:'CPF',on:true,unlock:'不限制',amt:'',sort:3},{n:'手机号',code:'PHONE',on:true,unlock:'不限制',amt:'',sort:2},{n:'邮箱',code:'EMAIL',on:true,unlock:'不限制',amt:'',sort:1},{n:'CNPJ',code:'CNPJ',on:false,unlock:'不限制',amt:'',sort:0},{n:'EVP',code:'EVP',on:false,unlock:'不限制',amt:'',sort:0}],
- 'Wallet':[{n:'NewGPay',code:'NEWGPAY',on:false,unlock:'不限制',amt:'',sort:0}],
- 'USDT':[{n:'TRC20',code:'TRC20',on:false,unlock:'不限制',amt:'',sort:0,nu:true},{n:'ERC20',code:'ERC20',on:false,unlock:'不限制',amt:'',sort:0,nu:true}]};
+ 'Wallet':[{n:'NewGPay',code:'NEWGPAY',on:false,unlock:'不限制',amt:'',sort:0}]};
 var G={min:'',paymax:'',auditWay:0,rech:'1',promo:'1',auditT:TIERS.map(function(){return ['1','1']}),bind:'1',free:'',round:1,app:false,pwd:true,sms:0,limUse:'vip',limView:'vip',limOn:true,snd:'',sndOn:false,hiOn:false,hi:'',real:false};
 var OTHER=['充提差额大于0的会员才免审核','历史累计亏损会员才免审核','近3天有自动解除稽核的会员必须审核','已完成首充会员才免审','代理提现必须审核(多次)','代理提现必须审核(一次)','游戏撤单后首笔提现必须审核','领取佣金必须审核(多次)','领取佣金必须审核(一次)','会员首次提现若使用CPF方式则免审','修改资金密码后提现必须审核','会员真人场馆游戏注单金额≥','会员真人场馆游戏盈利≥'];
 var P={auto:true,rmin:'0.00',rmax:'50.00',reject:false,first:0,firstX:'',tiers:TIERS.slice(0,10),reg:0,day:'',dep:'',promo:'',other:[0,1,3,6],liveBet:'',liveWin:'',rate:0,cnt:'',pct:'',
-  slots:{PIX:[['不自动下架','LUMO代付'],['不自动下架','bestpay代付'],['不自动下架','PAY4Z代付'],['不自动下架','U2CPAY代付'],['不自动下架','WINWINPAY代付']],'Wallet':[['不自动下架','NewGPay代付'],['不自动下架',''],['不自动下架',''],['不自动下架',''],['不自动下架','']],'USDT':[['不自动下架',''],['不自动下架',''],['不自动下架',''],['不自动下架',''],['不自动下架','']]}};
+  slots:{PIX:[['不自动下架','LUMO代付'],['不自动下架','bestpay代付'],['不自动下架','PAY4Z代付'],['不自动下架','U2CPAY代付'],['不自动下架','WINWINPAY代付']],'Wallet':[['不自动下架','NewGPay代付'],['不自动下架',''],['不自动下架',''],['不自动下架',''],['不自动下架','']]}};
 var entryOpen=true,curPage='wd';
 
 /* ================= 文档壳交互 ================= */
@@ -865,23 +862,23 @@ function openOrdPay(o){
 /* ================= 提现管理页面 ================= */
 function renderWd(){
   var cats=CATS.slice().sort(function(a,b){return CAT[a].sort-CAT[b].sort});
-  function block(name,first){var cat=CAT[name],ms=METHODS[name]||[],nu=name==='USDT';
+  function block(name,first){var cat=CAT[name],ms=METHODS[name]||[];
     function b(k,t){return first?B(k,t):''}
     return '<div class="cat-hd"><span class="nm">'+esc(name)+'</span>'+b('w_cat','n')+
     (cat.on?'<button class="btn org sm2" type="button" data-con="'+esc(name)+'">禁用大类</button>':'<button class="btn grn sm2" type="button" data-con="'+esc(name)+'">启用大类</button>')+b('w_catdis','n')+
     '<button class="btn pri sm2" type="button" data-ced="'+esc(name)+'">编辑</button>'+b('w_catedit','n')+
-    (nu?VT2():'')+'<span class="meta">排序: '+cat.sort+'</span><span class="meta">状态: <span class="'+(cat.on?'on':'off')+'">'+(cat.on?'启用':'禁用')+'</span></span>'+
+    '<span class="meta">排序: '+cat.sort+'</span><span class="meta">状态: <span class="'+(cat.on?'on':'off')+'">'+(cat.on?'启用':'禁用')+'</span></span>'+
     '<span style="margin-left:auto;font-size:12px;color:var(--text-secondary)">提款方式列表'+b('w_list','m')+'</span></div>'+
-    '<div class="tblbox"><table class="dt" style="width:100%"><thead><tr><th>提款方式</th><th>CODE</th><th'+(first?' class="mk-new"':'')+'>图标'+b('w_icon','n')+'</th><th'+(first?' class="mk-mod"':'')+'>状态'+b('w_st','m')+'</th>'+(nu?'':'<th'+(first?' class="mk-mod"':'')+'>解锁条件'+b('w_unlock','m')+'</th>')+'<th>排序</th><th>操作</th></tr></thead><tbody>'+
+    '<div class="tblbox"><table class="dt" style="width:100%"><thead><tr><th>提款方式</th><th>CODE</th><th'+(first?' class="mk-new"':'')+'>图标'+b('w_icon','n')+'</th><th'+(first?' class="mk-mod"':'')+'>状态'+b('w_st','m')+'</th><th'+(first?' class="mk-mod"':'')+'>解锁条件'+b('w_unlock','m')+'</th><th>排序</th><th>操作</th></tr></thead><tbody>'+
     (ms.length?ms.slice().sort(function(x,y){return y.sort-x.sort}).map(function(m){var i=ms.indexOf(m);
       return '<tr><td>'+esc(m.n)+'</td><td>'+esc(m.code)+'</td><td></td>'+
-      '<td><button type="button" class="sw sm'+(m.on?' on':'')+'" data-mt="'+esc(name)+'|'+i+'">'+(m.on?'开启':'关闭')+'</button></td>'+(nu?'':'<td>'+m.unlock+(m.unlock==='已累计充值'?' '+esc(m.amt):'')+'</td>')+'<td>'+m.sort+'</td>'+
+      '<td><button type="button" class="sw sm'+(m.on?' on':'')+'" data-mt="'+esc(name)+'|'+i+'">'+(m.on?'开启':'关闭')+'</button></td><td>'+m.unlock+(m.unlock==='已累计充值'?' '+esc(m.amt):'')+'</td><td>'+m.sort+'</td>'+
       '<td><button class="ic-btn" type="button" data-me="'+esc(name)+'|'+i+'" title="编辑">✎</button></td></tr>'}).join(''):'<tr><td colspan="7" style="color:var(--text-secondary);padding:20px">暂无提款方式</td></tr>')+'</tbody></table></div>'}
   var h=(entryOpen?'':'<div class="entry-off">提现入口已关闭,会员不能提交提现申请</div>')+
    '<div class="wd-top">'+(entryOpen?'<button class="btn org" type="button" id="btnEntry">关闭入口</button>':'<button class="btn grn" type="button" id="btnEntry">开启入口</button>')+B('w_close','n')+
    '<button class="btn pri" type="button" id="btnPS">代付设置</button>'+B('w_pay','m')+'<button class="btn pri" type="button" id="btnGM">提现管理</button>'+B('w_mgr','m')+'</div>'+
    cats.map(function(c,i){return block(c,i===0)}).join('')+
-   '<div class="pw-note">页面按系统预置的大类逐块显示,按前端排序从小到大排;没有「新增大类」按钮。角标只标在第一块,其他大类相同;USDT 大类的提款方式没有「解锁条件」。</div>';
+   '<div class="pw-note">页面按系统预置的大类逐块显示,按前端排序从小到大排;没有「新增大类」按钮。角标只标在第一块,其他大类相同。</div>';
   $('page').innerHTML=h;
   $('btnEntry').addEventListener('click',function(){if(entryOpen)confirmBox('关闭后会员不能提交提现申请(已提交的订单照常处理),确认关闭?',function(){entryOpen=false;renderWd();toast('提现入口已关闭')});else confirmBox('确认开启提现入口?',function(){entryOpen=true;renderWd();toast('提现入口已开启')})});
   $('page').querySelectorAll('[data-con]').forEach(function(x){x.addEventListener('click',function(){var n=x.dataset.con,cat=CAT[n];
@@ -894,13 +891,13 @@ function renderWd(){
 }
 function openMethod(m){
   var b='<div class="frm mfrm" style="display:block;min-width:0">'+fi('n','提款方式',inp('mN',m.n,'',1))+fi('c','CODE',inp('mC',m.code,'',1))+fi('s','排序',inp('mS',String(m.sort)))+
-   fi('on','状态',sw('mOn',m.on,'开','关').replace('class="sw','class="sw txt'))+(m.nu?'':fi('u','解锁条件'+I('不限制：表示该提现方式不受限制；\n首充：表示用户须完成首充，方可显示并使用该提现方式；\n充值2次：表示用户须完成2次充值，方可显示并使用该提现方式；\n充值3次：表示用户须完成3次充值，方可显示并使用该提现方式；\nCPF首提成功：表示用户须至少使用CPF 完成一次成功提现，才能显示并使用该提现方式。\n已累计充值：用户在指定商户或平台下的充值成功金额总和（不包括退款或失败交易）。')+B('e_unlock','m'),rdg('mU',UNLOCK,UNLOCK.indexOf(m.unlock))+'<div id="mAmtBox" style="margin-top:6px;'+(m.unlock==='已累计充值'?'':'display:none')+'">'+inp('mAmt',m.amt,'请输入累计充值金额')+'</div>','mk-mod'))+'</div>';
+   fi('on','状态',sw('mOn',m.on,'开','关').replace('class="sw','class="sw txt'))+fi('u','解锁条件'+I('不限制：表示该提现方式不受限制；\n首充：表示用户须完成首充，方可显示并使用该提现方式；\n充值2次：表示用户须完成2次充值，方可显示并使用该提现方式；\n充值3次：表示用户须完成3次充值，方可显示并使用该提现方式；\nCPF首提成功：表示用户须至少使用CPF 完成一次成功提现，才能显示并使用该提现方式。\n已累计充值：用户在指定商户或平台下的充值成功金额总和（不包括退款或失败交易）。')+B('e_unlock','m'),rdg('mU',UNLOCK,UNLOCK.indexOf(m.unlock))+'<div id="mAmtBox" style="margin-top:6px;'+(m.unlock==='已累计充值'?'':'display:none')+'">'+inp('mAmt',m.amt,'请输入累计充值金额')+'</div>','mk-mod')+'</div>';
   var md=modal('mm1','编辑',b,[{t:'确 定',pri:true,f:function(){
-    bd.querySelectorAll('.fi').forEach(function(f){f.classList.remove('has-err')});var u=m.nu?0:rv(bd,'mU'),s=v('mS'),a=m.nu?'':v('mAmt'),bad=0;
+    bd.querySelectorAll('.fi').forEach(function(f){f.classList.remove('has-err')});var u=rv(bd,'mU'),s=v('mS'),a=v('mAmt'),bad=0;
     if(!/^\d{1,4}$/.test(s)){err(bd,'s','请输入 0 ~ 9999 的整数');bad++}
     if(UNLOCK[u]==='已累计充值'&&!(isAmt(a)&&+a>0)){err(bd,'u','请输入大于 0 的累计充值金额');bad++}
     if(bad)return;m.sort=+s;m.on=swv('mOn');m.unlock=UNLOCK[u];m.amt=UNLOCK[u]==='已累计充值'?a:'';close('mm1');renderWd();toast('修改成功')}}],810,180,560);
-  var bd=md.querySelector('.modal-bd');bindCommon(bd,{});if(!m.nu)bd.querySelector('[data-rg="mU"]').onchg=function(i){$('mAmtBox').style.display=UNLOCK[i]==='已累计充值'?'':'none'};
+  var bd=md.querySelector('.modal-bd');bindCommon(bd,{});bd.querySelector('[data-rg="mU"]').onchg=function(i){$('mAmtBox').style.display=UNLOCK[i]==='已累计充值'?'':'none'};
 }
 
 /* ================= 提现设置(大类编辑) ================= */
@@ -1085,7 +1082,7 @@ wdDisp:{h:['现网项','处置','改版后'],r:[
  ['相关菜单:充提返现设置 ·「提款返现」页签(按提款通道配)','[[d]]','页签去掉,提款返现改在提现大类「编辑」里按大类配;现网按通道的返现数据不带入;「充值返现」页签不变']]},
 wdCols:{h:['列','含义','标记'],r:[
  ['提款方式','名称,系统预置','[[k]]'],['CODE','编码,系统预置','[[k]]'],['图标','前台显示的图标,系统预置','[[n:w_icon]]'],
- ['状态','开关,开启后会员可选;CPF 也可以关闭','[[m:w_st]]'],['解锁条件','会员满足条件后才能用该提款方式;USDT 大类的提款方式不设解锁条件,没有这一列[[vt2]]','[[m:w_unlock]]'],['排序','数字,前台按数字从大到小排(沿用现网)','[[k]]'],['操作','编辑图标','[[k]]']]},
+ ['状态','开关,开启后会员可选;CPF 也可以关闭','[[m:w_st]]'],['解锁条件','会员满足条件后才能用该提款方式','[[m:w_unlock]]'],['排序','数字,前台按数字从大到小排(沿用现网)','[[k]]'],['操作','编辑图标','[[k]]']]},
 wdTrig:{h:['触发条件','系统反馈'],r:[
  ['启用的大类点「禁用大类」','弹确认「禁用后会员提款页不再显示「X」,确认禁用?」;确认后状态变禁用,按钮变绿色「启用大类」;「代付设置」不再显示该大类的一组'],
  ['禁用的大类点「启用大类」','弹确认「启用后会员提款页显示「X」,确认启用?」;确认后状态变启用,按钮变「禁用大类」'],
@@ -1170,12 +1167,12 @@ psTrig:{h:['触发条件','系统反馈'],r:[
  ['保存成功','提示「保存成功」,对之后进入出款流程的订单生效']]},
 migT:{h:['#','上线后要达到的结果'],r:[
  ['1','商户不用重新配置:现网的提款方式、提现限额(两套数据、生效方式、配置开关)、审核条件(代付设置的免审条件)、相同提现资料可同时绑定会员数量,在新页面对应位置保持原值;会员提款和自动代付的结果与现网一致,自动代付不能因为格子为空让订单全部转人工审核'],
- ['2','本期新增的配置上线时不改变现网结果:开关关闭、金额不填;稽核方式不区分会员层级、充值 / 优惠稽核倍数 1(与现网一致);提现密码开启(现网会员提现都要输资金密码);提现入口开启;PIX 大类启用,提款方式为现网的 CPF、手机号、邮箱,开关按各商户现网状态(现网开启的开启、关闭的仍关闭),另有 CNPJ、EVP 排在下面(关闭);Wallet、USDT 大类禁用,其提款方式关闭[[vt2]]'],
+ ['2','本期新增的配置上线时不改变现网结果:开关关闭、金额不填;稽核方式不区分会员层级、充值 / 优惠稽核倍数 1(与现网一致);提现密码开启(现网会员提现都要输资金密码);提现入口开启;PIX 大类启用,提款方式为现网的 CPF、手机号、邮箱,开关按各商户现网状态(现网开启的开启、关闭的仍关闭),另有 CNPJ、EVP 排在下面(关闭);Wallet 大类禁用,其提款方式关闭'],
  ['3','现网有、新结构没有对应位置的配置不保留:按通道各不相同的快捷金额(每个大类只有一组按钮金额)、按通道的提款返现(上线后各大类返现为空)、pix 以外通道的提现文案(PIX 大类提现文案与现网前台 pix 显示的一致);上线前通知商户,需要时由商户在大类「编辑」里重配'],
  ['4','与「代付渠道管理」同批上线:自动代付渠道里的代付渠道来自「代付渠道管理」']]},
 qaScope:{h:['项目','说明'],r:[
  ['本期做','提现管理页面主体、提现设置、「提现管理」弹窗、「代付设置」弹窗、关闭入口;上线要求(现网配置保持原值,迁移方式由研发定)'],
- ['本期不做','「代付渠道管理」页面(见「代付渠道管理」需求);商户财务配置内其他页面的改版;提现大类、提款方式的新增(系统预置,大类为 PIX、Wallet、USDT 三个,商户不能新增);前台提款页改版(由前台按本页配置适配);本页的按钮权限(随商户财务配置整体统一梳理,本期沿用现网菜单权限)'],
+ ['本期不做','「代付渠道管理」页面(见「代付渠道管理」需求);商户财务配置内其他页面的改版;提现大类、提款方式的新增(系统预置,大类为 PIX、Wallet 两个,商户不能新增);前台提款页改版(由前台按本页配置适配);本页的按钮权限(随商户财务配置整体统一梳理,本期沿用现网菜单权限)'],
  ['适用范围','所有商户站点的商户后台;配置以商户为单位,保存后对该商户全部会员生效;金额按商户结算货币,两位小数']]},
 qaUser:{h:['项目','说明'],r:[
  ['商户财务 / 运营管理员','需要商户财务配置 → 提现管理菜单权限;配置自动代付渠道、调整按钮金额 / 手续费 / 返现、设提现限额'],
@@ -1198,7 +1195,7 @@ qaDep:{h:['项目','说明'],r:[
  ['系统预置的提现大类、提款方式','大类、提款方式名称 / CODE / 图标为系统预置,商户不能新增'],
  ['前台提款页','按本页配置适配:大类、提款方式、解锁条件、按钮金额、金额自定义、手续费与到账金额、提现文案、角标、提现密码、实名、短信验证、稽核记录、关闭入口'],
  ['现网其他菜单','待审核出款订单、充提返现设置、三方充值、人工存入 / 人工优惠、会员层级:本期改动见「总览 → 牵扯到的现网其他菜单」'],
- ['风险与注意','上线后自动代付改由格子决定,每个启用大类的格子都要有渠道;快捷金额、返现不保留,上线当天按钮金额统一、提款没有返现,需提前告知商户;Wallet、USDT 大类上线时禁用,商户启用前核对限额、按钮金额;分层不勾选 = 都不可用,已做二次确认;删除渠道前要先从格子移除']]},
+ ['风险与注意','上线后自动代付改由格子决定,每个启用大类的格子都要有渠道;快捷金额、返现不保留,上线当天按钮金额统一、提款没有返现,需提前告知商户;Wallet 大类上线时禁用,商户启用前核对限额、按钮金额;分层不勾选 = 都不可用,已做二次确认;删除渠道前要先从格子移除']]},
 qaAcc:{h:['编号','前置条件与操作','期望结果'],r:[
  ['A1','打开商户财务配置菜单','「提现管理」入口仍在'],
  ['A21','打开提现管理','无页签;右上「关闭入口」「代付设置」「提现管理」;大类按前端排序逐块显示,无「新增大类」'],
@@ -1266,14 +1263,13 @@ qaAcc:{h:['编号','前置条件与操作','期望结果'],r:[
  ['A84','某渠道已发起 3 笔自动代付还在等结果,已出结果 1 笔成功;成功率低于 50%','成功率按 1 笔算为 100%,不下架;等结果的 3 笔不计入'],
  ['A85','上线后看 PIX 大类提现文案','与现网前台 pix 显示的提现文案一致;现网没有时为空'],
  ['A86','上线后看各大类','每个大类一组按钮金额,现网按通道的快捷金额不保留;返现比例、每日最高优惠为空,标签无'],
- ['A87[[vt2]]','上线后看 PIX、Wallet、USDT 大类','PIX 启用,提款方式为现网的 CPF、手机号、邮箱,开关与该商户现网一致(现网关闭的仍关闭),CNPJ、EVP 排在下面且关闭;Wallet、USDT 禁用,其提款方式关闭'],
+ ['A87','上线后看 PIX、Wallet 大类','PIX 启用,提款方式为现网的 CPF、手机号、邮箱,开关与该商户现网一致(现网关闭的仍关闭),CNPJ、EVP 排在下面且关闭;Wallet 禁用,其提款方式关闭'],
  ['A88','上线后打开「代付设置」,再启用 Wallet 大类后打开','上线时自动代付渠道只有 PIX 一组;启用 Wallet 后出现 Wallet 一组(5 行,下拉只列代付方式为 Wallet 的启用渠道)'],
  ['A89[[vt]]','单笔订单打开「代付」弹窗','列出全部符合「手动代付」4 条的渠道,单选;每行渠道名称【所属代付平台】(余额);按创建时间正序,默认选中第一条;符合条件但没放进自动代付渠道的渠道也列出'],
  ['A90[[vt]]','勾选 2 笔同为 PIX、金额 50 和 500、会员层级不同的锁定订单,点「批量代付」','只列额度同时包含 50 和 500、分层同时包含两个层级的启用 PIX 渠道;提交后两笔都走所选渠道'],
  ['A91[[vt]]','分别选上线时迁移来的渠道、新建的渠道提交代付','都按所选渠道的代付平台、代付商户正常发起代付'],
  ['A92[[vt]]','提交代付后看结果弹窗','汇总的成功、失败笔数与明细一致(如明细 1 笔失败,汇总为成功 0 笔、失败 1 笔)'],
- ['A93[[vt]]','订单没有符合条件的渠道,打开「代付」弹窗并点「提交代付」','列表为空,提示「请选择代付渠道」'],
- ['A94[[vt2]]','看 USDT 大类的提款方式列表,点一行的编辑','列表没有「解锁条件」列,编辑弹窗没有「解锁条件」']]},
+ ['A93[[vt]]','订单没有符合条件的渠道,打开「代付」弹窗并点「提交代付」','列表为空,提示「请选择代付渠道」']]},
 qaSelf:{h:['检查项','结论'],r:[
  ['权限','本页的按钮权限随商户财务配置整体统一梳理;本期沿用现网菜单权限,能进页面即可操作'],
  ['操作留痕','本期不新增操作记录展示'],
